@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-fright="fulldark" data-reduced-motion="false">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>Tatsuniya — 2.5D Shadow Theater · Story 86: How Auta Killed Dodo (1913–1914)</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./fonts/fonts.css" />
+  <link rel="stylesheet" href="./motion-theater.css" />
+</head>
+<body>
+  <header class="site-head">
+    <div class="brand">
+      <h1>Tatsuniya</h1>
+      <p id="brand-sub" class="brand-sub">Hausa oral tradition · A. J. N. Tremearne (collector &amp; translator), 1913–1914 · Story 86</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" id="btn-judge-tour" class="head-pill head-pill-accent" aria-expanded="false" aria-controls="judge-drawer">
+        90s Tour
+      </button>
+      <button type="button" id="btn-ritual" class="head-pill" aria-haspopup="dialog">
+        Ritual <span class="pill-ha">(tsinke)</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="theater-shell" class="theater-shell" tabindex="-1">
+    <!-- 2.5D MULTI-PLANE PROJECTION STAGE -->
+    <div id="stage-viewport" class="stage-viewport">
+      <div id="parallax-rig" class="parallax-rig">
+        <!-- Plane 0: Primary Scene Illustration (pan + artZoom on shared plate) -->
+        <div id="plane-bg" class="depth-plane plane-bg">
+          <img
+            id="stage-art"
+            class="stage-art"
+            data-scene-id="courtyard"
+            src="./art/tale-29-cow.jpg"
+            alt="Dusk courtyard of a Hausa mud compound with Wake tending her clay oil lamp beside a white Zebu cow"
+            width="1376"
+            height="768"
+          />
+          <img
+            id="stage-art-next"
+            class="stage-art stage-art-next"
+            src="./art/tale-29-cow.jpg"
+            alt=""
+            width="1376"
+            height="768"
+            hidden
+          />
+        </div>
+
+        <!-- Plane 1: Midground Shadow Cutouts & Creepable Threat Silhouettes -->
+        <div id="plane-mid" class="depth-plane plane-mid" aria-hidden="true">
+          <!-- Subtle suspended spider silk & shadow on Scene 1 -->
+          <svg id="svg-courtyard-mid" class="mid-svg" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="lamp-warmth" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(255, 198, 108, 0.55)" />
+                <stop offset="60%" stop-color="rgba(224, 140, 52, 0.14)" />
+                <stop offset="100%" stop-color="rgba(224, 140, 52, 0)" />
+              </radialGradient>
+            </defs>
+            <circle id="svg-door-glow" cx="215" cy="590" r="145" fill="url(#lamp-warmth)" />
+            <g id="spider-silk-silhouette" opacity="0.72">
+              <line x1="612" y1="0" x2="612" y2="154" stroke="rgba(8,6,5,0.85)" stroke-width="2" />
+              <ellipse cx="612" cy="164" rx="14" ry="10" fill="#070504" />
+              <path d="M598,162 C586,154 580,164 576,174 M600,167 C588,168 584,178 582,188 M626,162 C638,154 644,164 648,174 M624,167 C636,168 640,178 642,188" stroke="#070504" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </g>
+          </svg>
+
+          <!-- Independent Midground Monster Silhouette + Unlit Glowing Eyes (Scene 2 / Beat 5) -->
+          <div id="dodo-threat-plane" class="dodo-threat-plane" data-lit="false" hidden>
+            <svg viewBox="0 0 420 420" class="dodo-silhouette-svg">
+              <path d="M172,118 C164,74 134,36 112,18 C132,48 148,84 156,124 C146,128 134,136 122,148 C142,146 154,154 156,170 C140,218 136,274 128,332 L162,324 L178,366 L262,366 L278,318 L314,328 C306,266 296,214 274,168 C278,152 292,146 310,148 C296,136 284,128 272,124 C280,82 296,46 316,18 C294,38 264,76 254,118 C228,108 198,108 172,118 Z" fill="#090706" stroke="rgba(224,167,96,0.22)" stroke-width="1.5" />
+            </svg>
+            <span class="dodo-eye dodo-eye-l"></span>
+            <span class="dodo-eye dodo-eye-r"></span>
+          </div>
+        </div>
+
+        <!-- Crop-locked Interactive Hotspots (inside parallax rig so pins stay anchored during zoom & pan) -->
+        <div id="hotspot-plane" class="hotspot-plane"></div>
+      </div>
+
+      <!-- Canvas Atmospheric Layer: embers, smoke wisps, cold cue flash, perimeter eyes -->
+      <canvas id="shadow-canvas" class="shadow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Plane 2: Foreground Compound Framing Silhouette (soft vignette edges moving faster on pointer) -->
+      <div id="plane-fg" class="depth-plane plane-fg" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none" class="fg-frame-svg">
+          <path d="M0,0 L165,0 C115,175 68,415 110,900 L0,900 Z" fill="rgba(6,4,3,0.68)" />
+          <path d="M1440,0 L1275,0 C1325,195 1372,445 1330,900 L1440,900 Z" fill="rgba(6,4,3,0.68)" />
+          <path d="M0,0 L1440,0 L1440,46 C1080,22 360,22 0,46 Z" fill="rgba(6,4,3,0.62)" />
+        </svg>
+      </div>
+
+      <!-- Fitila Dynamic Oil-Lamp Aperture Veil (modulated live by voice amplitude + danger radius) -->
+      <div id="fitila-veil" class="fitila-veil" aria-hidden="true"></div>
+
+      <!-- Ambient Night / Cold Cue Accessibility Notice -->
+      <p id="stage-cue" class="stage-cue" aria-live="polite" hidden></p>
+    </div>
+
+    <!-- OPTIONAL FLOATING 90-SECOND JUDGE GUIDE (non-blocking) -->
+    <aside id="judge-drawer" class="judge-drawer" aria-label="90-second interactive walkthrough" hidden>
+      <div class="judge-head">
+        <h2>90s Feature Walkthrough</h2>
+        <button type="button" id="close-judge-tour" class="icon-close" aria-label="Close walkthrough">&times;</button>
+      </div>
+      <ol class="judge-steps">
+        <li><button type="button" class="judge-jump" data-jump-beat="0"><strong>1. One-to-Many Scenes:</strong> Scrub Beats 1 → 3 — one painting drives multiple shots via camera focus, zoom, and 2.5D parallax.</button></li>
+        <li><button type="button" class="judge-jump" data-jump-beat="1"><strong>2. Word Cadence &amp; 1914 Diff:</strong> Press Play on Beat 2 to watch the lamp breathe with the Hausa cadence, then tap <em>dutse</em> for the 1914 orthography note.</button></li>
+        <li><button type="button" class="judge-jump" data-jump-beat="3" data-jump-fright="fulldark"><strong>3. Full Dark Reveal &amp; Seven Stones:</strong> On Beat 4, sweep the lamp to reveal Dodo’s midground layer and throw the 7 heated stones (<em>jefa dutse</em>) from Tremearne Story 86.</button></li>
+        <li><button type="button" id="judge-open-tools" class="judge-jump"><strong>4. Course Packet &amp; Share Card:</strong> Open <em>More (⋯)</em> for the instant Dark Share Card PNG &amp; Printable 1913/1914 Classroom Handout.</button></li>
+      </ol>
+    </aside>
+
+    <!-- STORY HUD: CAPTIONS + HIKIMA + SINGLE-ROW CONTROL BAR -->
+    <div id="stage-hud" class="stage-hud">
+      <div class="hud-meta">
+        <p id="story-kicker" class="story-kicker">Tremearne 1913–1914 · No. 86 · HA p. 151 · EN p. 409 · Scene 1</p>
+        <p id="audio-badge" class="audio-badge">Full main telling</p>
+      </div>
+
+      <!-- Interactive Seven Stones Climax Module (active on monster beats; always skippable) -->
+      <div id="stones-bar" class="stones-bar" role="region" aria-label="Seven heated stones encounter" hidden>
+        <div class="stones-track" aria-label="Remaining heated stones">
+          <span class="stones-label">Stones</span>
+          <div id="stones-dots" class="stones-dots"></div>
+        </div>
+        <div class="stones-actions">
+          <button type="button" id="btn-throw-stone" class="stone-throw-btn">
+            Throw stone <span class="pill-ha">(jefa dutse)</span>
+          </button>
+          <button type="button" id="btn-skip-stones" class="stone-skip-btn">Skip to story</button>
+        </div>
+      </div>
+
+      <section class="caption-stack" aria-live="polite" aria-label="Story text layers">
+        <div id="sub-boko-wrap" class="sub-boko-wrap">
+          <div id="sub-boko" class="sub-boko" lang="ha"></div>
+        </div>
+
+        <p id="sub-en" class="sub-en"></p>
+
+        <aside id="hikima-card" class="hikima-card" hidden>
+          <p class="hikima-eyebrow">Hikima · Moral (fitila flares)</p>
+          <p id="hikima-ha" class="hikima-ha" lang="ha"></p>
+          <p id="hikima-en" class="hikima-en"></p>
+        </aside>
+      </section>
+
+      <footer class="bottom-bar" aria-label="Playback and reader controls">
+        <div class="steps-group">
+          <div id="steps" class="steps" role="tablist" aria-label="Story beats"></div>
+          <span id="beat-counter" class="beat-counter">1 / 6</span>
+        </div>
+
+        <div class="player-group" role="group" aria-label="Narration playback">
+          <button type="button" id="btn-prev" class="circle-nav" aria-label="Previous beat (baya)">&#8249;</button>
+          <button type="button" id="btn-play" class="circle-play" aria-label="Play narration (kunna karatu)">
+            <span id="play-voice-ring" class="play-voice-ring" aria-hidden="true"></span>
+            <span id="play-icon" aria-hidden="true">&#9654;</span>
+          </button>
+          <button type="button" id="btn-next" class="circle-nav" aria-label="Next beat (gaba)">&#8250;</button>
+        </div>
+
+        <div class="utility-group">
+          <button type="button" id="btn-source" class="bar-btn" aria-haspopup="dialog" aria-controls="source-dialog">
+            Source <span class="bar-ha">(asali)</span>
+          </button>
+          <button type="button" id="btn-settings" class="bar-btn" aria-haspopup="dialog" aria-controls="settings-dialog">
+            Settings <span class="bar-ha">(saiti)</span>
+          </button>
+          <button type="button" id="btn-more" class="bar-btn bar-btn-more" popovertarget="more-popover" aria-label="More reader tools">
+            &#8943;
+          </button>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- MORE OVERFLOW POPOVER MENU (Rule 3: semantic popover) -->
+  <ul id="more-popover" class="more-popover" popover="auto" aria-label="Additional reader tools">
+    <li><button type="button" id="act-share" class="more-item">Share Quote Card <span class="pill-ha">(raba)</span></button></li>
+    <li><button type="button" id="act-packet" class="more-item">Class Packet &amp; Wordbook <span class="pill-ha" id="saved-count-badge">(0)</span></button></li>
+    <li><button type="button" id="act-bookmark" class="more-item">Bookmark This Beat <span class="pill-ha" id="bookmark-state"></span></button></li>
+    <li><button type="button" id="act-report" class="more-item">Report a Mistake <span class="pill-ha">(gyara)</span></button></li>
+  </ul>
+
+  <!-- WORD / HOTSPOT POPOVER NOTE (with 1913 Diff + [t0, t1] Word Audio Clip) -->
+  <div id="note-popover" class="note-popover" popover="auto" role="note" aria-label="Word and object note">
+    <div class="note-pop-head">
+      <div>
+        <strong id="note-pop-term" class="note-pop-term" lang="ha"></strong>
+        <span id="note-pop-pos" class="note-pop-pos"></span>
+      </div>
+      <button type="button" class="pop-close" popovertarget="note-popover" popovertargetaction="hide" aria-label="Close note">&times;</button>
+    </div>
+    <p id="note-pop-gloss" class="note-pop-gloss"></p>
+    <p id="note-pop-diff" class="note-pop-diff" hidden></p>
+    <div class="note-pop-actions">
+      <button type="button" id="btn-hear-word" class="pop-action-btn" hidden>Hear word</button>
+      <button type="button" id="btn-save-word" class="pop-action-btn">Save word (ajiye)</button>
+      <button type="button" id="btn-note-source" class="pop-action-btn">1913 Page</button>
+    </div>
+  </div>
+
+  <!-- MODAL 1: OPENING RITUAL PREVIEW (Tsinke by day / Call at night) -->
+  <dialog id="ritual-dialog" class="sheet-dialog ritual-dialog" closedby="any" aria-labelledby="ritual-title">
+    <div class="sheet-head">
+      <div>
+        <p class="sheet-eyebrow" id="ritual-clock-label">Local Night Custom</p>
+        <h2 id="ritual-title">Opening Ritual (Buɗe Tatsuniya)</h2>
+      </div>
+      <button type="button" class="icon-close" data-close-dialog="ritual-dialog" aria-label="Close ritual">&times;</button>
+    </div>
+    <div class="ritual-body">
+      <p id="ritual-desc" class="sheet-lead"></p>
+      <div class="ritual-actions">
+        <button type="button" id="btn-ritual-confirm" class="primary-btn" autofocus></button>
+        <button type="button" class="ghost-btn" data-close-dialog="ritual-dialog">Enter without ritual</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: SOURCE SHEET (1914 Hausa Folk-Tales + 1913 English Facing Page + Orthography Diff) -->
+  <dialog id="source-dialog" class="sheet-dialog source-dialog" closedby="any" aria-labelledby="source-title">
+    <div class="sheet-head">
+      <div>
+        <p class="sheet-eyebrow">Archive.org Provenance · Public Domain</p>
+        <h2 id="source-title">A. J. N. Tremearne · 1913 &amp; 1914 Editions (No. 86)</h2>
+      </div>
+      <button type="button" class="icon-close" data-close-dialog="source-dialog" aria-label="Close source sheet">&times;</button>
+    </div>
+    <div class="source-body">
+      <div class="source-spread">
+        <figure class="scan-leaf">
+          <div class="scan-frame">
+            <img id="src-ajami-img" src="./scans/hausa-folk-tales-p151.jpg" alt="1914 Hausa Folk-Tales p. 151 Roman-script Hausa scan" />
+            <mark id="src-ajami-box" class="scan-mark"></mark>
+          </div>
+          <figcaption id="src-left-caption">A. J. N. Tremearne · 1914 Hausa Folk-Tales · No. 86, p. 151 (Roman-script Hausa)</figcaption>
+        </figure>
+        <figure class="scan-leaf">
+          <div class="scan-frame">
+            <img id="src-text-img" src="./scans/tremearne-p409.jpg" alt="1913 Hausa Superstitions and Customs p. 409 English translation scan" />
+            <mark id="src-text-box" class="scan-mark"></mark>
+          </div>
+          <figcaption id="src-text-caption">A. J. N. Tremearne · 1913 Hausa Superstitions and Customs · No. 86, pp. 408–410</figcaption>
+        </figure>
+      </div>
+      <div class="diff-box">
+        <h3>1914 Printed Hausa → Modern Kano Boko (Draft · needsNativeReview)</h3>
+        <p id="src-colonial-line" class="diff-old"></p>
+        <p id="src-modern-line" class="diff-new" lang="ha"></p>
+        <p id="src-corpus-note" class="diff-note"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 3: SETTINGS SHEET -->
+  <dialog id="settings-dialog" class="sheet-dialog settings-dialog" closedby="any" aria-labelledby="settings-title">
+    <div class="sheet-head">
+      <h2 id="settings-title">Reader Settings (Saiti)</h2>
+      <button type="button" class="icon-close" data-close-dialog="settings-dialog" aria-label="Close settings">&times;</button>
+    </div>
+    <div class="settings-body">
+      <fieldset class="set-group">
+        <legend>Fright &amp; Light Level (Tsoro)</legend>
+        <div class="seg-row" role="group" aria-label="Fright level">
+          <button type="button" class="seg-btn" data-set-fright="gentle">Gentle (sauƙi)</button>
+          <button type="button" class="seg-btn" data-set-fright="night">Night (dare)</button>
+          <button type="button" class="seg-btn is-active" data-set-fright="fulldark">Full Dark (duhu)</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="set-group">
+        <legend>2.5D Motion &amp; Parallax (Motsi)</legend>
+        <div class="seg-row" role="group" aria-label="Motion mode">
+          <button type="button" class="seg-btn is-active" data-set-motion="full">2.5D Theater</button>
+          <button type="button" class="seg-btn" data-set-motion="reduce">Reduced Motion (tsayawa)</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="set-group">
+        <legend>Speed (Gudu) &amp; Repeat</legend>
+        <div class="seg-row">
+          <button type="button" class="seg-btn" data-set-speed="0.75">0.75×</button>
+          <button type="button" class="seg-btn is-active" data-set-speed="1">1×</button>
+          <button type="button" class="seg-btn" data-set-speed="1.15">1.15×</button>
+          <button type="button" id="btn-loop-toggle" class="seg-btn" aria-pressed="false">Loop line</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="set-group">
+        <legend>Reading Layers &amp; Classroom Mode</legend>
+        <div class="check-grid">
+          <label for="chk-en"><input id="chk-en" type="checkbox" checked /> English translation</label>
+          <label for="chk-exam"><input id="chk-exam" type="checkbox" /> Exam / Recitation Mode</label>
+          <label for="chk-sound"><input id="chk-sound" type="checkbox" /> Ambient night breeze &amp; drum</label>
+        </div>
+      </fieldset>
+    </div>
+  </dialog>
+
+  <!-- MODAL 4: DARK SHARE CARD GENERATOR -->
+  <dialog id="share-dialog" class="sheet-dialog share-dialog" closedby="any" aria-labelledby="share-title">
+    <div class="sheet-head">
+      <h2 id="share-title">Share Night Quote Card (Raba)</h2>
+      <button type="button" class="icon-close" data-close-dialog="share-dialog" aria-label="Close share dialog">&times;</button>
+    </div>
+    <div class="share-body">
+      <canvas id="share-canvas" width="900" height="1125" class="share-preview-canvas" aria-label="Preview of downloadable quote card"></canvas>
+      <div class="share-actions">
+        <button type="button" id="btn-download-card" class="primary-btn">Download Share Card (PNG)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 5: PRINTABLE CLASS PACKET & WORDBOOK -->
+  <dialog id="packet-dialog" class="sheet-dialog packet-dialog" closedby="any" aria-labelledby="packet-title">
+    <div class="sheet-head">
+      <h2 id="packet-title">Class Handout &amp; Saved Wordbook</h2>
+      <button type="button" class="icon-close" data-close-dialog="packet-dialog" aria-label="Close packet dialog">&times;</button>
+    </div>
+    <div class="packet-body">
+      <div class="packet-actions">
+        <button type="button" id="btn-download-md" class="primary-btn">Export Class Handout (.md)</button>
+        <button type="button" id="btn-download-anki" class="ghost-btn">Export Wordbook (.csv Anki)</button>
+        <button type="button" id="btn-print-packet" class="ghost-btn">Print View</button>
+      </div>
+      <h3>Saved Words (<span id="wordbook-total">0</span>)</h3>
+      <ul id="wordbook-list" class="wordbook-list"></ul>
+      <h3>Parallel Handout Table (1914 Roman Hausa → Modern Boko Draft → 1913 English)</h3>
+      <div class="packet-table-wrap">
+        <table class="packet-table">
+          <caption>Story 86 (How Auta Killed Dodo) — Unabridged Parallel Sheet</caption>
+          <thead>
+            <tr>
+              <th scope="col">Beat</th>
+              <th scope="col">1914 Printed Hausa</th>
+              <th scope="col">Modern Kano Boko (Draft)</th>
+              <th scope="col">1913 English</th>
+            </tr>
+          </thead>
+          <tbody id="packet-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 6: ZERO-LOGIN REPORT A MISTAKE -->
+  <dialog id="report-dialog" class="sheet-dialog report-dialog" closedby="any" aria-labelledby="report-title">
+    <div class="sheet-head">
+      <h2 id="report-title">Report a Mistake (Gyara)</h2>
+      <button type="button" class="icon-close" data-close-dialog="report-dialog" aria-label="Close report dialog">&times;</button>
+    </div>
+    <form id="report-form" class="report-body">
+      <p id="report-context" class="sheet-lead"></p>
+      <div class="form-row">
+        <label for="report-kind">Issue Type</label>
+        <select id="report-kind">
+          <option value="spelling">Hausa spelling / hooked letter</option>
+          <option value="meaning">English translation / note</option>
+          <option value="audio">Audio timing mismatch</option>
+          <option value="hotspot">Hotspot / crop placement</option>
+          <option value="content">Content note / warning</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="report-notes">Details</label>
+        <textarea id="report-notes" rows="3" placeholder="Tell our Hausa reviewer what looks wrong on this beat..." required></textarea>
+      </div>
+      <div class="share-actions">
+        <button type="submit" class="primary-btn">Queue Feedback Locally (Mock)</button>
+      </div>
+      <p id="report-status" class="report-status" aria-live="polite" hidden></p>
+    </form>
+  </dialog>
+
+  <script defer src="./tatsuniya-shadows.js"></script>
+  <script defer src="./tatsuniya-audio.js"></script>
+  <script defer src="./data/tales/86-auta-da-dodo-inline.js"></script>
+  <script defer src="./motion-theater.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* @target src/styles/stage.css */
+:root {
+  --soot: #09070a;
+  --lamp: #f2a83b;
+  --creep: 0.5;
+}
+
+.dodo-threat-plane {
+  animation-duration: 400ms;
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "fright-budget",
+      "trigger": "PreToolUse",
+      "matcher": "write|fs_write|fsWrite|create_file|str_replace|strReplace|fs_append|fsAppend|edit_file|apply_patch",
+      "action": {
+        "type": "command",
+        "command": "node .kiro/hooks/scripts/fright-budget.mjs || exit 2"
+      },
+      "timeout": 10
+    }
+  ]
+}

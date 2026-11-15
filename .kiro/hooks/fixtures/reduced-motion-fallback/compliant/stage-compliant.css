@@ -1,0 +1,16 @@
+/* @target src/styles/stage.css */
+:root {
+  --soot: #09070a;
+  --lamp: #f2a83b;
+  --creep: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --creep: 0 !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

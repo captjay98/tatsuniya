@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatsuniya · Spitch voices (owner listening page)</title>
+<style>
+  :root{--bg:#141210;--card:#1f1c19;--ink:#f1ebe1;--muted:#b3a996;--line:#3a342d;--lamp:#e8a64a;--on-lamp:#1a1308}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .label{font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+  button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+  button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:var(--on-lamp)}
+  button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+  .text{font-size:19px;margin:8px 0;font-family:Georgia,serif}
+  .meta{font-size:13px;color:var(--muted)}
+  audio{width:100%;margin-top:12px}
+  .w{border-radius:3px;transition:background .1s}
+  .w.on{background:var(--lamp);color:var(--on-lamp)}
+  @media (prefers-reduced-motion:reduce){.w{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Spitch Hausa voices · Story 86</h1>
+  <p class="sub">Owner listening page (not blind). Pick a clip, a voice, a spelling and a speed. The highlighted word follows Spitch's own word timestamps. Use panel.html for the blind test with other listeners.</p>
+  <div class="card">
+    <div class="label">Clip</div><div class="row" id="clips"></div>
+    <div class="label">Voice</div><div class="row" id="voices"></div>
+    <div class="label">Spelling read aloud</div><div class="row" id="spellings"></div>
+    <div class="label">Playback speed (pitch kept)</div><div class="row" id="speeds"></div>
+    <audio id="player" controls></audio>
+    <p class="meta" id="meta"></p>
+    <p class="text" lang="ha" id="text"></p>
+    <p class="meta">What Spitch heard back: <span id="heard"></span></p>
+  </div>
+</main>
+<script src="listen-data.js"></script>
+<script>
+const { clips, results } = window.SPITCH_RESULTS;
+const state = { clip: "A", voice: "hasan", spelling: "modern", speed: 1 };
+const voices = ["hasan", "aliyu", "zainab", "amina"];
+const speeds = [0.75, 0.85, 1, 1.15, 1.25];
+const player = document.getElementById("player");
+function buttons(id, values, key, label = (v) => v) {
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  for (const v of values) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label(v);
+    b.setAttribute("aria-pressed", String(state[key] === v));
+    b.onclick = () => { state[key] = v; render(key === "speed"); };
+    el.appendChild(b);
+  }
+}
+function find() { return results.find((r) => r.name === `${state.clip}-${state.spelling}-${state.voice}`); }
+function render(speedOnly) {
+  buttons("clips", clips.map((c) => c.id), "clip", (id) => `${id} · ${clips.find((c) => c.id === id).label}`);
+  buttons("voices", voices, "voice", (v) => v[0].toUpperCase() + v.slice(1) + (v === "hasan" || v === "aliyu" ? " (m)" : " (f)"));
+  buttons("spellings", ["modern", "1914"], "spelling", (s) => (s === "modern" ? "Modern Boko" : "1914 spelling"));
+  buttons("speeds", speeds, "speed", (s) => `${s}x`);
+  player.playbackRate = state.speed;
+  player.preservesPitch = true;
+  if (speedOnly) return;
+  const r = find();
+  const clip = clips.find((c) => c.id === state.clip);
+  const text = document.getElementById("text");
+  const words = (state.spelling === "modern" ? clip.modern : clip.y1914).split(/\s+/);
+  text.innerHTML = "";
+  words.forEach((w, i) => { const s = document.createElement("span"); s.className = "w"; s.dataset.i = i; s.textContent = w + " "; text.appendChild(s); });
+  if (!r) {
+    player.removeAttribute("src");
+    document.getElementById("meta").textContent = "Not generated for this voice and spelling (1914 spelling was only made with Hasan and Amina).";
+    document.getElementById("heard").textContent = "";
+    return;
+  }
+  player.src = `out/${r.name}.mp3`;
+  player.playbackRate = state.speed;
+  document.getElementById("meta").textContent = `${r.name} · ${r.durationSec ?? "?"}s at 1x · machine word error ${(r.wer * 100).toFixed(0)}%`;
+  document.getElementById("heard").textContent = r.transcript;
+}
+player.addEventListener("timeupdate", () => {
+  const r = find();
+  if (!r || !r.segments) return;
+  const t = player.currentTime;
+  const i = r.segments.findIndex((s) => t >= s.start && t < s.end);
+  document.querySelectorAll(".w").forEach((s) => s.classList.toggle("on", Number(s.dataset.i) === i));
+});
+render();
+</script>
+</body>
+</html>

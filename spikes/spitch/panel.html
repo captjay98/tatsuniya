@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatsuniya · Gwajin sauraro / Listening test</title>
+<style>
+  :root{--bg:#f6f4ef;--card:#fff;--ink:#1d1b18;--muted:#5b574f;--line:#ddd7cc;--accent:#7a4a12;--on-accent:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 80px}
+  h1{font-size:24px;margin:0 0 4px}
+  p.sub{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  .code{font-family:ui-monospace,monospace;font-weight:700;font-size:14px;color:var(--accent)}
+  .text{font-size:18px;margin:8px 0 12px}
+  audio{width:100%}
+  fieldset{border:0;padding:0;margin:12px 0 0}
+  legend{font-weight:600;font-size:14px;margin-bottom:4px}
+  .scale{display:flex;gap:8px;flex-wrap:wrap}
+  .scale label{display:flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:600}
+  .scale input{position:absolute;opacity:0;width:1px;height:1px}
+  .scale input:checked+span{color:var(--on-accent)}
+  .scale label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .scale label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+  textarea,input[type=text]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+  button{min-height:48px;padding:0 20px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:700;cursor:pointer}
+  button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .hint{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Gwajin sauraro · Listening test</h1>
+  <p class="sub">Tatsuniya, Story 86 (Auta da Dodo). 24 short clips, about 20 minutes. Listen to each clip, then rate it from 1 (bad) to 5 (very good). Use headphones or a phone speaker, as you normally would. Clips are in a different order for each person.</p>
+  <div class="card">
+    <label for="rater"><b>Your name or initials</b></label>
+    <input type="text" id="rater" autocomplete="off">
+    <p class="hint">Device you are listening on (laptop, phone speaker, earbuds):</p>
+    <input type="text" id="device" aria-label="Listening device" autocomplete="off">
+  </div>
+  <div id="list"></div>
+  <button type="button" id="save">Save my ratings</button>
+  <p class="hint" id="status" role="status"></p>
+</main>
+<script>
+const ITEMS = [{"code":"C242","clip":"A","file":"blind/C242.mp3"},{"code":"FBE4","clip":"A","file":"blind/FBE4.mp3"},{"code":"8D36","clip":"A","file":"blind/8D36.mp3"},{"code":"93DD","clip":"A","file":"blind/93DD.mp3"},{"code":"C6A4","clip":"A","file":"blind/C6A4.mp3"},{"code":"2C7D","clip":"A","file":"blind/2C7D.mp3"},{"code":"C37A","clip":"B","file":"blind/C37A.mp3"},{"code":"4784","clip":"B","file":"blind/4784.mp3"},{"code":"D69D","clip":"B","file":"blind/D69D.mp3"},{"code":"5D91","clip":"B","file":"blind/5D91.mp3"},{"code":"FC9C","clip":"B","file":"blind/FC9C.mp3"},{"code":"1484","clip":"B","file":"blind/1484.mp3"},{"code":"A934","clip":"C","file":"blind/A934.mp3"},{"code":"8F97","clip":"C","file":"blind/8F97.mp3"},{"code":"84F7","clip":"C","file":"blind/84F7.mp3"},{"code":"3F57","clip":"C","file":"blind/3F57.mp3"},{"code":"9126","clip":"C","file":"blind/9126.mp3"},{"code":"B025","clip":"C","file":"blind/B025.mp3"},{"code":"72E1","clip":"D","file":"blind/72E1.mp3"},{"code":"FEDC","clip":"D","file":"blind/FEDC.mp3"},{"code":"E617","clip":"D","file":"blind/E617.mp3"},{"code":"1482","clip":"D","file":"blind/1482.mp3"},{"code":"5910","clip":"D","file":"blind/5910.mp3"},{"code":"B2D1","clip":"D","file":"blind/B2D1.mp3"}];
+const TEXT = {"A":"Wani Dodo ya zo gari, yana kuka, yana cewa: ‘A garin nan wane ne ni?’ Duk gari sun ɓuya. Sai dare ya yi kuma, su duka sun ɓuya a cikin rumbu.","B":"Sai wani yaro, wai shi Auta, ya ji labari, ya zo, ya kwanta a gidan wata tsohuwa. Dare ya yi, Dodo ya ce: ‘Wane ne kamana a garin nan?’ Yaro ya ce: ‘Ni ne kamanka.’ Tsohuwa ta ce: ‘Kai yaro, ka haukace ne? Shiga ɗaki ka ɓuya, ga Dodo ya zo.’ Ya ce mata: ‘Ki yi barci abinki.’ Ya tsinci dutse guda bakwai, ya sa a wuta. Dodo na magana, yaro na amsa, har Dodo ya zo kusa da ƙofar zaure.","C":"Ya ce: ‘Wane ne ni?’ Yaro ya ce: ‘Ni ne kamanka.’ Dodo ya sake shiga zaure, yaro ya ɗauki wani dutse kuma, ya jefa, Dodo ya haɗiye, ya koma waje. Dodo ya sake zuwa, yaro ya sake jefawa, har duwatsu bakwai suka ƙare. Dodo ya koma waje, ya zauna har gari ya waye, ya mutu.","D":"Mata suka fita da safe za su rafi, suka tafi, suka ga Dodo ya mutu. Suka sa hannu suka yi kururuwa: ‘U, u, u!’"};
+const QUESTIONS = [
+  ["natural", "Naturalness · Yana kama da mutum?"],
+  ["pronunciation", "Pronunciation · Furucin kalmomi"],
+  ["rhythm", "Rhythm and tone of a storyteller · Salon tatsuniya"],
+  ["listen10", "Would you listen to 10 minutes of this? · Za ka saurari minti goma?"],
+];
+const order = ITEMS.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+const list = document.getElementById("list");
+order.forEach((it, i) => {
+  const c = document.createElement("section");
+  c.className = "card";
+  c.innerHTML = '<div class="code">Clip ' + (i + 1) + ' · ' + it.code + '</div>' +
+    '<p class="text" lang="ha"></p><audio controls preload="none"></audio>' +
+    QUESTIONS.map(([k, q]) => '<fieldset><legend>' + q + '</legend><div class="scale">' +
+      [1, 2, 3, 4, 5].map((n) => '<label><input type="radio" name="' + it.code + '-' + k + '" value="' + n + '"><span>' + n + '</span></label>').join("") +
+      '</div></fieldset>').join("") +
+    '<fieldset><legend>Words that sound wrong · Kalmomin da ba daidai ba</legend><textarea name="' + it.code + '-words"></textarea></fieldset>';
+  c.querySelector(".text").textContent = TEXT[it.clip];
+  c.querySelector("audio").src = it.file;
+  list.appendChild(c);
+});
+document.getElementById("save").addEventListener("click", () => {
+  const rater = document.getElementById("rater").value.trim();
+  if (!rater) { document.getElementById("status").textContent = "Please enter your name or initials first."; return; }
+  const out = { rater, device: document.getElementById("device").value.trim(), date: new Date().toISOString(), ratings: [] };
+  order.forEach((it, i) => {
+    const r = { code: it.code, position: i + 1 };
+    QUESTIONS.forEach(([k]) => { const v = document.querySelector('input[name="' + it.code + '-' + k + '"]:checked'); r[k] = v ? Number(v.value) : null; });
+    r.words = document.querySelector('textarea[name="' + it.code + '-words"]').value.trim();
+    out.ratings.push(r);
+  });
+  const missing = out.ratings.filter((r) => QUESTIONS.some(([k]) => r[k] === null)).length;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }));
+  a.download = "ratings-" + rater.replace(/[^a-z0-9]+/gi, "-") + ".json";
+  a.click();
+  document.getElementById("status").textContent = "Saved. " + (missing ? missing + " clip(s) not fully rated." : "All clips rated.") + " Send the downloaded file back.";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+// @target public/data/tales/18-dodo-magic-door.json
+{
+  "schemaVersion": 2,
+  "id": "18-dodo-magic-door",
+  "fright": {
+    "level": "full-dark",
+    "dread": [0.75, 0.80, 0.82, 0.88, 0.92, 0.20],
+    "silenceBefore": [],
+    "interactive": null,
+    "shock": { "count": 1, "beat": 5 }
+  },
+  "beats": [
+    { "n": 1, "ha": "Beat 1" },
+    { "n": 2, "ha": "Beat 2" },
+    { "n": 3, "ha": "Beat 3" },
+    { "n": 4, "ha": "Beat 4" },
+    { "n": 5, "ha": "Beat 5" },
+    { "n": 6, "ha": "Beat 6" }
+  ]
+}

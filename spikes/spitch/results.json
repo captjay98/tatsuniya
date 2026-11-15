@@ -1,0 +1,5701 @@
+{
+  "date": "2026-11-15T14:34:04.429Z",
+  "clips": [
+    {
+      "id": "A",
+      "label": "Opening call",
+      "modern": "Wani Dodo ya zo gari, yana kuka, yana cewa: ‘A garin nan wane ne ni?’ Duk gari sun ɓuya. Sai dare ya yi kuma, su duka sun ɓuya a cikin rumbu.",
+      "y1914": "Wanni Dodo ya zo gari, yana kuka, yana chewa “A garin nan wane ni?” Duk gari sun boya. Sai dare ya yi kuma, su duk sun boya achikkin rafoniya."
+    },
+    {
+      "id": "B",
+      "label": "Auta and the old woman",
+      "modern": "Sai wani yaro, wai shi Auta, ya ji labari, ya zo, ya kwanta a gidan wata tsohuwa. Dare ya yi, Dodo ya ce: ‘Wane ne kamana a garin nan?’ Yaro ya ce: ‘Ni ne kamanka.’ Tsohuwa ta ce: ‘Kai yaro, ka haukace ne? Shiga ɗaki ka ɓuya, ga Dodo ya zo.’ Ya ce mata: ‘Ki yi barci abinki.’ Ya tsinci dutse guda bakwai, ya sa a wuta. Dodo na magana, yaro na amsa, har Dodo ya zo kusa da ƙofar zaure.",
+      "y1914": "Sai wanni yaro, wai shi Auta, ya ji labari, ya 20, ya kwanta a gidan wota tsofuwa. Dare ya yi, Dodo ya che “Wane kamana a gari nan?” Yaro ya che “Ni ne kamanka.” Kamacha ta che “Kai yaro, ka hauka ne? Shiga daki ka boya, ga Dodo ya zo.” Ya che mata “ Ki yi barchi abinki.” Ya tsinsti dutsi guda bakwai, ya sa wuta. Dodo na magana, yaro na amsa, har Dodo ya zo kussa ga kofan zaure."
+    },
+    {
+      "id": "C",
+      "label": "Seven stones",
+      "modern": "Ya ce: ‘Wane ne ni?’ Yaro ya ce: ‘Ni ne kamanka.’ Dodo ya sake shiga zaure, yaro ya ɗauki wani dutse kuma, ya jefa, Dodo ya haɗiye, ya koma waje. Dodo ya sake zuwa, yaro ya sake jefawa, har duwatsu bakwai suka ƙare. Dodo ya koma waje, ya zauna har gari ya waye, ya mutu.",
+      "y1914": "Ya che “Wane ni?” Yaro ya che “Nine ka.” Dodo ya sake shiga zaure, yaro ya dauke wanni dutsi kuma, ya jefa, Dodo ya hadiye, ya koma woje. Dodo ya sake zuwa, yaro ya sake jefawa, har dutsi bakwai sun kare. Dodo ya koma woje, ya zamma har gari ya waye, ya mutu."
+    },
+    {
+      "id": "D",
+      "label": "Morning alarm",
+      "modern": "Mata suka fita da safe za su rafi, suka tafi, suka ga Dodo ya mutu. Suka sa hannu suka yi kururuwa: ‘U, u, u!’",
+      "y1914": "Mata suka fitta da safi zasu rafi, suka taffi, suka ga Dodo ya mutu. Suka sa hanu suka yi kururuwa “U, U, U"
+    }
+  ],
+  "results": [
+    {
+      "name": "A-modern-hasan",
+      "clip": "A",
+      "label": "Opening call",
+      "spelling": "modern",
+      "voice": "hasan",
+      "wer": 0.06451612903225806,
+      "refWords": 31,
+      "hypWords": 30,
+      "durationSec": 9.82,
+      "wordTimestamps": 30,
+      "transcript": "wani dodo ya zo gari yana kuka yana cewa a garin nan wane ne ni duk gari sun ɓuya sai dare ya yi kuma su duka sumɓuya a cikin rumbu",
+      "segments": [
+        {
+          "text": "wani",
+          "start": 0,
+          "end": 0.28
+        },
+        {
+          "text": "dodo",
+          "start": 0.26,
+          "end": 0.62
+        },
+        {
+          "text": "ya",
+          "start": 0.6,
+          "end": 0.84
+        },
+        {
+          "text": "zo",
+          "start": 0.82,
+          "end": 1
+        },
+        {
+          "text": "gari",
+          "start": 0.98,
+          "end": 1.32
+        },
+        {
+          "text": "yana",
+          "start": 1.3,
+          "end": 1.6
+        },
+        {
+          "text": "kuka",
+          "start": 1.58,
+          "end": 2.2
+        },
+        {
+          "text": "yana",
+          "start": 2.18,
+          "end": 2.48
+        },
+        {
+          "text": "cewa",
+          "start": 2.46,
+          "end": 3.26
+        },
+        {
+          "text": "a",
+          "start": 3.24,
+          "end": 3.36
+        },
+        {
+          "text": "garin",
+          "start": 3.34,
+          "end": 3.7
+        },
+        {
+          "text": "nan",
+          "start": 3.68,
+          "end": 3.9
+        },
+        {
+          "text": "wane",
+          "start": 3.88,
+          "end": 4.18
+        },
+        {
+          "text": "ne",
+          "start": 4.16,
+          "end": 4.38
+        },
+        {
+          "text": "ni",
+          "start": 4.36,
+          "end": 4.86
+        },
+        {
+          "text": "duk",
+          "start": 4.84,
+          "end": 5.08
+        },
+        {
+          "text": "gari",
+          "start": 5.06,
+          "end": 5.34
+        },
+        {
+          "text": "sun",
+          "start": 5.32,
+          "end": 5.8
+        },
+        {
+          "text": "ɓuya",
+          "start": 5.78,
+          "end": 6.2
+        },
+        {
+          "text": "sai",
+          "start": 6.18,
+          "end": 6.52
+        },
+        {
+          "text": "dare",
+          "start": 6.5,
+          "end": 6.9
+        },
+        {
+          "text": "ya",
+          "start": 6.88,
+          "end": 7.04
+        },
+        {
+          "text": "yi",
+          "start": 7.02,
+          "end": 7.2
+        },
+        {
+          "text": "kuma",
+          "start": 7.18,
+          "end": 7.82
+        },
+        {
+          "text": "su",
+          "start": 7.8,
+          "end": 7.98
+        },
+        {
+          "text": "duka",
+          "start": 7.96,
+          "end": 8.3
+        },
+        {
+          "text": "sumɓuya",
+          "start": 8.28,
+          "end": 8.82
+        },
+        {
+          "text": "a",
+          "start": 8.8,
+          "end": 8.94
+        },
+        {
+          "text": "cikin",
+          "start": 8.92,
+          "end": 9.28
+        },
+        {
+          "text": "rumbu",
+          "start": 9.26,
+          "end": 9.82
+        }
+      ]
+    },
+    {
+      "name": "A-modern-aliyu",
+      "clip": "A",
+      "label": "Opening call",
+      "spelling": "modern",
+      "voice": "aliyu",
+      "wer": 0.1935483870967742,
+      "refWords": 31,
+      "hypWords": 28,
+      "durationSec": 8.28,
+      "wordTimestamps": 28,
+      "transcript": "wandodo ya zo gari yana kuka yana cewa a garin nan wane ne ni duk gari sumɓuya sai dare ya yi kuma su duka sumɓuya a cikin rumbu",
+      "segments": [
+        {
+          "text": "wandodo",
+          "start": 0,
+          "end": 0.5
+        },
+        {
+          "text": "ya",
+          "start": 0.48,
+          "end": 0.62
+        },
+        {
+          "text": "zo",
+          "start": 0.6,
+          "end": 0.78
+        },
+        {
+          "text": "gari",
+          "start": 0.76,
+          "end": 1.08
+        },
+        {
+          "text": "yana",
+          "start": 1.06,
+          "end": 1.4
+        },
+        {
+          "text": "kuka",
+          "start": 1.38,
+          "end": 1.72
+        },
+        {
+          "text": "yana",
+          "start": 1.7,
+          "end": 1.98
+        },
+        {
+          "text": "cewa",
+          "start": 1.96,
+          "end": 2.6
+        },
+        {
+          "text": "a",
+          "start": 2.58,
+          "end": 2.72
+        },
+        {
+          "text": "garin",
+          "start": 2.7,
+          "end": 3.04
+        },
+        {
+          "text": "nan",
+          "start": 3.02,
+          "end": 3.26
+        },
+        {
+          "text": "wane",
+          "start": 3.24,
+          "end": 3.5
+        },
+        {
+          "text": "ne",
+          "start": 3.48,
+          "end": 3.68
+        },
+        {
+          "text": "ni",
+          "start": 3.66,
+          "end": 3.84
+        },
+        {
+          "text": "duk",
+          "start": 3.82,
+          "end": 4.14
+        },
+        {
+          "text": "gari",
+          "start": 4.12,
+          "end": 4.4
+        },
+        {
+          "text": "sumɓuya",
+          "start": 4.38,
+          "end": 5.24
+        },
+        {
+          "text": "sai",
+          "start": 5.22,
+          "end": 5.52
+        },
+        {
+          "text": "dare",
+          "start": 5.5,
+          "end": 5.84
+        },
+        {
+          "text": "ya",
+          "start": 5.82,
+          "end": 5.98
+        },
+        {
+          "text": "yi",
+          "start": 5.96,
+          "end": 6.1
+        },
+        {
+          "text": "kuma",
+          "start": 6.08,
+          "end": 6.42
+        },
+        {
+          "text": "su",
+          "start": 6.4,
+          "end": 6.62
+        },
+        {
+          "text": "duka",
+          "start": 6.6,
+          "end": 6.96
+        },
+        {
+          "text": "sumɓuya",
+          "start": 6.94,
+          "end": 7.38
+        },
+        {
+          "text": "a",
+          "start": 7.36,
+          "end": 7.48
+        },
+        {
+          "text": "cikin",
+          "start": 7.46,
+          "end": 7.76
+        },
+        {
+          "text": "rumbu",
+          "start": 7.74,
+          "end": 8.28
+        }
+      ]
+    },
+    {
+      "name": "A-modern-amina",
+      "clip": "A",
+      "label": "Opening call",
+      "spelling": "modern",
+      "voice": "amina",
+      "wer": 0.25806451612903225,
+      "refWords": 31,
+      "hypWords": 31,
+      "durationSec": 8.02,
+      "wordTimestamps": 31,
+      "transcript": "wani dodo ya zo gari yana kuka yana cewa to a garin nan wane ne ni duk gari sumɓuya to sai da rai yayi kuma su duka sumɓuya a cikin rumbu",
+      "segments": [
+        {
+          "text": "wani",
+          "start": 0,
+          "end": 0.3
+        },
+        {
+          "text": "dodo",
+          "start": 0.28,
+          "end": 0.66
+        },
+        {
+          "text": "ya",
+          "start": 0.64,
+          "end": 0.84
+        },
+        {
+          "text": "zo",
+          "start": 0.82,
+          "end": 1
+        },
+        {
+          "text": "gari",
+          "start": 0.98,
+          "end": 1.3
+        },
+        {
+          "text": "yana",
+          "start": 1.28,
+          "end": 1.5
+        },
+        {
+          "text": "kuka",
+          "start": 1.48,
+          "end": 1.78
+        },
+        {
+          "text": "yana",
+          "start": 1.76,
+          "end": 2
+        },
+        {
+          "text": "cewa",
+          "start": 1.98,
+          "end": 2.56
+        },
+        {
+          "text": "to",
+          "start": 2.54,
+          "end": 2.64
+        },
+        {
+          "text": "a",
+          "start": 2.62,
+          "end": 2.78
+        },
+        {
+          "text": "garin",
+          "start": 2.76,
+          "end": 3.06
+        },
+        {
+          "text": "nan",
+          "start": 3.04,
+          "end": 3.26
+        },
+        {
+          "text": "wane",
+          "start": 3.24,
+          "end": 3.48
+        },
+        {
+          "text": "ne",
+          "start": 3.46,
+          "end": 3.62
+        },
+        {
+          "text": "ni",
+          "start": 3.6,
+          "end": 3.78
+        },
+        {
+          "text": "duk",
+          "start": 3.76,
+          "end": 3.98
+        },
+        {
+          "text": "gari",
+          "start": 3.96,
+          "end": 4.22
+        },
+        {
+          "text": "sumɓuya",
+          "start": 4.2,
+          "end": 5
+        },
+        {
+          "text": "to",
+          "start": 4.98,
+          "end": 5.1
+        },
+        {
+          "text": "sai",
+          "start": 5.08,
+          "end": 5.3
+        },
+        {
+          "text": "da",
+          "start": 5.28,
+          "end": 5.44
+        },
+        {
+          "text": "rai",
+          "start": 5.42,
+          "end": 5.56
+        },
+        {
+          "text": "yayi",
+          "start": 5.54,
+          "end": 5.82
+        },
+        {
+          "text": "kuma",
+          "start": 5.8,
+          "end": 6.14
+        },
+        {
+          "text": "su",
+          "start": 6.12,
+          "end": 6.32
+        },
+        {
+          "text": "duka",
+          "start": 6.3,
+          "end": 6.62
+        },
+        {
+          "text": "sumɓuya",
+          "start": 6.6,
+          "end": 7.1
+        },
+        {
+          "text": "a",
+          "start": 7.08,
+          "end": 7.18
+        },
+        {
+          "text": "cikin",
+          "start": 7.16,
+          "end": 7.5
+        },
+        {
+          "text": "rumbu",
+          "start": 7.48,
+          "end": 8.02
+        }
+      ]
+    },
+    {
+      "name": "A-modern-zainab",
+      "clip": "A",
+      "label": "Opening call",
+      "spelling": "modern",
+      "voice": "zainab",
+      "wer": 0.16129032258064516,
+      "refWords": 31,
+      "hypWords": 29,
+      "durationSec": 10.1,
+      "wordTimestamps": 29,
+      "transcript": "wani dodo ya zo gari yana kuka yana cewa a garin nan wane ne ne duk gari sumɓuya sai dare ya yi kuma su duka sumɓuya a cikin rumbu",
+      "segments": [
+        {
+          "text": "wani",
+          "start": 0,
+          "end": 0.28
+        },
+        {
+          "text": "dodo",
+          "start": 0.26,
+          "end": 0.6
+        },
+        {
+          "text": "ya",
+          "start": 0.58,
+          "end": 0.76
+        },
+        {
+          "text": "zo",
+          "start": 0.74,
+          "end": 0.92
+        },
+        {
+          "text": "gari",
+          "start": 0.9,
+          "end": 1.28
+        },
+        {
+          "text": "yana",
+          "start": 1.26,
+          "end": 1.76
+        },
+        {
+          "text": "kuka",
+          "start": 1.74,
+          "end": 2.38
+        },
+        {
+          "text": "yana",
+          "start": 2.36,
+          "end": 2.66
+        },
+        {
+          "text": "cewa",
+          "start": 2.64,
+          "end": 3.48
+        },
+        {
+          "text": "a",
+          "start": 3.46,
+          "end": 3.58
+        },
+        {
+          "text": "garin",
+          "start": 3.56,
+          "end": 3.92
+        },
+        {
+          "text": "nan",
+          "start": 3.9,
+          "end": 4.12
+        },
+        {
+          "text": "wane",
+          "start": 4.1,
+          "end": 4.38
+        },
+        {
+          "text": "ne",
+          "start": 4.36,
+          "end": 4.58
+        },
+        {
+          "text": "ne",
+          "start": 4.56,
+          "end": 4.94
+        },
+        {
+          "text": "duk",
+          "start": 4.92,
+          "end": 5.16
+        },
+        {
+          "text": "gari",
+          "start": 5.14,
+          "end": 5.48
+        },
+        {
+          "text": "sumɓuya",
+          "start": 5.46,
+          "end": 6.36
+        },
+        {
+          "text": "sai",
+          "start": 6.34,
+          "end": 6.64
+        },
+        {
+          "text": "dare",
+          "start": 6.62,
+          "end": 6.9
+        },
+        {
+          "text": "ya",
+          "start": 6.88,
+          "end": 7.12
+        },
+        {
+          "text": "yi",
+          "start": 7.1,
+          "end": 7.26
+        },
+        {
+          "text": "kuma",
+          "start": 7.24,
+          "end": 7.9
+        },
+        {
+          "text": "su",
+          "start": 7.88,
+          "end": 8.06
+        },
+        {
+          "text": "duka",
+          "start": 8.04,
+          "end": 8.4
+        },
+        {
+          "text": "sumɓuya",
+          "start": 8.38,
+          "end": 8.96
+        },
+        {
+          "text": "a",
+          "start": 8.94,
+          "end": 9.1
+        },
+        {
+          "text": "cikin",
+          "start": 9.08,
+          "end": 9.5
+        },
+        {
+          "text": "rumbu",
+          "start": 9.48,
+          "end": 10.1
+        }
+      ]
+    },
+    {
+      "name": "A-1914-hasan",
+      "clip": "A",
+      "label": "Opening call",
+      "spelling": "1914",
+      "voice": "hasan",
+      "wer": 0.1935483870967742,
+      "refWords": 31,
+      "hypWords": 30,
+      "durationSec": 9.74,
+      "wordTimestamps": 30,
+      "transcript": "wanni dodo ya zo gari yana kuka yana cewa a garin nan wane ni duk gari sun boya sai dare ya yi kuma su duk sun boya a cikin rafoniya",
+      "segments": [
+        {
+          "text": "wanni",
+          "start": 0,
+          "end": 0.34
+        },
+        {
+          "text": "dodo",
+          "start": 0.32,
+          "end": 0.68
+        },
+        {
+          "text": "ya",
+          "start": 0.66,
+          "end": 0.82
+        },
+        {
+          "text": "zo",
+          "start": 0.8,
+          "end": 0.96
+        },
+        {
+          "text": "gari",
+          "start": 0.94,
+          "end": 1.3
+        },
+        {
+          "text": "yana",
+          "start": 1.28,
+          "end": 1.6
+        },
+        {
+          "text": "kuka",
+          "start": 1.58,
+          "end": 2.24
+        },
+        {
+          "text": "yana",
+          "start": 2.22,
+          "end": 2.52
+        },
+        {
+          "text": "cewa",
+          "start": 2.5,
+          "end": 2.98
+        },
+        {
+          "text": "a",
+          "start": 2.96,
+          "end": 3.12
+        },
+        {
+          "text": "garin",
+          "start": 3.1,
+          "end": 3.46
+        },
+        {
+          "text": "nan",
+          "start": 3.44,
+          "end": 3.66
+        },
+        {
+          "text": "wane",
+          "start": 3.64,
+          "end": 3.94
+        },
+        {
+          "text": "ni",
+          "start": 3.92,
+          "end": 4.34
+        },
+        {
+          "text": "duk",
+          "start": 4.32,
+          "end": 4.6
+        },
+        {
+          "text": "gari",
+          "start": 4.58,
+          "end": 5.2
+        },
+        {
+          "text": "sun",
+          "start": 5.18,
+          "end": 5.5
+        },
+        {
+          "text": "boya",
+          "start": 5.48,
+          "end": 5.9
+        },
+        {
+          "text": "sai",
+          "start": 5.88,
+          "end": 6.14
+        },
+        {
+          "text": "dare",
+          "start": 6.12,
+          "end": 6.38
+        },
+        {
+          "text": "ya",
+          "start": 6.36,
+          "end": 6.58
+        },
+        {
+          "text": "yi",
+          "start": 6.56,
+          "end": 6.72
+        },
+        {
+          "text": "kuma",
+          "start": 6.7,
+          "end": 7.34
+        },
+        {
+          "text": "su",
+          "start": 7.32,
+          "end": 7.48
+        },
+        {
+          "text": "duk",
+          "start": 7.46,
+          "end": 7.7
+        },
+        {
+          "text": "sun",
+          "start": 7.68,
+          "end": 7.92
+        },
+        {
+          "text": "boya",
+          "start": 7.9,
+          "end": 8.34
+        },
+        {
+          "text": "a",
+          "start": 8.32,
+          "end": 8.48
+        },
+        {
+          "text": "cikin",
+          "start": 8.46,
+          "end": 8.92
+        },
+        {
+          "text": "rafoniya",
+          "start": 8.9,
+          "end": 9.74
+        }
+      ]
+    },
+    {
+      "name": "A-1914-amina",
+      "clip": "A",
+      "label": "Opening call",
+      "spelling": "1914",
+      "voice": "amina",
+      "wer": 0.3870967741935484,
+      "refWords": 31,
+      "hypWords": 28,
+      "durationSec": 8.28,
+      "wordTimestamps": 28,
+      "transcript": "wani dodo yazo gari yana kuka yana cewa a garin nan wani yani duk gari sun boya sosai dare yayi kuma su duk sun boya a cikin rafoniya",
+      "segments": [
+        {
+          "text": "wani",
+          "start": 0,
+          "end": 0.3
+        },
+        {
+          "text": "dodo",
+          "start": 0.28,
+          "end": 0.6
+        },
+        {
+          "text": "yazo",
+          "start": 0.58,
+          "end": 0.9
+        },
+        {
+          "text": "gari",
+          "start": 0.88,
+          "end": 1.2
+        },
+        {
+          "text": "yana",
+          "start": 1.18,
+          "end": 1.48
+        },
+        {
+          "text": "kuka",
+          "start": 1.46,
+          "end": 2.24
+        },
+        {
+          "text": "yana",
+          "start": 2.22,
+          "end": 2.48
+        },
+        {
+          "text": "cewa",
+          "start": 2.46,
+          "end": 2.74
+        },
+        {
+          "text": "a",
+          "start": 2.72,
+          "end": 2.86
+        },
+        {
+          "text": "garin",
+          "start": 2.84,
+          "end": 3.26
+        },
+        {
+          "text": "nan",
+          "start": 3.24,
+          "end": 3.42
+        },
+        {
+          "text": "wani",
+          "start": 3.4,
+          "end": 3.64
+        },
+        {
+          "text": "yani",
+          "start": 3.62,
+          "end": 3.82
+        },
+        {
+          "text": "duk",
+          "start": 3.8,
+          "end": 4.02
+        },
+        {
+          "text": "gari",
+          "start": 4,
+          "end": 4.24
+        },
+        {
+          "text": "sun",
+          "start": 4.22,
+          "end": 4.48
+        },
+        {
+          "text": "boya",
+          "start": 4.46,
+          "end": 5.06
+        },
+        {
+          "text": "sosai",
+          "start": 5.04,
+          "end": 5.38
+        },
+        {
+          "text": "dare",
+          "start": 5.36,
+          "end": 5.64
+        },
+        {
+          "text": "yayi",
+          "start": 5.62,
+          "end": 5.96
+        },
+        {
+          "text": "kuma",
+          "start": 5.94,
+          "end": 6.28
+        },
+        {
+          "text": "su",
+          "start": 6.26,
+          "end": 6.46
+        },
+        {
+          "text": "duk",
+          "start": 6.44,
+          "end": 6.66
+        },
+        {
+          "text": "sun",
+          "start": 6.64,
+          "end": 6.88
+        },
+        {
+          "text": "boya",
+          "start": 6.86,
+          "end": 7.18
+        },
+        {
+          "text": "a",
+          "start": 7.16,
+          "end": 7.26
+        },
+        {
+          "text": "cikin",
+          "start": 7.24,
+          "end": 7.6
+        },
+        {
+          "text": "rafoniya",
+          "start": 7.58,
+          "end": 8.28
+        }
+      ]
+    },
+    {
+      "name": "B-modern-hasan",
+      "clip": "B",
+      "label": "Auta and the old woman",
+      "spelling": "modern",
+      "voice": "hasan",
+      "wer": 0.09876543209876543,
+      "refWords": 81,
+      "hypWords": 83,
+      "durationSec": 26.4,
+      "wordTimestamps": 83,
+      "transcript": "sai wani yaro wai shi a wuta ya ji labari ya zo ya kwanta a gidan wata tsohuwa dare ya yi dodo ya ce wane ne kamana a garin nan yaro ya ce ni ne kaman ka tsohuwa ta ce kai yaro ka haukace ne shiga ɗaki kaɓuya ga dodo ya zo ya ce mata ki yi barci abin ki ya tsinci dutse guda bakwai ya sa a wuta dodo na magana yaro na amsa har dodo ya zo kusa da kofar zaure",
+      "segments": [
+        {
+          "text": "sai",
+          "start": 0,
+          "end": 0.28
+        },
+        {
+          "text": "wani",
+          "start": 0.26,
+          "end": 0.5
+        },
+        {
+          "text": "yaro",
+          "start": 0.48,
+          "end": 0.78
+        },
+        {
+          "text": "wai",
+          "start": 0.76,
+          "end": 1.04
+        },
+        {
+          "text": "shi",
+          "start": 1.02,
+          "end": 1.2
+        },
+        {
+          "text": "a",
+          "start": 1.18,
+          "end": 1.38
+        },
+        {
+          "text": "wuta",
+          "start": 1.36,
+          "end": 1.92
+        },
+        {
+          "text": "ya",
+          "start": 1.9,
+          "end": 2.1
+        },
+        {
+          "text": "ji",
+          "start": 2.08,
+          "end": 2.28
+        },
+        {
+          "text": "labari",
+          "start": 2.26,
+          "end": 2.82
+        },
+        {
+          "text": "ya",
+          "start": 2.8,
+          "end": 3.06
+        },
+        {
+          "text": "zo",
+          "start": 3.04,
+          "end": 3.28
+        },
+        {
+          "text": "ya",
+          "start": 3.26,
+          "end": 3.72
+        },
+        {
+          "text": "kwanta",
+          "start": 3.7,
+          "end": 4.14
+        },
+        {
+          "text": "a",
+          "start": 4.12,
+          "end": 4.28
+        },
+        {
+          "text": "gidan",
+          "start": 4.26,
+          "end": 4.62
+        },
+        {
+          "text": "wata",
+          "start": 4.6,
+          "end": 4.92
+        },
+        {
+          "text": "tsohuwa",
+          "start": 4.9,
+          "end": 5.8
+        },
+        {
+          "text": "dare",
+          "start": 5.78,
+          "end": 6.1
+        },
+        {
+          "text": "ya",
+          "start": 6.08,
+          "end": 6.26
+        },
+        {
+          "text": "yi",
+          "start": 6.24,
+          "end": 6.4
+        },
+        {
+          "text": "dodo",
+          "start": 6.38,
+          "end": 6.82
+        },
+        {
+          "text": "ya",
+          "start": 6.8,
+          "end": 7.04
+        },
+        {
+          "text": "ce",
+          "start": 7.02,
+          "end": 7.26
+        },
+        {
+          "text": "wane",
+          "start": 7.24,
+          "end": 7.86
+        },
+        {
+          "text": "ne",
+          "start": 7.84,
+          "end": 8.02
+        },
+        {
+          "text": "kamana",
+          "start": 8,
+          "end": 8.54
+        },
+        {
+          "text": "a",
+          "start": 8.52,
+          "end": 8.66
+        },
+        {
+          "text": "garin",
+          "start": 8.64,
+          "end": 9
+        },
+        {
+          "text": "nan",
+          "start": 8.98,
+          "end": 9.22
+        },
+        {
+          "text": "yaro",
+          "start": 9.2,
+          "end": 9.64
+        },
+        {
+          "text": "ya",
+          "start": 9.62,
+          "end": 10.1
+        },
+        {
+          "text": "ce",
+          "start": 10.08,
+          "end": 10.28
+        },
+        {
+          "text": "ni",
+          "start": 10.26,
+          "end": 10.48
+        },
+        {
+          "text": "ne",
+          "start": 10.46,
+          "end": 10.66
+        },
+        {
+          "text": "kaman",
+          "start": 10.64,
+          "end": 11.06
+        },
+        {
+          "text": "ka",
+          "start": 11.04,
+          "end": 11.24
+        },
+        {
+          "text": "tsohuwa",
+          "start": 11.22,
+          "end": 11.84
+        },
+        {
+          "text": "ta",
+          "start": 11.82,
+          "end": 12.02
+        },
+        {
+          "text": "ce",
+          "start": 12,
+          "end": 12.24
+        },
+        {
+          "text": "kai",
+          "start": 12.22,
+          "end": 12.74
+        },
+        {
+          "text": "yaro",
+          "start": 12.72,
+          "end": 13.08
+        },
+        {
+          "text": "ka",
+          "start": 13.06,
+          "end": 13.28
+        },
+        {
+          "text": "haukace",
+          "start": 13.26,
+          "end": 13.78
+        },
+        {
+          "text": "ne",
+          "start": 13.76,
+          "end": 14.32
+        },
+        {
+          "text": "shiga",
+          "start": 14.3,
+          "end": 14.66
+        },
+        {
+          "text": "ɗaki",
+          "start": 14.64,
+          "end": 15.02
+        },
+        {
+          "text": "kaɓuya",
+          "start": 15,
+          "end": 15.56
+        },
+        {
+          "text": "ga",
+          "start": 15.54,
+          "end": 15.92
+        },
+        {
+          "text": "dodo",
+          "start": 15.9,
+          "end": 16.22
+        },
+        {
+          "text": "ya",
+          "start": 16.2,
+          "end": 16.38
+        },
+        {
+          "text": "zo",
+          "start": 16.36,
+          "end": 16.54
+        },
+        {
+          "text": "ya",
+          "start": 16.52,
+          "end": 16.72
+        },
+        {
+          "text": "ce",
+          "start": 16.7,
+          "end": 16.9
+        },
+        {
+          "text": "mata",
+          "start": 16.88,
+          "end": 17.3
+        },
+        {
+          "text": "ki",
+          "start": 17.28,
+          "end": 17.64
+        },
+        {
+          "text": "yi",
+          "start": 17.62,
+          "end": 17.7
+        },
+        {
+          "text": "barci",
+          "start": 17.68,
+          "end": 18.2
+        },
+        {
+          "text": "abin",
+          "start": 18.18,
+          "end": 18.6
+        },
+        {
+          "text": "ki",
+          "start": 18.58,
+          "end": 18.76
+        },
+        {
+          "text": "ya",
+          "start": 18.74,
+          "end": 18.96
+        },
+        {
+          "text": "tsinci",
+          "start": 18.94,
+          "end": 19.38
+        },
+        {
+          "text": "dutse",
+          "start": 19.36,
+          "end": 19.8
+        },
+        {
+          "text": "guda",
+          "start": 19.78,
+          "end": 20.38
+        },
+        {
+          "text": "bakwai",
+          "start": 20.36,
+          "end": 20.8
+        },
+        {
+          "text": "ya",
+          "start": 20.78,
+          "end": 20.96
+        },
+        {
+          "text": "sa",
+          "start": 20.94,
+          "end": 21.2
+        },
+        {
+          "text": "a",
+          "start": 21.18,
+          "end": 21.38
+        },
+        {
+          "text": "wuta",
+          "start": 21.36,
+          "end": 21.72
+        },
+        {
+          "text": "dodo",
+          "start": 21.7,
+          "end": 22.28
+        },
+        {
+          "text": "na",
+          "start": 22.26,
+          "end": 22.46
+        },
+        {
+          "text": "magana",
+          "start": 22.44,
+          "end": 22.94
+        },
+        {
+          "text": "yaro",
+          "start": 22.92,
+          "end": 23.32
+        },
+        {
+          "text": "na",
+          "start": 23.3,
+          "end": 23.5
+        },
+        {
+          "text": "amsa",
+          "start": 23.48,
+          "end": 24.18
+        },
+        {
+          "text": "har",
+          "start": 24.16,
+          "end": 24.38
+        },
+        {
+          "text": "dodo",
+          "start": 24.36,
+          "end": 24.74
+        },
+        {
+          "text": "ya",
+          "start": 24.72,
+          "end": 24.94
+        },
+        {
+          "text": "zo",
+          "start": 24.92,
+          "end": 25.1
+        },
+        {
+          "text": "kusa",
+          "start": 25.08,
+          "end": 25.4
+        },
+        {
+          "text": "da",
+          "start": 25.38,
+          "end": 25.5
+        },
+        {
+          "text": "kofar",
+          "start": 25.48,
+          "end": 25.92
+        },
+        {
+          "text": "zaure",
+          "start": 25.9,
+          "end": 26.4
+        }
+      ]
+    },
+    {
+      "name": "B-modern-aliyu",
+      "clip": "B",
+      "label": "Auta and the old woman",
+      "spelling": "modern",
+      "voice": "aliyu",
+      "wer": 0.024691358024691357,
+      "refWords": 81,
+      "hypWords": 80,
+      "durationSec": 22.5,
+      "wordTimestamps": 80,
+      "transcript": "sai wani yaro wai sha'auta ya ji labari ya zo ya kwanta a gidan wata tsohuwa dare ya yi dodo ya ce wane ne kamana a garin nan yaro ya ce ni ne kamanka tsohuwa ta ce kai yaro ka haukace ne shiga ɗaki ka ɓuya ga dodo ya zo ya ce mata ki yi barci abinki ya tsinci dutse guda bakwai ya sa a wuta dodo na magana yaro na amsa har dodo ya zo kusa da kofar zaure",
+      "segments": [
+        {
+          "text": "sai",
+          "start": 0,
+          "end": 0.28
+        },
+        {
+          "text": "wani",
+          "start": 0.26,
+          "end": 0.54
+        },
+        {
+          "text": "yaro",
+          "start": 0.52,
+          "end": 0.82
+        },
+        {
+          "text": "wai",
+          "start": 0.8,
+          "end": 1.04
+        },
+        {
+          "text": "sha'auta",
+          "start": 1.02,
+          "end": 1.54
+        },
+        {
+          "text": "ya",
+          "start": 1.52,
+          "end": 1.74
+        },
+        {
+          "text": "ji",
+          "start": 1.72,
+          "end": 1.88
+        },
+        {
+          "text": "labari",
+          "start": 1.86,
+          "end": 2.34
+        },
+        {
+          "text": "ya",
+          "start": 2.32,
+          "end": 2.5
+        },
+        {
+          "text": "zo",
+          "start": 2.48,
+          "end": 2.94
+        },
+        {
+          "text": "ya",
+          "start": 2.92,
+          "end": 3.12
+        },
+        {
+          "text": "kwanta",
+          "start": 3.1,
+          "end": 3.5
+        },
+        {
+          "text": "a",
+          "start": 3.48,
+          "end": 3.6
+        },
+        {
+          "text": "gidan",
+          "start": 3.58,
+          "end": 3.88
+        },
+        {
+          "text": "wata",
+          "start": 3.86,
+          "end": 4.1
+        },
+        {
+          "text": "tsohuwa",
+          "start": 4.08,
+          "end": 4.58
+        },
+        {
+          "text": "dare",
+          "start": 4.56,
+          "end": 4.92
+        },
+        {
+          "text": "ya",
+          "start": 4.9,
+          "end": 5.06
+        },
+        {
+          "text": "yi",
+          "start": 5.04,
+          "end": 5.2
+        },
+        {
+          "text": "dodo",
+          "start": 5.18,
+          "end": 5.64
+        },
+        {
+          "text": "ya",
+          "start": 5.62,
+          "end": 5.8
+        },
+        {
+          "text": "ce",
+          "start": 5.78,
+          "end": 6
+        },
+        {
+          "text": "wane",
+          "start": 5.98,
+          "end": 6.6
+        },
+        {
+          "text": "ne",
+          "start": 6.58,
+          "end": 6.82
+        },
+        {
+          "text": "kamana",
+          "start": 6.8,
+          "end": 7.22
+        },
+        {
+          "text": "a",
+          "start": 7.2,
+          "end": 7.34
+        },
+        {
+          "text": "garin",
+          "start": 7.32,
+          "end": 7.66
+        },
+        {
+          "text": "nan",
+          "start": 7.64,
+          "end": 7.82
+        },
+        {
+          "text": "yaro",
+          "start": 7.8,
+          "end": 8.12
+        },
+        {
+          "text": "ya",
+          "start": 8.1,
+          "end": 8.3
+        },
+        {
+          "text": "ce",
+          "start": 8.28,
+          "end": 8.5
+        },
+        {
+          "text": "ni",
+          "start": 8.48,
+          "end": 8.98
+        },
+        {
+          "text": "ne",
+          "start": 8.96,
+          "end": 9.12
+        },
+        {
+          "text": "kamanka",
+          "start": 9.1,
+          "end": 9.64
+        },
+        {
+          "text": "tsohuwa",
+          "start": 9.62,
+          "end": 10.14
+        },
+        {
+          "text": "ta",
+          "start": 10.12,
+          "end": 10.3
+        },
+        {
+          "text": "ce",
+          "start": 10.28,
+          "end": 10.46
+        },
+        {
+          "text": "kai",
+          "start": 10.44,
+          "end": 10.82
+        },
+        {
+          "text": "yaro",
+          "start": 10.8,
+          "end": 11.12
+        },
+        {
+          "text": "ka",
+          "start": 11.1,
+          "end": 11.3
+        },
+        {
+          "text": "haukace",
+          "start": 11.28,
+          "end": 11.76
+        },
+        {
+          "text": "ne",
+          "start": 11.74,
+          "end": 12.2
+        },
+        {
+          "text": "shiga",
+          "start": 12.18,
+          "end": 12.5
+        },
+        {
+          "text": "ɗaki",
+          "start": 12.48,
+          "end": 12.84
+        },
+        {
+          "text": "ka",
+          "start": 12.82,
+          "end": 12.96
+        },
+        {
+          "text": "ɓuya",
+          "start": 12.94,
+          "end": 13.22
+        },
+        {
+          "text": "ga",
+          "start": 13.2,
+          "end": 13.38
+        },
+        {
+          "text": "dodo",
+          "start": 13.36,
+          "end": 13.68
+        },
+        {
+          "text": "ya",
+          "start": 13.66,
+          "end": 13.84
+        },
+        {
+          "text": "zo",
+          "start": 13.82,
+          "end": 13.98
+        },
+        {
+          "text": "ya",
+          "start": 13.96,
+          "end": 14.2
+        },
+        {
+          "text": "ce",
+          "start": 14.18,
+          "end": 14.4
+        },
+        {
+          "text": "mata",
+          "start": 14.38,
+          "end": 14.98
+        },
+        {
+          "text": "ki",
+          "start": 14.96,
+          "end": 15.1
+        },
+        {
+          "text": "yi",
+          "start": 15.08,
+          "end": 15.28
+        },
+        {
+          "text": "barci",
+          "start": 15.26,
+          "end": 15.6
+        },
+        {
+          "text": "abinki",
+          "start": 15.58,
+          "end": 16.04
+        },
+        {
+          "text": "ya",
+          "start": 16.02,
+          "end": 16.24
+        },
+        {
+          "text": "tsinci",
+          "start": 16.22,
+          "end": 16.6
+        },
+        {
+          "text": "dutse",
+          "start": 16.58,
+          "end": 16.92
+        },
+        {
+          "text": "guda",
+          "start": 16.9,
+          "end": 17.22
+        },
+        {
+          "text": "bakwai",
+          "start": 17.2,
+          "end": 17.62
+        },
+        {
+          "text": "ya",
+          "start": 17.6,
+          "end": 17.98
+        },
+        {
+          "text": "sa",
+          "start": 17.96,
+          "end": 18.14
+        },
+        {
+          "text": "a",
+          "start": 18.12,
+          "end": 18.28
+        },
+        {
+          "text": "wuta",
+          "start": 18.26,
+          "end": 18.54
+        },
+        {
+          "text": "dodo",
+          "start": 18.52,
+          "end": 18.88
+        },
+        {
+          "text": "na",
+          "start": 18.86,
+          "end": 19.02
+        },
+        {
+          "text": "magana",
+          "start": 19,
+          "end": 19.46
+        },
+        {
+          "text": "yaro",
+          "start": 19.44,
+          "end": 19.72
+        },
+        {
+          "text": "na",
+          "start": 19.7,
+          "end": 19.86
+        },
+        {
+          "text": "amsa",
+          "start": 19.84,
+          "end": 20.4
+        },
+        {
+          "text": "har",
+          "start": 20.38,
+          "end": 20.58
+        },
+        {
+          "text": "dodo",
+          "start": 20.56,
+          "end": 20.86
+        },
+        {
+          "text": "ya",
+          "start": 20.84,
+          "end": 21
+        },
+        {
+          "text": "zo",
+          "start": 20.98,
+          "end": 21.14
+        },
+        {
+          "text": "kusa",
+          "start": 21.12,
+          "end": 21.48
+        },
+        {
+          "text": "da",
+          "start": 21.46,
+          "end": 21.58
+        },
+        {
+          "text": "kofar",
+          "start": 21.56,
+          "end": 21.94
+        },
+        {
+          "text": "zaure",
+          "start": 21.92,
+          "end": 22.5
+        }
+      ]
+    },
+    {
+      "name": "B-modern-amina",
+      "clip": "B",
+      "label": "Auta and the old woman",
+      "spelling": "modern",
+      "voice": "amina",
+      "wer": 0.2345679012345679,
+      "refWords": 81,
+      "hypWords": 78,
+      "durationSec": 21.74,
+      "wordTimestamps": 78,
+      "transcript": "to sai wani yaro wai sha'auta ya ji labari ya zo ya kwanta a gidan wata tsohuwa dare yayi dodo ya ce wanene ka mana a garin nan yaro ya ce nine ka manka tsohuwa ta ce kai yaro ka haukace ni ku shiga ɗaki ka uya ga dodo ya zo ya ce mata kiyi barci abinki ya tsinci dutse guda bakwai ya sa a wuta dodo na magana to har dodo ya zo kusa da kofar zaure",
+      "segments": [
+        {
+          "text": "to",
+          "start": 0,
+          "end": 0.1
+        },
+        {
+          "text": "sai",
+          "start": 0.08,
+          "end": 0.28
+        },
+        {
+          "text": "wani",
+          "start": 0.26,
+          "end": 0.5
+        },
+        {
+          "text": "yaro",
+          "start": 0.48,
+          "end": 0.84
+        },
+        {
+          "text": "wai",
+          "start": 0.82,
+          "end": 1.06
+        },
+        {
+          "text": "sha'auta",
+          "start": 1.04,
+          "end": 1.54
+        },
+        {
+          "text": "ya",
+          "start": 1.52,
+          "end": 1.7
+        },
+        {
+          "text": "ji",
+          "start": 1.68,
+          "end": 1.84
+        },
+        {
+          "text": "labari",
+          "start": 1.82,
+          "end": 2.28
+        },
+        {
+          "text": "ya",
+          "start": 2.26,
+          "end": 2.44
+        },
+        {
+          "text": "zo",
+          "start": 2.42,
+          "end": 2.62
+        },
+        {
+          "text": "ya",
+          "start": 2.6,
+          "end": 3.06
+        },
+        {
+          "text": "kwanta",
+          "start": 3.04,
+          "end": 3.38
+        },
+        {
+          "text": "a",
+          "start": 3.36,
+          "end": 3.48
+        },
+        {
+          "text": "gidan",
+          "start": 3.46,
+          "end": 3.8
+        },
+        {
+          "text": "wata",
+          "start": 3.78,
+          "end": 4.08
+        },
+        {
+          "text": "tsohuwa",
+          "start": 4.06,
+          "end": 4.58
+        },
+        {
+          "text": "dare",
+          "start": 4.56,
+          "end": 4.86
+        },
+        {
+          "text": "yayi",
+          "start": 4.84,
+          "end": 5.14
+        },
+        {
+          "text": "dodo",
+          "start": 5.12,
+          "end": 5.46
+        },
+        {
+          "text": "ya",
+          "start": 5.44,
+          "end": 5.64
+        },
+        {
+          "text": "ce",
+          "start": 5.62,
+          "end": 5.86
+        },
+        {
+          "text": "wanene",
+          "start": 5.84,
+          "end": 6.52
+        },
+        {
+          "text": "ka",
+          "start": 6.5,
+          "end": 6.7
+        },
+        {
+          "text": "mana",
+          "start": 6.68,
+          "end": 7.02
+        },
+        {
+          "text": "a",
+          "start": 7,
+          "end": 7.12
+        },
+        {
+          "text": "garin",
+          "start": 7.1,
+          "end": 7.44
+        },
+        {
+          "text": "nan",
+          "start": 7.42,
+          "end": 7.64
+        },
+        {
+          "text": "yaro",
+          "start": 7.62,
+          "end": 7.94
+        },
+        {
+          "text": "ya",
+          "start": 7.92,
+          "end": 8.14
+        },
+        {
+          "text": "ce",
+          "start": 8.12,
+          "end": 8.32
+        },
+        {
+          "text": "nine",
+          "start": 8.3,
+          "end": 8.86
+        },
+        {
+          "text": "ka",
+          "start": 8.84,
+          "end": 9.04
+        },
+        {
+          "text": "manka",
+          "start": 9.02,
+          "end": 9.34
+        },
+        {
+          "text": "tsohuwa",
+          "start": 9.32,
+          "end": 9.76
+        },
+        {
+          "text": "ta",
+          "start": 9.74,
+          "end": 9.9
+        },
+        {
+          "text": "ce",
+          "start": 9.88,
+          "end": 10.06
+        },
+        {
+          "text": "kai",
+          "start": 10.04,
+          "end": 10.34
+        },
+        {
+          "text": "yaro",
+          "start": 10.32,
+          "end": 10.62
+        },
+        {
+          "text": "ka",
+          "start": 10.6,
+          "end": 10.78
+        },
+        {
+          "text": "haukace",
+          "start": 10.76,
+          "end": 11.26
+        },
+        {
+          "text": "ni",
+          "start": 11.24,
+          "end": 11.64
+        },
+        {
+          "text": "ku",
+          "start": 11.62,
+          "end": 11.74
+        },
+        {
+          "text": "shiga",
+          "start": 11.72,
+          "end": 12.02
+        },
+        {
+          "text": "ɗaki",
+          "start": 12,
+          "end": 12.34
+        },
+        {
+          "text": "ka",
+          "start": 12.32,
+          "end": 12.5
+        },
+        {
+          "text": "uya",
+          "start": 12.48,
+          "end": 12.74
+        },
+        {
+          "text": "ga",
+          "start": 12.72,
+          "end": 12.88
+        },
+        {
+          "text": "dodo",
+          "start": 12.86,
+          "end": 13.14
+        },
+        {
+          "text": "ya",
+          "start": 13.12,
+          "end": 13.28
+        },
+        {
+          "text": "zo",
+          "start": 13.26,
+          "end": 13.42
+        },
+        {
+          "text": "ya",
+          "start": 13.4,
+          "end": 13.6
+        },
+        {
+          "text": "ce",
+          "start": 13.58,
+          "end": 13.78
+        },
+        {
+          "text": "mata",
+          "start": 13.76,
+          "end": 14.4
+        },
+        {
+          "text": "kiyi",
+          "start": 14.38,
+          "end": 14.68
+        },
+        {
+          "text": "barci",
+          "start": 14.66,
+          "end": 15.04
+        },
+        {
+          "text": "abinki",
+          "start": 15.02,
+          "end": 15.5
+        },
+        {
+          "text": "ya",
+          "start": 15.48,
+          "end": 15.64
+        },
+        {
+          "text": "tsinci",
+          "start": 15.62,
+          "end": 15.98
+        },
+        {
+          "text": "dutse",
+          "start": 15.96,
+          "end": 16.32
+        },
+        {
+          "text": "guda",
+          "start": 16.3,
+          "end": 16.68
+        },
+        {
+          "text": "bakwai",
+          "start": 16.66,
+          "end": 17.1
+        },
+        {
+          "text": "ya",
+          "start": 17.08,
+          "end": 17.54
+        },
+        {
+          "text": "sa",
+          "start": 17.52,
+          "end": 17.8
+        },
+        {
+          "text": "a",
+          "start": 17.78,
+          "end": 17.88
+        },
+        {
+          "text": "wuta",
+          "start": 17.86,
+          "end": 18.68
+        },
+        {
+          "text": "dodo",
+          "start": 18.66,
+          "end": 19
+        },
+        {
+          "text": "na",
+          "start": 18.98,
+          "end": 19.14
+        },
+        {
+          "text": "magana",
+          "start": 19.12,
+          "end": 19.76
+        },
+        {
+          "text": "to",
+          "start": 19.74,
+          "end": 19.86
+        },
+        {
+          "text": "har",
+          "start": 19.84,
+          "end": 20.06
+        },
+        {
+          "text": "dodo",
+          "start": 20.04,
+          "end": 20.34
+        },
+        {
+          "text": "ya",
+          "start": 20.32,
+          "end": 20.48
+        },
+        {
+          "text": "zo",
+          "start": 20.46,
+          "end": 20.62
+        },
+        {
+          "text": "kusa",
+          "start": 20.6,
+          "end": 20.9
+        },
+        {
+          "text": "da",
+          "start": 20.88,
+          "end": 20.98
+        },
+        {
+          "text": "kofar",
+          "start": 20.96,
+          "end": 21.32
+        },
+        {
+          "text": "zaure",
+          "start": 21.3,
+          "end": 21.74
+        }
+      ]
+    },
+    {
+      "name": "B-modern-zainab",
+      "clip": "B",
+      "label": "Auta and the old woman",
+      "spelling": "modern",
+      "voice": "zainab",
+      "wer": 0.1111111111111111,
+      "refWords": 81,
+      "hypWords": 82,
+      "durationSec": 27.96,
+      "wordTimestamps": 82,
+      "transcript": "sai wani yaro wai shi a wuta yaji labari ya zo ya kwanta a gidan wata tsohuwa dare ya yi dodo ya ce wane ne kamana a garin nan yaro ya ce ni ne kaman ka tsohuwa ta ce kai yaro ka haukace ne shi ga ɗaki kaɓuya ga dodo ya zo ya ce mata ki yi barci abinki ya tsinci dutse guda bakwai ya sa a wuta dodo na magana yaro na amsa har dodo ya zo kusa da kofar zaure",
+      "segments": [
+        {
+          "text": "sai",
+          "start": 0,
+          "end": 0.34
+        },
+        {
+          "text": "wani",
+          "start": 0.32,
+          "end": 0.62
+        },
+        {
+          "text": "yaro",
+          "start": 0.6,
+          "end": 0.98
+        },
+        {
+          "text": "wai",
+          "start": 0.96,
+          "end": 1.28
+        },
+        {
+          "text": "shi",
+          "start": 1.26,
+          "end": 1.5
+        },
+        {
+          "text": "a",
+          "start": 1.48,
+          "end": 1.58
+        },
+        {
+          "text": "wuta",
+          "start": 1.56,
+          "end": 2.1
+        },
+        {
+          "text": "yaji",
+          "start": 2.08,
+          "end": 2.38
+        },
+        {
+          "text": "labari",
+          "start": 2.36,
+          "end": 2.96
+        },
+        {
+          "text": "ya",
+          "start": 2.94,
+          "end": 3.22
+        },
+        {
+          "text": "zo",
+          "start": 3.2,
+          "end": 3.42
+        },
+        {
+          "text": "ya",
+          "start": 3.4,
+          "end": 3.84
+        },
+        {
+          "text": "kwanta",
+          "start": 3.82,
+          "end": 4.18
+        },
+        {
+          "text": "a",
+          "start": 4.16,
+          "end": 4.3
+        },
+        {
+          "text": "gidan",
+          "start": 4.28,
+          "end": 4.62
+        },
+        {
+          "text": "wata",
+          "start": 4.6,
+          "end": 4.96
+        },
+        {
+          "text": "tsohuwa",
+          "start": 4.94,
+          "end": 5.98
+        },
+        {
+          "text": "dare",
+          "start": 5.96,
+          "end": 6.28
+        },
+        {
+          "text": "ya",
+          "start": 6.26,
+          "end": 6.42
+        },
+        {
+          "text": "yi",
+          "start": 6.4,
+          "end": 6.56
+        },
+        {
+          "text": "dodo",
+          "start": 6.54,
+          "end": 6.9
+        },
+        {
+          "text": "ya",
+          "start": 6.88,
+          "end": 7.08
+        },
+        {
+          "text": "ce",
+          "start": 7.06,
+          "end": 7.32
+        },
+        {
+          "text": "wane",
+          "start": 7.3,
+          "end": 7.98
+        },
+        {
+          "text": "ne",
+          "start": 7.96,
+          "end": 8.12
+        },
+        {
+          "text": "kamana",
+          "start": 8.1,
+          "end": 8.62
+        },
+        {
+          "text": "a",
+          "start": 8.6,
+          "end": 8.76
+        },
+        {
+          "text": "garin",
+          "start": 8.74,
+          "end": 9.12
+        },
+        {
+          "text": "nan",
+          "start": 9.1,
+          "end": 9.46
+        },
+        {
+          "text": "yaro",
+          "start": 9.44,
+          "end": 9.84
+        },
+        {
+          "text": "ya",
+          "start": 9.82,
+          "end": 10.3
+        },
+        {
+          "text": "ce",
+          "start": 10.28,
+          "end": 10.54
+        },
+        {
+          "text": "ni",
+          "start": 10.52,
+          "end": 11.06
+        },
+        {
+          "text": "ne",
+          "start": 11.04,
+          "end": 11.18
+        },
+        {
+          "text": "kaman",
+          "start": 11.16,
+          "end": 11.6
+        },
+        {
+          "text": "ka",
+          "start": 11.58,
+          "end": 11.8
+        },
+        {
+          "text": "tsohuwa",
+          "start": 11.78,
+          "end": 12.42
+        },
+        {
+          "text": "ta",
+          "start": 12.4,
+          "end": 12.62
+        },
+        {
+          "text": "ce",
+          "start": 12.6,
+          "end": 12.84
+        },
+        {
+          "text": "kai",
+          "start": 12.82,
+          "end": 13.34
+        },
+        {
+          "text": "yaro",
+          "start": 13.32,
+          "end": 13.72
+        },
+        {
+          "text": "ka",
+          "start": 13.7,
+          "end": 13.96
+        },
+        {
+          "text": "haukace",
+          "start": 13.94,
+          "end": 14.58
+        },
+        {
+          "text": "ne",
+          "start": 14.56,
+          "end": 15.1
+        },
+        {
+          "text": "shi",
+          "start": 15.08,
+          "end": 15.28
+        },
+        {
+          "text": "ga",
+          "start": 15.26,
+          "end": 15.42
+        },
+        {
+          "text": "ɗaki",
+          "start": 15.4,
+          "end": 15.76
+        },
+        {
+          "text": "kaɓuya",
+          "start": 15.74,
+          "end": 16.52
+        },
+        {
+          "text": "ga",
+          "start": 16.5,
+          "end": 16.68
+        },
+        {
+          "text": "dodo",
+          "start": 16.66,
+          "end": 17.04
+        },
+        {
+          "text": "ya",
+          "start": 17.02,
+          "end": 17.26
+        },
+        {
+          "text": "zo",
+          "start": 17.24,
+          "end": 17.44
+        },
+        {
+          "text": "ya",
+          "start": 17.42,
+          "end": 17.66
+        },
+        {
+          "text": "ce",
+          "start": 17.64,
+          "end": 17.88
+        },
+        {
+          "text": "mata",
+          "start": 17.86,
+          "end": 18.46
+        },
+        {
+          "text": "ki",
+          "start": 18.44,
+          "end": 18.62
+        },
+        {
+          "text": "yi",
+          "start": 18.6,
+          "end": 18.76
+        },
+        {
+          "text": "barci",
+          "start": 18.74,
+          "end": 19.12
+        },
+        {
+          "text": "abinki",
+          "start": 19.1,
+          "end": 19.7
+        },
+        {
+          "text": "ya",
+          "start": 19.68,
+          "end": 19.98
+        },
+        {
+          "text": "tsinci",
+          "start": 19.96,
+          "end": 20.52
+        },
+        {
+          "text": "dutse",
+          "start": 20.5,
+          "end": 21.2
+        },
+        {
+          "text": "guda",
+          "start": 21.18,
+          "end": 21.48
+        },
+        {
+          "text": "bakwai",
+          "start": 21.46,
+          "end": 21.96
+        },
+        {
+          "text": "ya",
+          "start": 21.94,
+          "end": 22.14
+        },
+        {
+          "text": "sa",
+          "start": 22.12,
+          "end": 22.5
+        },
+        {
+          "text": "a",
+          "start": 22.48,
+          "end": 22.58
+        },
+        {
+          "text": "wuta",
+          "start": 22.56,
+          "end": 23.1
+        },
+        {
+          "text": "dodo",
+          "start": 23.08,
+          "end": 23.42
+        },
+        {
+          "text": "na",
+          "start": 23.4,
+          "end": 23.6
+        },
+        {
+          "text": "magana",
+          "start": 23.58,
+          "end": 24.06
+        },
+        {
+          "text": "yaro",
+          "start": 24.04,
+          "end": 24.46
+        },
+        {
+          "text": "na",
+          "start": 24.44,
+          "end": 24.66
+        },
+        {
+          "text": "amsa",
+          "start": 24.64,
+          "end": 25.28
+        },
+        {
+          "text": "har",
+          "start": 25.26,
+          "end": 25.48
+        },
+        {
+          "text": "dodo",
+          "start": 25.46,
+          "end": 25.82
+        },
+        {
+          "text": "ya",
+          "start": 25.8,
+          "end": 26.02
+        },
+        {
+          "text": "zo",
+          "start": 26,
+          "end": 26.18
+        },
+        {
+          "text": "kusa",
+          "start": 26.16,
+          "end": 26.56
+        },
+        {
+          "text": "da",
+          "start": 26.54,
+          "end": 26.66
+        },
+        {
+          "text": "kofar",
+          "start": 26.64,
+          "end": 27.14
+        },
+        {
+          "text": "zaure",
+          "start": 27.12,
+          "end": 27.96
+        }
+      ]
+    },
+    {
+      "name": "B-1914-hasan",
+      "clip": "B",
+      "label": "Auta and the old woman",
+      "spelling": "1914",
+      "voice": "hasan",
+      "wer": 0.6296296296296297,
+      "refWords": 81,
+      "hypWords": 39,
+      "durationSec": 26.54,
+      "wordTimestamps": 39,
+      "transcript": "sai wanni yaro wai sha'auta ya ji labari ya 20 ya kwanta a gidan hota tsofuwa dare ya yi dodo ya ce wane kamana a gari nan yaro ya ce ni ne kaman kaka macata ce kai yaro ka",
+      "segments": [
+        {
+          "text": "sai",
+          "start": 0,
+          "end": 0.28
+        },
+        {
+          "text": "wanni",
+          "start": 0.26,
+          "end": 0.56
+        },
+        {
+          "text": "yaro",
+          "start": 0.54,
+          "end": 0.88
+        },
+        {
+          "text": "wai",
+          "start": 0.86,
+          "end": 1.08
+        },
+        {
+          "text": "sha'auta",
+          "start": 1.06,
+          "end": 1.9
+        },
+        {
+          "text": "ya",
+          "start": 1.88,
+          "end": 2.1
+        },
+        {
+          "text": "ji",
+          "start": 2.08,
+          "end": 2.28
+        },
+        {
+          "text": "labari",
+          "start": 2.26,
+          "end": 2.82
+        },
+        {
+          "text": "ya",
+          "start": 2.8,
+          "end": 3.02
+        },
+        {
+          "text": "20",
+          "start": 3,
+          "end": 3.26
+        },
+        {
+          "text": "ya",
+          "start": 3.24,
+          "end": 3.74
+        },
+        {
+          "text": "kwanta",
+          "start": 3.72,
+          "end": 4.1
+        },
+        {
+          "text": "a",
+          "start": 4.08,
+          "end": 4.2
+        },
+        {
+          "text": "gidan",
+          "start": 4.18,
+          "end": 4.54
+        },
+        {
+          "text": "hota",
+          "start": 4.52,
+          "end": 4.88
+        },
+        {
+          "text": "tsofuwa",
+          "start": 4.86,
+          "end": 5.76
+        },
+        {
+          "text": "dare",
+          "start": 5.74,
+          "end": 6.08
+        },
+        {
+          "text": "ya",
+          "start": 6.06,
+          "end": 6.3
+        },
+        {
+          "text": "yi",
+          "start": 6.28,
+          "end": 6.82
+        },
+        {
+          "text": "dodo",
+          "start": 6.8,
+          "end": 7.16
+        },
+        {
+          "text": "ya",
+          "start": 7.14,
+          "end": 7.38
+        },
+        {
+          "text": "ce",
+          "start": 7.36,
+          "end": 7.6
+        },
+        {
+          "text": "wane",
+          "start": 7.58,
+          "end": 7.88
+        },
+        {
+          "text": "kamana",
+          "start": 7.86,
+          "end": 8.38
+        },
+        {
+          "text": "a",
+          "start": 8.36,
+          "end": 8.52
+        },
+        {
+          "text": "gari",
+          "start": 8.5,
+          "end": 8.82
+        },
+        {
+          "text": "nan",
+          "start": 8.8,
+          "end": 9.36
+        },
+        {
+          "text": "yaro",
+          "start": 9.34,
+          "end": 9.72
+        },
+        {
+          "text": "ya",
+          "start": 9.7,
+          "end": 9.9
+        },
+        {
+          "text": "ce",
+          "start": 9.88,
+          "end": 10.08
+        },
+        {
+          "text": "ni",
+          "start": 10.06,
+          "end": 10.28
+        },
+        {
+          "text": "ne",
+          "start": 10.26,
+          "end": 10.44
+        },
+        {
+          "text": "kaman",
+          "start": 10.42,
+          "end": 13.88
+        },
+        {
+          "text": "kaka",
+          "start": 13.86,
+          "end": 15.62
+        },
+        {
+          "text": "macata",
+          "start": 15.6,
+          "end": 17.92
+        },
+        {
+          "text": "ce",
+          "start": 17.9,
+          "end": 18.06
+        },
+        {
+          "text": "kai",
+          "start": 18.04,
+          "end": 20.78
+        },
+        {
+          "text": "yaro",
+          "start": 20.76,
+          "end": 24.24
+        },
+        {
+          "text": "ka",
+          "start": 24.22,
+          "end": 26.54
+        }
+      ]
+    },
+    {
+      "name": "B-1914-amina",
+      "clip": "B",
+      "label": "Auta and the old woman",
+      "spelling": "1914",
+      "voice": "amina",
+      "wer": 0.48148148148148145,
+      "refWords": 81,
+      "hypWords": 70,
+      "durationSec": 22.4,
+      "wordTimestamps": 70,
+      "transcript": "sai wanni yaro wai sha'auta ya ji labari ya kwanta a gidan mota tsofuwa ɗare yayi dodo yace wana kamana a gari nan yaro yace nini kaman ka ka maca tace kai yaro ka haukani shiga ɗaki ka boya shiga dodo ya zo yace mata kiyi barci abin kiya ku tsuntsu dutse guda bakwai yasa wuta dodo na magana yaro na amsa har dodo ya zo kusa ga kofan zaure",
+      "segments": [
+        {
+          "text": "sai",
+          "start": 0,
+          "end": 0.28
+        },
+        {
+          "text": "wanni",
+          "start": 0.26,
+          "end": 0.58
+        },
+        {
+          "text": "yaro",
+          "start": 0.56,
+          "end": 0.9
+        },
+        {
+          "text": "wai",
+          "start": 0.88,
+          "end": 1.14
+        },
+        {
+          "text": "sha'auta",
+          "start": 1.12,
+          "end": 1.76
+        },
+        {
+          "text": "ya",
+          "start": 1.74,
+          "end": 1.88
+        },
+        {
+          "text": "ji",
+          "start": 1.86,
+          "end": 2.02
+        },
+        {
+          "text": "labari",
+          "start": 2,
+          "end": 2.54
+        },
+        {
+          "text": "ya",
+          "start": 2.52,
+          "end": 3.5
+        },
+        {
+          "text": "kwanta",
+          "start": 3.48,
+          "end": 3.82
+        },
+        {
+          "text": "a",
+          "start": 3.8,
+          "end": 3.92
+        },
+        {
+          "text": "gidan",
+          "start": 3.9,
+          "end": 4.24
+        },
+        {
+          "text": "mota",
+          "start": 4.22,
+          "end": 4.56
+        },
+        {
+          "text": "tsofuwa",
+          "start": 4.54,
+          "end": 5.12
+        },
+        {
+          "text": "ɗare",
+          "start": 5.1,
+          "end": 5.4
+        },
+        {
+          "text": "yayi",
+          "start": 5.38,
+          "end": 5.72
+        },
+        {
+          "text": "dodo",
+          "start": 5.7,
+          "end": 6.18
+        },
+        {
+          "text": "yace",
+          "start": 6.16,
+          "end": 6.56
+        },
+        {
+          "text": "wana",
+          "start": 6.54,
+          "end": 6.84
+        },
+        {
+          "text": "kamana",
+          "start": 6.82,
+          "end": 7.28
+        },
+        {
+          "text": "a",
+          "start": 7.26,
+          "end": 7.4
+        },
+        {
+          "text": "gari",
+          "start": 7.38,
+          "end": 7.64
+        },
+        {
+          "text": "nan",
+          "start": 7.62,
+          "end": 7.86
+        },
+        {
+          "text": "yaro",
+          "start": 7.84,
+          "end": 8.16
+        },
+        {
+          "text": "yace",
+          "start": 8.14,
+          "end": 8.48
+        },
+        {
+          "text": "nini",
+          "start": 8.46,
+          "end": 8.96
+        },
+        {
+          "text": "kaman",
+          "start": 8.94,
+          "end": 9.42
+        },
+        {
+          "text": "ka",
+          "start": 9.4,
+          "end": 9.56
+        },
+        {
+          "text": "ka",
+          "start": 9.54,
+          "end": 9.76
+        },
+        {
+          "text": "maca",
+          "start": 9.74,
+          "end": 10.04
+        },
+        {
+          "text": "tace",
+          "start": 10.02,
+          "end": 10.36
+        },
+        {
+          "text": "kai",
+          "start": 10.34,
+          "end": 10.62
+        },
+        {
+          "text": "yaro",
+          "start": 10.6,
+          "end": 10.86
+        },
+        {
+          "text": "ka",
+          "start": 10.84,
+          "end": 11.04
+        },
+        {
+          "text": "haukani",
+          "start": 11.02,
+          "end": 11.78
+        },
+        {
+          "text": "shiga",
+          "start": 11.76,
+          "end": 12.06
+        },
+        {
+          "text": "ɗaki",
+          "start": 12.04,
+          "end": 12.5
+        },
+        {
+          "text": "ka",
+          "start": 12.48,
+          "end": 12.64
+        },
+        {
+          "text": "boya",
+          "start": 12.62,
+          "end": 13.2
+        },
+        {
+          "text": "shiga",
+          "start": 13.18,
+          "end": 13.42
+        },
+        {
+          "text": "dodo",
+          "start": 13.4,
+          "end": 13.72
+        },
+        {
+          "text": "ya",
+          "start": 13.7,
+          "end": 13.88
+        },
+        {
+          "text": "zo",
+          "start": 13.86,
+          "end": 14.06
+        },
+        {
+          "text": "yace",
+          "start": 14.04,
+          "end": 14.48
+        },
+        {
+          "text": "mata",
+          "start": 14.46,
+          "end": 14.78
+        },
+        {
+          "text": "kiyi",
+          "start": 14.76,
+          "end": 15.04
+        },
+        {
+          "text": "barci",
+          "start": 15.02,
+          "end": 15.36
+        },
+        {
+          "text": "abin",
+          "start": 15.34,
+          "end": 15.7
+        },
+        {
+          "text": "kiya",
+          "start": 15.68,
+          "end": 16.2
+        },
+        {
+          "text": "ku",
+          "start": 16.18,
+          "end": 16.3
+        },
+        {
+          "text": "tsuntsu",
+          "start": 16.28,
+          "end": 16.72
+        },
+        {
+          "text": "dutse",
+          "start": 16.7,
+          "end": 17.04
+        },
+        {
+          "text": "guda",
+          "start": 17.02,
+          "end": 17.34
+        },
+        {
+          "text": "bakwai",
+          "start": 17.32,
+          "end": 17.7
+        },
+        {
+          "text": "yasa",
+          "start": 17.68,
+          "end": 18
+        },
+        {
+          "text": "wuta",
+          "start": 17.98,
+          "end": 18.3
+        },
+        {
+          "text": "dodo",
+          "start": 18.28,
+          "end": 18.66
+        },
+        {
+          "text": "na",
+          "start": 18.64,
+          "end": 18.82
+        },
+        {
+          "text": "magana",
+          "start": 18.8,
+          "end": 19.56
+        },
+        {
+          "text": "yaro",
+          "start": 19.54,
+          "end": 19.88
+        },
+        {
+          "text": "na",
+          "start": 19.86,
+          "end": 20.04
+        },
+        {
+          "text": "amsa",
+          "start": 20.02,
+          "end": 20.36
+        },
+        {
+          "text": "har",
+          "start": 20.34,
+          "end": 20.56
+        },
+        {
+          "text": "dodo",
+          "start": 20.54,
+          "end": 20.8
+        },
+        {
+          "text": "ya",
+          "start": 20.78,
+          "end": 20.94
+        },
+        {
+          "text": "zo",
+          "start": 20.92,
+          "end": 21.06
+        },
+        {
+          "text": "kusa",
+          "start": 21.04,
+          "end": 21.4
+        },
+        {
+          "text": "ga",
+          "start": 21.38,
+          "end": 21.52
+        },
+        {
+          "text": "kofan",
+          "start": 21.5,
+          "end": 21.92
+        },
+        {
+          "text": "zaure",
+          "start": 21.9,
+          "end": 22.4
+        }
+      ]
+    },
+    {
+      "name": "C-modern-hasan",
+      "clip": "C",
+      "label": "Seven stones",
+      "spelling": "modern",
+      "voice": "hasan",
+      "wer": 0.10909090909090909,
+      "refWords": 55,
+      "hypWords": 53,
+      "durationSec": 18.42,
+      "wordTimestamps": 53,
+      "transcript": "ya ce wananeni yaro ya ce ni ne kaman ka dodo ya sake shiga zaure ya ɗauki wani dutse kuma ya jefa dodo ya haɗiye ya koma waje dodo ya sake zuwa yaro ya sake jefawa har duwatsu bakwai suka kare dodo ya koma waje ya zauna har gari ya waye ya mutu",
+      "segments": [
+        {
+          "text": "ya",
+          "start": 0,
+          "end": 0.18
+        },
+        {
+          "text": "ce",
+          "start": 0.16,
+          "end": 0.34
+        },
+        {
+          "text": "wananeni",
+          "start": 0.32,
+          "end": 1
+        },
+        {
+          "text": "yaro",
+          "start": 0.98,
+          "end": 1.36
+        },
+        {
+          "text": "ya",
+          "start": 1.34,
+          "end": 1.56
+        },
+        {
+          "text": "ce",
+          "start": 1.54,
+          "end": 1.78
+        },
+        {
+          "text": "ni",
+          "start": 1.76,
+          "end": 2.22
+        },
+        {
+          "text": "ne",
+          "start": 2.2,
+          "end": 2.42
+        },
+        {
+          "text": "kaman",
+          "start": 2.4,
+          "end": 2.86
+        },
+        {
+          "text": "ka",
+          "start": 2.84,
+          "end": 3.04
+        },
+        {
+          "text": "dodo",
+          "start": 3.02,
+          "end": 3.44
+        },
+        {
+          "text": "ya",
+          "start": 3.42,
+          "end": 3.64
+        },
+        {
+          "text": "sake",
+          "start": 3.62,
+          "end": 3.92
+        },
+        {
+          "text": "shiga",
+          "start": 3.9,
+          "end": 4.46
+        },
+        {
+          "text": "zaure",
+          "start": 4.44,
+          "end": 4.9
+        },
+        {
+          "text": "ya",
+          "start": 4.88,
+          "end": 5.12
+        },
+        {
+          "text": "ɗauki",
+          "start": 5.1,
+          "end": 5.56
+        },
+        {
+          "text": "wani",
+          "start": 5.54,
+          "end": 5.86
+        },
+        {
+          "text": "dutse",
+          "start": 5.84,
+          "end": 6.24
+        },
+        {
+          "text": "kuma",
+          "start": 6.22,
+          "end": 6.9
+        },
+        {
+          "text": "ya",
+          "start": 6.88,
+          "end": 7.06
+        },
+        {
+          "text": "jefa",
+          "start": 7.04,
+          "end": 7.5
+        },
+        {
+          "text": "dodo",
+          "start": 7.48,
+          "end": 7.96
+        },
+        {
+          "text": "ya",
+          "start": 7.94,
+          "end": 8.14
+        },
+        {
+          "text": "haɗiye",
+          "start": 8.12,
+          "end": 8.54
+        },
+        {
+          "text": "ya",
+          "start": 8.52,
+          "end": 8.68
+        },
+        {
+          "text": "koma",
+          "start": 8.66,
+          "end": 9.1
+        },
+        {
+          "text": "waje",
+          "start": 9.08,
+          "end": 9.5
+        },
+        {
+          "text": "dodo",
+          "start": 9.48,
+          "end": 10.04
+        },
+        {
+          "text": "ya",
+          "start": 10.02,
+          "end": 10.2
+        },
+        {
+          "text": "sake",
+          "start": 10.18,
+          "end": 10.5
+        },
+        {
+          "text": "zuwa",
+          "start": 10.48,
+          "end": 10.86
+        },
+        {
+          "text": "yaro",
+          "start": 10.84,
+          "end": 11.22
+        },
+        {
+          "text": "ya",
+          "start": 11.2,
+          "end": 11.42
+        },
+        {
+          "text": "sake",
+          "start": 11.4,
+          "end": 11.72
+        },
+        {
+          "text": "jefawa",
+          "start": 11.7,
+          "end": 12.56
+        },
+        {
+          "text": "har",
+          "start": 12.54,
+          "end": 12.78
+        },
+        {
+          "text": "duwatsu",
+          "start": 12.76,
+          "end": 13.36
+        },
+        {
+          "text": "bakwai",
+          "start": 13.34,
+          "end": 13.76
+        },
+        {
+          "text": "suka",
+          "start": 13.74,
+          "end": 14.04
+        },
+        {
+          "text": "kare",
+          "start": 14.02,
+          "end": 14.38
+        },
+        {
+          "text": "dodo",
+          "start": 14.36,
+          "end": 14.98
+        },
+        {
+          "text": "ya",
+          "start": 14.96,
+          "end": 15.18
+        },
+        {
+          "text": "koma",
+          "start": 15.16,
+          "end": 15.56
+        },
+        {
+          "text": "waje",
+          "start": 15.54,
+          "end": 15.9
+        },
+        {
+          "text": "ya",
+          "start": 15.88,
+          "end": 16.32
+        },
+        {
+          "text": "zauna",
+          "start": 16.3,
+          "end": 16.68
+        },
+        {
+          "text": "har",
+          "start": 16.66,
+          "end": 16.88
+        },
+        {
+          "text": "gari",
+          "start": 16.86,
+          "end": 17.14
+        },
+        {
+          "text": "ya",
+          "start": 17.12,
+          "end": 17.34
+        },
+        {
+          "text": "waye",
+          "start": 17.32,
+          "end": 17.68
+        },
+        {
+          "text": "ya",
+          "start": 17.66,
+          "end": 17.9
+        },
+        {
+          "text": "mutu",
+          "start": 17.88,
+          "end": 18.42
+        }
+      ]
+    },
+    {
+      "name": "C-modern-aliyu",
+      "clip": "C",
+      "label": "Seven stones",
+      "spelling": "modern",
+      "voice": "aliyu",
+      "wer": 0.07272727272727272,
+      "refWords": 55,
+      "hypWords": 55,
+      "durationSec": 16.44,
+      "wordTimestamps": 55,
+      "transcript": "ya ce wane ne ni yaro ya ce ni ne kaman ka dodo ya sake shiga zaure yaro ya ɗauki wani dutse kuma ya jefa dodo ya haɗiye ya koma waje dodo ya sake zuwa yaro ya sake jefawa har duwatsu bakwai suka kare dodo ya koma waje ya zauna har gari yawai ya mutu",
+      "segments": [
+        {
+          "text": "ya",
+          "start": 0,
+          "end": 0.18
+        },
+        {
+          "text": "ce",
+          "start": 0.16,
+          "end": 0.38
+        },
+        {
+          "text": "wane",
+          "start": 0.36,
+          "end": 0.7
+        },
+        {
+          "text": "ne",
+          "start": 0.68,
+          "end": 0.86
+        },
+        {
+          "text": "ni",
+          "start": 0.84,
+          "end": 1.04
+        },
+        {
+          "text": "yaro",
+          "start": 1.02,
+          "end": 1.4
+        },
+        {
+          "text": "ya",
+          "start": 1.38,
+          "end": 1.6
+        },
+        {
+          "text": "ce",
+          "start": 1.58,
+          "end": 1.82
+        },
+        {
+          "text": "ni",
+          "start": 1.8,
+          "end": 2.18
+        },
+        {
+          "text": "ne",
+          "start": 2.16,
+          "end": 2.36
+        },
+        {
+          "text": "kaman",
+          "start": 2.34,
+          "end": 2.76
+        },
+        {
+          "text": "ka",
+          "start": 2.74,
+          "end": 2.92
+        },
+        {
+          "text": "dodo",
+          "start": 2.9,
+          "end": 3.32
+        },
+        {
+          "text": "ya",
+          "start": 3.3,
+          "end": 3.46
+        },
+        {
+          "text": "sake",
+          "start": 3.44,
+          "end": 3.74
+        },
+        {
+          "text": "shiga",
+          "start": 3.72,
+          "end": 4.04
+        },
+        {
+          "text": "zaure",
+          "start": 4.02,
+          "end": 4.36
+        },
+        {
+          "text": "yaro",
+          "start": 4.34,
+          "end": 4.88
+        },
+        {
+          "text": "ya",
+          "start": 4.86,
+          "end": 5.02
+        },
+        {
+          "text": "ɗauki",
+          "start": 5,
+          "end": 5.36
+        },
+        {
+          "text": "wani",
+          "start": 5.34,
+          "end": 5.56
+        },
+        {
+          "text": "dutse",
+          "start": 5.54,
+          "end": 5.94
+        },
+        {
+          "text": "kuma",
+          "start": 5.92,
+          "end": 6.38
+        },
+        {
+          "text": "ya",
+          "start": 6.36,
+          "end": 6.54
+        },
+        {
+          "text": "jefa",
+          "start": 6.52,
+          "end": 6.88
+        },
+        {
+          "text": "dodo",
+          "start": 6.86,
+          "end": 7.24
+        },
+        {
+          "text": "ya",
+          "start": 7.22,
+          "end": 7.42
+        },
+        {
+          "text": "haɗiye",
+          "start": 7.4,
+          "end": 7.8
+        },
+        {
+          "text": "ya",
+          "start": 7.78,
+          "end": 8.18
+        },
+        {
+          "text": "koma",
+          "start": 8.16,
+          "end": 8.52
+        },
+        {
+          "text": "waje",
+          "start": 8.5,
+          "end": 8.78
+        },
+        {
+          "text": "dodo",
+          "start": 8.76,
+          "end": 9.04
+        },
+        {
+          "text": "ya",
+          "start": 9.02,
+          "end": 9.18
+        },
+        {
+          "text": "sake",
+          "start": 9.16,
+          "end": 9.46
+        },
+        {
+          "text": "zuwa",
+          "start": 9.44,
+          "end": 9.76
+        },
+        {
+          "text": "yaro",
+          "start": 9.74,
+          "end": 10.08
+        },
+        {
+          "text": "ya",
+          "start": 10.06,
+          "end": 10.22
+        },
+        {
+          "text": "sake",
+          "start": 10.2,
+          "end": 10.48
+        },
+        {
+          "text": "jefawa",
+          "start": 10.46,
+          "end": 11.28
+        },
+        {
+          "text": "har",
+          "start": 11.26,
+          "end": 11.5
+        },
+        {
+          "text": "duwatsu",
+          "start": 11.48,
+          "end": 11.9
+        },
+        {
+          "text": "bakwai",
+          "start": 11.88,
+          "end": 12.24
+        },
+        {
+          "text": "suka",
+          "start": 12.22,
+          "end": 12.5
+        },
+        {
+          "text": "kare",
+          "start": 12.48,
+          "end": 12.94
+        },
+        {
+          "text": "dodo",
+          "start": 12.92,
+          "end": 13.66
+        },
+        {
+          "text": "ya",
+          "start": 13.64,
+          "end": 13.84
+        },
+        {
+          "text": "koma",
+          "start": 13.82,
+          "end": 14.22
+        },
+        {
+          "text": "waje",
+          "start": 14.2,
+          "end": 14.52
+        },
+        {
+          "text": "ya",
+          "start": 14.5,
+          "end": 14.76
+        },
+        {
+          "text": "zauna",
+          "start": 14.74,
+          "end": 15.04
+        },
+        {
+          "text": "har",
+          "start": 15.02,
+          "end": 15.24
+        },
+        {
+          "text": "gari",
+          "start": 15.22,
+          "end": 15.5
+        },
+        {
+          "text": "yawai",
+          "start": 15.48,
+          "end": 15.9
+        },
+        {
+          "text": "ya",
+          "start": 15.88,
+          "end": 16
+        },
+        {
+          "text": "mutu",
+          "start": 15.98,
+          "end": 16.44
+        }
+      ]
+    },
+    {
+      "name": "C-modern-amina",
+      "clip": "C",
+      "label": "Seven stones",
+      "spelling": "modern",
+      "voice": "amina",
+      "wer": 0.18181818181818182,
+      "refWords": 55,
+      "hypWords": 53,
+      "durationSec": 15.9,
+      "wordTimestamps": 53,
+      "transcript": "ya ce wanene ni yaro ya ce nine kaman ya sake shi ga zaure yaro ya ɗauki wani dutse kuma ya jefa dodo ya haɗiye ya koma waje dodo ya sake zuwa yaro ya sake jafawa har duwatsu bakwai suka kare dodo ya koma waje ya zauna har gari ya waya ya mutu",
+      "segments": [
+        {
+          "text": "ya",
+          "start": 0,
+          "end": 0.26
+        },
+        {
+          "text": "ce",
+          "start": 0.24,
+          "end": 0.48
+        },
+        {
+          "text": "wanene",
+          "start": 0.46,
+          "end": 1.04
+        },
+        {
+          "text": "ni",
+          "start": 1.02,
+          "end": 1.24
+        },
+        {
+          "text": "yaro",
+          "start": 1.22,
+          "end": 1.58
+        },
+        {
+          "text": "ya",
+          "start": 1.56,
+          "end": 1.74
+        },
+        {
+          "text": "ce",
+          "start": 1.72,
+          "end": 1.9
+        },
+        {
+          "text": "nine",
+          "start": 1.88,
+          "end": 2.72
+        },
+        {
+          "text": "kaman",
+          "start": 2.7,
+          "end": 3.04
+        },
+        {
+          "text": "ya",
+          "start": 3.02,
+          "end": 3.14
+        },
+        {
+          "text": "sake",
+          "start": 3.12,
+          "end": 3.5
+        },
+        {
+          "text": "shi",
+          "start": 3.48,
+          "end": 3.74
+        },
+        {
+          "text": "ga",
+          "start": 3.72,
+          "end": 3.88
+        },
+        {
+          "text": "zaure",
+          "start": 3.86,
+          "end": 4.24
+        },
+        {
+          "text": "yaro",
+          "start": 4.22,
+          "end": 4.88
+        },
+        {
+          "text": "ya",
+          "start": 4.86,
+          "end": 5.06
+        },
+        {
+          "text": "ɗauki",
+          "start": 5.04,
+          "end": 5.42
+        },
+        {
+          "text": "wani",
+          "start": 5.4,
+          "end": 5.6
+        },
+        {
+          "text": "dutse",
+          "start": 5.58,
+          "end": 5.96
+        },
+        {
+          "text": "kuma",
+          "start": 5.94,
+          "end": 6.24
+        },
+        {
+          "text": "ya",
+          "start": 6.22,
+          "end": 6.38
+        },
+        {
+          "text": "jefa",
+          "start": 6.36,
+          "end": 6.7
+        },
+        {
+          "text": "dodo",
+          "start": 6.68,
+          "end": 6.98
+        },
+        {
+          "text": "ya",
+          "start": 6.96,
+          "end": 7.14
+        },
+        {
+          "text": "haɗiye",
+          "start": 7.12,
+          "end": 7.52
+        },
+        {
+          "text": "ya",
+          "start": 7.5,
+          "end": 8
+        },
+        {
+          "text": "koma",
+          "start": 7.98,
+          "end": 8.5
+        },
+        {
+          "text": "waje",
+          "start": 8.48,
+          "end": 8.72
+        },
+        {
+          "text": "dodo",
+          "start": 8.7,
+          "end": 8.98
+        },
+        {
+          "text": "ya",
+          "start": 8.96,
+          "end": 9.12
+        },
+        {
+          "text": "sake",
+          "start": 9.1,
+          "end": 9.42
+        },
+        {
+          "text": "zuwa",
+          "start": 9.4,
+          "end": 9.68
+        },
+        {
+          "text": "yaro",
+          "start": 9.66,
+          "end": 9.98
+        },
+        {
+          "text": "ya",
+          "start": 9.96,
+          "end": 10.12
+        },
+        {
+          "text": "sake",
+          "start": 10.1,
+          "end": 10.4
+        },
+        {
+          "text": "jafawa",
+          "start": 10.38,
+          "end": 11
+        },
+        {
+          "text": "har",
+          "start": 10.98,
+          "end": 11.18
+        },
+        {
+          "text": "duwatsu",
+          "start": 11.16,
+          "end": 11.66
+        },
+        {
+          "text": "bakwai",
+          "start": 11.64,
+          "end": 11.96
+        },
+        {
+          "text": "suka",
+          "start": 11.94,
+          "end": 12.22
+        },
+        {
+          "text": "kare",
+          "start": 12.2,
+          "end": 12.56
+        },
+        {
+          "text": "dodo",
+          "start": 12.54,
+          "end": 13.2
+        },
+        {
+          "text": "ya",
+          "start": 13.18,
+          "end": 13.34
+        },
+        {
+          "text": "koma",
+          "start": 13.32,
+          "end": 13.7
+        },
+        {
+          "text": "waje",
+          "start": 13.68,
+          "end": 13.96
+        },
+        {
+          "text": "ya",
+          "start": 13.94,
+          "end": 14.1
+        },
+        {
+          "text": "zauna",
+          "start": 14.08,
+          "end": 14.38
+        },
+        {
+          "text": "har",
+          "start": 14.36,
+          "end": 14.58
+        },
+        {
+          "text": "gari",
+          "start": 14.56,
+          "end": 14.9
+        },
+        {
+          "text": "ya",
+          "start": 14.88,
+          "end": 15.02
+        },
+        {
+          "text": "waya",
+          "start": 15,
+          "end": 15.24
+        },
+        {
+          "text": "ya",
+          "start": 15.22,
+          "end": 15.4
+        },
+        {
+          "text": "mutu",
+          "start": 15.38,
+          "end": 15.9
+        }
+      ]
+    },
+    {
+      "name": "C-modern-zainab",
+      "clip": "C",
+      "label": "Seven stones",
+      "spelling": "modern",
+      "voice": "zainab",
+      "wer": 0.05454545454545454,
+      "refWords": 55,
+      "hypWords": 56,
+      "durationSec": 20.22,
+      "wordTimestamps": 56,
+      "transcript": "ya ce wani ne ni yaro ya ce ni ne kaman ka dodo ya sake shiga zaure yaro ya ɗauki wani dutse kuma ya jefa dodo ya haɗiye ya koma waje dodo ya sake zuwa yaro ya sake jefawa har duwatsu bakwai suka kare dodo ya koma waje ya zauna har gari ya waye ya mutu",
+      "segments": [
+        {
+          "text": "ya",
+          "start": 0,
+          "end": 0.2
+        },
+        {
+          "text": "ce",
+          "start": 0.18,
+          "end": 0.42
+        },
+        {
+          "text": "wani",
+          "start": 0.4,
+          "end": 0.74
+        },
+        {
+          "text": "ne",
+          "start": 0.72,
+          "end": 0.9
+        },
+        {
+          "text": "ni",
+          "start": 0.88,
+          "end": 1.14
+        },
+        {
+          "text": "yaro",
+          "start": 1.12,
+          "end": 1.46
+        },
+        {
+          "text": "ya",
+          "start": 1.44,
+          "end": 1.7
+        },
+        {
+          "text": "ce",
+          "start": 1.68,
+          "end": 1.92
+        },
+        {
+          "text": "ni",
+          "start": 1.9,
+          "end": 2.18
+        },
+        {
+          "text": "ne",
+          "start": 2.16,
+          "end": 2.56
+        },
+        {
+          "text": "kaman",
+          "start": 2.54,
+          "end": 2.98
+        },
+        {
+          "text": "ka",
+          "start": 2.96,
+          "end": 3.14
+        },
+        {
+          "text": "dodo",
+          "start": 3.12,
+          "end": 3.5
+        },
+        {
+          "text": "ya",
+          "start": 3.48,
+          "end": 3.7
+        },
+        {
+          "text": "sake",
+          "start": 3.68,
+          "end": 4.08
+        },
+        {
+          "text": "shiga",
+          "start": 4.06,
+          "end": 4.7
+        },
+        {
+          "text": "zaure",
+          "start": 4.68,
+          "end": 5.14
+        },
+        {
+          "text": "yaro",
+          "start": 5.12,
+          "end": 5.82
+        },
+        {
+          "text": "ya",
+          "start": 5.8,
+          "end": 6
+        },
+        {
+          "text": "ɗauki",
+          "start": 5.98,
+          "end": 6.46
+        },
+        {
+          "text": "wani",
+          "start": 6.44,
+          "end": 6.68
+        },
+        {
+          "text": "dutse",
+          "start": 6.66,
+          "end": 7.08
+        },
+        {
+          "text": "kuma",
+          "start": 7.06,
+          "end": 7.72
+        },
+        {
+          "text": "ya",
+          "start": 7.7,
+          "end": 7.88
+        },
+        {
+          "text": "jefa",
+          "start": 7.86,
+          "end": 8.36
+        },
+        {
+          "text": "dodo",
+          "start": 8.34,
+          "end": 8.76
+        },
+        {
+          "text": "ya",
+          "start": 8.74,
+          "end": 8.96
+        },
+        {
+          "text": "haɗiye",
+          "start": 8.94,
+          "end": 9.42
+        },
+        {
+          "text": "ya",
+          "start": 9.4,
+          "end": 9.82
+        },
+        {
+          "text": "koma",
+          "start": 9.8,
+          "end": 10.2
+        },
+        {
+          "text": "waje",
+          "start": 10.18,
+          "end": 10.52
+        },
+        {
+          "text": "dodo",
+          "start": 10.5,
+          "end": 10.86
+        },
+        {
+          "text": "ya",
+          "start": 10.84,
+          "end": 11.06
+        },
+        {
+          "text": "sake",
+          "start": 11.04,
+          "end": 11.44
+        },
+        {
+          "text": "zuwa",
+          "start": 11.42,
+          "end": 12.02
+        },
+        {
+          "text": "yaro",
+          "start": 12,
+          "end": 12.34
+        },
+        {
+          "text": "ya",
+          "start": 12.32,
+          "end": 12.54
+        },
+        {
+          "text": "sake",
+          "start": 12.52,
+          "end": 12.9
+        },
+        {
+          "text": "jefawa",
+          "start": 12.88,
+          "end": 13.84
+        },
+        {
+          "text": "har",
+          "start": 13.82,
+          "end": 14.04
+        },
+        {
+          "text": "duwatsu",
+          "start": 14.02,
+          "end": 14.58
+        },
+        {
+          "text": "bakwai",
+          "start": 14.56,
+          "end": 14.96
+        },
+        {
+          "text": "suka",
+          "start": 14.94,
+          "end": 15.24
+        },
+        {
+          "text": "kare",
+          "start": 15.22,
+          "end": 15.6
+        },
+        {
+          "text": "dodo",
+          "start": 15.58,
+          "end": 16.3
+        },
+        {
+          "text": "ya",
+          "start": 16.28,
+          "end": 16.5
+        },
+        {
+          "text": "koma",
+          "start": 16.48,
+          "end": 16.94
+        },
+        {
+          "text": "waje",
+          "start": 16.92,
+          "end": 17.34
+        },
+        {
+          "text": "ya",
+          "start": 17.32,
+          "end": 17.74
+        },
+        {
+          "text": "zauna",
+          "start": 17.72,
+          "end": 18.12
+        },
+        {
+          "text": "har",
+          "start": 18.1,
+          "end": 18.34
+        },
+        {
+          "text": "gari",
+          "start": 18.32,
+          "end": 18.62
+        },
+        {
+          "text": "ya",
+          "start": 18.6,
+          "end": 18.8
+        },
+        {
+          "text": "waye",
+          "start": 18.78,
+          "end": 19.12
+        },
+        {
+          "text": "ya",
+          "start": 19.1,
+          "end": 19.62
+        },
+        {
+          "text": "mutu",
+          "start": 19.6,
+          "end": 20.22
+        }
+      ]
+    },
+    {
+      "name": "C-1914-hasan",
+      "clip": "C",
+      "label": "Seven stones",
+      "spelling": "1914",
+      "voice": "hasan",
+      "wer": 0.21818181818181817,
+      "refWords": 55,
+      "hypWords": 52,
+      "durationSec": 17.76,
+      "wordTimestamps": 52,
+      "transcript": "ya ce wane ni yaro ya ce naini kadodo ya sake shiga zaure yaro ya ɗauke wani dutsi kuma ya jefa dodo ya haɗiye ya koma woje dodo ya sake zuwa yaro ya sake jefawa har dutsi bakwai sun kare dodo ya koma woje ya zama har gari ya waye ya mutu",
+      "segments": [
+        {
+          "text": "ya",
+          "start": 0,
+          "end": 0.2
+        },
+        {
+          "text": "ce",
+          "start": 0.18,
+          "end": 0.38
+        },
+        {
+          "text": "wane",
+          "start": 0.36,
+          "end": 0.68
+        },
+        {
+          "text": "ni",
+          "start": 0.66,
+          "end": 0.86
+        },
+        {
+          "text": "yaro",
+          "start": 0.84,
+          "end": 1.24
+        },
+        {
+          "text": "ya",
+          "start": 1.22,
+          "end": 1.46
+        },
+        {
+          "text": "ce",
+          "start": 1.44,
+          "end": 1.66
+        },
+        {
+          "text": "naini",
+          "start": 1.64,
+          "end": 2.3
+        },
+        {
+          "text": "kadodo",
+          "start": 2.28,
+          "end": 2.82
+        },
+        {
+          "text": "ya",
+          "start": 2.8,
+          "end": 3
+        },
+        {
+          "text": "sake",
+          "start": 2.98,
+          "end": 3.28
+        },
+        {
+          "text": "shiga",
+          "start": 3.26,
+          "end": 3.6
+        },
+        {
+          "text": "zaure",
+          "start": 3.58,
+          "end": 3.96
+        },
+        {
+          "text": "yaro",
+          "start": 3.94,
+          "end": 4.6
+        },
+        {
+          "text": "ya",
+          "start": 4.58,
+          "end": 4.78
+        },
+        {
+          "text": "ɗauke",
+          "start": 4.76,
+          "end": 5.18
+        },
+        {
+          "text": "wani",
+          "start": 5.16,
+          "end": 5.5
+        },
+        {
+          "text": "dutsi",
+          "start": 5.48,
+          "end": 5.92
+        },
+        {
+          "text": "kuma",
+          "start": 5.9,
+          "end": 6.54
+        },
+        {
+          "text": "ya",
+          "start": 6.52,
+          "end": 6.68
+        },
+        {
+          "text": "jefa",
+          "start": 6.66,
+          "end": 7.02
+        },
+        {
+          "text": "dodo",
+          "start": 7,
+          "end": 7.32
+        },
+        {
+          "text": "ya",
+          "start": 7.3,
+          "end": 7.52
+        },
+        {
+          "text": "haɗiye",
+          "start": 7.5,
+          "end": 7.98
+        },
+        {
+          "text": "ya",
+          "start": 7.96,
+          "end": 8.16
+        },
+        {
+          "text": "koma",
+          "start": 8.14,
+          "end": 8.54
+        },
+        {
+          "text": "woje",
+          "start": 8.52,
+          "end": 8.96
+        },
+        {
+          "text": "dodo",
+          "start": 8.94,
+          "end": 9.52
+        },
+        {
+          "text": "ya",
+          "start": 9.5,
+          "end": 9.68
+        },
+        {
+          "text": "sake",
+          "start": 9.66,
+          "end": 10.02
+        },
+        {
+          "text": "zuwa",
+          "start": 10,
+          "end": 10.38
+        },
+        {
+          "text": "yaro",
+          "start": 10.36,
+          "end": 10.74
+        },
+        {
+          "text": "ya",
+          "start": 10.72,
+          "end": 10.9
+        },
+        {
+          "text": "sake",
+          "start": 10.88,
+          "end": 11.24
+        },
+        {
+          "text": "jefawa",
+          "start": 11.22,
+          "end": 12.06
+        },
+        {
+          "text": "har",
+          "start": 12.04,
+          "end": 12.26
+        },
+        {
+          "text": "dutsi",
+          "start": 12.24,
+          "end": 12.64
+        },
+        {
+          "text": "bakwai",
+          "start": 12.62,
+          "end": 12.98
+        },
+        {
+          "text": "sun",
+          "start": 12.96,
+          "end": 13.22
+        },
+        {
+          "text": "kare",
+          "start": 13.2,
+          "end": 13.54
+        },
+        {
+          "text": "dodo",
+          "start": 13.52,
+          "end": 14.14
+        },
+        {
+          "text": "ya",
+          "start": 14.12,
+          "end": 14.32
+        },
+        {
+          "text": "koma",
+          "start": 14.3,
+          "end": 14.7
+        },
+        {
+          "text": "woje",
+          "start": 14.68,
+          "end": 15.14
+        },
+        {
+          "text": "ya",
+          "start": 15.12,
+          "end": 15.58
+        },
+        {
+          "text": "zama",
+          "start": 15.56,
+          "end": 15.98
+        },
+        {
+          "text": "har",
+          "start": 15.96,
+          "end": 16.2
+        },
+        {
+          "text": "gari",
+          "start": 16.18,
+          "end": 16.5
+        },
+        {
+          "text": "ya",
+          "start": 16.48,
+          "end": 16.72
+        },
+        {
+          "text": "waye",
+          "start": 16.7,
+          "end": 17.04
+        },
+        {
+          "text": "ya",
+          "start": 17.02,
+          "end": 17.22
+        },
+        {
+          "text": "mutu",
+          "start": 17.2,
+          "end": 17.76
+        }
+      ]
+    },
+    {
+      "name": "C-1914-amina",
+      "clip": "C",
+      "label": "Seven stones",
+      "spelling": "1914",
+      "voice": "amina",
+      "wer": 0.23636363636363636,
+      "refWords": 55,
+      "hypWords": 52,
+      "durationSec": 14.94,
+      "wordTimestamps": 52,
+      "transcript": "ya ce wananni yaro ya ce na nika dodo ya sake shiga zaure yaro ya ɗauki wani dutse kuma ya jefa dodo ya haɗi ya koma woje dodo ya sake zuwa yaro ya sake jefa har dutse bakwai sun kare dodo ya koma woje ya zama har gari ya waye ya mutu",
+      "segments": [
+        {
+          "text": "ya",
+          "start": 0,
+          "end": 0.26
+        },
+        {
+          "text": "ce",
+          "start": 0.24,
+          "end": 0.42
+        },
+        {
+          "text": "wananni",
+          "start": 0.4,
+          "end": 0.86
+        },
+        {
+          "text": "yaro",
+          "start": 0.84,
+          "end": 1.16
+        },
+        {
+          "text": "ya",
+          "start": 1.14,
+          "end": 1.28
+        },
+        {
+          "text": "ce",
+          "start": 1.26,
+          "end": 1.44
+        },
+        {
+          "text": "na",
+          "start": 1.42,
+          "end": 1.62
+        },
+        {
+          "text": "nika",
+          "start": 1.6,
+          "end": 1.98
+        },
+        {
+          "text": "dodo",
+          "start": 1.96,
+          "end": 2.28
+        },
+        {
+          "text": "ya",
+          "start": 2.26,
+          "end": 2.42
+        },
+        {
+          "text": "sake",
+          "start": 2.4,
+          "end": 2.76
+        },
+        {
+          "text": "shiga",
+          "start": 2.74,
+          "end": 3.34
+        },
+        {
+          "text": "zaure",
+          "start": 3.32,
+          "end": 3.76
+        },
+        {
+          "text": "yaro",
+          "start": 3.74,
+          "end": 4.14
+        },
+        {
+          "text": "ya",
+          "start": 4.12,
+          "end": 4.3
+        },
+        {
+          "text": "ɗauki",
+          "start": 4.28,
+          "end": 4.6
+        },
+        {
+          "text": "wani",
+          "start": 4.58,
+          "end": 4.84
+        },
+        {
+          "text": "dutse",
+          "start": 4.82,
+          "end": 5.14
+        },
+        {
+          "text": "kuma",
+          "start": 5.12,
+          "end": 5.4
+        },
+        {
+          "text": "ya",
+          "start": 5.38,
+          "end": 5.56
+        },
+        {
+          "text": "jefa",
+          "start": 5.54,
+          "end": 6.16
+        },
+        {
+          "text": "dodo",
+          "start": 6.14,
+          "end": 6.5
+        },
+        {
+          "text": "ya",
+          "start": 6.48,
+          "end": 6.62
+        },
+        {
+          "text": "haɗi",
+          "start": 6.6,
+          "end": 6.94
+        },
+        {
+          "text": "ya",
+          "start": 6.92,
+          "end": 7.04
+        },
+        {
+          "text": "koma",
+          "start": 7.02,
+          "end": 7.34
+        },
+        {
+          "text": "woje",
+          "start": 7.32,
+          "end": 7.66
+        },
+        {
+          "text": "dodo",
+          "start": 7.64,
+          "end": 7.98
+        },
+        {
+          "text": "ya",
+          "start": 7.96,
+          "end": 8.14
+        },
+        {
+          "text": "sake",
+          "start": 8.12,
+          "end": 8.46
+        },
+        {
+          "text": "zuwa",
+          "start": 8.44,
+          "end": 9.08
+        },
+        {
+          "text": "yaro",
+          "start": 9.06,
+          "end": 9.36
+        },
+        {
+          "text": "ya",
+          "start": 9.34,
+          "end": 9.54
+        },
+        {
+          "text": "sake",
+          "start": 9.52,
+          "end": 9.9
+        },
+        {
+          "text": "jefa",
+          "start": 9.88,
+          "end": 10.26
+        },
+        {
+          "text": "har",
+          "start": 10.24,
+          "end": 10.5
+        },
+        {
+          "text": "dutse",
+          "start": 10.48,
+          "end": 10.78
+        },
+        {
+          "text": "bakwai",
+          "start": 10.76,
+          "end": 11.1
+        },
+        {
+          "text": "sun",
+          "start": 11.08,
+          "end": 11.3
+        },
+        {
+          "text": "kare",
+          "start": 11.28,
+          "end": 11.62
+        },
+        {
+          "text": "dodo",
+          "start": 11.6,
+          "end": 12.14
+        },
+        {
+          "text": "ya",
+          "start": 12.12,
+          "end": 12.3
+        },
+        {
+          "text": "koma",
+          "start": 12.28,
+          "end": 12.68
+        },
+        {
+          "text": "woje",
+          "start": 12.66,
+          "end": 13.04
+        },
+        {
+          "text": "ya",
+          "start": 13.02,
+          "end": 13.2
+        },
+        {
+          "text": "zama",
+          "start": 13.18,
+          "end": 13.52
+        },
+        {
+          "text": "har",
+          "start": 13.5,
+          "end": 13.72
+        },
+        {
+          "text": "gari",
+          "start": 13.7,
+          "end": 13.96
+        },
+        {
+          "text": "ya",
+          "start": 13.94,
+          "end": 14.08
+        },
+        {
+          "text": "waye",
+          "start": 14.06,
+          "end": 14.34
+        },
+        {
+          "text": "ya",
+          "start": 14.32,
+          "end": 14.52
+        },
+        {
+          "text": "mutu",
+          "start": 14.5,
+          "end": 14.94
+        }
+      ]
+    },
+    {
+      "name": "D-modern-hasan",
+      "clip": "D",
+      "label": "Morning alarm",
+      "spelling": "modern",
+      "voice": "hasan",
+      "wer": 0,
+      "refWords": 24,
+      "hypWords": 24,
+      "durationSec": 7.78,
+      "wordTimestamps": 24,
+      "transcript": "mata suka fita da safe za su rafi suka tafi suka ga dodo ya mutu suka sa hannu suka yi kururuwa u u u",
+      "segments": [
+        {
+          "text": "mata",
+          "start": 0,
+          "end": 0.38
+        },
+        {
+          "text": "suka",
+          "start": 0.36,
+          "end": 0.68
+        },
+        {
+          "text": "fita",
+          "start": 0.66,
+          "end": 0.98
+        },
+        {
+          "text": "da",
+          "start": 0.96,
+          "end": 1.14
+        },
+        {
+          "text": "safe",
+          "start": 1.12,
+          "end": 1.48
+        },
+        {
+          "text": "za",
+          "start": 1.46,
+          "end": 1.7
+        },
+        {
+          "text": "su",
+          "start": 1.68,
+          "end": 1.86
+        },
+        {
+          "text": "rafi",
+          "start": 1.84,
+          "end": 2.18
+        },
+        {
+          "text": "suka",
+          "start": 2.16,
+          "end": 2.64
+        },
+        {
+          "text": "tafi",
+          "start": 2.62,
+          "end": 2.94
+        },
+        {
+          "text": "suka",
+          "start": 2.92,
+          "end": 3.34
+        },
+        {
+          "text": "ga",
+          "start": 3.32,
+          "end": 3.5
+        },
+        {
+          "text": "dodo",
+          "start": 3.48,
+          "end": 3.84
+        },
+        {
+          "text": "ya",
+          "start": 3.82,
+          "end": 4.06
+        },
+        {
+          "text": "mutu",
+          "start": 4.04,
+          "end": 4.38
+        },
+        {
+          "text": "suka",
+          "start": 4.36,
+          "end": 4.92
+        },
+        {
+          "text": "sa",
+          "start": 4.9,
+          "end": 5.1
+        },
+        {
+          "text": "hannu",
+          "start": 5.08,
+          "end": 5.46
+        },
+        {
+          "text": "suka",
+          "start": 5.44,
+          "end": 5.74
+        },
+        {
+          "text": "yi",
+          "start": 5.72,
+          "end": 5.86
+        },
+        {
+          "text": "kururuwa",
+          "start": 5.84,
+          "end": 6.76
+        },
+        {
+          "text": "u",
+          "start": 6.74,
+          "end": 6.92
+        },
+        {
+          "text": "u",
+          "start": 6.9,
+          "end": 7.28
+        },
+        {
+          "text": "u",
+          "start": 7.26,
+          "end": 7.78
+        }
+      ]
+    },
+    {
+      "name": "D-modern-aliyu",
+      "clip": "D",
+      "label": "Morning alarm",
+      "spelling": "modern",
+      "voice": "aliyu",
+      "wer": 0.125,
+      "refWords": 24,
+      "hypWords": 22,
+      "durationSec": 7.04,
+      "wordTimestamps": 22,
+      "transcript": "mata suka fita da safe za su rafi suka tafi suka ga dodo ya mutu suka sa hannu suka yi kururuwa ooo",
+      "segments": [
+        {
+          "text": "mata",
+          "start": 0,
+          "end": 0.34
+        },
+        {
+          "text": "suka",
+          "start": 0.32,
+          "end": 0.56
+        },
+        {
+          "text": "fita",
+          "start": 0.54,
+          "end": 0.82
+        },
+        {
+          "text": "da",
+          "start": 0.8,
+          "end": 0.96
+        },
+        {
+          "text": "safe",
+          "start": 0.94,
+          "end": 1.26
+        },
+        {
+          "text": "za",
+          "start": 1.24,
+          "end": 1.46
+        },
+        {
+          "text": "su",
+          "start": 1.44,
+          "end": 1.6
+        },
+        {
+          "text": "rafi",
+          "start": 1.58,
+          "end": 1.9
+        },
+        {
+          "text": "suka",
+          "start": 1.88,
+          "end": 2.2
+        },
+        {
+          "text": "tafi",
+          "start": 2.18,
+          "end": 2.86
+        },
+        {
+          "text": "suka",
+          "start": 2.84,
+          "end": 3.18
+        },
+        {
+          "text": "ga",
+          "start": 3.16,
+          "end": 3.34
+        },
+        {
+          "text": "dodo",
+          "start": 3.32,
+          "end": 3.74
+        },
+        {
+          "text": "ya",
+          "start": 3.72,
+          "end": 3.98
+        },
+        {
+          "text": "mutu",
+          "start": 3.96,
+          "end": 4.64
+        },
+        {
+          "text": "suka",
+          "start": 4.62,
+          "end": 4.92
+        },
+        {
+          "text": "sa",
+          "start": 4.9,
+          "end": 5.1
+        },
+        {
+          "text": "hannu",
+          "start": 5.08,
+          "end": 5.42
+        },
+        {
+          "text": "suka",
+          "start": 5.4,
+          "end": 5.6
+        },
+        {
+          "text": "yi",
+          "start": 5.58,
+          "end": 5.72
+        },
+        {
+          "text": "kururuwa",
+          "start": 5.7,
+          "end": 6.44
+        },
+        {
+          "text": "ooo",
+          "start": 6.42,
+          "end": 7.04
+        }
+      ]
+    },
+    {
+      "name": "D-modern-amina",
+      "clip": "D",
+      "label": "Morning alarm",
+      "spelling": "modern",
+      "voice": "amina",
+      "wer": 0.125,
+      "refWords": 24,
+      "hypWords": 22,
+      "durationSec": 6.78,
+      "wordTimestamps": 22,
+      "transcript": "mata suka fita da safe za su rafi suka tafi suka ga dodo ya mutu suka sa hannu suka yi kururuwa u'u",
+      "segments": [
+        {
+          "text": "mata",
+          "start": 0,
+          "end": 0.32
+        },
+        {
+          "text": "suka",
+          "start": 0.3,
+          "end": 0.56
+        },
+        {
+          "text": "fita",
+          "start": 0.54,
+          "end": 0.94
+        },
+        {
+          "text": "da",
+          "start": 0.92,
+          "end": 1.1
+        },
+        {
+          "text": "safe",
+          "start": 1.08,
+          "end": 1.48
+        },
+        {
+          "text": "za",
+          "start": 1.46,
+          "end": 1.62
+        },
+        {
+          "text": "su",
+          "start": 1.6,
+          "end": 1.78
+        },
+        {
+          "text": "rafi",
+          "start": 1.76,
+          "end": 2.04
+        },
+        {
+          "text": "suka",
+          "start": 2.02,
+          "end": 2.32
+        },
+        {
+          "text": "tafi",
+          "start": 2.3,
+          "end": 2.72
+        },
+        {
+          "text": "suka",
+          "start": 2.7,
+          "end": 3.06
+        },
+        {
+          "text": "ga",
+          "start": 3.04,
+          "end": 3.22
+        },
+        {
+          "text": "dodo",
+          "start": 3.2,
+          "end": 3.6
+        },
+        {
+          "text": "ya",
+          "start": 3.58,
+          "end": 3.84
+        },
+        {
+          "text": "mutu",
+          "start": 3.82,
+          "end": 4.26
+        },
+        {
+          "text": "suka",
+          "start": 4.24,
+          "end": 4.8
+        },
+        {
+          "text": "sa",
+          "start": 4.78,
+          "end": 5
+        },
+        {
+          "text": "hannu",
+          "start": 4.98,
+          "end": 5.3
+        },
+        {
+          "text": "suka",
+          "start": 5.28,
+          "end": 5.58
+        },
+        {
+          "text": "yi",
+          "start": 5.56,
+          "end": 5.68
+        },
+        {
+          "text": "kururuwa",
+          "start": 5.66,
+          "end": 6.3
+        },
+        {
+          "text": "u'u",
+          "start": 6.28,
+          "end": 6.78
+        }
+      ]
+    },
+    {
+      "name": "D-modern-zainab",
+      "clip": "D",
+      "label": "Morning alarm",
+      "spelling": "modern",
+      "voice": "zainab",
+      "wer": 0.125,
+      "refWords": 24,
+      "hypWords": 22,
+      "durationSec": 7.92,
+      "wordTimestamps": 22,
+      "transcript": "mata suka fita da safe za su rafi suka tafi suka ga dodo ya mutu suka sa hannu suka yi kururuwa u'u",
+      "segments": [
+        {
+          "text": "mata",
+          "start": 0,
+          "end": 0.42
+        },
+        {
+          "text": "suka",
+          "start": 0.4,
+          "end": 0.66
+        },
+        {
+          "text": "fita",
+          "start": 0.64,
+          "end": 0.94
+        },
+        {
+          "text": "da",
+          "start": 0.92,
+          "end": 1.1
+        },
+        {
+          "text": "safe",
+          "start": 1.08,
+          "end": 1.5
+        },
+        {
+          "text": "za",
+          "start": 1.48,
+          "end": 1.76
+        },
+        {
+          "text": "su",
+          "start": 1.74,
+          "end": 1.94
+        },
+        {
+          "text": "rafi",
+          "start": 1.92,
+          "end": 2.28
+        },
+        {
+          "text": "suka",
+          "start": 2.26,
+          "end": 2.88
+        },
+        {
+          "text": "tafi",
+          "start": 2.86,
+          "end": 3.24
+        },
+        {
+          "text": "suka",
+          "start": 3.22,
+          "end": 3.58
+        },
+        {
+          "text": "ga",
+          "start": 3.56,
+          "end": 3.74
+        },
+        {
+          "text": "dodo",
+          "start": 3.72,
+          "end": 4.08
+        },
+        {
+          "text": "ya",
+          "start": 4.06,
+          "end": 4.32
+        },
+        {
+          "text": "mutu",
+          "start": 4.3,
+          "end": 4.68
+        },
+        {
+          "text": "suka",
+          "start": 4.66,
+          "end": 5.38
+        },
+        {
+          "text": "sa",
+          "start": 5.36,
+          "end": 5.56
+        },
+        {
+          "text": "hannu",
+          "start": 5.54,
+          "end": 5.92
+        },
+        {
+          "text": "suka",
+          "start": 5.9,
+          "end": 6.28
+        },
+        {
+          "text": "yi",
+          "start": 6.26,
+          "end": 6.44
+        },
+        {
+          "text": "kururuwa",
+          "start": 6.42,
+          "end": 7.34
+        },
+        {
+          "text": "u'u",
+          "start": 7.32,
+          "end": 7.92
+        }
+      ]
+    },
+    {
+      "name": "D-1914-hasan",
+      "clip": "D",
+      "label": "Morning alarm",
+      "spelling": "1914",
+      "voice": "hasan",
+      "wer": 0.25,
+      "refWords": 24,
+      "hypWords": 22,
+      "durationSec": 7.16,
+      "wordTimestamps": 22,
+      "transcript": "mata suka fitta da safi za su rafi suka taffi suka ga dodo ya mutu suka sa hannu suka yi kururuwa yuyu",
+      "segments": [
+        {
+          "text": "mata",
+          "start": 0,
+          "end": 0.34
+        },
+        {
+          "text": "suka",
+          "start": 0.32,
+          "end": 0.62
+        },
+        {
+          "text": "fitta",
+          "start": 0.6,
+          "end": 1.02
+        },
+        {
+          "text": "da",
+          "start": 1,
+          "end": 1.18
+        },
+        {
+          "text": "safi",
+          "start": 1.16,
+          "end": 1.52
+        },
+        {
+          "text": "za",
+          "start": 1.5,
+          "end": 1.72
+        },
+        {
+          "text": "su",
+          "start": 1.7,
+          "end": 1.88
+        },
+        {
+          "text": "rafi",
+          "start": 1.86,
+          "end": 2.22
+        },
+        {
+          "text": "suka",
+          "start": 2.2,
+          "end": 2.76
+        },
+        {
+          "text": "taffi",
+          "start": 2.74,
+          "end": 3.18
+        },
+        {
+          "text": "suka",
+          "start": 3.16,
+          "end": 3.56
+        },
+        {
+          "text": "ga",
+          "start": 3.54,
+          "end": 3.72
+        },
+        {
+          "text": "dodo",
+          "start": 3.7,
+          "end": 4.02
+        },
+        {
+          "text": "ya",
+          "start": 4,
+          "end": 4.26
+        },
+        {
+          "text": "mutu",
+          "start": 4.24,
+          "end": 4.58
+        },
+        {
+          "text": "suka",
+          "start": 4.56,
+          "end": 5.1
+        },
+        {
+          "text": "sa",
+          "start": 5.08,
+          "end": 5.28
+        },
+        {
+          "text": "hannu",
+          "start": 5.26,
+          "end": 5.58
+        },
+        {
+          "text": "suka",
+          "start": 5.56,
+          "end": 5.8
+        },
+        {
+          "text": "yi",
+          "start": 5.78,
+          "end": 5.92
+        },
+        {
+          "text": "kururuwa",
+          "start": 5.9,
+          "end": 6.56
+        },
+        {
+          "text": "yuyu",
+          "start": 6.54,
+          "end": 7.16
+        }
+      ]
+    },
+    {
+      "name": "D-1914-amina",
+      "clip": "D",
+      "label": "Morning alarm",
+      "spelling": "1914",
+      "voice": "amina",
+      "wer": 0.20833333333333334,
+      "refWords": 24,
+      "hypWords": 21,
+      "durationSec": 6.7,
+      "wordTimestamps": 21,
+      "transcript": "mata suka fittar safe za su rafi suka tafi suka ga dodo ya mutu suka sa hannu suka yi kururuwa yuyu",
+      "segments": [
+        {
+          "text": "mata",
+          "start": 0,
+          "end": 0.38
+        },
+        {
+          "text": "suka",
+          "start": 0.36,
+          "end": 0.62
+        },
+        {
+          "text": "fittar",
+          "start": 0.6,
+          "end": 0.96
+        },
+        {
+          "text": "safe",
+          "start": 0.94,
+          "end": 1.28
+        },
+        {
+          "text": "za",
+          "start": 1.26,
+          "end": 1.44
+        },
+        {
+          "text": "su",
+          "start": 1.42,
+          "end": 1.64
+        },
+        {
+          "text": "rafi",
+          "start": 1.62,
+          "end": 1.88
+        },
+        {
+          "text": "suka",
+          "start": 1.86,
+          "end": 2.14
+        },
+        {
+          "text": "tafi",
+          "start": 2.12,
+          "end": 2.54
+        },
+        {
+          "text": "suka",
+          "start": 2.52,
+          "end": 3.14
+        },
+        {
+          "text": "ga",
+          "start": 3.12,
+          "end": 3.3
+        },
+        {
+          "text": "dodo",
+          "start": 3.28,
+          "end": 3.62
+        },
+        {
+          "text": "ya",
+          "start": 3.6,
+          "end": 3.86
+        },
+        {
+          "text": "mutu",
+          "start": 3.84,
+          "end": 4.62
+        },
+        {
+          "text": "suka",
+          "start": 4.6,
+          "end": 4.84
+        },
+        {
+          "text": "sa",
+          "start": 4.82,
+          "end": 5.02
+        },
+        {
+          "text": "hannu",
+          "start": 5,
+          "end": 5.32
+        },
+        {
+          "text": "suka",
+          "start": 5.3,
+          "end": 5.52
+        },
+        {
+          "text": "yi",
+          "start": 5.5,
+          "end": 5.62
+        },
+        {
+          "text": "kururuwa",
+          "start": 5.6,
+          "end": 6.18
+        },
+        {
+          "text": "yuyu",
+          "start": 6.16,
+          "end": 6.7
+        }
+      ]
+    }
+  ]
+}

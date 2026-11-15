@@ -1,0 +1,34 @@
+// @target public/data/tales/18-dodo-magic-door.json
+{
+  "schemaVersion": 2,
+  "id": "18-dodo-magic-door",
+  "fright": {
+    "level": "full-dark",
+    "dread": [
+      0.2,
+      0.85
+    ],
+    "silenceBefore": [
+      2
+    ],
+    "interactive": null,
+    "shock": {
+      "count": 1,
+      "beat": 2
+    }
+  },
+  "review": {
+    "status": "retelling-draft",
+    "haSha256": "49bd2f043c5f17b3f7ab103e89d0d10c50a618cb897fcbaf93235e4170ac346d"
+  },
+  "beats": [
+    {
+      "n": 1,
+      "ha": "Ga ta nan, ga ta nan ku."
+    },
+    {
+      "n": 2,
+      "ha": "Sai Dodo ya ce, Bude kofa."
+    }
+  ]
+}

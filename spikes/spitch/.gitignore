@@ -1,0 +1,5 @@
+# Spitch audio is regenerable with run.mjs (costs credit); keep it out of git. Ratings files are tracked.
+out/
+blind/
+# Blind-test answer key: keep local so raters can't unblind from the repo.
+panel-key.json
