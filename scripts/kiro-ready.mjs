@@ -294,7 +294,9 @@ if (guards.length) {
   const amendments = exists("contract/stage-contract.json") ? (JSON.parse(read("contract/stage-contract.json")).amendments ?? []) : [];
   const approved = [...amendments].reverse().find((a) => a.approvedBy && (a.restoredIds ?? []).includes("sub-boko"));
   add("decisions", "contract amendment restoring the dual-text ids approved", approved ? "PASS" : "MANUAL", approved ? `approved by ${approved.approvedBy} on ${approved.date}` : "Jamal approves, then record it in the contract's amendments");
-  add("decisions", "Hausa narrator and native reviewer named", "MANUAL", "no agent can do this; needed before audio or 'complete'");
+  const narrDecision = exists("docs/decisions.md") ? read("docs/decisions.md") : "";
+  const narrNamed = /^## D26\b/m.test(narrDecision) && /Gemini 3\.8 Flash TTS is the default synthetic narrator/.test(narrDecision) && /Hausa reviewer: Jamal/.test(narrDecision);
+  add("decisions", "Hausa narrator and native reviewer named", narrNamed ? "PASS" : "MANUAL", narrNamed ? "docs/decisions.md D26: Gemini narrator, Jamal reviewer" : "the owner names them in docs/decisions.md (D26), needed before audio or 'complete'");
 }
 
 // ---------------------------------------------------------------- live (spends credits)

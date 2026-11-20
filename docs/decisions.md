@@ -29,6 +29,7 @@ Owner decisions recorded 17 Nov 2026 from the owner's chat messages (verbatim re
 | D21 | 18 Nov 2026 | The phone screen must not be too full (READ-R19) |
 | D22 | 18 Nov 2026 | Launch set of seven tales (five scary, two gentle); `goat-hyena`, `gizo-hyena-cubs`, `gizo-lion` become stretch |
 | D23 | 18 Nov 2026 | Orca lanes are optional and used when `orca status` is ready; the dedicated branch `autopilot/run-1` stays the default |
+| D26 | 20 Nov 2026 | Narration: Gemini 3.8 Flash TTS is the default synthetic narrator, the owner is the Hausa reviewer, Spitch stays as a supported fallback (assumption); the code and specs are not yet changed |
 
 D15 to D19 were **decided by the assistant under the owner's delegation: "you can decide all of these open decisions"** (owner message, 18 Nov 2026). Each can be changed by the owner; a change is a new dated entry here, not an edit of these. D20 (the `auta-dodo` citation, TATSU-SI-51, and the provenance checker) is decided below on the same basis.
 
@@ -344,3 +345,27 @@ D15 to D19 closed the five points that were listed here on 17 Nov (the top level
 ## D25 Credit caps (19 Nov)
 
 Every review loop is capped at 2 rounds; the `render-plates` retry at 1. `aggregate` runs `wf-review-aggregator` and `precheck` runs `wf-planner`, both on `auto`. Reviewer agents stay on opus. Built-in `wf-*` agents are exempt from the `.kiro/agents` lookups in the workflow tests.
+
+## D26 Narration provider and Hausa reviewer (20 Nov 2026)
+
+**Decision (owner, chat message of 20 Nov 2026: "we are obviously using gemini for narration, Jamal (me) reviewer").**
+- Narrator: Gemini 3.8 Flash TTS is the default synthetic narrator, through the `SpeechAdapter` of `docs/interfaces.md` section 9 and `config/voices.json`.
+- Hausa reviewer: Jamal Ibrahim Umar, the owner.
+- Spitch stays as a supported fallback provider. **Recommendation, the assistant's assumption:** the owner did not answer that question, and the working Spitch pipeline is kept so nothing is lost. The owner may remove it.
+
+**Reasoning.** The `synthetic-narration` skill, the `narrate-a-tale` workflow, the `audio-label` hook (kind `synthetic`, `spitch` kept as a legacy alias) and `docs/interfaces.md` section 9 already describe a provider-neutral adapter with Gemini as the default. This records the choice they assume.
+
+**Honest limits.**
+- Gemini's support for Hausa is not verified. `docs/narration/tts-alternatives.md` says the provider page read did not name Hausa. A blind listening test comes before any audio ships, as it did for Spitch.
+- Audio of a `ha` text that the reviewer has not yet read stays labelled synthetic and unreviewed. The word "reviewed" is allowed only after Jamal's review is recorded (`review.needsNativeReview`).
+- A `GEMINI_API_KEY` is needed for a live run. No key is held in the repo; `.env` currently names only `SPITCH_API_KEY`.
+
+**Changes not yet made (the code and specs still say Spitch).**
+1. `scripts/narrate.mjs`: add a `gemini` provider next to `spitch` and `fake` behind the adapter, read `GEMINI_API_KEY`, write `<nn>.synthetic.opus`, and keep the hash cache and the cost cap. Today it supports only `--provider spitch|fake`, needs `SPITCH_API_KEY` and writes `<nn>.spitch.opus`.
+2. Create `config/voices.json` (it does not exist yet).
+3. Specs: `corpus-and-tale-pipeline` (requirements, design and tasks mention Spitch 14 times and Gemini once).
+4. Skills and agents that name Spitch: `narrate-tale`, `narration-handoff`, `spitch-narration`, the `narration-pipeline` agent, and their copies under `powers/tatsuniya/`.
+5. Tests: `scripts/tests/narrate.test.mjs`.
+6. A Hausa listening test for Gemini 3.8 Flash TTS, then the ear check of D17 (the voice pair) repeated for the new provider.
+
+**Closes.** The readiness gate's manual item "Hausa narrator and native reviewer named" now reads this section.
