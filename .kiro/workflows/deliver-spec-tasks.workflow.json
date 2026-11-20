@@ -1,0 +1,72 @@
+{
+  "name": "deliver-spec-tasks",
+  "description": "Implement a set of spec tasks, review them independently on one reviewer lane plus a task audit, loop until approved (pauses after 2 rounds), then tick only the tasks the auditor marks DONE and record the work. The builder never reviews or ticks its own work.",
+  "inputs": {
+    "spec": "string",
+    "tasks": "string"
+  },
+  "effortLevel": "high",
+  "steps": [
+    {
+      "type": "repeat",
+      "id": "build-review-loop",
+      "maxIterations": 2,
+      "onMaxIterations": "pause",
+      "stopWhen": "{{aggregate.output}} contains VERDICT: APPROVED",
+      "steps": [
+        {
+          "type": "step",
+          "id": "implement",
+          "agent": "tatsuniya-engineer",
+          "prompt": "Implement tasks {{tasks}} of .kiro/specs/{{spec}}/tasks.md. Red first: write each task's named test, run it, paste the failure, then implement and paste the pass. Follow every steering file, docs/interfaces.md for each boundary you touch, and docs/ui/screens.md for screens. If .kiro/workflow-output/review.md exists and ends with VERDICT: CHANGES REQUESTED, fix every blocker and should-fix in it first. Do NOT tick any task: the auditor decides. If the spec and docs/interfaces.md disagree, stop and add an entry to docs/spec-issues.md. Final message: files changed, commands run with their output, decisions, risks. Never read .env files or print a secret. Never push. Commit only locally on branch autopilot/run-1 (never main) and only when the conductor's task asks for it; otherwise leave the changes uncommitted. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "modelId": "auto"
+        },
+        {
+          "type": "parallel",
+          "id": "reviews",
+          "joinPolicy": "allSettled",
+          "branches": [
+            {
+              "type": "step",
+              "id": "review",
+              "agent": "tatsuniya-reviewer",
+              "prompt": "Review the uncommitted changes (git diff and new files) for spec {{spec}}, tasks {{tasks}}, in two passes. Pass 1, rules: the requirements those tasks cite and the Tatsuniya rules (tale text, stage contract, fright and safety, accessibility and budget, secrets, honesty); run the gates yourself. Pass 2, behaviour: edge cases, off-by-one beat numbering (beats from 1, dread zero-based, silenceBefore one-based), offline and cache invalidation, service worker scope, IndexedDB failure and quota paths, server writes without validation or rate limit, and tests that pass without proving anything. Return findings with file, line, severity (blocker / should-fix / nit) and fix. Write them to .kiro/workflow-output/review-rules.md and return the same text, ending with the VERDICT line. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+              "modelId": "claude-opus-5.5"
+            },
+            {
+              "type": "step",
+              "id": "task-audit",
+              "agent": "task-auditor",
+              "prompt": "Audit tasks {{tasks}} of .kiro/specs/{{spec}}/tasks.md: is each really done (code, named test run by you, requirement ids)? One line per task: DONE, NOT DONE or UNVERIFIED with evidence. End with the list of tasks that may be ticked. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+              "modelId": "claude-opus-5.5"
+            }
+          ]
+        },
+        {
+          "type": "step",
+          "id": "aggregate",
+          "agent": "wf-review-aggregator",
+          "prompt": "Merge these into one list without duplicates, keeping the highest severity for each finding.\n\nReview (rules and behaviour):\n{{review.output}}\n\nTask audit:\n{{task-audit.output}}\n\nWrite the merged review to .kiro/workflow-output/review.md. The last line must be exactly `VERDICT: APPROVED` if there are no blockers, no should-fix findings and every audited task is DONE, otherwise `VERDICT: CHANGES REQUESTED`. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "artifacts": {
+            "review": ".kiro/workflow-output/review.md"
+          },
+          "modelId": "auto"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "id": "tick",
+      "agent": "task-auditor",
+      "prompt": "Spec {{spec}} tasks {{tasks}} were approved. Follow your TICK PROTOCOL: run node .kiro/hooks/scripts/post-task-verify.mjs, and only if it is green and with no write in between, tick in .kiro/specs/{{spec}}/tasks.md exactly the tasks that the task-audit section of .kiro/workflow-output/review.md lists as DONE and that you re-verified yourself. Never tick CORP 9.x Hausa review or sign-off items: report them as pending owner. Then run node scripts/traceability.mjs and node scripts/traceability.mjs --check and paste the output. End with VERDICT: DONE (ticks made and recorded) or VERDICT: BLOCKED: <reason>. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+      "modelId": "claude-opus-5.5"
+    },
+    {
+      "type": "step",
+      "id": "record",
+      "agent": "tatsuniya-engineer",
+      "prompt": "Spec {{spec}} tasks {{tasks}}. The tick step said: {{tick.output}}. Run node .kiro/hooks/tests/run.mjs and paste the output. Add a [live] entry to docs/devlog.md and a row to docs/kiro-usage-log.md saying this workflow ran only if it did, with what surprised us. You cannot and must not tick anything. End with VERDICT: DONE or VERDICT: BLOCKED: <reason>. Do not commit. Never read .env files or print a secret. Never push. Commit only locally on branch autopilot/run-1 (never main) and only when the conductor's task asks for it; otherwise leave the changes uncommitted. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+      "modelId": "auto"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "_note": "Page citations stated by the owner for the checker. Printed page numbers, not scan leaves. A tale with no entry is reported UNCITED with the page where its text was found. Source: docs/interfaces.md ('EN pp. 408-410 / HA p. 151'). mainTellingEndsWith (D20, SI-51): the text the main telling ends with; the variant after it is stripped by the compiler, so the end-of-tale check stops there.",
+  "auta-dodo": {
+    "english": { "archive": "cu31924026472278", "pages": "408-410", "mainTellingEndsWith": "That is all." },
+    "hausa": { "archive": "cu31924026919518", "pages": "151" }
+  }
+}

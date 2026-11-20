@@ -3,11 +3,12 @@
   "hooks": [
     {
       "name": "fright-budget",
+      "description": "Tale JSON: the per-tale dread budget (fright.events and fright.budget): peaks and total score within the declared budget and the config/fright.json ceilings, no peak in the first 20 percent or the last beat, 2 quiet beats after a peak, haptics only on peaks, scores within the level cap; also dread in [0,1], silenceBefore in range, haSha256 of beats[].ha. A tale with neither events nor budget is judged by the old one-shock rule. Blocks a write that introduces a violation.",
       "trigger": "PreToolUse",
       "matcher": "write|fs_write|fsWrite|create_file|str_replace|strReplace|fs_append|fsAppend|edit_file|apply_patch",
       "action": {
         "type": "command",
-        "command": "node .kiro/hooks/scripts/fright-budget.mjs || exit 2"
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/fright-budget.mjs || exit 2"
       },
       "timeout": 10
     }

@@ -1,0 +1,3 @@
+/* @target src/styles/fonts.css */
+@import url("https://fonts.googleapis.com/css2?family=Gentium+Plus");
+body { font-family: 'Gentium Plus', serif; }

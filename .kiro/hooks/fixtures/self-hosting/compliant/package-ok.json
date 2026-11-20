@@ -1,0 +1,7 @@
+// @target package.json
+{
+  "name": "tatsuniya",
+  "dependencies": {
+    "zod": "3.24.1"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "demo-rehearsal",
+  "description": "Read-only rehearsal against the RUNNING app: a first-time-user cold read on a 360x800 phone, then every moment of docs/demo-script.md executed with PASS or FAIL, a screenshot and a time-slot check, then an opus verdict listing what to fix before filming. It never fixes anything. Distinct from visual-gate (design and pixels) and submission-readiness (repo, rules, checklist). Inspired by the cold-reader agent in Dead-Air's ship-check and the independent release review in cowboys-vs-wizards; not copied.",
+  "inputs": {
+    "url": "string",
+    "script": "string"
+  },
+  "steps": [
+    {
+      "type": "step",
+      "id": "cold-read",
+      "agent": "visual-reviewer",
+      "prompt": "App URL: {{url}}. Open it on a 360x800 phone viewport (orca-lanes skill: Orca if ready, else Playwright) as a first-time user with no instructions, read-only. Report the first 20 seconds, what is unclear, what is slow, what looks unfinished, and whether the lamp, the fright level choice, Listen mode and the Source sheet are discoverable without help. Write notes to docs/evidence/visual/cold-read.md. You change nothing in the app. Never read .env files or print a secret (SPITCH_API_KEY is read by the script from the environment only). Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+      "modelId": "claude-opus-5.5"
+    },
+    {
+      "type": "step",
+      "id": "rehearse",
+      "agent": "tatsuniya-qa",
+      "prompt": "App URL: {{url}}. Script file: {{script}} (docs/demo-script.md). Execute every moment of the script, in order, against the running app at 360x800 (and 1440x900 where the script says desktop). For each moment record PASS or FAIL, the screenshot path under docs/evidence/qa/demo/, and whether the moment fits its time slot (measured seconds against the slot). Never fix anything; report. Anything you could not run is `not run`. Never read .env files or print a secret (SPITCH_API_KEY is read by the script from the environment only). Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+      "modelId": "auto"
+    },
+    {
+      "type": "step",
+      "id": "verdict",
+      "agent": "tatsuniya-reviewer",
+      "prompt": "Cold read: {{cold-read.output}}. Rehearsal: {{rehearse.output}}. Aggregate. Check the screenshots exist and each FAIL has its cause. List what to fix before filming, most important first, each with the moment or screen it belongs to; never fix anything yourself and write no code. Write .kiro/workflow-output/demo-rehearsal/verdict.md. End with exactly `VERDICT: READY TO FILM` or `VERDICT: FIX FIRST` followed by the list. Never read .env files or print a secret (SPITCH_API_KEY is read by the script from the environment only). Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+      "modelId": "claude-opus-5.5"
+    }
+  ]
+}

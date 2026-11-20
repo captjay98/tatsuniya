@@ -1,0 +1,20 @@
+// @target public/data/tales/18-dodo-magic-door.json
+{
+  "schemaVersion": 2,
+  "id": "18-dodo-magic-door",
+  "slug": "dodo-magic-door",
+  "review": {
+    "status": "retelling-draft",
+    "by": null,
+    "date": null,
+    "needsNativeReview": false
+  },
+  "beats": [
+    {
+      "n": 1,
+      "ha": "Ga ta nan, ga ta nan ku.",
+      "colonial1913": "Ga ta nan, ga ta nan ku.",
+      "sourcePage": "HA p. 1 · EN p. 2"
+    }
+  ]
+}

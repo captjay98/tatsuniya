@@ -1,0 +1,3 @@
+<!-- @target .kiro/specs/reader-engine/tasks.md -->
+- [ ] 1.2 Reworded task text.
+  - _Test: `tests/a.test.ts`_

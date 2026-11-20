@@ -8,8 +8,26 @@
     },
     "context7": {
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp@4.7.0"],
+      "args": ["-y", "@upstash/context7-mcp@4.7.3"],
       "disabled": false,
+      "autoApprove": []
+    },
+    "cloudflare-docs": {
+      "url": "https://docs.mcp.cloudflare.com/mcp",
+      "disabled": false,
+      "autoApprove": []
+    },
+    "aws-docs": {
+      "command": "uvx",
+      "args": ["awslabs.aws-documentation-mcp-server@1.2.5"],
+      "disabled": true,
+      "autoApprove": []
+    },
+    "semgrep": {
+      "command": "semgrep",
+      "args": ["mcp"],
+      "env": { "SEMGREP_SEND_METRICS": "off" },
+      "disabled": true,
       "autoApprove": []
     }
   }

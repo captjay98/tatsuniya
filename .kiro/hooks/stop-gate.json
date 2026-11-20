@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "stop-gate",
+      "description": "At the end of every agent turn: manifest of protected files, tree scan of changed files through the content guards, and the checks the changes call for (fast scope). Blocks the turn (decision: block) up to 3 times per session so the agent fixes it; records the green fingerprint tick-gate needs. Whether Kiro honours the block is not verified.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/stop-gate.mjs"
+      },
+      "timeout": 600
+    }
+  ]
+}

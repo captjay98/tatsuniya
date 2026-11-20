@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "protect-kiro",
+      "description": "Self-protection: blocks edits to .kiro/hooks (hooks, scripts, fixtures, tests, manifest, logs) and .kiroignore by write tools and by shell, and shell changes to a spec tasks.md. A blocked agent fixes its code, never the hook. The shell check matches command text and is bypassable; the stop-gate hash manifest is the backstop.",
+      "trigger": "PreToolUse",
+      "matcher": "write|fs_write|fsWrite|create_file|str_replace|strReplace|fs_append|fsAppend|edit_file|apply_patch|shell|execute_bash|executeBash|bash",
+      "action": {
+        "type": "command",
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/protect-kiro.mjs || exit 2"
+      },
+      "timeout": 10
+    }
+  ]
+}

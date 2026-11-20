@@ -1,0 +1,3 @@
+# @target public/_headers
+/*
+  Content-Security-Policy: default-src 'self'; font-src 'self' https://fonts.gstatic.com

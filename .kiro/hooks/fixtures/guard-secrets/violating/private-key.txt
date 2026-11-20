@@ -1,0 +1,4 @@
+# @target scripts/deploy.sh
+-----BEGIN RSA PRIVATE KEY-----
+MIIEowIBAAKCAQEA
+-----END RSA PRIVATE KEY-----

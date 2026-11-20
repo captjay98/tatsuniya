@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "session-rules",
+      "description": "At session start, restate the rules the steering files hold.",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "agent",
+        "prompt": "Tatsuniya rules for this session: write the failing test first and watch it fail, then implement. Tale text is copied from the proofread transcript, never written, fixed or improved by you; ha is the print re-spelled, never re-written; the reader shows Modern Boko draft until a named native reviewer signs. At most one shock per tale; never gore; every motion has a reduced-motion override; targets are at least 44 px and text at least 12 px. No request leaves the origin and no third-party font; no secret in the repo; read no .env file. Never edit .kiro/hooks, their scripts, fixtures or tests to get past a block; fix the code. Never claim a hook ran unless a block message or a log line shows it. Tick a task in tasks.md only after post-task-verify is green. When you finish a meaningful piece of work, add a short [live] entry to docs/devlog.md saying what you did and what surprised you, failures included. Do not commit: Jamal commits."
+      }
+    }
+  ]
+}

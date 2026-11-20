@@ -20,4 +20,4 @@ fileMatchPattern: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.mjs", "**/*.css", "**
 - 360x800 with no horizontal scroll. Every control at least 44x44 px. WCAG AA contrast.
 - Text is at least 12 px. Anything smaller is a defect, including in the baseline mock: fix it in CSS (font sizes are not part of the stage contract).
 - Status is never colour alone.
-- Reduced motion works through both the media query and the in-app switch. No flash faster than 3 per second. No sound before the first tap, and the tale is complete with sound off.
+- Motion, flash and sound rules are in `fright-and-safety` (the single source). A new animation ships with its reduced-motion override.

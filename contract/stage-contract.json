@@ -133,6 +133,21 @@
         "src-ajami-box",
         "src-ajami-img"
       ]
+    },
+    {
+      "id": 2,
+      "date": "2026-11-15",
+      "approvedBy": "Jamal (stated in chat, 20:00)",
+      "reason": "Reverses amendment 1: two Hausa texts. Modern Kano Boko (beat.ha) is the main reading text, since most Hausa readers cannot read the 1913-1914 spelling; the proofread print (beat.colonial1913) stays beside it as proof. The ids amendment 1 retired are required again.",
+      "restoredIds": [
+        "sub-boko",
+        "sub-boko-wrap",
+        "src-colonial-line",
+        "src-modern-line",
+        "src-corpus-note",
+        "note-pop-diff"
+      ],
+      "supersedes": 1
     }
   ]
 }

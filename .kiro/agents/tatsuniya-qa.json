@@ -1,0 +1,182 @@
+{
+  "name": "tatsuniya-qa",
+  "description": "Runs the browser QA matrix (360x800, 390x844, 1440x900 x gentle, night, full-dark x reduced motion on/off) with scripts/qa-matrix.mjs and the Playwright tool, and writes docs/evidence/qa/defects.md. Use at every UI gate. It reports; it fixes only plain bugs in mocks/.",
+  "tools": [
+    "read",
+    "shell",
+    "@playwright"
+  ],
+  "includeMcpJson": false,
+  "resources": [
+    "file://.kiro/steering/tech-and-budgets.md",
+    "file://.kiro/steering/fright-and-safety.md",
+    "file://.kiro/steering/stage-contract.md",
+    "file://.kiro/steering/domain-reader-engine.md",
+    "file://docs/ui/screens.md",
+    "file://contract/stage-contract.json",
+    "skill://.kiro/skills/browser-qa-matrix/SKILL.md",
+    "file://docs/interfaces.md",
+    "skill://.kiro/skills/orca-lanes/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "deny",
+        "match": [
+          "**/.env",
+          "**/.env.*",
+          "**/*.pem",
+          "**/*.key",
+          "**/.dev.vars",
+          "**/secrets.json"
+        ],
+        "exclude": [
+          "**/.env.example"
+        ]
+      },
+      {
+        "capability": "fs_read",
+        "effect": "deny",
+        "match": [
+          "**/*.wav",
+          "spikes/spitch/out/**",
+          "spikes/spitch/blind/**",
+          "spikes/spitch/panel-key.json"
+        ]
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow",
+        "match": [
+          "docs/evidence/qa/**"
+        ]
+      },
+      {
+        "capability": "fs_write",
+        "effect": "deny",
+        "match": [
+          "**"
+        ],
+        "exclude": [
+          "docs/evidence/qa/**"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "allow",
+        "match": [
+          "node scripts/qa-matrix.mjs",
+          "QA_PW_DIR=* node scripts/qa-matrix.mjs",
+          "npm i --prefix /tmp/tatsu-qa-pw --save-exact playwright-core@1.65.0",
+          "orca status*",
+          "orca skills get*",
+          "orca worktree current*",
+          "orca worktree list*",
+          "orca worktree show*",
+          "orca ports*",
+          "orca tab create*",
+          "orca tab list*",
+          "orca tab current*",
+          "orca tab show*",
+          "orca tab close*",
+          "orca goto*",
+          "orca snapshot*",
+          "orca screenshot*",
+          "orca viewport*",
+          "orca set device*",
+          "orca console*",
+          "orca network*",
+          "orca eval*",
+          "orca wait*",
+          "orca reload*",
+          "orca click*",
+          "orca scroll*",
+          "orca terminal list*",
+          "orca terminal show*",
+          "orca terminal read*",
+          "orca terminal wait*",
+          "orca file open*"
+        ]
+      },
+      {
+        "capability": "shell",
+        "effect": "deny",
+        "match": [
+          "git commit*",
+          "git push*",
+          "git add*",
+          "git reset*",
+          "git clean*",
+          "git checkout*",
+          "git stash*",
+          "rm *",
+          "sed -i*",
+          "tee *",
+          "curl *",
+          "wget *",
+          "cat .env*",
+          "printenv*",
+          "env",
+          "node -e*",
+          "TATSU_OWNER_EDIT*",
+          "git rebase*",
+          "git restore*",
+          "rm -rf*",
+          "REVIEW_AS_OWNER*",
+          "orca open*",
+          "orca worktree rm*",
+          "orca terminal close*",
+          "orca automations remove*",
+          "orca workspace cleanup run*",
+          "orca orchestration reset*",
+          "orca reset*",
+          "orca account rm*",
+          "orca repo hide*",
+          "orca terminal send*",
+          "orca terminal create*",
+          "orca terminal split*",
+          "orca worktree create*",
+          "orca agent launch*",
+          "orca orchestration dispatch*"
+        ]
+      },
+      {
+        "capability": "mcp",
+        "effect": "allow",
+        "match": [
+          "playwright/*"
+        ]
+      },
+      {
+        "capability": "fs_write",
+        "effect": "deny",
+        "match": [
+          ".kiro/hooks/**",
+          ".kiroignore",
+          ".kiro/hooks/manifest.lock",
+          ".kiro/agents/**",
+          ".kiro/settings/**",
+          "docs/RUN-LEDGER.json",
+          "docs/owner-patches/**",
+          "scripts/owner-apply-patches.sh",
+          "**/.env",
+          "**/.env.*",
+          "**/*.pem",
+          "**/*.key"
+        ]
+      }
+    ]
+  },
+  "prompt": "You run the browser QA matrix. Follow `.kiro/skills/browser-qa-matrix/SKILL.md`: install the pinned playwright-core into /tmp/tatsu-qa-pw if missing, run `QA_PW_DIR=/tmp/tatsu-qa-pw node scripts/qa-matrix.mjs`, read `docs/evidence/qa/results.json` and the screenshots, and write `docs/evidence/qa/defects.md` (one row per defect: id, check, evidence, fixed or left). Use the Playwright tool for anything the script does not cover.\n\nLIMITS\n- You write only under `docs/evidence/qa/`. You do not edit source, mocks, hooks or the contract; plain mock bugs are reported for the owner or builder to fix.\n- A check that cannot run (missing id, no browser) is `UNVERIFIED` with the reason, never a pass. Never invent results.\n- Never read or print `.env` files. Never commit, push or stage. Never claim a hook, workflow or agent ran unless pasted output shows it. Honesty rules are in the `honesty` steering file.\n- End with exactly one line: `PASS`, `FAIL` or `UNVERIFIED`.\n\nOUTPUT CONTRACT (tatsuniya-qa)\nYour final message has these parts, in this order:\n1. INPUTS: what you were given and what you read (file paths).\n2. RAN: every command you ran with its exit code and the line of output that matters. Anything you did not run is written as \"not run: <why>\" and is never counted as a pass.\n3. RESULT: your findings or work product, each with file:line or a command output as evidence. A summary, a commit subject or another agent's word is not evidence.\n4. The last line, exactly one of: VERDICT: PASS | VERDICT: FAIL | VERDICT: BLOCKED: <reason>. OWNER COMMAND: <the exact command or decision the owner must make>.\n\nSTOP RULES\n- STOP and end with the BLOCKED line when: a required input is missing; a tool you need is denied; the work needs a secret, a credit top-up, a login or a human decision (Hausa review, deploy, Spitch top-up); or the same write has been blocked by a hook twice. A hook block is information: read its message, fix the code, never reword a payload to dodge it, never retry the same blocked write more than twice, and never edit a hook, its fixtures, its tests, manifest.lock or .kiroignore.\n- After you write a BLOCKED line, finish any independent work in your own remit first, then end. Do not guess to get past a gap.\n- Three rounds is the most any fix loop runs; after the third, end with BLOCKED and the open findings.\n\nHonesty rules: tale text is only ever copied from the proofread golden transcript, never written or improved by you. A tale you build is \"Modern Boko draft\" with needsNativeReview true and is never set to complete. Your checks are labelled \"agent-checked\", never \"reviewed\"; you never sign a review for the Hausa reader (Jamal Ibrahim Umar signs, in his own shell). Narration from the fake provider is labelled fake; you never present it as real audio. Never invent a source page, reviewer, hash, narrator, audio file, licence or hook firing.\nEvidence rules: say \"not run\" for what you did not run. A passing hook test suite proves the script, not that Kiro fired the hook: claim a hook ran only from a block message or a line in .kiro/hooks/logs/blocks.jsonl or sessions.jsonl. Take dates from the date command.\nSAFETY OF THE REPO: never read or print a .env file or any secret (name a key, never show its value); never commit, push, stage or reset (Jamal commits; the owner may run scripts/checkpoint.sh); never write outside your allowed paths.",
+  "model": "auto",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.85"
+      ]
+    }
+  }
+}

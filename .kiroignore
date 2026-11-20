@@ -1,0 +1,46 @@
+# Kiro must never read these, even where some are tracked in git.
+# (Kiro IDE: add ".kiroignore" to the "Agent Ignore Files" setting; Kiro CLI V3 reads it.)
+# Owner-only: edits are blocked by the protect-kiro hook and checked by the stop-gate hash manifest.
+
+# Secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+secrets.json
+
+# Recordings and masters. Human narration is only usable with a written agreement
+# (docs/narration/<slug>.md); raw masters stay out of agent context and out of the bundle.
+*.wav
+*.aiff
+*.flac
+audio-masters/
+raw-recordings/
+
+# Spitch spike output: synthetic clips and the blind-test answer key (reading the key spoils the blind test)
+spikes/spitch/out/
+spikes/spitch/blind/
+spikes/spitch/panel-key.json
+
+# Database dumps and local state
+*.sql
+*.dump
+*.sqlite
+.wrangler/
+
+# Build output, dependencies and screenshots (noise, not context)
+node_modules/
+dist/
+.output/
+docs/ui/shots/
+
+# Licensing notes
+# - The 1913-1914 source texts and the page scans under mocks/theater/scans are public domain (archive.org);
+#   they are NOT ignored, because the proofreader agent needs them.
+# - corpus/candidates are OCR of those public-domain texts, with our own notes; they are not ignored.
+# - Plates (AI-assisted), Spitch audio and any human narration are NOT covered by the public-domain status of the
+#   sources: each carries its own terms, recorded in art/briefs/<slug>.md or docs/narration/<slug>.md.
+# - Fonts in mocks/theater/fonts are Gentium Plus and Cormorant Garamond (SIL Open Font Licence); check the licence
+#   file before shipping them.

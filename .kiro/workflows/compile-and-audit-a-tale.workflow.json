@@ -1,0 +1,74 @@
+{
+  "name": "compile-and-audit-a-tale",
+  "description": "Compile one tale from its proofread clean transcript, audit it independently (loop at most 2 rounds, then pause for the owner), then draft the fright curve, the plate briefs and the sound cue sheet and prepare the Hausa review pack. It never sets a tale complete and never signs a review.",
+  "inputs": {
+    "tale": "string"
+  },
+  "steps": [
+    {
+      "type": "step",
+      "id": "precheck",
+      "agent": "wf-planner",
+      "prompt": "Tale id: {{tale}}. Read-only precondition check, nothing else. Confirm (1) the id is a locked launch tale in corpus/candidates.json, (2) corpus/clean/{{tale}}.json exists and every paragraph has a proofread record, (3) the scan pages it needs exist, (4) scripts/verify-tales.mjs exists. For each, give the file and what you saw. End with exactly one line: `PRECHECK: READY` or `PRECHECK: BLOCKED: <the first missing thing>`. Do not write files. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+      "modelId": "auto"
+    },
+    {
+      "type": "repeat",
+      "id": "compile-audit-loop",
+      "maxIterations": 2,
+      "onMaxIterations": "pause",
+      "stopWhen": "{{audit.output}} contains VERDICT: PASS",
+      "steps": [
+        {
+          "type": "step",
+          "id": "compile",
+          "agent": "tale-compiler",
+          "prompt": "Tale id: {{tale}}. Precheck result: {{precheck.output}}. If it says BLOCKED, write nothing and reply `BLOCKED`. Otherwise follow the compile-tale skill and the tale-pipeline steering: compile corpus/clean/{{tale}}.json into the tale JSON and write corpus/clean/{{tale}}.boko.md. If the previous round's audit report is in your context and ends with VERDICT: NEEDS_CHANGES, fix every listed change first. Run node scripts/verify-tales.mjs {{tale}} and paste its output. Do not audit your own work and do not tick anything. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "modelId": "auto"
+        },
+        {
+          "type": "step",
+          "id": "audit",
+          "agent": "tale-auditor",
+          "prompt": "Tale id: {{tale}}. Audit the compiled tale independently (golden join, ha re-spells colonial1913 word for word, source pages, English, fright block, no complete without a named human reviewer, no foreign audio). Re-run node scripts/verify-tales.mjs {{tale}} yourself. Compiler's report: {{compile.output}}. Return your report and end with exactly `VERDICT: PASS` or `VERDICT: NEEDS_CHANGES` followed by the required changes. If the compiler said BLOCKED, end with VERDICT: NEEDS_CHANGES and say so. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "modelId": "claude-opus-5.5"
+        }
+      ]
+    },
+    {
+      "type": "parallel",
+      "id": "enrich",
+      "joinPolicy": "allSettled",
+      "branches": [
+        {
+          "type": "step",
+          "id": "fright",
+          "agent": "fright-director",
+          "prompt": "Tale id: {{tale}}. The audit said: {{audit.output}}. Only if it ended VERDICT: PASS, return the fright patch (dread per beat, silenceBefore, scored scare events within the dread budget, interactive module or none, recommended level) with a rationale. Otherwise reply `NOT RUN: tale not audited`. You do not edit files. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "modelId": "auto"
+        },
+        {
+          "type": "step",
+          "id": "briefs",
+          "agent": "plate-brief-writer",
+          "prompt": "Tale id: {{tale}}. The audit said: {{audit.output}}. Only if it ended VERDICT: PASS, follow the plate-brief-art-direction skill and write art/briefs/{{tale}}.md. Otherwise reply `NOT RUN: tale not audited`. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "modelId": "auto"
+        },
+        {
+          "type": "step",
+          "id": "sound",
+          "agent": "sound-designer",
+          "prompt": "Tale id: {{tale}}. The audit said: {{audit.output}}. Only if it ended VERDICT: PASS, follow the sound-design and fright-and-safety-rules skills and return the sound cue sheet for the tale: per beat the heartbeat, breath, footsteps and silences, the headphone prompt, and haptic cues, all inside the dread budget, synthesised only, never autoplaying. Return it as text (you edit no files; the review-pack step stores it). Otherwise reply `NOT RUN: tale not audited`. Never read .env files or print a secret (SPITCH_API_KEY is read by the script from the environment only). Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "modelId": "auto"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "id": "review-pack",
+      "agent": "tatsuniya-engineer",
+      "prompt": "Tale id: {{tale}}. Fright patch: {{fright.output}}. Sound cue sheet: {{sound.output}} (store it in docs/review-packs/{{tale}}.md under 'Sound cue sheet'). Only if the audit ended VERDICT: PASS: apply the fright patch to the tale JSON, then follow the hausa-review skill to build docs/review-packs/{{tale}}.md (prepared by an agent, not reviewed). Run node scripts/verify-tales.mjs {{tale}} and node .kiro/hooks/tests/run.mjs and paste both outputs. Report what remains before the tale can be complete: a named native Hausa reviewer, narration or text-only decision, plate review. Do not set complete, a reviewer or a hash by hand. Never read .env files or print a secret. Never push. Commit only locally on branch autopilot/run-1 (never main) and only when the conductor's task asks for it; otherwise leave the changes uncommitted. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+      "modelId": "auto"
+    }
+  ]
+}

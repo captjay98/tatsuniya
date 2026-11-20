@@ -1,7 +1,29 @@
 .DS_Store
-.archive/
 node_modules/
 dist/
 .env
 .env.*
 !.env.example
+
+# hook runtime state (machine-local); blocks.jsonl and sessions.jsonl are kept as evidence
+.kiro/hooks/logs/green.json
+.kiro/hooks/logs/devlog.state
+
+# narration pipeline: fake-provider output and scratch (never audio)
+build/
+
+# provenance checker: cached public scan files (never committed)
+.cache/
+
+# owner review board output (built by scripts/review-board.mjs; holds decisions)
+review/
+
+# private competitor research, raw QA/agent evidence dumps, and local autopilot run state
+/docs/research/
+/docs/evidence/
+/docs/RUN-LEDGER.json
+/docs/MORNING-REPORT.md
+
+# other agents' scratch work and the discarded monster comparison (local only)
+/.agents/
+/mocks/monster-compare/

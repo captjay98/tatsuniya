@@ -1,0 +1,2 @@
+# @target .kiro/hooks/tests/run.mjs
+change

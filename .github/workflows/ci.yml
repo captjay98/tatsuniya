@@ -1,0 +1,24 @@
+name: ci
+
+# A node job with a hooks step, minus everything that needs
+# an application (there is no src/ and no package.json yet). Node scripts run directly.
+# This workflow was written on 17 Nov 2026 and has never run: the repository has no remote.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  kiro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Hooks (every rule against its violating and compliant fixtures)
+        run: node .kiro/hooks/tests/run.mjs
+      - name: Traceability (docs/traceability.md is current, no task cites a missing id)
+        run: node scripts/traceability.mjs --check
+      - name: Corpus and tale sync
+        run: node scripts/check-tale-sync.mjs

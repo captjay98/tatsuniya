@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "pre-task-reminder",
+      "description": "Before a spec task: restate the rules. Reminder only; the guards enforce them.",
+      "trigger": "PreTaskExec",
+      "action": {
+        "type": "agent",
+        "prompt": "Before you start this task: write the failing test first and watch it fail, then implement. Tale text comes only from the proofread transcript in corpus/ and never from memory or an agent. Never edit .kiro/hooks, their scripts, fixtures or tests to get past a block; fix the code. Never claim a hook ran unless a block message or a log line shows it. When the task is done, run `node .kiro/hooks/scripts/post-task-verify.mjs` and tick it in tasks.md only after it is green (tick-gate blocks the tick otherwise)."
+      }
+    }
+  ]
+}

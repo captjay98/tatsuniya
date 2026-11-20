@@ -744,12 +744,13 @@ html[data-fright="fulldark"] .hotspot-pin.is-monster[data-lit="true"] {
 .steps {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 0;
 }
 
+/* QA fix (docs/evidence/qa/defects.md QA-1): 44x44 hit area, the drawn dot stays small */
 .step-dot {
-  width: 24px;
-  height: 24px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   display: grid;
   place-items: center;

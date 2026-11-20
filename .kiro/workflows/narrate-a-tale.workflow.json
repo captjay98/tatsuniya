@@ -1,0 +1,31 @@
+{
+  "name": "narrate-a-tale",
+  "description": "Narrate one tale with the configured synthetic TTS provider (default Gemini 3.8 Flash TTS via GEMINI_API_KEY; adapter-driven via config/voices.json): dry-run estimate (seconds and dollars), fake-provider proof of the pipeline, then a LIVE run only when the active provider key is in the environment, a cost cap is given (default $2.50 per tale per run, enforced by scripts/narrate.mjs --max-usd) and the key probe passes; a 402/quota block is recorded as BLOCKED with the owner's command while the fake output stays as the proof. Then an independent audit. Keys are never printed.",
+  "inputs": {
+    "tale": "string",
+    "maxUsd": "string"
+  },
+  "steps": [
+    {
+      "type": "step",
+      "id": "plan",
+      "agent": "narration-pipeline",
+      "modelId": "auto",
+      "prompt": "Tale id: {{tale}}. Cost cap input maxUsd: {{maxUsd}} (empty means 2.50 dollars per tale per run). Follow the narrate-tale and synthetic-narration skills. (1) Run node scripts/narrate.mjs --tale {{tale}} --dry-run --include-unreviewed and paste the plan line: the estimate in seconds and dollars. (2) Run node scripts/narrate.mjs --tale {{tale}} --provider fake --include-unreviewed twice and paste both summary lines (the second must say cached); read build/narration-fake/{{tale}}/manifest.json back and report label, provider, entry count and any failed entry. This proves the pipeline whatever happens next. End with `ESTIMATE: <seconds> s, $<dollars>` and ASK tale-auditor. Never read .env files or print a secret: provider API keys (GEMINI_API_KEY / SPITCH_API_KEY) are read by scripts/narrate.mjs from the environment only, never echo them, never pass them on a command line. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run."
+    },
+    {
+      "type": "step",
+      "id": "live",
+      "agent": "narration-pipeline",
+      "modelId": "auto",
+      "prompt": "Tale id: {{tale}}. Plan: {{plan.output}}. Cap: {{maxUsd}} (empty means 2.50). Decide in this order and stop at the first failure. (a) Run node scripts/narrate.mjs --probe. It exits 2 when the active provider key is not in the environment: then end with `LIVE: SKIPPED (no provider key in the environment)` and make no other call. A probe status other than 200 (for example 401/403) ends with `LIVE: BLOCKED (probe <status>)` and the owner command `set -a; . ./.env; set +a` after fixing the key. (b) If the plan's dollar estimate is above the cap, end with `LIVE: BLOCKED (estimate above cap)`; the script refuses it too. (c) Otherwise run node scripts/narrate.mjs --tale {{tale}} --include-unreviewed --max-usd <the cap, or 2.50> and paste its summary lines. Exit code 3 or a 402/429 quota block on synthesis is recorded as `LIVE: BLOCKED (quota/credits)` with the owner's recovery command from the script's message; the fake-provider output from the plan step stays as the proof and nothing claims real audio exists. On success read public/audio/{{tale}}/manifest.json back (label synthetic, provider, failed entries) and end with `LIVE: DONE`. Never print any API key or auth header. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run."
+    },
+    {
+      "type": "step",
+      "id": "audit",
+      "agent": "tale-auditor",
+      "modelId": "claude-opus-5.5",
+      "prompt": "Tale id: {{tale}}. Plan report: {{plan.output}}. Live report: {{live.output}}. Independently run node --test scripts/tests/narrate.test.mjs and node scripts/narrate.mjs --tale {{tale}} --dry-run --include-unreviewed, then check: every planned file is audio/{{tale}}/<nn>.synthetic.opus (or legacy .spitch.opus), the manifest says synthetic, no human <nn>.opus was touched, no other tale's folder changed, the estimate was within the cap, no secret appears in the reports, and nothing claims a live call happened unless the live report says LIVE: DONE and a synthetic manifest exists (a BLOCKED or SKIPPED live step is a pass if recorded honestly with the owner command). You edit nothing. End with exactly `VERDICT: PASS` or `VERDICT: NEEDS_CHANGES` and a list. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run."
+    }
+  ]
+}

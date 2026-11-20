@@ -1,0 +1,1 @@
+cat certs/server.pem

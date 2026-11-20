@@ -15,10 +15,20 @@ const strict = process.argv.includes("--strict");
 
 // Tool names observed in real V3 sessions (see the probe run of 15 Nov 2026).
 const WRITE_TOOLS = ["fs_write", "fs_append", "str_replace"];
+// Every write tool name the hooks must match (docs/hook-patches.md patch 2), and the other tool families.
+const ALL_WRITE_TOOLS = ["write", "fs_write", "fsWrite", "create_file", "str_replace", "strReplace", "fs_append", "fsAppend", "edit_file", "apply_patch"];
+const SHELL_TOOLS = ["shell", "execute_bash", "executeBash", "bash"];
+const READ_TOOLS = ["read", "fs_read", "fsRead", "read_file", "readFile", "grep", "glob"];
+// Guards whose fixtures are not "write this file" fixtures (shell commands, read tools, tick state): their
+// behaviour is proved by .kiro/hooks/tests/run.mjs, which this script runs below.
+const COVERED_BY_RUNNER = new Set(["protect-kiro", "tick-gate", "no-secret-read"]);
+// Guards that apply to every path, so "an unrelated file is allowed" does not apply.
+const UNIVERSAL_GUARDS = new Set(["guard-secrets"]);
 const INCLUSION = ["always", "fileMatch", "manual", "auto"];
-const TRIGGERS = ["PreToolUse", "PostToolUse", "AgentStop", "SessionStart", "SessionEnd", "PromptSubmit", "FileCreate", "FileSave", "FileDelete", "PreTaskExecution", "PostTaskExecution", "Manual"];
+// Trigger names verified 2026-11-16: see docs/hook-patches.md (kiro-cli 3.4.0 binary strings + hook definitions from earlier projects).
+const TRIGGERS = ["PreToolUse", "PostToolUse", "Stop", "SessionStart", "PostCompact", "PreTaskExec", "PostTaskExec", "PostFileSave", "PostFileCreate", "UserPromptSubmit", "AgentSpawn"];
 // Files that implementation tasks are expected to create. They are reported, not failed.
-const PLANNED = ["scripts/verify-tales.mjs", "scripts/bundle-budget.mjs", "corpus/clean", "corpus/proofread", "docs/narration", "art/briefs", "docs/ui/shots"];
+const PLANNED = ["scripts/verify-tales.mjs", "scripts/bundle-budget.mjs", "corpus/clean", "corpus/proofread", "docs/narration", "art/briefs", "docs/ui/shots", "docs/evidence/ui", "scripts/copy-lint.mjs", "docs/ui/marketing", "src/", "public/sw.js", "public/data/tales", "public/audio", "scripts/verify-interfaces.mjs", "scripts/compile-tales.mjs", "scripts/check-pins.mjs", "scripts/check-headers.mjs", "scripts/smoke-url.mjs", "scripts/gate.mjs", "scripts/judge-facts.mjs", "bin/deploy", "docs/deploy-log.md", "docs/review-packs", "docs/gate-last-run.json", "docs/kiro-writeup.md"];
 
 const rows = [];
 const add = (area, name, status, detail = "") => rows.push({ area, name, status, detail });
@@ -103,9 +113,21 @@ if (exists(".kiro/settings/mcp.json")) {
   try {
     const m = JSON.parse(read(".kiro/settings/mcp.json"));
     for (const [name, s] of Object.entries(m.mcpServers ?? {})) {
+      const state = s.disabled ? "disabled" : "enabled";
+      if (s.url) {
+        // A hosted server has no version to pin. Require https, no literal secret in headers, an empty autoApprove.
+        const hdr = Object.values(s.headers ?? {}).some((v) => !/\$\{[A-Z0-9_]+\}/.test(String(v)));
+        const ok = /^https:\/\//.test(s.url) && !hdr && (s.autoApprove ?? []).length === 0;
+        add("mcp", name, ok ? "PASS" : "FAIL", ok ? `${state}; hosted, not pinnable (docs/mcp-evaluation.md)` : "remote server needs https, ${ENV}-only headers and an empty autoApprove");
+        continue;
+      }
+      if (!["npx", "uvx", "bunx", "pipx"].includes(s.command)) {
+        add("mcp", name, "MANUAL", `${state}; local binary "${s.command}", its version is the installed one (docs/mcp-evaluation.md)`);
+        continue;
+      }
       const last = (s.args ?? []).filter((x) => !x.startsWith("-")).pop() ?? "";
       const pinned = /@\d+\.\d+\.\d+/.test(last);
-      add("mcp", name, pinned ? "PASS" : "FAIL", pinned ? "" : `version not pinned: ${last}`);
+      add("mcp", name, pinned ? "PASS" : "FAIL", pinned ? state : `version not pinned: ${last}`);
     }
   } catch { add("mcp", "mcp.json", "FAIL", "invalid JSON"); }
 } else add("mcp", "mcp.json", "FAIL", "missing");
@@ -149,17 +171,25 @@ for (const f of hookFiles) {
   if (h.version !== "v1") probs.push('version is not "v1"');
   for (const hook of h.hooks ?? []) {
     if (!TRIGGERS.includes(hook.trigger)) probs.push(`unknown trigger ${hook.trigger}`);
-    if (hook.action?.type !== "command") probs.push("action is not a command");
+    // PreToolUse guards and Stop/PostTaskExec/SessionStart scripts are commands; reminders are agent hooks with a prompt.
+    if (hook.action?.type === "agent") {
+      if (hook.trigger === "PreToolUse") probs.push("a PreToolUse guard must be a command (an agent hook cannot block)");
+      if (typeof hook.action.prompt !== "string" || hook.action.prompt.length < 40) probs.push("agent hook has no prompt");
+    } else if (hook.action?.type !== "command") probs.push("action is neither a command nor an agent hook");
     const cmd = hook.action?.command ?? "";
     const script = cmd.match(/\.kiro\/hooks\/scripts\/[\w.-]+/)?.[0];
-    if (!script || !exists(script)) probs.push("script missing");
+    if (hook.action?.type !== "agent" && (!script || !exists(script))) probs.push("script missing");
     if (hook.trigger === "PreToolUse") {
       if (!/\|\|\s*exit 2/.test(cmd)) probs.push("command does not fail closed (|| exit 2)");
       if (!(hook.timeout <= 10)) probs.push("timeout over 10 s or unset");
       const re = new RegExp(`^(?:${hook.matcher ?? ".*"})$`);
-      const missed = WRITE_TOOLS.filter((t) => !re.test(t));
-      if (missed.length) probs.push(`matcher does not match ${missed.join(", ")}: those writes bypass this guard`);
-      guards.push({ file: f, stem: f.replace(/\.json$/, ""), command: cmd });
+      const stem0 = f.replace(/\.json$/, "");
+      const need = stem0 === "no-secret-read" ? [...READ_TOOLS, ...SHELL_TOOLS] : stem0 === "protect-kiro" ? [...ALL_WRITE_TOOLS, ...SHELL_TOOLS] : ALL_WRITE_TOOLS;
+      const missed = need.filter((t) => !re.test(t));
+      if (missed.length) probs.push(`matcher does not match ${missed.join(", ")}: those calls bypass this guard`);
+      if (!/git rev-parse --show-toplevel/.test(cmd)) probs.push("command does not run from the git root");
+      if (!COVERED_BY_RUNNER.has(stem0)) guards.push({ file: f, stem: stem0, command: cmd });
+      else add(`behaviour:${stem0}`, "fixtures run by tests/run.mjs (above)", "PASS", "shell, read or tick-state fixtures");
     }
   }
   add("hooks", f, probs.length ? "FAIL" : "PASS", probs.join("; "));
@@ -172,6 +202,7 @@ if (exists(".kiro/hooks/tests/run.mjs")) {
 } else add("hooks", "tests/run.mjs", "FAIL", "missing");
 
 // ---------------------------------------------------------------- hooks: behaviour with real V3 payload shapes
+const fixtureTarget = (text) => text.match(/@target\s+(\S+)/)?.[1] ?? null;
 const targetFor = (ext) => ({ ".json": "mocks/theater/data/tales/zz-ready.json", ".css": "mocks/theater/zz-ready.css", ".js": "mocks/theater/zz-ready.js" })[ext] ?? "mocks/theater/zz-ready.txt";
 function editPayload(a, b) { // a str_replace turning a into b
   if (a === b) return null;
@@ -188,8 +219,9 @@ if (guards.length) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "kiro-ready-"));
   for (const d of [".kiro/hooks", "mocks", "scripts", "contract", "corpus"]) if (exists(d)) fs.cpSync(abs(d), path.join(tmp, d), { recursive: true });
   const logFile = path.join(tmp, ".kiro/hooks/logs/blocks.jsonl");
+  let extraEnv = {};
   const run = (command, payload) => {
-    const r = spawnSync("sh", ["-c", command], { cwd: tmp, input: JSON.stringify({ hook_event_name: "PreToolUse", session_id: "ready", cwd: tmp, ...payload }), encoding: "utf8" });
+    const r = spawnSync("sh", ["-c", command], { cwd: tmp, env: { ...process.env, ...extraEnv }, input: JSON.stringify({ hook_event_name: "PreToolUse", session_id: "ready", cwd: tmp, ...payload }), encoding: "utf8" });
     return { code: r.status, err: (r.stderr || "").trim().slice(0, 110) };
   };
   const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true }); fs.writeFileSync(path.join(tmp, rel), text); };
@@ -203,7 +235,11 @@ if (guards.length) {
       add(`behaviour:${g.stem}`, name, ok ? "PASS" : "FAIL", ok ? "" : `exit ${got.code}, expected ${expectBlock ? "2 (block)" : "0 (allow)"} ${got.err}`);
     };
     const V = bad[0], C = good[0];
-    const T = targetFor(path.extname(V.n));
+    const T = fixtureTarget(V.t) ?? targetFor(path.extname(V.n));
+    extraEnv = {};
+    if (exists(`.kiro/hooks/fixtures/${g.stem}/env.json`)) {
+      for (const [k, val] of Object.entries(JSON.parse(read(`.kiro/hooks/fixtures/${g.stem}/env.json`)))) extraEnv[k] = String(val).replace("@root", tmp);
+    }
     const abT = path.join(tmp, T);
     fs.rmSync(logFile, { force: true });
     check("create violating -> blocked", true, run(g.command, { tool_name: "fs_write", tool_input: { path: abT, text: V.t } }));
@@ -228,7 +264,7 @@ if (guards.length) {
         check("minimal edit of the real tale (shock once true -> false) -> blocked", true, run(g.command, { tool_name: "str_replace", tool_input: { path: path.join(tmp, real), oldStr: '"once": true', newStr: '"once": false', replace_all: false } }));
       }
     }
-    check("unrelated file -> allowed", false, run(g.command, { tool_name: "fs_write", tool_input: { path: path.join(tmp, "docs/zz-ready.md"), text: V.t } }));
+    if (!UNIVERSAL_GUARDS.has(g.stem)) check("unrelated file -> allowed", false, run(g.command, { tool_name: "fs_write", tool_input: { path: path.join(tmp, "docs/zz-ready.md"), text: V.t } }));
     check("unrecognisable payload -> blocked (fail closed)", true, run(g.command, { tool_name: "fs_write", tool_input: { weird: 1 } }));
   }
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -240,8 +276,8 @@ if (guards.length) {
   add("repo", ".kiro, contract and block log are not gitignored", ig.stdout.trim() ? "FAIL" : "PASS", ig.stdout.trim().slice(0, 100));
   add("repo", "LICENSE present", exists("LICENSE") ? "PASS" : "FAIL");
   add("repo", "docs/kiro-usage-log.md present", exists("docs/kiro-usage-log.md") ? "PASS" : "FAIL");
-  const secrets = spawnSync("grep", ["-rEl", "(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)", ".kiro", "docs", "scripts", "contract"], { cwd: root, encoding: "utf8" });
-  add("repo", "no key-like strings in .kiro, docs, scripts", secrets.stdout.trim() ? "FAIL" : "PASS", secrets.stdout.trim().slice(0, 100));
+  const secrets = spawnSync("grep", ["-rEl", "--exclude-dir=fixtures", "(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)", ".kiro", "docs", "scripts", "contract"], { cwd: root, encoding: "utf8" });
+  add("repo", "no key-like strings in .kiro (fixtures excluded: they hold fake keys on purpose), docs, scripts", secrets.stdout.trim() ? "FAIL" : "PASS", secrets.stdout.trim().slice(0, 100));
 }
 
 // ---------------------------------------------------------------- consistency with decisions
@@ -251,10 +287,13 @@ if (guards.length) {
   const awaiting = /awaiting Jamal's confirmation/.test(pipeline);
   add("decisions", "one-transcript version confirmed", awaiting ? "MANUAL" : "PASS", awaiting ? "tale-pipeline.md still says it awaits confirmation" : "");
   const dual = /Modern Kano Boko|beat\.ha\b|b\.ha\b|review\.needsNativeReview|alongside the verbatim/.test(orth);
-  add("decisions", "steering agrees with one transcript", dual ? "FAIL" : "PASS", dual ? "orthography-and-provenance.md still describes the two-text model" : "");
+  // Decision (Jamal, 2026-11-15 20:00): two Hausa texts, modern Boko `ha` first and the proofread print beside it.
+  add("decisions", "steering describes the two-text model", dual ? "PASS" : "FAIL", dual ? "" : "orthography-and-provenance.md does not describe beat.ha (modern Boko) + colonial1913 (print)");
+  const oneText = Object.entries(steeringTexts).filter(([, t]) => /no modernised text|one Hausa text only|not a second Hausa text|never a second Hausa text/i.test(t)).map(([n]) => n);
+  add("decisions", "no steering file still says one Hausa text", oneText.length ? "FAIL" : "PASS", oneText.join(", "));
   const amendments = exists("contract/stage-contract.json") ? (JSON.parse(read("contract/stage-contract.json")).amendments ?? []) : [];
-  const approved = amendments.find((a) => a.approvedBy && (a.retiredIds ?? []).includes("sub-boko"));
-  add("decisions", "contract amendment for the dual-text ids approved", approved ? "PASS" : "MANUAL", approved ? `approved by ${approved.approvedBy} on ${approved.date}` : "Jamal approves, then record it in the contract's amendments");
+  const approved = [...amendments].reverse().find((a) => a.approvedBy && (a.restoredIds ?? []).includes("sub-boko"));
+  add("decisions", "contract amendment restoring the dual-text ids approved", approved ? "PASS" : "MANUAL", approved ? `approved by ${approved.approvedBy} on ${approved.date}` : "Jamal approves, then record it in the contract's amendments");
   add("decisions", "Hausa narrator and native reviewer named", "MANUAL", "no agent can do this; needed before audio or 'complete'");
 }
 

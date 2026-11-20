@@ -1,0 +1,2 @@
+// @target .kiro/settings/mcp.json
+{ "env": { "SPITCH_API_KEY": "${SPITCH_API_KEY}" } }

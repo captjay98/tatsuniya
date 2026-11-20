@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "audio-label",
+      "description": "Tale JSON: a beat's audio label must agree with its file: kind spitch over a .spitch.opus name, kind human over a plain .opus name, the two-digit number is the beat number, and the folder is audio/<slug>/ of this tale. Blocks a write that introduces a mismatch.",
+      "trigger": "PreToolUse",
+      "matcher": "write|fs_write|fsWrite|create_file|str_replace|strReplace|fs_append|fsAppend|edit_file|apply_patch",
+      "action": {
+        "type": "command",
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/audio-label.mjs || exit 2"
+      },
+      "timeout": 10
+    }
+  ]
+}

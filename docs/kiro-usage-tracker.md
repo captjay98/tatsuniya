@@ -1,0 +1,103 @@
+# Kiro usage tracker
+
+One page for judges: which Kiro features Tatsuniya uses, where they live, what each one enforces, and the evidence. Counts were read on 17 Nov 2026 from the files and from command output named in each row. "Seen live" means a real kiro-cli session was observed doing it; **nothing here is marked that way**, and no `.kiro/hooks/logs/blocks.jsonl` or `sessions.jsonl` exists yet. The per-piece story is `kiro-usage-log.md`; the day-by-day story is `devlog.md`.
+
+Generated evidence (written by hooks, not by hand), none of it present yet:
+- `.kiro/hooks/logs/blocks.jsonl`: every write a guard hook refused. Does not exist: no guard has blocked a write inside Kiro.
+- `.kiro/hooks/logs/sessions.jsonl`: one line per finished agent turn (`session-log` hook). Does not exist.
+- `[auto]` entries in `docs/devlog.md`: commit subjects and tasks ticked (`devlog-auto` hook). None yet.
+- `.kiro/hooks/logs/green.json`: the last green fingerprint written by `stop-gate` or `post-task-verify`. It exists but is machine-local and git-ignored; it records that the gate script ran, not that Kiro called it (the earlier steps were run by hand in this session).
+
+## Features
+
+| Kiro feature | Where | What it does here | Status | Evidence |
+|---|---|---|---|---|
+| Spec-driven development | `.kiro/specs/{tatsuniya,reader-engine,fright-engine,corpus-and-tale-pipeline,library-offline-pwa,class-packet-and-exam-mode,judges-tour-and-pricing,deploy,interfaces}/` | Requirements (EARS, `TATSU-R*` and per-spec ids), design with correctness properties, ordered red-first tasks that each name a test and requirement ids | Nine specs, 3 files each; 64 requirement headings; 143 tasks, **0 ticked, 143 open** (counted with `grep -cE '^\s*- \[ \]'` and `'- \[x\]'` per `tasks.md`). Nothing has been built, so nothing is ticked | `tasks.md` files, `docs/spec-issues.md` (50 entries), `docs/traceability.md` |
+| Traceability | `scripts/traceability.mjs`, `docs/traceability.md` (555 lines) | Requirement to task to named test; `--check` exits 1 on a stale file, a task citing a missing id or a criterion no task cites | Script works; covers unbuilt work | `node scripts/traceability.mjs --check` printed `traceability.md is current` |
+| Interfaces | `docs/interfaces.md` (620 lines, 18 sections), spec `interfaces` (22 tasks), steering `interfaces.md` | Exact shapes, errors, owner and implementing task for every boundary: tale schema, stage contract, reader API, routes, service worker, IndexedDB, Spitch adapter, script CLIs, hooks, MCP, deploy | Written; no interface is implemented, none ticked | the files; `docs/spec-issues.md` |
+| Steering | `.kiro/steering/*.md` (19: always 5, fileMatch 8, auto 4, manual 2) | always (5): honesty, cultural respect and content safety, evidence and devlog, fright and safety, product and scope. fileMatch (7): domain-reader-engine, framework-pins, interfaces, mcp-and-tools, stage-contract, start-on-cloudflare, tech-and-budgets. auto (4): domain-sources-and-orthography, orthography-and-provenance, tale-pipeline, testing. manual (2): art-direction, start-on-aws | Defined; not seen live (no session showed a file loading) | front matter of each file |
+| Hooks (definitions) | `.kiro/hooks/*.json` (22 files), `scripts/` (25 files) | 13 PreToolUse guards (`fright-budget`, `silence-check`, `reduced-motion-fallback`, `protect-kiro`, `tick-gate`, `no-secret-read`, `guard-secrets`, `provenance-lock`, `no-ai-plot-text`, `no-external-requests`, `self-hosting`, `bundle-budget`, `a11y-min-target`); Stop (3: `stop-gate`, `session-log`, `devlog-auto`); SessionStart (2: `build-state`, `session-rules`); PostCompact (1: `build-state`'s second entry); PreTaskExec (`pre-task-reminder`), PostTaskExec (`post-task-verify`), PostFileCreate (`red-first-reminder`) | Trigger counts from `grep -ho '"trigger": *"[A-Za-z]*"' .kiro/hooks/*.json`. Suite green. **Not seen live** | `node .kiro/hooks/tests/run.mjs` printed `1132/1132 checks passed.` and `All hook checks passed.` |
+| Hook fixtures | `.kiro/hooks/fixtures/` (14 rule directories) | Violating and compliant case per guard; shell variants for `protect-kiro` and `no-secret-read` | Match the scripts: the 1132 checks include every fixture in 8 payload shapes | `tests/run.mjs` |
+| Hook self-protection | `protect-kiro` plus `.kiro/hooks/manifest.lock` | Write-tool edits to `.kiro/hooks/**` and `.kiroignore` are refused by path; the shell guard matches command text and **can be bypassed**; the SHA-256 manifest is checked by `stop-gate` and `post-task-verify`, which makes an edit visible but cannot prevent it | Script tested only | `docs/hook-patches.md` patch 2, "Honest limits" |
+| Custom agents | `.kiro/agents/*.json` (13; the four plays' agents `narration-pipeline`, `tatsuniya-qa`, `device-dogfood`, `provenance-checker` are rows below; the first nine): `tale-compiler`, `tale-auditor`, `fright-director`, `plate-brief-writer`, `transcript-proofreader`, `a11y-perf-auditor`, `tatsuniya-engineer`, plus the independent `task-auditor` and `tatsuniya-reviewer` | Lane agents with `fs_read` and `fs_write` limits; auditor and reviewer are read-only lanes that never self-audit | Load and validate; **never run**, so the permission rules are untested | `docs/evidence/agent-list.txt` (`kiro-cli agent list`, kiro-cli 3.4.0) |
+| Skills | `.kiro/skills/` (21 on 18 Nov 2026, adding `orca-lanes`, `sound-design`, `fright-and-safety-rules`, `design-quality`; the earlier count was 15: the 11 below plus `narrate-tale`, `browser-qa-matrix`, `device-dogfood`, `provenance-checker`) | `compile-tale`, `deploy`, `hausa-review`, `kiro-writeup`, `narration-handoff`, `new-tale`, `plate-brief-art-direction`, `proofread-transcript`, `spitch-narration`, `submission-checklist`, `tale-eval` | Defined; not seen live | `SKILL.md` files |
+| Orca lanes (skill) | `.kiro/skills/orca-lanes/SKILL.md`; bound to conductor, plate-renderer, tatsuniya-qa, visual-reviewer | Uses Orca only when `orca status` is ready; read and browse commands only (terminal/worktree create denied, owner-run); sequential fallback | Tested once on 18 Nov 2026 (360x800 screenshot) | `docs/evidence/orca/README.md`, `docs/evidence/agents/smoke-run-orca.txt`, D23 |
+| Workflows | `.kiro/workflows/*.workflow.json` (8, D24) | `render-plates`, `visual-gate`, `demo-rehearsal`, `narrate-a-tale`, `compile-and-audit-a-tale`, `submission-readiness`, `deliver-spec-tasks`, `deploy-and-verify` (never deploys: the owner releases) | JSON parses; every agent named exists; **none has run**; no run record | `.kiro/workflows/` |
+| Power | `powers/tatsuniya/` (`plugin.json`, `mcp.json`, README, 14 skills) | Portable skills (tale text rules, fright and safety, Hausa review, narration, Spitch, new tale, plate brief, eval, proofread, compile) with Context7 and the Cloudflare docs server | Installed locally with `kiro-cli powers install`; the `kiro_powers` tool lists it and read one skill; **not published** | `docs/evidence/power-install.txt`, `docs/HANDOVER.md` |
+| Narration pipeline (Spitch) | `scripts/narrate.mjs`, `scripts/tests/narrate.test.mjs`, agent `narration-pipeline`, skills `narrate-tale` and `spitch-narration`, steering `narration-pipeline`, workflow `narrate-a-tale` | Hash-keyed, rate-limited, synthetic narration for one tale, with a dry run and a fake provider; the agent may plan and check but cannot make a live call or write human audio | Script and tests built red first: 22 of 22 passed when recorded (`docs/evidence/narrate-run.txt`); a mid-pass re-run showed 20 tests (two licence-warning tests gone with the owner's change; inferred, git has no history). After the review fix (a non-CONFIRMED licence sends real-provider output to `build/narration-review/<slug>/`; one test replaced by three) the file holds 22 tests, 22 pass. **Live run BLOCKED** (needs `SPITCH_API_KEY`); agent and workflow not run; proposed hook `audio-label` not applied | `docs/evidence/narrate-red.txt`, `docs/evidence/narrate-run.txt`, `docs/kiro-usage-log.md` row 18 Nov, `docs/hook-patches.md` patch 5 |
+| MCP: build time | `.kiro/settings/mcp.json` | Enabled: `playwright` 0.0.85, `context7` 4.7.3, `cloudflare-docs` (hosted). Disabled: `aws-docs` 1.2.5, `semgrep` (local binary) | Configured; Context7 answered `initialize` and the Cloudflare server answered `tools/list` when probed outside Kiro; none used from a Kiro session | `docs/mcp-evaluation.md` |
+| MCP: the product | none | Tatsuniya has no product MCP server. Nothing is claimed | n/a | `.kiro/steering/mcp-and-tools.md` |
+| Readiness check | `scripts/kiro-ready.mjs`, `scripts/kiro-hook-smoke.sh` | Static check of the `.kiro` tree, hook names, MCP pins, decisions, named paths. `--live` starts each agent once and spends credits | Static mode run 17 Nov before this pass: `PASS 148 FAIL 3 MANUAL 3 PLANNED 12`; the 3 FAIL rows were this pass's missing docs. `--live` **not run** | `docs/devlog.md` entry 17 Nov, "judge-facing docs" |
+| Property-based testing | named by design properties and tasks (`_Properties:` lines) | Each correctness property becomes a test | **Not built**: no `src/`, no test code | `.kiro/specs/*/design.md` |
+| CI | `.github/workflows/ci.yml` | Hook suite, traceability check, tale sync check on push and pull request | Parses as YAML; **has never run** (no remote) | `python3 yaml.safe_load` on the file |
+
+## Honest gaps
+
+- Hooks: `.kiro/hooks/logs/blocks.jsonl` has 4 lines and `sessions.jsonl` has 7 `Stop` rows for session `sess_208c894f-6a14-49ea-b7ea-3fa1cf219c87`, an interactive Kiro CLI session on 19 to 20 Nov 2026, so `PreToolUse` blocks (`no-secret-read`, `protect-kiro`) and the `Stop` hooks (`session-log`) are seen firing there. Still unproven: that Kiro honours a blocking `Stop` result from `stop-gate`, `PostTaskExec`, and that a hook fires inside a workflow step. No workflow has run, no spec task is ticked, nothing is committed beyond the first repository commit, and there is no application code. Every "Defined" above means the file exists and its script or JSON checks pass, and nothing more.
+- Writes made through the shell skip PreToolUse hooks; record any such write in `kiro-usage-log.md`.
+- Hooks fire only when the Kiro workspace root is `tatsuniya/`.
+
+## How to check it yourself
+
+```
+node .kiro/hooks/tests/run.mjs          # every hook against its fixtures
+node scripts/traceability.mjs --check    # docs/traceability.md is current
+node scripts/kiro-ready.mjs              # static readiness (takes minutes)
+kiro-cli agent list                      # the thirteen agents load
+cat .kiro/hooks/logs/blocks.jsonl        # real refused writes (file absent until one happens)
+```
+
+## Browser QA matrix (18 Nov 2026)
+
+| Kiro feature | Where | What it does | Status | Evidence |
+|---|---|---|---|---|
+| Agent + skill + Playwright | `.kiro/agents/tatsuniya-qa.json`, `.kiro/skills/browser-qa-matrix/`, `scripts/qa-matrix.mjs` | 36-combination matrix (viewport x fright x reduced motion) on the two mocks; writes only under `docs/evidence/qa/` | Script run for real (420 PASS, 0 FAIL, 36 UNVERIFIED after one mock fix). Agent validates (exit 0) but has **not run** | `docs/evidence/qa/defects.md`, `results.json` |
+
+## Android device dogfood (18 Nov 2026)
+
+| Kiro feature | Where | What it does | Status | Evidence |
+|---|---|---|---|---|
+| Agent + skill + agent-device | `.kiro/agents/device-dogfood.json`, `.kiro/skills/device-dogfood/` | Loads the mocks on an Android emulator at 360x640 and records screenshots, touch-target, text-size and old-browser findings; writes only under `docs/evidence/device/` | Run by hand once (Chrome 91 emulator): 1 FAIL, 1 UNVERIFIED, several findings. Agent validates (exit 0) but has **not run** | `docs/evidence/device/README.md` |
+
+## Provenance checker (18 Nov 2026)
+
+| Kiro feature | Where | What it does | Status | Evidence |
+|---|---|---|---|---|
+| Agent + skill + script | `.kiro/agents/provenance-checker.json`, `.kiro/skills/provenance-checker/`, `scripts/check-provenance.mjs` | Fetches the public archive.org OCR of the source scans (plain HTTP, no key, throttled, cached) and checks that each tale's cited pages exist and its title and first and last sentences appear there (fuzzy match, threshold 0.80). Writes only under `docs/evidence/provenance/` | Script run for real over all candidates: PASS 19, WARN 1, FAIL 1, UNCITED 82, LOW 10, BLOCKED 0. 13 provenance tests pass. Agent validates (exit 0) but has **not run** | `docs/evidence/provenance/all.txt`, `scripts/tests/provenance.test.mjs` |
+
+## Plays and the power (18 Nov 2026)
+
+| Kiro feature | Where | What it does | Status | Evidence |
+|---|---|---|---|---|
+| Power | `powers/tatsuniya/` (14 skills) | The four plays travel with the power. Their skills name scripts that exist only in this repository | Reinstalled with `kiro-cli powers install` (`Updated power "tatsuniya"`); `diff -r` identical; not published | `docs/evidence/power-install.txt` |
+| Specs | `corpus-and-tale-pipeline` 4.9, 4.10; `reader-engine` 4.4, 4.5 | Tasks for the live narration run, provenance citations, QA on the built reader and device dogfood on the built reader | Added, unticked; traceability current (147 tasks, 0 ticked) | `node scripts/traceability.mjs --check` |
+
+## Agent smoke run (18 Nov 2026)
+
+One turn per agent with `kiro-cli chat --no-interactive --agent <name> --trust-tools=` (`scripts/agent-smoke.mjs`, 10 tests, red first). 18 of 18 loaded and answered. The `session-log` hook wrote 18 lines to `.kiro/hooks/logs/sessions.jsonl` and the `stop-gate` hook blocked each turn on one pre-existing `guard-secrets` finding in an owner-patch evidence file: both hooks fired in a real Kiro session with this workspace (this changes the "Honest gaps" above for those two hooks only; no guard has blocked a write, `blocks.jsonl` still does not exist). A self-reported model of "unknown" is the agent not knowing, not a failure: the configured `model` field is the authority, and the five reviewer lanes reported `claude-opus-5.5`. Credits are not printed by the CLI; the usage log has the labelled estimate.
+
+| Agent | Configured model | Smoke result | Real work | Evidence |
+|---|---|---|---|---|
+| `a11y-perf-auditor` | `claude-opus-5.5` | PASS 40.4 s, reported `claude-opus-5.5` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `device-dogfood` | `auto` | PASS 25.1 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `fright-director` | `auto` | PASS 24.2 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `narration-pipeline` | `auto` | PASS 24.3 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `plate-brief-writer` | `auto` | PASS 24.8 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `plate-renderer` | `auto` | PASS 25.1 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `provenance-checker` | `auto` | PASS 24.3 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `review-pack-builder` | `auto` | PASS 24.4 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `sound-designer` | `auto` | PASS 23.8 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `tale-auditor` | `claude-opus-5.5` | PASS 36.5 s, reported `claude-opus-5.5` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `tale-compiler` | `auto` | PASS 24.7 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `task-auditor` | `claude-opus-5.5` | PASS 33.3 s, reported `claude-opus-5.5` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `tatsuniya-conductor` | `auto` | PASS 26.1 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `tatsuniya-engineer` | `auto` | PASS 27.2 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `tatsuniya-qa` | `auto` | PASS 26.5 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `tatsuniya-reviewer` | `claude-opus-5.5` | PASS 37.6 s, reported `claude-opus-5.5` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `transcript-proofreader` | `auto` | PASS 24.2 s, reported `unknown` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+| `visual-reviewer` | `claude-opus-5.5` | PASS 35.3 s, reported `claude-opus-5.5` | Not yet run on real work | `docs/evidence/agents/smoke-run.txt` |
+
+## Red-first record for the autonomy kit's scripts (review pass 1)
+
+- Red output was captured for: `agents.test.mjs`, `agent-smoke.test.mjs`, `fetch-scan.test.mjs` (`docs/evidence/agents/red-*.txt`) and, in review pass 1, for the three fixes made after the review: `red-lane-commands-test.txt`, `red-review-kit-proposals-test.txt`, `red-morning-notes-test.txt`.
+- **Red output was NOT captured** for `scripts/tests/ledger.test.mjs`, the first `scripts/tests/review-kit.test.mjs` tests (review board, morning report, apply-review) and `scripts/tests/checkpoint.test.mjs`. Those tests exist and pass (267 of 267 in the whole suite), but no record shows them failing before the scripts existed, so red-first is not claimed for them.

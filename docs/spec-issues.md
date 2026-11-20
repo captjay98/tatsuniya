@@ -1,0 +1,441 @@
+# Spec issues
+
+Written 17 Nov 2026 while splitting `docs/build-plan.md` into `.kiro/specs/*` and writing `docs/interfaces.md` and `docs/ui/screens.md`. Each entry is a contradiction or a gap found across the plan (`docs/build-plan.md`, `docs/product-and-architecture-plan.md`), the specs, the steering files, `contract/stage-contract.json`, the mocks and the scripts. Each carries the reading the specs use, the criteria that depend on it and a status. The owner can overrule any reading; the affected criteria are named so a change is easy to find. Ids are written `TATSU-SI-n` and are cited by the specs.
+
+**Which document wins.** After this run, `.kiro/specs/*` win over `docs/build-plan.md` and `docs/product-and-architecture-plan.md` wherever they disagree (TATSU-R3.1). Both plan files carry a header saying so. Where a steering file and a spec disagree, fix one so they agree and record it here.
+
+**What was checked.** Entries below were found by reading the files named in each entry; counts and quotes were taken from those files on 17 Nov 2026. Nothing was run in a browser. Entries marked "needs the owner" are decisions, not facts.
+
+---
+
+## TATSU-SI-1: Dual-text decision is recorded two opposite ways
+
+- **Where.** `docs/kiro-usage-log.md` row 1 (15 Nov) says one Hausa transcript with six dual-text ids retired (amendment 1). `.kiro/steering/stage-contract.md` still has an "Amendment 1" section saying those ids may be removed. `contract/stage-contract.json` has amendment 2 (2026-11-15, "approvedBy": "Jamal (stated in chat, 20:00)") which supersedes amendment 1 and restores the six ids. `scripts/kiro-ready.mjs` checks for the two-text model and a restoring amendment. `.kiro/steering/tale-pipeline.md` and `orthography-and-provenance.md` follow the two-text model.
+- **Reading used.** Amendment 2 is current: `beat.ha` is modern Boko and leads, `beat.colonial1913` is the proofread print beside it, and the six ids are required (READ-R1.2, CORP-R3.7).
+- **To fix (not done in this run).** Correct the stale usage-log row and the "Amendment 1" section of `stage-contract.md` (an owner or `.kiro` task, TATSU-R3.5); the specs do not edit steering.
+- **Status.** Resolved in the specs; the stale statements remain in two files.
+
+## TATSU-SI-2: Where a tale is compiled from
+
+- **Where.** `docs/build-plan.md` R1.2 and design §3.2 compile `public/data/tales/<slug>.json` from `corpus/candidates/*.md` by five cleanup rules. `.kiro/steering/tale-pipeline.md` says the source is the proofread transcript `corpus/clean/<tale-id>.json` with a golden join. `corpus/clean/` does not exist; the candidates README says "Nothing here is checked or modernised yet".
+- **Reading used.** Two stages: the cleanup rules turn raw candidates into a clean transcript that a person proofreads; `compile-tales` reads only the clean transcript and verifies the golden join (CORP-R2.5, CORP-R2.6). A tale with no clean transcript cannot compile.
+- **Criteria.** CORP-R2, CORP-R7. **Status.** Needs the owner to confirm the proofreading step is in scope before 4 Dec (see TATSU-SI-36).
+- **Update (owner decision, 17 Nov 2026).** D2. The clean transcript is still the only compile source; the owner is the reviewer and every tale will be proofread, so no tale compiles from raw candidates. Status unchanged: open until `corpus/clean/` exists per tale, built in the D2 order.
+
+## TATSU-SI-3: `haSha256` is computed two ways
+
+- **Where.** `docs/build-plan.md` R1.3 and §3.2 hash `beats.map(b => b.ha.trim()).join("\n")`. `scripts/check-tale-sync.mjs` hashes `tale.beats.map((b) => b.ha).join("\n")` with no `trim()`.
+- **Reading used.** The `trim()` form. The two agree only while no beat has leading or trailing space. CORP 1.7 changes the script.
+- **Criteria.** CORP-R3.2, CORP-R7.8. **Status.** Open until the script is changed.
+
+## TATSU-SI-4: Two ids in the plan are not in the mock or the contract
+
+- **Where.** R2.3 and R2.4 name `#player-bar` and `#threshold-gate`. `mocks/theater/index.html` has neither: the bottom bar is `footer.bottom-bar`, and the opening custom is `#ritual-dialog`. `contract/stage-contract.json` (102 ids) has neither.
+- **Reading used.** Both are added ids (adding is allowed by the contract rule) and require the owner's recorded approval when added (READ-R1.3). Until then the mock's `.bottom-bar` and `#ritual-dialog` stand in. Screens S3 and S4 list them as **new**.
+- **Criteria.** READ-R1.3, READ-R3.4, READ-R4.1. **Status.** Needs the owner's contract approval at build time.
+
+## TATSU-SI-5: Shelf tiers and fright levels are conflated
+
+- **Where.** R5.1 filters `Dusk · Gentle`, `Evening · Night`, `Late Night · Full Dark`, as if the tier number (`night` 1, 2, 3) and `fright.level` were the same. They are not: `water-of-ladi` is `night: 3` with level `night`, and `gizo-lion` is `night: 2` with level `night`. The design table prints "`night` (Night 3)" and "`night` (Night 2)".
+- **Reading used.** The shelf groups by the `night` number (Dusk, Evening, Late Night). The fright level is a separate badge. Family Mode hides exactly the `full-dark` tales (LIB-R1.1, LIB-R1.4, FRIGHT glossary).
+- **Status.** Resolved in the specs; the build plan's filter labels are retired.
+- **Update (owner decision, 17 Nov 2026).** D5. The new top intensity level is a fright level, not a shelf tier; the shelf still groups by `night`. Family Mode hides `full-dark` and `nightmare` tales.
+- **Update (18 Nov 2026, D15).** The top level is named Nightmare (tsoro), id `nightmare`; the Hausa word is pending the Hausa reviewer's glance and does not block.
+
+## TATSU-SI-6: Free tier is 2, 3 or nobody-locked
+
+- **Where.** R9.3 says "free 3-tale tier". R1.1 tags two tales free (`gizo-greedy-birds`, `lion-leopard`). `docs/product-and-architecture-plan.md` §3C says "post-judging free tier = `auta-dodo`, `gizo-greedy-birds`, `lion-leopard`" and "all tales unlocked for judges during judging". `.kiro/steering/product-and-scope.md` marks only `gizo-greedy-birds` and `lion-leopard` free. `corpus/candidates.json` has no `free` field. There is no accounts or payment system, so nothing can lock a tale.
+- **Reading used.** The free three are `auta-dodo`, `gizo-greedy-birds` and `lion-leopard` (the master plan, the latest and most specific), stored in `corpus/launch.json` (CORP-R1.6). `free` is a marker on the shelf and the pricing page only. This build never locks a tale. Whether and how non-free tales are gated after judging is not specified anywhere and is the owner's call.
+- **Criteria.** CORP-R1.6, LIB-R1.3, JUDGE-R3.1. **Status.** Needs the owner (the steering line should add `auta-dodo`).
+- **Update (owner decision, 17 Nov 2026).** D2. The free-tier set is still the owner's call; D2 does not change it. Default stays `auta-dodo`, `gizo-greedy-birds`, `lion-leopard`.
+
+## TATSU-SI-7: Share card size
+
+- **Where.** R6.3 says a `1080x1350` canvas. The mock `#share-canvas` is `width="900" height="1125"` (the same 4:5 ratio).
+- **Reading used.** The download is 1080x1350; the on-screen preview is the scaled canvas (PACK-R4.1).
+- **Status.** Resolved in the specs.
+
+## TATSU-SI-8: Mistake-report types and the mock's label
+
+- **Where.** R6.3 gives the fields `{ tale, beat, sourcePage, type, note }` and a D1 `type` column but no list. The mock `#report-kind` has five options (`spelling`, `meaning`, `audio`, `hotspot`, `content`). The mock submit button says "Queue Feedback Locally (Mock)".
+- **Reading used.** The five mock values are the closed list (PACK glossary, `iface:server-functions`); the button says "Send".
+- **Status.** Resolved in the specs.
+
+## TATSU-SI-9: Reader JS budget threshold and unit
+
+- **Where.** `.kiro/steering/tech-and-budgets.md`: "at most 200 KB gzipped". The brief says "< 200 KB". The master plan says `<= 200 KB` gzipped. `docs/build-plan.md` has no number for reader JS.
+- **Reading used.** At most 200 KB gzipped, counting the engine, audio, shadows and island glue (`iface:cli`, `scripts/bundle-budget.mjs`). The `bundle-budget` hook and the script use the same limit.
+- **Status.** Resolved in the specs.
+- **Update (owner decision, 17 Nov 2026).** D4. The 200 KB gzipped reader JS budget stays. Shader, sprite and clip code must be lazy-loaded or counted inside it.
+
+## TATSU-SI-10: Pack size
+
+- **Where.** R7 says `~3-5 MB` per pack. The steering caps a scan at 140 KB and Opus audio at 24 to 32 kbps; the build plan's example button says "~3.4 MB". `auta-dodo` has about ten minutes of text and, at 28 kbps, about 2 MB of audio on its own.
+- **Reading used.** A pack is at most 5 MB, enforced by `bundle-budget` (LIB-R6.4); a pack over it is reported, and the owner decides whether to trim art or move audio to a second tier.
+- **Status.** Resolved as a limit; the real sizes are unmeasured until assets exist.
+- **Update (owner decision, 17 Nov 2026).** D3 (17 Nov 2026). The 5 MB limit is replaced by a configured budget: `pack.maxBytes` default 8 MB per tale pack, `pack.plateTargetBytes` default 250 KB per plate. The compiler and `bundle-budget` read the config; the number is not hard-coded. Clip bytes count inside the pack (open point on a per-tale clip budget).
+
+## TATSU-SI-11: The offline report outbox has no contract
+
+- **Where.** R6.3 says a report waits locally when offline and is sent when the connection returns. Design §5 lists `tatsuniya.reports.v2` as an outbox. Neither says when it retries, how it avoids a duplicate, or what it does on 400 or 429.
+- **Reading used.** The outbox state machine of PACK-R5.3 to R5.6 and `iface:server-functions`: network error or 5xx keeps the entry, 429 keeps it and retries at most once a minute, 400 drops it, one successful send per entry.
+- **Status.** Resolved in the specs; there is no idempotency key, so a send that succeeds but whose response is lost can duplicate a report (accepted, rare).
+
+## TATSU-SI-12: Rate limiting and R10.3 are Cloudflare-only
+
+- **Where.** Design §5.1 names the `WRITE_LIMITER` Workers binding keyed on `cf-connecting-ip`; R10.3 and Group 9 are Cloudflare only. The hosting choice is open (`docs/hosting-options.md`).
+- **Reading used.** The deploy spec is target-agnostic (DEPLOY-R3); the limiter is `DeployTarget.limiter` (`iface:deploy-target`); R10.3 becomes DEPLOY-R4, conditional on Cloudflare being chosen. The limiter fails closed.
+- **Status.** Needs the owner (host).
+- **Update (owner decision, 17 Nov 2026).** D12 (17 Nov 2026). Hosting is decided: Cloudflare Workers with static assets and D1. The host half is closed; the limiter stays a `DeployTarget` member and R10.3 / DEPLOY-R4 now apply unconditionally to the Cloudflare implementation.
+
+## TATSU-SI-13: `npm run verify` has no `package.json`
+
+- **Where.** `.kiro/steering/tech-and-budgets.md` says "done means `npm run verify` is green". There is no `package.json`, and the brief says not to scaffold the app and to prefer running node scripts directly.
+- **Reading used.** The gate is a list of `node scripts/...` commands (TATSU-R5.1); `npm run verify` is defined as the same list when the scaffold lands (DEPLOY-R2.1). The creation of `package.json` needs the owner's approval first (an open point in the deploy tasks).
+- **Status.** Resolved in the specs.
+- **Update (owner decision, 17 Nov 2026).** D14 (17 Nov 2026). The first build task is the local scaffold (`package.json`, TanStack Start per `docs/framework-pins.md`) with the hook patch applied first; no remote repo yet. `npm run verify` becomes defined by that task.
+
+## TATSU-SI-14: Audio path naming
+
+- **Where.** `docs/build-plan.md` Group 8: `public/audio/86/*.opus` (by story number). The master plan example: `audio/29/02.opus`. `.kiro/skills/narration-handoff`: `audio/<tale-id>/<nn>.wav` then `out/<nn>.opus`. The mock tale has `audio: null` on every beat, so no real path exists. The steering warns against attaching `audio/29/02.wav` to another tale, a leftover of an earlier story-29 mock.
+- **Reading used.** `public/audio/<slug>/<nn>.opus` for human narration and `<nn>.spitch.opus` for synthetic, with `<nn>` two digits (CORP-R5.3, `iface:audio-names`). The beat's audio is an object with `src` and `kind`.
+- **Status.** Resolved in the specs; the skill should be updated to the slug form.
+- **Update (owner decision, 17 Nov 2026).** D10. Voice files stay `<nn>.spitch.opus` for synthetic narration; with two voices the manifest records the voice id per file (mapping is config). Path naming unchanged.
+
+## TATSU-SI-15: Spitch outcome is not recorded, and its output format differs
+
+- **Where.** R1.4 says the nine other tales are labelled "Text + synthetic audio (Spitch)" or "Text preview" "according to the Spitch listening test outcome". The master plan §9 and `spikes/spitch/results.json` (dated 2026-11-15) exist, but no document states the decision. The spike requests `mp3` at `https://api.spitch.app/v1`; production needs Opus at 24 to 32 kbps. The API details are observed from `spikes/spitch/run.mjs`, not re-checked against Spitch's current docs.
+- **Reading used.** The decision is a recorded result file (`docs/narration/spitch-listening-test.md`, CORP 4.5); until it exists every tale except `auta-dodo` shows "Text preview". Conversion to Opus is an encode step (CORP-R5.2).
+- **Status.** Voices decided (D17, 18 Nov 2026): provisional pair `aliyu` (male) and `amina` (female), default mapping and re-encode target set. Still open: the recorded listening test that decides each tale's audio badge (CORP 4.5, 7.3).
+- **Update (owner decision, 17 Nov 2026).** D10 (17 Nov 2026). Spitch is the narrator with two voices (one female, one male, chosen by an owner listening test) and the licence gate is removed. The listening-test outcome still decides the label ("Text preview" versus synthetic) for each tale; the result file is still `docs/narration/spitch-listening-test.md`. Output is Ogg Opus 200 from Spitch (23 KB for about 1.5 s), re-encoded to about 28 kbps.
+
+## TATSU-SI-16: Word-token markup and the Ajami ids
+
+- **Where.** R4.1 says every token is `<button class="word-token">`. The mock renders `span.sub-word` (`motion-theater.js` line 674). The contract ids `src-ajami-img` and `src-ajami-box` are locked as "proof of origin Ajami", but for a Tremearne tale (no Ajami) the mock puts the 1914 Roman Hausa leaf in them (`alt="1914 Hausa Folk-Tales p. 151 Roman-script Hausa scan"`).
+- **Reading used.** Classes are not part of the contract, so the port renames the class and makes tokens buttons (READ-R5.1). The ids stay for the left scan leaf; a rename would need an amendment, so the build keeps the ids and documents the naming in `docs/interfaces.md` 1.1.
+- **Status.** Resolved in the specs; the misleading id names are accepted.
+
+## TATSU-SI-17: What `verify-tales` checks, and when
+
+- **Where.** R8.1 checks `public/data/tales/*.json` and `mocks/theater/data/tales/86-auta-da-dodo.json`; Group 3 names only the first; Group 8.2 runs it before the compiled set exists. The mock JSON is one file with a `-inline.js` twin.
+- **Reading used.** Both globs, `index.json` excluded (CORP-R7.1). The mock tale is checked from day one, so the gate is meaningful before the seven launch tales compile (D22; the text said "ten").
+- **Status.** Resolved in the specs.
+
+## TATSU-SI-18: The viewport check needs a browser
+
+- **Where.** R8.1 point 6 (hotspot bounds at 360x800 and 1440x900) is listed as part of a Node script that runs with no installed dependency.
+- **Reading used.** `verify-tales` runs points 1 to 5 in plain Node and runs point 6 only with `--viewport`, through Playwright, and says so when skipped (CORP-R7.6). The always-on proof of bounds is the pure `clampPin` property test (READ-P4) plus the e2e test.
+- **Status.** Resolved in the specs.
+- **Update (owner decision, 17 Nov 2026).** D7, D8. The viewport check still needs a browser; the visual review gate (360, 390, 1440 px) now makes it a task.
+
+## TATSU-SI-19: Hook description, trigger names and coverage
+
+- **Where.** R8.2 and design §6.1 describe three hooks and tests "across all 5 Kiro payload shapes". The brief and the specs need more rules and every write tool name plus shell. `scripts/kiro-ready.mjs` (working tree, 17 Nov 2026) lists `PreToolUse, PostToolUse, Stop, SessionStart, PostCompact, PreTaskExec, PostTaskExec, PostFileSave, PostFileCreate, UserPromptSubmit, AgentSpawn`; the first eight but `PostToolUse` are the names the working hooks of warden-kobo and kira use, and `PostToolUse`, `UserPromptSubmit` and `AgentSpawn` were not seen in a working hook and are unverified. (An earlier read of this file saw different names; the file has since changed, and this entry records only what it says now.) Hook commands are relative (`node .kiro/hooks/scripts/...`), so they work only with `tatsuniya/` as the workspace root. No hook of this repository has been shown firing in a live session (`.kiro/hooks/logs/blocks.jsonl` does not exist).
+- **Reading used.** The full rule set and process hooks are TATSU-R4 and `iface:hooks`; trigger names are the ones seen in working hooks; commands use `git rev-parse --show-toplevel`; the build is run with `tatsuniya/` as the workspace (TATSU-R4.6). Hooks are implemented in the `.kiro` phase, not by these specs' app tasks.
+- **Status.** Open; the three extra trigger names are verified or removed in the hooks phase with evidence in `docs/hook-patches.md`.
+
+## TATSU-SI-20: Framework pins and steering drift
+
+- **Where.** `.kiro/steering/start-on-cloudflare.md` was checked 2026-11-15; `docs/framework-pins.md` (2026-11-17) says only two lines moved and that TanStack Start 1.0 is stable (13 Oct 2026, `@tanstack/react-start` 1.169.5), not an RC. The build plan's Group 2B.4 uses `.validator(schema)`; `docs/framework-pins.md` says `.inputValidator()` was removed in favour of `.validator()`. These are the pins file's claims; they were not re-checked against the registry in this run.
+- **Reading used.** DEPLOY-R6.1 requires a re-check against the registry on the day of scaffolding and a stable release; `.validator` is used and marked `(verify with Context7)`.
+- **Status.** Open until scaffolding.
+- **Update (owner decision, 17 Nov 2026).** D14. Still open until the day the scaffold is made; the re-check against the registry is part of the first build task.
+
+## TATSU-SI-21: `review.status` has no closed list, and is stored twice
+
+- **Where.** The mock tale has top-level `status: "retelling-draft"` and `review.status: "retelling-draft"`. The master plan example has `status: "complete"` and `review.status: "reviewed"`. R1.4 says "SHALL NOT claim Complete"; the steering says nothing is complete without a named reviewer. No document lists the allowed values.
+- **Reading used.** `retelling-draft | proofread | reviewed | complete`, with `status` mirroring `review.status`; `reviewed` and `complete` require `review.by` and `review.date`, and `complete` requires `needsNativeReview: false` (CORP-R3.6). **Assumption.**
+- **Status.** Needs the owner to confirm the list.
+
+## TATSU-SI-22: The property-test library is not pinned
+
+- **Where.** The workspace rule says property tests use a pinned library if one supports the runtime, else seeded generators that print the seed on failure. Tatsuniya's steering names Vitest only.
+- **Reading used.** Decided at scaffold time (DEPLOY 1.2): pin `fast-check` (verify with Context7) or write `tests/support/gen.ts` seeded generators. Either way the seed is printed on failure.
+- **Status.** Open until scaffolding.
+
+## TATSU-SI-23: When the gate shows Tsinke
+
+- **Where.** R2.4: "before `18:00` local time" show the Tsinke notice; it says nothing for midnight to 06:00, nothing about a tester setting the clock, and says the stage stays inert "until the gate is answered". The mock treats `06:00 <= hour < 18:00` as day, makes the ritual an optional dialog opened from a header pill, and never makes the stage inert.
+- **Reading used.** Day is `06 <= hour < 18` (the mock); the gate is shown on entry, always skippable ("Enter without ritual") and the clock is injectable (READ-R4).
+- **Status.** Resolved in the specs; confirm the skip is wanted.
+
+## TATSU-SI-24: Default fright mode
+
+- **Where.** `.kiro/steering/fright-and-safety.md`: each tale's `fright.level` sets the initial lighting on load unless Reduced Motion is active. The mock opens in Full Dark (`data-fright="fulldark"`). The product is "adult-first" and a Gentle path must always exist; R3.4 only reduces on selection.
+- **Reading used.** The tale's level is the initial mode, capped by it, and reduced motion removes effects (FRIGHT-R1.4, `iface:mount-stage`). Whether an adult-first first-run should instead start at `night` was the open question; D16 decided it (yes).
+- **Status.** CLOSED 18 Nov 2026 by D16 (see the last update).
+- **Update (owner decision, 17 Nov 2026, D7).** Full Dark first-run behaviour (drifting lamp, drag hint, idle sweep) is required wherever Full Dark is shown.
+- **Update (18 Nov 2026, D16, closes this entry).** Decided by the assistant under the owner's delegation: the first-ever open on a device uses Night (or the tale's level if lower); afterwards each tale applies its own declared level, capped by the reader's global max intensity; Reduced Motion forces Gentle. Config key `firstRunLevel` (default `night`) in `config/fright.json`; FRIGHT-R9.5, READ-R13.
+
+## TATSU-SI-25: The resume record is wider than the plan's
+
+- **Where.** R5.2 persists `{ taleId, beatIdx, frightMode, updatedAt }`; design §5 stores `{ lastTaleId, tales: { [slug]: { beatIdx, frightMode, completed, updatedAt } } }`. Seven Stones has no persisted state in either.
+- **Reading used.** The design §5 shape plus `stonesThrown` (LIB-R2.1, FRIGHT-R3.7, `iface:stores`).
+- **Status.** Resolved in the specs.
+
+## TATSU-SI-26: Class-packet prompts and the Rattray column
+
+- **Where.** R6.1 requires "3 comprehension/discussion prompts" with no source for them, and the tale schema has no field. The mock's packet table has columns "1914 Printed Hausa", "Modern Kano Boko", "1913 English"; for Rattray tales the 1914 print column is not meaningful (their print is 1913 Romanised).
+- **Reading used.** Prompts are a `prompts` array of the tale (0 or 3, written by a person, never generated; PACK-R1.3); the first column is the tale's printed Hausa, titled by collection.
+- **Status.** Needs the owner to supply or approve the prompts (they are folk-tale-adjacent text, see TATSU-R2.4).
+- **Update (owner decision, 17 Nov 2026).** D8. Class-packet prompts are inner-page copy and fall under the visual review gate; the wording question stays the owner's.
+
+## TATSU-SI-27: The judge tour has two different step lists, and no data source
+
+- **Where.** R9.1 lists four steps (gate and clamped hotspots, word gloss and diff, two-up source, Full Dark and Seven Stones). The mock's `#judge-drawer` has four different steps (one-to-many scenes, word cadence and diff, Full Dark and stones, course packet and share card). R9.1 also asks for a "read-only summary of the R8 quality gate and `.kiro/` artifacts" without saying where the numbers come from.
+- **Reading used.** The spec's four steps; the summary is built from `public/data/judge-facts.json`, produced from the filesystem and the last recorded gate run, and says "not run" otherwise (JUDGE-R1.3, JUDGE-R1.4).
+- **Status.** Resolved in the specs.
+- **Update (owner decision, 17 Nov 2026).** D9. The judge tour is one of the marketing-site surfaces (`marketing-site` spec); the two step lists are still to be unified by the judges spec.
+
+## TATSU-SI-28: Facts the catalogue needs that `candidates.json` lacks
+
+- **Where.** `corpus/candidates.json` has English `title`, `night`, `launch`, `flags`, `minutes`, `age` and no Hausa title, no `fright.level`, no `isChant`, no free flag. R1.1 says titles come "from that file only" yet the schema needs `title.ha`; R1.1 mentions `isChant` for `lion-leopard`; the plan table gives levels.
+- **Reading used.** `title.en` comes from `candidates.json`; everything else comes from the new `corpus/launch.json` (`iface:launch-config`, CORP-R1.6). The five `Age` tags are never shipped (CORP-R2.4).
+- **Status.** Resolved in the specs.
+
+## TATSU-SI-29: Plate size
+
+- **Where.** Design §2.2 says plates are `1200x900` (4:3). The mock tale and HTML use `1376x768` (16:9) and `motion-theater.js` line 444 sets `imgW = 1376`.
+- **Reading used.** 1376x768, from the mock and the tale JSON `artSize`; the clamp does not depend on the aspect ratio (`iface:hotspot-position`).
+- **Status.** Resolved in the specs.
+- **Update (owner decision, 17 Nov 2026).** D3, D11. 1376x768 stays. The per-plate byte target is the configured `pack.plateTargetBytes` (250 KB). The art tool is decided by the one-plate `agy` test (`docs/evidence/art/`); until an image file exists, no document says `agy` makes images.
+
+## TATSU-SI-30: Task numbering of the build plan
+
+- **Where.** Part C uses "Group n" with sub-numbers such as `2B.1`, and ticks Groups 1 and 2 done. The traceability parser needs plain `n.m` ids with `_Requirements:`, `_Properties:` and `_Test:` lines.
+- **Reading used.** Re-numbered per spec; nothing is ticked, because a tick needs a recorded green run (TATSU-R4.4). Mapping:
+
+| Build plan | Where it went |
+|---|---|
+| Group 1 (mock, lead tale, fonts, 44 px, Option B) | Re-proven by READ 2.1 to 2.3, 3.2, CORP 1.x; not ticked |
+| Group 2 (repo hygiene, hooks) | TATSU 1.7, 1.8, FRIGHT 4.1; the broader hook set is the `.kiro` phase |
+| Group 2B (scaffold) | DEPLOY 1.2, 2.1, 3.2, 3.4; READ 4.2 |
+| Group 3 (verify-tales) | CORP 2.1 to 2.3 |
+| Group 4 (compile) | CORP 3.1 to 3.4 |
+| Group 5 (shelf, packs) | LIB 2.1, 2.2, 3.x, 4.x |
+| Group 6 (wordbook, packet, share, report) | LIB 1.4, 1.5; PACK 1.x to 4.x |
+| Group 7 (judges, sources, pricing) | JUDGE 1.x, 2.x |
+| Group 8 (narration, Spitch, final check) | CORP 4.4 to 4.8; DEPLOY 5.1 |
+| Group 9 (deploy) | DEPLOY 4.3, 5.2 to 5.4 |
+
+- **Status.** Resolved.
+
+## TATSU-SI-31: Fright thresholds are not the same everywhere
+
+- **Where.** R3.1 narrows the beam when `dread[i] >= 0.7`; design §4 runs the creep loop when `dread[i] >= 0.5`; R3.3 vibrates when `dread > 0.6`; the `silence-check` hook requires a silence beat only for a run of `dread > 0.7` longer than four beats (strictly greater, and a run length). R3.1 says to hold silence on beats in `silenceBefore`; no rule says which beats must be listed.
+- **Reading used.** Narrow at `>= 0.7`, creep at `>= 0.5`, vibrate above `0.6`, each as its own requirement (FRIGHT-R1.1, R2.1, R4.2); the hook's run rule is the minimum for a listed silence (FRIGHT-R7.2). The three thresholds are distinct on purpose.
+- **Status.** Resolved in the specs. The dread-budget numbers are set as starting values by D19 (18 Nov 2026; one table in `docs/decisions.md`), owner-tunable per tale.
+- **Update (owner decision, 17 Nov 2026).** D5. Thresholds are now fields of the dread budget (peak threshold score, minimum recovery silence, maximum peaks), configurable per tale and clamped by the global maximum intensity; the old `> 0.7 for > 4 beats` silence rule is replaced when the hook patch is applied.
+
+## TATSU-SI-32: Three shapes of the tale schema
+
+- **Where.** Master plan §5 (the "canonical schema v2") shows `id: "29-gizo-da-dodo"`, `colonialText`, `sourceImages { leftLeaf, rightLeaf, leftBox, rightBox }`, a string `audio`, `status: "complete"` and Rattray story 29. The mock tale (story 86) uses `id: "auta-dodo"`, `colonial1913`, `sourceSpread { ajamiImg, textImg, ajamiBox, textBox, captions }` and `audio: null`. R1.3 lists the keys but omits `shortId` and `hikima`, which the mock has. Mock art files are still named `tale-29-cow.jpg`, `tale-29-dodo.jpg`, `tale-29-ember.jpg`.
+- **Reading used.** The mock tale is the reference (`iface:tale-v2`), plus `source.editorialNotes`, `prompts` and the object form of `audio`. The master plan's example is superseded.
+- **Status.** Resolved in the specs; the art files should be renamed when the plates are regenerated (not in this run).
+
+## TATSU-SI-33: "Hear word" depends on a Hausa voice
+
+- **Where.** R4.2 offers "Hear word" by seeking the beat audio or "speaking via Hausa/fallback synthesis". Browsers rarely ship a Hausa speech voice, and most tales have no audio.
+- **Reading used.** The button is shown only if audio or a Hausa voice exists, otherwise hidden (READ-R6.2); "fallback synthesis" in another language is not used because it would mispronounce.
+- **Status.** Resolved in the specs.
+- **Update (owner decision, 17 Nov 2026).** D6, D10. Hear word stays hidden without a Hausa voice or beat audio; with Spitch narration most tales will have audio, but a word-level seek still needs alignment (open).
+
+## TATSU-SI-34: Text below 12 px in the mock
+
+- **Where.** `.kiro/steering/tech-and-budgets.md`: text at least 12 px and anything smaller is a defect "including in the baseline mock". `mocks/theater/motion-theater.css` has `font-size: 11px` at lines 512, 575, 705, 800 and 965.
+- **Reading used.** Fixed in the port (READ-R10.2); font sizes are not part of the contract.
+- **Status.** Open until the port.
+- **Update (owner decision, 17 Nov 2026).** D6, D7, D8. Text under 12 px is now a requirement-level finding for the 360 px layout and the inner pages and is covered by the visual review gate.
+
+## TATSU-SI-35: A performance claim printed in the prototype
+
+- **Where.** `mocks/monster-compare/index.html` prints "4.2 KB JS gz + 68 KB WebP". Nothing in the repository measures it.
+- **Reading used.** FRIGHT-R6.5 sets the limit (5 KB gzipped renderer) and FRIGHT 2.5 measures it; the prototype's figure is not repeated as a fact.
+- **Status.** Open until measured.
+- **Update (owner decision, 17 Nov 2026).** D4. The prototype's performance claim stays a claim about the mock; the shader, sprite and clip allowance does not inherit it. Measure with the real build.
+
+## TATSU-SI-36: What a tale shows before its Hausa review is done
+
+- **Where.** `docs/product-and-architecture-plan.md` §3C has an open owner decision: if a tale's Hausa review is not finished by about 1 Dec, either (a) playable with English and the original 1913 Hausa labelled "Modern Hausa under review", no Spitch audio, or (b) drop back to a card; (a) needs the steering rule "no text until proofread" relaxed. R1.1 says all ten are fully playable; R1.4 says show "Modern Boko draft". `.kiro/steering/product-and-scope.md` says "an unproofread tale follows the open decision in plan §3C" and "a transcript is proofread only with a record".
+- **Reading used.** The specs ship every tale playable with its label (R1.4, TATSU-R2.1); they do not choose (a) or (b). A tale with no proofread transcript cannot compile (SI-2), so the owner's decision decides whether such a tale exists at launch.
+- **Status.** RESOLVED 17 Nov 2026 (D2); see the update below.
+- **Update (owner decision, 17 Nov 2026).** **RESOLVED (17 Nov 2026, D2).** Every tale will be finished and reviewed by the owner as Hausa reviewer, in the D2 order. Alternatives (a) "Modern Hausa under review" and (b) "drop back to a card" are removed; there is no card fallback. A tale shows its honest label until its review record exists; that is a label, not a fallback. The plan section 3C open decision is replaced.
+- **Update (owner decision, 18 Nov 2026).** D22. "All ten" in R1.1 now reads "all seven launch tales"; the three stretch tales (`goat-hyena`, `gizo-hyena-cubs`, `gizo-lion`) are not launch tales and show the honest label "Coming" until built and reviewed. The rule that a tale shows its honest label until its review record exists is unchanged; there is still no card fallback for a launch tale.
+
+## TATSU-SI-37: The `baby-witch-town` staging rule is in the plans, not in the steering
+
+- **Where.** The rule is in `docs/build-plan.md` R1.1 ("throat-cutting of the witch's daughters, the eyes in the milk, the boiled daughter") and in the master plan §3C ("the nine throats, the eyes in the milk and the boiled daughter"). `.kiro/steering/fright-and-safety.md` has "No gore" but not this rule or the tale. The two plan wordings differ ("nine throats" against "witch's daughters").
+- **Reading used.** FRIGHT-R6.1 uses the build plan's wording and covers all of it; the deny list for `verify-tales` is built from both (FRIGHT 3.2). The rule should also be added to the steering in the `.kiro` phase.
+- **Status.** Open (steering to update).
+- **Update (owner decision, 17 Nov 2026).** D5. Kept (see SI-41).
+
+## TATSU-SI-38: Labels the steering requires and the plan omits
+
+- **Where.** `.kiro/steering/product-and-scope.md` requires "Painted plates are labelled AI-assisted", "agent-checked, never reviewed" for an agent proofread, and "nothing is called complete unless every beat names its source page and a named human reviewer has signed the tale". The build plan has none of these.
+- **Reading used.** Added as TATSU-R2.7 and TATSU-R2.8.
+- **Status.** Resolved in the specs.
+
+## Steering, agents, skills and MCP audit (17 Nov 2026, `.kiro` pass)
+
+Found by reading the ten steering files that existed before this pass, the seven agents, the five skills, `.kiro/settings/mcp.json` and `scripts/kiro-ready.mjs`, against the specs, `docs/interfaces.md`, the contract and the mocks. "Fixed" means the `.kiro` file was changed in this pass.
+
+## TATSU-SI-39: Stale "Amendment 1" in `stage-contract.md` (extends SI-1)
+
+- **Where.** `.kiro/steering/stage-contract.md` described only amendment 1 (six dual-text ids may be removed) and said "the one-transcript decision retires the two-text view". The contract's amendment 2 reverses it.
+- **Fixed.** The section now lists amendments 1 and 2, says amendment 2 is current and records that `#player-bar` and `#threshold-gate` are not yet contract ids (SI-4). The stale row in `docs/kiro-usage-log.md` is not fixed: that file is the evidence log and a past row is not rewritten.
+- **Status.** Steering resolved; usage-log row left as history.
+
+## TATSU-SI-40: Free tier in `product-and-scope.md` (extends SI-6)
+
+- **Where.** The steering marked only `gizo-greedy-birds` and `lion-leopard` free; the master plan and the specs name three, adding `auta-dodo`.
+- **Fixed.** The steering now says `auta-dodo` is free after judging per the master plan, owner to confirm. No tale is ever locked in this build.
+- **Status.** Needs the owner.
+- **Update (owner decision, 17 Nov 2026).** D2. Free tier still the owner's.
+
+## TATSU-SI-41: The `baby-witch-town` staging rule was missing from the steering (closes SI-37)
+
+- **Fixed.** Added to `fright-and-safety.md` ("Staging rules for the darkest tales") and to `cultural-respect-and-content-safety.md` and the `plate-brief-art-direction` skill. The `baby-witch-staging` hook listed in `docs/interfaces.md` section 10 is not built, so the rule is carried by `verify-tales`, the agents' prompts and the reviewer.
+- **Status.** Steering resolved; hook open.
+- **Update (owner decision, 17 Nov 2026).** D5. The staging stays: violence told through darkness, sound and narration, never drawn. It is recorded as a cultural-respect choice as well as a fright choice (D5).
+
+## TATSU-SI-42: Reduced-motion and sound rules written in three files
+
+- **Where.** `fright-and-safety.md`, `domain-reader-engine.md` and `tech-and-budgets.md` each stated reduced motion, the 3-flashes rule and "no sound before the first tap".
+- **Fixed.** `tech-and-budgets.md` now points to `fright-and-safety.md` as the single source. `domain-reader-engine.md` keeps its engine-specific behaviour (what the engine does), which is a different statement. Two files still overlap on the Gentle-mode description; accepted.
+- **Status.** Resolved with one accepted overlap.
+- **Update (owner decision, 17 Nov 2026).** D4, D5. Reduced Motion, the flash limit, Gentle and no-autoplay-audio are kept by the owner decisions; the three-file duplication is reduced when the steering is rewritten.
+
+## TATSU-SI-43: Overlap between `domain-sources-and-orthography.md` and `orthography-and-provenance.md`
+
+- **Where.** Both state the two Hausa texts, the print's spellings and the "never change the print" rule; both are `auto` inclusion, so a task that matches either loads both (about 7 KB).
+- **Reading used.** Left as two files: the first is about the books, the OCR faults and how a tale is built; the second is the rule set. Merging would change inclusion descriptions that agents depend on. Not fixed.
+- **Status.** Open, low priority.
+
+## TATSU-SI-44: Raw candidates versus the clean transcript (extends SI-2)
+
+- **Where.** `tale-pipeline.md` step 1 treated `corpus/clean/<tale-id>.json` as the source of a compile, but `corpus/clean/` does not exist and the candidates are raw OCR.
+- **Fixed.** Added step 0 saying so and pointing at SI-2 and SI-36. Every agent that compiles or audits stops when the clean transcript is missing (`compile-and-audit-a-tale` runs a precheck).
+- **Status.** Resolved in the steering; the cleanup stage is an owner decision (SI-2).
+- **Update (owner decision, 17 Nov 2026).** D2. Scope of the clean transcript is now all ten tales, in the D2 order.
+- **Update (owner decision, 18 Nov 2026).** D22. Scope of the clean transcript is the seven launch tales in the D22 build order; the three stretch tales are cleaned only if time remains.
+
+## TATSU-SI-45: `start-on-cloudflare.md` pins are two lines behind the registry
+
+- **Where.** The table says `@cloudflare/vite-plugin` 1.69.1 and `wrangler` 4.162.0; the registry on 17 Nov had 1.70.0 and 4.164.0 (`docs/framework-pins.md`).
+- **Reading used.** Not edited: the pair moves together and scaffolding has not started. New steering `framework-pins.md` states the rule (stable not RC, exact pins, re-run `npm view` on the day scaffolding starts) without repeating the table.
+- **Status.** Open until scaffolding.
+- **Update (owner decision, 17 Nov 2026).** D12, D14. Still open until the scaffold day.
+
+## TATSU-SI-46: No steering for honesty, interfaces, testing, cultural respect, evidence, MCP or framework pins
+
+- **Fixed.** Added `honesty`, `cultural-respect-and-content-safety`, `evidence-and-devlog` (always); `interfaces`, `mcp-and-tools`, `framework-pins` (fileMatch); `testing` (auto). The one deliberate gap: no steering for the future `src/` layout, because there is no app yet.
+- **Status.** Resolved.
+
+## TATSU-SI-47: `tech-and-budgets.md` loads on every script and hook file
+
+- **Where.** Its `fileMatch` is `**/*.ts`, `**/*.tsx`, `**/*.js`, `**/*.mjs`, `**/*.css`, `**/*.html`, so it loads when an agent edits a hook script or a spike file, where its budgets do not apply.
+- **Reading used.** Left as is (it is short, 1.6 KB, and the rules are cheap to load).
+- **Status.** Accepted.
+
+## TATSU-SI-48: The agent permission rules in the repo used one capability
+
+- **Where.** The seven original agents had only `shell` rules and no denial of `.env*`, raw audio or writes outside their lane (the compiler, proofreader and brief writer could write anywhere their `write` tool reached).
+- **Fixed.** Every agent now has `fs_read` denials for secrets and raw audio, an explicit `fs_write` lane (or none), and shell denials for commit, push, `git add`, `rm`, `curl`, `.env` reads and the owner-edit variable. Two agents were added (`task-auditor`, `tatsuniya-reviewer`). `kiro-ready.mjs` requires a `match` array on every rule, so a "deny all writes" rule is written with `match: ["**"]`.
+- **Not verified.** That Kiro enforces `fs_write` and `fs_read` capability rules for a V3 agent was not tested by running an agent (a `--live` run spends credits and was not done). `kiro-cli agent validate` accepts all nine files.
+- **Status.** Resolved in the files; enforcement unverified.
+
+## TATSU-SI-49: `kiro-ready.mjs` could not judge hosted or local-binary MCP servers or planned scripts
+
+- **Where.** The `mcp` check required `@x.y.z` on every server; the `references` check failed paths named by skills for scripts that specs plan.
+- **Fixed.** See `docs/hook-patches.md` patch 3.
+- **Status.** Resolved.
+
+## TATSU-SI-50: Workflow behaviour that was not tested
+
+- **Where.** The four workflows in `.kiro/workflows/` use the step, parallel and repeat shapes of an earlier project's `deliver-spec-tasks` workflow, and refer to the output of a step inside a repeat loop (`{{audit.output}}`) and to ids across parallel branches. Whether the CLI resolves those references exactly this way was not run.
+- **Status.** Open: no workflow has run. First run is the test.
+
+## TATSU-SI-51: `auta-dodo` page citation: main telling is pp. 408-410 (RESOLVED, D20)
+
+- **Where.** `docs/interfaces.md` line 62, `.kiro/steering/domain-sources-and-orthography.md` line 11, `mocks/theater/data/tales/86-auta-da-dodo.json` (`pages`), `corpus/candidates/auta-dodo.md` (`## English`), and the checker.
+- **Found by.** `node scripts/check-provenance.mjs --tale auta-dodo` (18 Nov 2026): the last sentence of the candidate English was on p. 412, outside the cited 408-410.
+- **Resolved by evidence (18 Nov 2026, D20).** The scan OCR (`.cache/provenance/cu31924026472278_djvu.xml`, leaves 455-459) shows the main telling begins on p. 408 and ends with "That is all." on p. 410. "A variant of this..." begins on p. 410 and runs to p. 412; the "Dodo's tail" sentence the checker flagged is the variant's ending, which the compiler strips into `editorialNotes` (R1.2). The citation "EN pp. 408-410 · HA p. 151" is correct. An earlier assistant statement that it should be 408-412 was wrong. The checker was fixed, not the citation or the corpus: `mainTellingEndsWith` probe in `scripts/provenance-citations.json`, `mainTellingEnd()` in `scripts/lib/provenance.mjs`, red-first tests in `scripts/tests/provenance.test.mjs`. Re-run: PASS 9, FAIL 0 (`docs/evidence/provenance/auta-dodo.txt`).
+- **Hausa side.** Story 86 starts on p. 151 (leaf 166) and ends on p. 152 (leaf 167, "Wannan ya kare"), consistent with the steering note. "HA p. 151" is the start page; the full range is 151-152, so closing Hausa beats cite p. 152 when `sourcePage` is filled (task 4.10). The checker does not check the Hausa end. The steering line saying p. 152 is "not yet scanned" is stale (the cache has it).
+- **Status.** Resolved (D20).
+
+## TATSU-SI-52: Candidate files cite stories, not pages; only the lead tale has pages
+
+- **Where.** All 30 `corpus/candidates/*.md` and `corpus/candidates.json` (`source` is "story N" or "vol V, no. N").
+- **Found by.** `node scripts/check-provenance.mjs --all` (`docs/evidence/provenance/all.txt`): 19 PASS, 1 WARN, 1 FAIL, 82 UNCITED, 10 LOW. Every UNCITED row has the page where the text was found (score 1.00 for the first sentence in 28 of 30 tales; the other two score 0.93 and 0.70), so the pages can be filled from the report. The spec rule that every beat names its `sourcePage` (`no-ai-plot-text`) needs those pages at compile time.
+- **Checker limits that matter for the reading.** The Rattray scans (`hausafolklorecus01rattuoft`, `...02...`) have no `_scandata.xml` (HTTP 404), so printed page numbers there are read from OCR folios and inferred from neighbours (`inferred` in the JSON). Rattray prints Hausa with interlinear English at the foot of the same page and formulaic endings ("Off with the rat's head") repeat, so last-sentence rows can be LOW for reasons that are not citation errors. Treat LOW as "look at it", not as an error.
+- **Needs the owner.** Decide whether the citation lives in the candidate header (a `- Pages:` line) or in `scripts/provenance-citations.json` (today only `auta-dodo`).
+- **Status.** Open (owner).
+
+## TATSU-SI-53: Raw OCR in candidate `## English` sections carries stray page text
+
+- **Where.** `baby-witch-town` (ends "i86 STORIES ABOUT PEOPLE. No. 9"), `cheated-death` (ends "THE CANNIBAL KING 447"), `beetle-thatch` and `gizo-hippo-elephant` (ends with a running head, "CUSTOMS AND ARTS"), and `gizo-hippo-elephant` starts with Hausa words ("kwando hatsi dari, in kawo mata, idan kaka") before the English.
+- **Found by.** The last-sentence and first-sentence rows scoring LOW in `docs/evidence/provenance/all.txt`; the stray strings are in the "...text" shown in each row.
+- **Status.** Open (owner or proofreader; candidates are marked "raw OCR, not yet checked", so this is expected until `proofread-transcript` runs).
+
+---
+
+## Owner decisions pass (17 Nov 2026, D1 to D14)
+
+Entries below were found while applying `docs/decisions.md`. The Spitch licence blocker had no SI number of its own; it lived in `docs/HANDOVER.md`, `docs/devlog.md` and the narration steering, and it is closed by D10.
+
+## TATSU-SI-54: `scripts/narrate.mjs` still reads `docs/licences/spitch-permission.md`
+
+- **Where.** `scripts/narrate.mjs` line 161 reads the `Status:` line of that file; `scripts/tests/narrate.test.mjs` lines 34 and 35 write it into a temporary root; the test at line 253 loops over non-confirmed statuses. D10 deleted the file and removed the gate.
+- **Reading used.** The script is code under test and was not touched (instruction: do not change `scripts/narrate.mjs` behaviour). With the file deleted, the script treats a missing file as not confirmed and writes real-provider output only to `build/narration-review/<slug>/`, so the gate is gone in the documents but not in the code.
+- **Needed (done by patch 8).** A code task: remove the licence read so real output goes to `public/audio/<slug>/`, and update the script's tests. This is the change patch 8 records.
+- **Status.** Resolved by patch 8 (`docs/hook-patches.md`), applied in the working tree on 18 Nov 2026 and verified (20 narrate tests pass). Check: `grep -n readLicenceStatus scripts/narrate.mjs` prints nothing and `node --test scripts/tests/narrate.test.mjs` passes; the corpus task 4.11 is ticked only after that check is green. No guard (including patch 5) may reintroduce a licence check.
+
+## TATSU-SI-55: The `narration-pipeline` agent listed the deleted licence file as a resource
+
+- **Where.** `.kiro/agents/narration-pipeline.json` resource `file://docs/licences/spitch-permission.md` and its prompt.
+- **Reading used.** The resource and the prompt text about the licence are removed; the agent follows the steering.
+- **Status.** Resolved (files only).
+
+## TATSU-SI-56: Three different scene counts
+
+- **Where.** Plan section 3A says "4 to 7 paintings"; `.kiro/steering/tale-pipeline.md` and the `compile-tale` skill say "3 to 5 scenes"; D3 says as many as the story needs (guideline 5 to 9, more for monsters).
+- **Reading used.** D3. The steering and skill are edited by the specs-and-steering step; this entry lists them so none is missed.
+- **Status.** Plan fixed; steering and skills named for the steering step.
+
+## TATSU-SI-57: The fright hooks still enforce the old one-shock rule
+
+- **Where.** `.kiro/hooks/scripts/fright-budget.mjs` (lines 66, 135), `.kiro/hooks/fright-budget.json`, `.kiro/hooks/session-rules.json`, and the silence-check script.
+- **Reading used.** Hooks are owner-only. The replacement is written in `docs/hook-patches.md`; until applied, a new-style `fright` block would be blocked by the old hook, so the hook task comes before any fright task.
+- **Status.** Needs the owner to apply patch 6. Its content is settled: the level id is `nightmare` (D15), the numbers are the D19 table, and `peakThreshold` and `minRecoverySeconds` are floors (D19).
+
+## TATSU-SI-58: Plan section 9 gated Spitch on "verifying commercial terms" and on a score
+
+- **Where.** `docs/product-and-architecture-plan.md` section 9: "Ship labeled synthetic voice (Spitch) (after verifying commercial terms)"; "Avg 3.0 to 3.9: free tales only, human narrator for paid Night Edition".
+- **Reading used.** D10 removes the licence part. The score rule (what a low score means for a tale) is kept as the owner's call at the listening test; it no longer depends on any licence.
+- **Status.** Plan updated.
+
+## TATSU-SI-59: Plan section 8 says "at most one shock" and hook-count wording
+
+- **Where.** Plan section 8 item 3 and the `fright` schema example (`shock`), `docs/ui/screens.md` line 77, `powers/tatsuniya` skill text.
+- **Reading used.** D5 replaces `shock` with a dread budget; the plan is updated; screens and skills are named for the steering step.
+- **Status.** Plan fixed; screens and power named for the steering step.
+
+## TATSU-SI-60: The mock cannot be trusted for touch or old Chrome
+
+- **Where.** `mocks/theater/motion-theater.js` lines 857 and 858 use pointer events with no `touch-action: none` and no pointer capture; `motion-theater.css` lines 197 and 1127 use `dvh` with no `vh` fallback (blank on Android 11, Chrome 91, `docs/evidence/device/README.md`).
+- **Reading used.** D7 makes these requirements. Per D8 the app ports the mock code, so the fix must be made while porting.
+- **Status.** Open until the reader build task.
+
+---
+
+## Counts
+
+50 entries (the lists on this line cover SI-1 to SI-38; the last line covers SI-39 to SI-50). Resolved in the specs: SI-5, 7, 8, 9, 10, 11, 13, 14, 16, 17, 18, 25, 27, 28, 29, 30, 31, 32, 33, 38 and the reading of 1, 23. Needs the owner: SI-1 (confirm and fix stale statements), 2, 4, 6, 12, 15 (listening test only), 21, 26. Closed later: SI-24 (D16), SI-36 (D2). Open until a later step: SI-3, 19, 20, 22, 34, 35, 37.
+
+Added 17 Nov 2026 (`.kiro` pass): SI-39 to SI-50. Resolved: SI-39, 41, 42, 44, 46, 48 (files only), 49. Needs the owner: SI-40. Accepted: SI-43, 47. Open: SI-45, 50.
+
+Added 17 Nov 2026 (owner decisions D1 to D14): SI-54 to SI-60. Resolved: SI-36 (D2), SI-55. Updated with the decision that touches them: SI-2, 5, 6, 9, 10, 12, 13, 14, 15, 18, 20, 24, 26, 27, 29, 31, 33, 34, 35, 37, 40, 41, 42, 44, 45. Open: SI-56, 59, 60. The Spitch licence blocker is closed by D10 and has no SI number of its own.
+
+Delegated decisions pass (18 Nov 2026, D15 to D19, decided by the assistant under the owner's delegation: "you can decide all of these open decisions"). Closed: SI-24 (D16), SI-54 (patch 8, applied and verified 18 Nov 2026). Updated: SI-5 (D15, Nightmare), SI-15 (D17, voices decided, per-tale badge still waits on the listening test), SI-31 (D19, numbers), SI-57 (content of patch 6 settled; applying it is still the owner's action). The marketing points MKT-OP1 to MKT-OP5 (`.kiro/specs/marketing-site/design.md`, not SI entries) are closed by D18. SI-51 (the `auta-dodo` citation) is resolved by evidence in D20.
+
+Owner decision D22 (18 Nov 2026, launch set of seven tales). Updated: SI-36 (all ten becomes all seven launch tales; stretch tales labelled "Coming"), SI-44 (clean-transcript scope) and the corpus-gate remark that named "the ten tales". No new SI entry; the two open points are in D22.

@@ -1,0 +1,6 @@
+// @target package.json
+{
+  "dependencies": {
+    "gsap": "3.12.5"
+  }
+}

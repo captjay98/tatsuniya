@@ -3,11 +3,12 @@
   "hooks": [
     {
       "name": "reduced-motion-fallback",
+      "description": "Reader CSS/JS: every CSS animation needs a reduced-motion guard, a reduce block must not keep motion or --creep going, theater tokens need a reduce fallback, and vibrate/requestAnimationFrame need a reducedMotion check. Blocks a write that introduces one without.",
       "trigger": "PreToolUse",
       "matcher": "write|fs_write|fsWrite|create_file|str_replace|strReplace|fs_append|fsAppend|edit_file|apply_patch",
       "action": {
         "type": "command",
-        "command": "node .kiro/hooks/scripts/reduced-motion-fallback.mjs || exit 2"
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/reduced-motion-fallback.mjs || exit 2"
       },
       "timeout": 10
     }

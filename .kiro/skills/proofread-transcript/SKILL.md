@@ -15,4 +15,6 @@ Inputs, all supplied by the caller: a tale id, its text (`corpus/candidates/<id>
 7. Write `corpus/proofread/<tale-id>.md`: a table of corrections, the list of `unreadable` items for a human, the page for every paragraph (and the line where a page break falls), and the header `by: agent-vision, date: <today>`.
 8. End by saying a Hausa reader must still check the `unreadable` and `likely` items.
 
+For the owner's end-review (autopilot): fetch each scan page with `node scripts/fetch-scan.mjs --archive <id> --leaf <n>` into the git-ignored `.cache/scans`, write one proposed correction per paragraph with the scan crop path, label every row "agent-checked", and never mark a transcript proofread. If the scan cannot be fetched, write BLOCKED with the command and go on to the next paragraph.
+
 Never edit the golden transcript yourself. A person, or whoever owns the transcript, applies the corrections you list.

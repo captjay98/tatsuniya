@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "session-log",
+      "description": "Append one line per finished turn (time, session, git head, tasks ticked and open, blocks so far) to .kiro/hooks/logs/sessions.jsonl. A line exists only if the Stop hook ran. Never blocks.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/session-log.mjs"
+      },
+      "timeout": 10
+    }
+  ]
+}

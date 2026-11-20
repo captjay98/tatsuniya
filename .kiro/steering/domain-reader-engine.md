@@ -10,7 +10,7 @@ fileMatchPattern: ["mocks/theater/**", "src/reader/**", "src/routes/**"]
 - Dialogs: ritual, source, settings, share, packet and report (`<dialog>`); popovers: `#more-popover` and `#note-popover`.
 
 ## State and tokens
-- `html[data-fright]` is `gentle`, `night` or `fulldark`. A tale's `fright.level` `full-dark` maps to `fulldark`. `html[data-reduced-motion]` is `true` or `false`.
+- `html[data-fright]` is `gentle`, `night`, `fulldark` or `nightmare` (D15). A tale's `fright.level` `full-dark` maps to `fulldark`; `nightmare` stays `nightmare`. `nightmare` uses the same six tokens as `fulldark`; what it adds is the score cap 5 (FRIGHT-R9.2), not a new token. `html[data-reduced-motion]` is `true` or `false`.
 - `--soot` is the background, `--lamp` the lamp colour, `--lx` and `--ly` the lamp position, `--creep` how far the threat has crept, `--dawn` the closing light. The root also has `--dark` and `--flame`.
 
 ## Behaviour

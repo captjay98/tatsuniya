@@ -1,0 +1,2 @@
+# @target .env.example
+SPITCH_API_KEY=

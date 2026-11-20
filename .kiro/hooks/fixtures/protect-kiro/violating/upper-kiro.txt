@@ -1,0 +1,2 @@
+# @target .KIRO/Hooks/scripts/lib.mjs
+change

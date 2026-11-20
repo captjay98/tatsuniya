@@ -17,18 +17,18 @@ description: Use when working with the Rattray or Tremearne source books, the sc
 - Comparative notes and attached variants do not belong to the telling (story 86 also has a variant paragraph about Auta's boots). They go into `notes`.
 
 ## What the print looks like
-- No hooked letters (ɓ ɗ ƙ ƴ) and no tone or length marks appear in the print (for example `boya`, `dutsi`, `kussa`). Never add them to the transcript.
-- Spellings seen on p. 151, all kept as printed: `che` where modern Hausa has `ce`, doubled consonants (`taffi`, `fitta`, `zamma`, `kiddi`), `wanni`, `shina`, `barchi`, `wuchiyar`, the print's “ ” quotation marks and hyphenated compounds such as `masu-ganga`, `mai-takobi`.
-- A reader's gloss may give the modern form (`che` = `ce`) and a meaning. The transcript itself never changes. If you do not know a word, write the gloss as `unverified`; never guess a meaning.
+- No hooked letters (ɓ ɗ ƙ ƴ) and no tone or length marks appear in the print (for example `boya`, `dutsi`, `kussa`). Never add them to the print transcript (`colonial1913`).
+- Spellings seen on p. 151, all kept as printed in `colonial1913`: `che` where modern Hausa has `ce`, doubled consonants (`taffi`, `fitta`, `zamma`, `kiddi`), `wanni`, `shina`, `barchi`, `wuchiyar`, the print's “ ” quotation marks and hyphenated compounds such as `masu-ganga`, `mai-takobi`.
+- The print transcript never changes except to fix OCR faults against the scan. If you do not know a word, write its gloss as `unverified`; never guess a meaning.
 - OCR faults seen in this corpus: digits for letters (`20` for `zo`), merged words (`Nine ka` for `Ni ne ka`), dropped letters (`a ida` for `a gida`), a missing space (`gaDodo`), running heads and the neighbouring story leaking in.
 
-## Modern spelling, for glosses and fonts only
-- Modern Hausa (Boko) writes ɓ ɗ ƙ ƴ. Fonts must cover Latin Extended-B (Gentium Plus latin-ext does). Glosses may use modern spelling; a native Hausa reader reviews them.
+## Modern spelling: the main reading text
+- Each beat's `ha` is the print re-spelled in modern Kano Boko with ɓ ɗ ƙ ƴ (see `orthography-and-provenance`): same words, same order, spelling only. A native Hausa reader reviews it before it is called reviewed. Fonts must cover Latin Extended-B (Gentium Plus latin-ext does).
 
 ## How a tale is built
 - A tale is a sequence of beats (1 to 3 sentences each) grouped into 3 to 5 painted scenes. A sung refrain is its own beat (`isChant`). Some tales end on a moral.
 - The opening ritual (the day custom `tsinke`, the "Ga ta nan" call and response) is a product feature. It is not part of the source text.
-- Fright levels are `gentle`, `night` and `full-dark`. Story 86 is full-dark, with the Seven Stones module on the beat where Auta throws the seven heated stones.
+- Fright levels are `gentle`, `night`, `full-dark` and `nightmare` (label "Nightmare (tsoro)", D15). Story 86 is full-dark, with the Seven Stones module on the beat where Auta throws the seven heated stones.
 
 ## Never
-- Never "correct" the print. Never translate or paraphrase the Hausa. Never say a Hausa reader reviewed something no one reviewed.
+- Never "correct" the print. Never translate or paraphrase the Hausa: `ha` changes spelling only, never words. Never say a Hausa reader reviewed something no one reviewed.

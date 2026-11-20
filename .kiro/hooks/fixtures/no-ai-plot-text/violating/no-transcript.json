@@ -1,0 +1,14 @@
+// @target public/data/tales/51-unknown-tale.json
+{
+  "schemaVersion": 2,
+  "id": "51-unknown-tale",
+  "slug": "unknown-tale",
+  "beats": [
+    {
+      "n": 1,
+      "ha": "Wani abu ya faru.",
+      "colonial1913": "Wani abu ya faru.",
+      "sourcePage": "HA p. 9"
+    }
+  ]
+}

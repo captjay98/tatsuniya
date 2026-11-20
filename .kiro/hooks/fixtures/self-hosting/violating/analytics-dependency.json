@@ -1,0 +1,7 @@
+// @target package.json
+{
+  "name": "tatsuniya",
+  "dependencies": {
+    "@vercel/analytics": "1.4.1"
+  }
+}

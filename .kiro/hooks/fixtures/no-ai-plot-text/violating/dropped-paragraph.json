@@ -1,0 +1,14 @@
+// @target public/data/tales/50-tiny-tale.json
+{
+  "schemaVersion": 2,
+  "id": "50-tiny-tale",
+  "slug": "tiny-tale",
+  "beats": [
+    {
+      "n": 1,
+      "ha": "Wani Dodo ya zo gari.",
+      "colonial1913": "Wani Dodo ya zo gari.",
+      "sourcePage": "HA p. 9"
+    }
+  ]
+}

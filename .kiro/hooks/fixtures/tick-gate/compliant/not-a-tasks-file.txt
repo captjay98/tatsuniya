@@ -1,0 +1,2 @@
+<!-- @target docs/notes.md -->
+- [x] a note, not a task

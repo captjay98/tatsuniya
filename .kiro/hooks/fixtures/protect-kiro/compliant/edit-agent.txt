@@ -1,0 +1,2 @@
+# @target .kiro/agents/tale-auditor.json
+change

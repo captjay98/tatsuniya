@@ -1,0 +1,47 @@
+{
+  "name": "submission-readiness",
+  "description": "Check Tatsuniya against the Kiroween 2026 submission checklist with independent agents and write a readiness report. Read-only: it fixes nothing and states plainly what is UNVERIFIED.",
+  "inputs": {
+    "url": "string"
+  },
+  "steps": [
+    {
+      "type": "parallel",
+      "id": "checks",
+      "joinPolicy": "allSettled",
+      "branches": [
+        {
+          "type": "step",
+          "id": "repo-gate",
+          "agent": "task-auditor",
+          "prompt": "Run and paste the output of: node .kiro/hooks/tests/run.mjs, node scripts/kiro-ready.mjs (static, never --live), node scripts/traceability.mjs --check, git status --short. Count ticked and unticked tasks across .kiro/specs/*/tasks.md with grep. List every ticked task that has no passing named test (read the task text) as a task that must be unticked. Check .kiro/hooks/logs/ exists and say whether blocks.jsonl or sessions.jsonl contain any line: if not, no hook has been seen firing inside Kiro. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "modelId": "claude-opus-5.5"
+        },
+        {
+          "type": "step",
+          "id": "tales",
+          "agent": "tale-auditor",
+          "prompt": "For each of the seven tales with launch locked in corpus/candidates.json (D22; the three stretch tales are not launch tales and must appear on the shelf only as Coming): does a tale JSON exist, does node scripts/verify-tales.mjs <id> pass, is review.by a named human, and what does its status say? One row per tale with PASS, FAIL or UNVERIFIED and evidence. If scripts or data do not exist yet, say so and mark UNVERIFIED. End with VERDICT: PASS or VERDICT: NEEDS_CHANGES. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "modelId": "claude-opus-5.5"
+        },
+        {
+          "type": "step",
+          "id": "live-site",
+          "agent": "a11y-perf-auditor",
+          "prompt": "URL: {{url}}. If it is empty or \"none\", reply `UNVERIFIED: no URL` for every row. Otherwise check at 360x800 and 1440x900: loads over HTTPS, installs as a PWA, works offline after the first visit, zero console errors, zero requests leaving the origin, no horizontal scroll, controls at least 44 px, reduced motion, /judges opens without sign-in, reader JS within 200 KB gzipped. PASS, FAIL or UNVERIFIED per row with evidence. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "modelId": "auto"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "id": "report",
+      "agent": "tatsuniya-reviewer",
+      "prompt": "Using the submission-checklist skill's list, write .kiro/workflow-output/submission-readiness.md. Evidence only. Repo gate: {{repo-gate.output}}\n\nTales: {{tales.output}}\n\nLive site: {{live-site.output}}\n\nFor each checklist item write PASS, FAIL or UNVERIFIED with the evidence or the reason it could not be checked. Include the owner's actions (credits request by 1 Dec 12:00 PT, video, URL, reviewer sign-offs, public repo). Re-reading https://kiroween.devpost.com/rules needs network access: if you cannot reach it, write UNVERIFIED for any rule not in the checklist. End with exactly `VERDICT: READY` or `VERDICT: NOT READY`. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+      "artifacts": {
+        "report": ".kiro/workflow-output/submission-readiness.md"
+      },
+      "modelId": "claude-opus-5.5"
+    }
+  ]
+}

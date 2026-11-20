@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "post-task-verify",
+      "description": "After a spec task: run the fast-scope gate and, only when green, record the fingerprint that lets tick-gate allow ticking the task. PostTaskExec did not fire in headless CLI runs in the reference repos, so stop-gate carries the same check.",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "command",
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/post-task-verify.mjs"
+      },
+      "timeout": 600
+    }
+  ]
+}

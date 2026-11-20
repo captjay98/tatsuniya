@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tatsuniya",
+  "version": "0.1.0",
+  "description": "Build a faithful, honest edition of public-domain folk-tales: tale text and Boko rules, proofreading, compile and audit, fright and safety rules, Spitch narration, native-review packs, plate briefs and tale evaluation",
+  "author": {
+    "name": "Jamal Ibrahim Umar"
+  },
+  "keywords": [
+    "tatsuniya",
+    "hausa",
+    "folk-tales",
+    "rattray",
+    "tremearne",
+    "spitch",
+    "proofreading",
+    "orthography",
+    "fright",
+    "offline pwa",
+    "tanstack start"
+  ],
+  "license": "MIT"
+}

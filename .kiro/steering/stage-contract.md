@@ -12,8 +12,10 @@ The reader stage (its DOM ids, CSS tokens, layers, bottom bar and dialogs) is th
 - Font sizes, spacing and colours are not part of the contract. They may change when a rule in `tech-and-budgets` requires it.
 - Changing the contract needs Jamal's approval. Regenerate it with `node scripts/make-contract.mjs`, record the approval in the contract's `amendments`, and say so in `docs/kiro-usage-log.md`.
 
-## Amendment 1 (approved by Jamal, 2026-11-15)
-The one-transcript decision retires the two-text view. These ids may be removed or renamed: `sub-boko`, `sub-boko-wrap`, `src-colonial-line`, `src-modern-line`, `src-corpus-note`, `note-pop-diff`. They are recorded under `amendments` in the contract and stay listed there as retired.
-`src-ajami-box` and `src-ajami-img` are NOT retired: the Ajami scan image stays in the Source dialog as proof of origin, so both ids stay locked.
+## Amendments (recorded in `contract/stage-contract.json` under `amendments`)
+- **Amendment 1** (Jamal, 2026-11-15, stated in chat): one Hausa transcript, so six dual-text ids were retired. It is superseded.
+- **Amendment 2** (Jamal, 2026-11-15, 20:00, stated in chat): two Hausa texts again (modern Boko `beat.ha` first, the proofread print `beat.colonial1913` beside it). These ids are required: `sub-boko`, `sub-boko-wrap`, `src-colonial-line`, `src-modern-line`, `src-corpus-note`, `note-pop-diff`. This is the current state.
+- `src-ajami-box` and `src-ajami-img` were never retired: the Ajami scan image is proof of origin in the Source dialog.
+- `#player-bar` and `#threshold-gate` are named in `docs/build-plan.md` but are not in the mock or the contract. They are added ids and need the owner's recorded approval when added (TATSU-SI-4).
 
 Current contract: #[[file:contract/stage-contract.json]]

@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "build-state-on-start",
+      "description": "Every new session starts from durable state (devlog tail, git, next open spec tasks, hooks manifest, last green run) instead of memory.",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/build-state.mjs"
+      },
+      "timeout": 15
+    },
+    {
+      "name": "build-state-after-compaction",
+      "description": "After a compaction, re-inject the build state.",
+      "trigger": "PostCompact",
+      "action": {
+        "type": "command",
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/build-state.mjs"
+      },
+      "timeout": 15
+    }
+  ]
+}

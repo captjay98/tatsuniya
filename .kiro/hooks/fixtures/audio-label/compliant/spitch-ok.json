@@ -1,0 +1,26 @@
+// @target public/data/tales/18-dodo-magic-door.json
+{
+  "schemaVersion": 2,
+  "id": "18-dodo-magic-door",
+  "slug": "dodo-magic-door",
+  "review": {
+    "status": "retelling-draft",
+    "by": null,
+    "date": null,
+    "needsNativeReview": true
+  },
+  "provenanceLabel": "Modern Boko draft",
+  "beats": [
+    {
+      "n": 1,
+      "ha": "Ga ta nan.",
+      "colonial1913": "Ga ta nan.",
+      "sourcePage": "HA p. 1 · EN p. 2",
+      "audio": {
+        "src": "audio/dodo-magic-door/01.spitch.opus",
+        "kind": "spitch",
+        "durationSec": 3
+      }
+    }
+  ]
+}

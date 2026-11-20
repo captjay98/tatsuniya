@@ -1,0 +1,87 @@
+// @target public/data/tales/18-dodo-magic-door.json
+{
+  "schemaVersion": 2,
+  "id": "18-dodo-magic-door",
+  "review": {
+    "status": "retelling-draft",
+    "by": null,
+    "date": null,
+    "haSha256": "7407c1e271ec829a903a4873a3c988ddcc53fa8772c32a4c697c6555b3abff00",
+    "needsNativeReview": true
+  },
+  "fright": {
+    "level": "full-dark",
+    "dread": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.6,
+      0.3,
+      0.2,
+      0.6,
+      0.3,
+      0.1
+    ],
+    "silenceBefore": [
+      4
+    ],
+    "interactive": null,
+    "events": [
+      {
+        "beat": 5,
+        "kind": "creature",
+        "score": 4
+      }
+    ],
+    "budget": {
+      "peakThreshold": 4,
+      "maxPeaks": 3,
+      "maxTotalScore": 18,
+      "minRecoverySeconds": 8,
+      "maxVibrationPulses": 2
+    }
+  },
+  "beats": [
+    {
+      "n": 1,
+      "ha": "Ga ta nan."
+    },
+    {
+      "n": 2,
+      "ha": "Ga ta nan ku."
+    },
+    {
+      "n": 3,
+      "ha": "Sai Dodo ya ce."
+    },
+    {
+      "n": 4,
+      "ha": "Ka bude kofa."
+    },
+    {
+      "n": 5,
+      "ha": "Ya zo kusa."
+    },
+    {
+      "n": 6,
+      "ha": "Ya tafi."
+    },
+    {
+      "n": 7,
+      "ha": "Ya dawo."
+    },
+    {
+      "n": 8,
+      "ha": "Ya tsaya a bakin kofa."
+    },
+    {
+      "n": 9,
+      "ha": "Gari ya waye."
+    },
+    {
+      "n": 10,
+      "ha": "Kunkuru ya tsira."
+    }
+  ]
+}

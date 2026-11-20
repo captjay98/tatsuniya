@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "provenance-lock",
+      "description": "Tale JSON: no complete status without a named human reviewer and date; needsNativeReview cleared only when signed; the Modern Boko draft label cannot be hidden; hooked letters are real letters; audio only from the tale's own folder.",
+      "trigger": "PreToolUse",
+      "matcher": "write|fs_write|fsWrite|create_file|str_replace|strReplace|fs_append|fsAppend|edit_file|apply_patch",
+      "action": {
+        "type": "command",
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/provenance-lock.mjs || exit 2"
+      },
+      "timeout": 10
+    }
+  ]
+}

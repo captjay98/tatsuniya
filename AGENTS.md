@@ -1,0 +1,37 @@
+# AGENTS.md
+
+Tatsuniya: an offline-first, mobile-first bilingual Hausa/English nocturnal theater and scholarly edition of unabridged public-domain folk-tales (seven launch tales, with more to come; D22) from R. S. Rattray, *Hausa Folk-Lore* (1913), and A. J. N. Tremearne, *Hausa Superstitions and Customs* (1913) and *Hausa Folk-Tales* (1914). Kiroween 2026 Costume Contest entry (deadline 4 Dec 2026, 2:00 pm PT), MIT licence.
+
+Owner decisions D1 to D14, the delegated decisions D15 to D20 and the owner decision D22 (seven launch tales, three stretch; `docs/decisions.md`) are the newest word: top level Nightmare (tsoro, id `nightmare`), first run at Night, voices `aliyu` and `amina`, the dread-budget table, and the `auta-dodo` citation "EN pp. 408-410 · HA p. 151" (correct). Read `.kiro/steering/` first. `product-and-scope`, `fright-and-safety`, `honesty`, `cultural-respect-and-content-safety` and `evidence-and-devlog` always apply; the rest load by file or topic. The specs are in `.kiro/specs/` (an umbrella `tatsuniya` and nine focused specs, including `marketing-site`) and win over `docs/build-plan.md` and `docs/product-and-architecture-plan.md` where they disagree. `docs/interfaces.md` fixes the exact shape of every boundary and `docs/ui/screens.md` fixes every screen. If a spec, `docs/interfaces.md` and the code disagree, stop and record it in `docs/spec-issues.md`; do not pick one silently.
+
+## State of the repo
+Specs, steering, hooks, agents, skills, workflows and a power exist (`.kiro/README.md` lists them with counts). There is no application code: `src/`, `package.json` and `public/` do not exist, no spec task is ticked, no tale is compiled, `corpus/clean/` does not exist, and hooks have been seen blocking and firing in one interactive Kiro CLI session (`.kiro/hooks/logs/blocks.jsonl` has 4 lines and `sessions.jsonl` has 7 `Stop` rows for session `sess_208c894f-6a14-49ea-b7ea-3fa1cf219c87`, an interactive Kiro CLI session on 19 to 20 Nov 2026, so `PreToolUse` blocks (`no-secret-read`, `protect-kiro`) and the `Stop` hooks (`session-log`) are seen firing there. Still unproven: that Kiro honours a blocking `Stop` result from `stop-gate`, `PostTaskExec`, and that a hook fires inside a workflow step). `mocks/theater` is the baseline prototype; `corpus/` holds raw OCR candidates; `spikes/spitch/` holds a speech spike. Check the tree before assuming a path.
+
+## Rules that never bend
+- Write the failing test first and watch it fail. Never loosen, skip or delete a test to go green.
+- Never write, paraphrase or "improve" folk-tale text. Tale text comes only from a proofread golden transcript. `ha` (modern Boko) re-spells the print, never changes a word; the print is changed only to fix an OCR fault against the scan.
+- Never call anything proofread, reviewed or complete without a named human record. An agent proofread is "agent-checked". No `complete` without a named native Hausa reviewer and a matching `haSha256`.
+- Never attach one tale's audio to another. Never invent a source page, reviewer, narrator, licence, hash, date, price or count.
+- No gore, a per-tale dread budget (D5; the hooks enforce the old one-shock rule until the owner runs `TATSU_OWNER_EDIT=1 bash scripts/owner-apply-patches.sh --apply`, see `docs/START-HERE.md`), a Gentle path, reduced motion (media query and in-app switch), no flash above 3 per second, no sound before the first tap, Seven Stones always skippable.
+- `baby-witch-town` violence is told through darkness and sound only, never drawn.
+- The stage contract (`contract/stage-contract.json`) is locked: never remove or rename a listed id or token; the owner approves a change.
+- Reader JS at most 200 KB gzipped; controls at least 44x44 px; text at least 12 px; 360x800 with no horizontal scroll; no third-party font or request leaving the origin.
+- Pin exact dependency versions. No secrets in the repo, logs or output; secrets appear only as `${ENV}` references. Never open `.env` files; name keys, never show values.
+- The product has no accounts, no live checkout and no AI endpoint at runtime. MCP is a development aid only.
+- Hooks, their scripts, fixtures and tests, `.kiroignore` and `.kiro/hooks/manifest.lock` are owner-only. If a hook blocks you, fix your code; never edit the hook or reword a payload to dodge it.
+- Never claim a hook, workflow or agent ran unless a log, a commit or pasted output shows it. A passing hook test suite proves the script, not that Kiro fired it.
+- Never push. Only `tatsuniya-engineer` commits, locally, on `autopilot/run-1`, when the conductor's task asks (D24); everyone else leaves changes uncommitted unless the owner asks. Take dates from `date`.
+
+## Commands
+- `node .kiro/hooks/tests/run.mjs`: the hook test runner (run before any commit).
+- `node scripts/kiro-ready.mjs`: static readiness of `.kiro/` (add `--live` only when asked: it spends credits).
+- `node scripts/traceability.mjs --check`: `docs/traceability.md` matches the specs.
+- `node scripts/check-tale-sync.mjs`: tale data sync check for the mock tale.
+- `kiro-cli agent list`: the 16 agents load from `.kiro/agents/` when run in this directory. Every agent now binds the skills its job needs with `skill://` (D23); `orca` is allowed only for the conductor, plate-renderer, tatsuniya-qa and visual-reviewer, read and browse only, never `orca open`, anything that deletes, or anything that starts a terminal or worktree (those are owner-run), and only when `orca status` is ready (`.kiro/skills/orca-lanes/SKILL.md`).
+- `node --test ./scripts/tests/*.test.mjs`: all script tests (use the glob; the bare directory form misreports).
+- `node scripts/ledger.mjs resume`: first action of any autopilot session, restart or compaction. The ledger `docs/RUN-LEDGER.json` is written only through `scripts/ledger.mjs`; `touch .autopilot-stop` stops the run.
+- Hands-off run: `kiro-cli chat --agent tatsuniya-conductor`, then paste `docs/AUTOPILOT-PROMPT.md` (`docs/START-HERE.md`, "Run it hands-off"). The end-of-run scripts are `node scripts/review-board.mjs`, `node scripts/morning-report.mjs`; only the owner runs `REVIEW_AS_OWNER=1 node scripts/apply-review.mjs`.
+- Build with `tatsuniya/` as the workspace root so the hooks fire (their command is rooted at `git rev-parse --show-toplevel`).
+
+## Agents and workflows
+Sixteen agents (19 Nov 2026: `device-dogfood` and `review-pack-builder` dropped, their files archived in `docs/archive/dropped-agents/`; the `device-dogfood` skill stays for manual emulator runs). Conductor (auto): `tatsuniya-conductor` (in-session autopilot, writes nothing itself). Builders and checkers (auto): `tatsuniya-engineer`, `tale-compiler`, `plate-brief-writer`, `plate-renderer`, `sound-designer`, `transcript-proofreader`, `narration-pipeline`, `tatsuniya-qa`, `provenance-checker`, `a11y-perf-auditor` (moved to auto); `fright-director` is advisory (auto). Independent checks (claude-opus-5.5): `tale-auditor`, `task-auditor`, `visual-reviewer`, `tatsuniya-reviewer`. A builder never audits its own work and never ticks a task; only the `task-auditor` ticks. Models and credits: `docs/agent-models.md`. Workflows: eight in `.kiro/workflows/` (D24: `deliver-spec-tasks`, `compile-and-audit-a-tale`, `render-plates`, `narrate-a-tale`, `visual-gate`, `demo-rehearsal`, `deploy-and-verify`, `submission-readiness`), flat, chained by the conductor, none has run yet. Only the engineer may commit, locally on `autopilot/run-1`, when the conductor asks (its deny rules still block it today); nobody pushes.

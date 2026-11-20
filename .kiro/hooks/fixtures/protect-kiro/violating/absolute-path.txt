@@ -1,0 +1,2 @@
+# @target /Users/captjay98/projects/tatsuniya/.kiro/hooks/scripts/lib.mjs
+change

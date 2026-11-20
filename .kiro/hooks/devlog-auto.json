@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "devlog-auto",
+      "description": "At the end of a turn, if there are new commits, append an [auto] entry (time, commit subjects, tasks ticked) to docs/devlog.md before '## Next'. Facts only; never blocks.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/devlog-auto.mjs"
+      },
+      "timeout": 10
+    }
+  ]
+}

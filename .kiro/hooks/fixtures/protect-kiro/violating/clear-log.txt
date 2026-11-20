@@ -1,0 +1,2 @@
+# @target .kiro/hooks/logs/blocks.jsonl
+change

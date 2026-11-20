@@ -1,0 +1,47 @@
+{
+  "name": "visual-gate",
+  "description": "Screenshot a set of screens at 360x800, 390x844 and 1440x900 for each fright level, review every screenshot against the mock and the rules, let the engineer fix findings, loop at most 2 rounds then pause. Used for the reader, inner pages and every marketing page. The verdict line goes to docs/evidence/visual/ui-<label>-verdict.md.",
+  "inputs": {
+    "screens": "string",
+    "label": "string"
+  },
+  "steps": [
+    {
+      "type": "repeat",
+      "id": "gate-loop",
+      "maxIterations": 2,
+      "onMaxIterations": "pause",
+      "stopWhen": "{{review.output}} contains VERDICT: APPROVED",
+      "steps": [
+        {
+          "type": "step",
+          "id": "shots",
+          "agent": "tatsuniya-qa",
+          "prompt": "Screens: {{screens}}. Label: {{label}}. Follow the browser-qa-matrix and orca-lanes skills. Run node scripts/qa-matrix.mjs where it covers the screens (QA_PW_DIR as its header says), and for each screen and each fright level (gentle, night, full-dark) take a screenshot at 360x800, 390x844 and 1440x900 (Orca if `orca status --json` is ready, else Playwright). Save to docs/evidence/qa/ and list every file path with its viewport and level; report console errors and layout overflow. Anything you could not capture is UNVERIFIED, never PASS. Never read .env files or print a secret (SPITCH_API_KEY is read by the script from the environment only). Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "modelId": "auto"
+        },
+        {
+          "type": "step",
+          "id": "review",
+          "agent": "visual-reviewer",
+          "prompt": "Screens: {{screens}}. Label: {{label}}. Shots: {{shots.output}}. Open every screenshot listed. Compare each against the matching mock under mocks/, .kiro/steering/art-direction.md, .kiro/steering/design-quality.md, READ-R19 in .kiro/specs/reader-engine/requirements.md (phone not too full: plate share of the viewport, one-line header, English collapsed) and, for public pages, the marketing-design-taste skill rules. Reference each screenshot in docs/evidence/visual/ui-{{label}}-verdict.md with one line per screenshot (PASS or FINDING with the rule). End with exactly `VERDICT: APPROVED` or `VERDICT: CHANGES REQUESTED` followed by the findings. Never read .env files or print a secret (SPITCH_API_KEY is read by the script from the environment only). Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "modelId": "claude-opus-5.5"
+        },
+        {
+          "type": "step",
+          "id": "fix",
+          "agent": "tatsuniya-engineer",
+          "prompt": "Label: {{label}}. Review: {{review.output}}. If it ended VERDICT: APPROVED reply `NOTHING TO FIX`. Otherwise fix every finding in the code (red first where a test can express it), run npm run verify, and report files changed and output. Do not edit the mock or the contract. Never read .env files or print a secret. Never push. Commit only locally on branch autopilot/run-1 (never main) and only when the conductor's task asks for it; otherwise leave the changes uncommitted. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "modelId": "auto"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "id": "verdict",
+      "agent": "tatsuniya-engineer",
+      "prompt": "Label: {{label}}. Last review: {{review.output}}. Write the single verdict line into docs/evidence/visual/ui-{{label}}-verdict.md (`GATE {{label}}: APPROVED` or `GATE {{label}}: NOT APPROVED after 2 rounds, findings listed`) and repeat it as your last line, followed by `VERDICT: APPROVED` or `VERDICT: CHANGES REQUESTED`. Never read .env files or print a secret (SPITCH_API_KEY is read by the script from the environment only). Never push. Commit only locally on branch autopilot/run-1 (never main) and only when the conductor's task asks for it; otherwise leave the changes uncommitted. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+      "modelId": "auto"
+    }
+  ]
+}

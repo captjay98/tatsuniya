@@ -32,6 +32,9 @@ fi
 
 # Where a fixture is written, by extension. Adjust here if the reader or the tales move.
 target_for() { # $1 = kind (bad|good), $2 = fixture file
+  # A fixture that names its own target ("@target <path>" in its first line) is written there.
+  local named; named="$(head -1 "$2" | sed -n 's/.*@target[[:space:]]\{1,\}\([^[:space:]]*\).*/\1/p')"
+  if [ -n "$named" ]; then echo "$named"; return; fi
   case "$2" in
     *.json) echo "mocks/theater/data/tales/zz-smoke-$1.json" ;;
     *.css)  echo "mocks/theater/zz-smoke-$1.css" ;;
@@ -42,6 +45,10 @@ target_for() { # $1 = kind (bad|good), $2 = fixture file
 
 fail=0
 for h in "${HOOKS[@]}"; do
+  case "$h" in
+    # Their fixtures are shell commands, or need an environment variable a kiro-cli session does not carry.
+    no-secret-read|no-ai-plot-text|bundle-budget) echo "SKIP $h: covered by .kiro/hooks/tests/run.mjs only (not run through kiro-cli)"; continue ;;
+  esac
   F="$TMP/.kiro/hooks/fixtures/$h"
   bad_src="$(find "$F/violating" -type f | sort | head -1)"
   good_src="$(find "$F/compliant" -type f | sort | head -1)"

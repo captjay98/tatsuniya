@@ -3,11 +3,12 @@
   "hooks": [
     {
       "name": "silence-check",
+      "description": "Tale JSON: every peak event (score at or above the budget's peakThreshold) needs its beat in fright.silenceBefore; more than four consecutive beats with dread above 0.7 need a silenceBefore beat inside the run; a tale peaking at 0.75 dread or more (or using seven-stones) needs a non-empty silenceBefore. Blocks a write that introduces a violation.",
       "trigger": "PreToolUse",
       "matcher": "write|fs_write|fsWrite|create_file|str_replace|strReplace|fs_append|fsAppend|edit_file|apply_patch",
       "action": {
         "type": "command",
-        "command": "node .kiro/hooks/scripts/silence-check.mjs || exit 2"
+        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/silence-check.mjs || exit 2"
       },
       "timeout": 10
     }
