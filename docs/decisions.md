@@ -356,7 +356,7 @@ Every review loop is capped at 2 rounds; the `render-plates` retry at 1. `aggreg
 **Reasoning.** The `synthetic-narration` skill, the `narrate-a-tale` workflow, the `audio-label` hook (kind `synthetic`, `spitch` kept as a legacy alias) and `docs/interfaces.md` section 9 already describe a provider-neutral adapter with Gemini as the default. This records the choice they assume.
 
 **Honest limits.**
-- Gemini's support for Hausa is not verified. `docs/narration/tts-alternatives.md` says the provider page read did not name Hausa. A blind listening test comes before any audio ships, as it did for Spitch.
+- Hausa is listed as supported, but its quality is untested. Google's model page (`aistudio.google.com/docs/models/gemini-3.8-flash-tts`, read 20 Nov 2026) lists Hausa among 130+ supported languages and detects the input language automatically; `docs/narration/tts-alternatives.md` said "not shown" because the earlier read of that page returned no text. "Supported" is not "sounds right" (tone, vowel length, hooked letters `ɓ ɗ ƙ ƴ`). The repo holds no Gemini audio, no Gemini listening result and no code that calls Gemini. `.kiro/steering/narration-pipeline.md` cites a "19 Nov 2026 listening-bench decision" and two voice ids, but no file in the repo backs it. A blind listening test comes before any audio ships, as it did for Spitch.
 - Audio of a `ha` text that the reviewer has not yet read stays labelled synthetic and unreviewed. The word "reviewed" is allowed only after Jamal's review is recorded (`review.needsNativeReview`).
 - A `GEMINI_API_KEY` is needed for a live run. No key is held in the repo; `.env` currently names only `SPITCH_API_KEY`.
 
