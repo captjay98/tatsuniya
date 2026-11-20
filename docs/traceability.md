@@ -1,6 +1,6 @@
 # Traceability (task level and test level)
 
-Generated on 18 Nov 2026 by `node scripts/traceability.mjs` from `.kiro/specs/*/requirements.md`, `design.md` and `tasks.md`: each requirement, the tasks that cite it, how many are ticked, and the named test each task is proven by. A task is ticked only after its tests are green. Task ids are written `<SPEC> <n.m>`, for example `READ 3.2`. Until the application code exists, every Ticked cell is 0 and no test named below has been run.
+Generated on an unrecorded date by `node scripts/traceability.mjs` from `.kiro/specs/*/requirements.md`, `design.md` and `tasks.md`: each requirement, the tasks that cite it, how many are ticked, and the named test each task is proven by. A task is ticked only after its tests are green. Task ids are written `<SPEC> <n.m>`, for example `READ 3.2`. Until the application code exists, every Ticked cell is 0 and no test named below has been run.
 
 Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, which parses `### <ID>-R<n>:` headings and numbered criteria in each `requirements.md`, `- [ ] <n.m>` tasks (the optional marker `*` after the id is accepted and dropped from the id) with their `_Requirements:`, `_Properties:` and `_Test:` lines in each `tasks.md`, and `- **P<n>: ... Validates:` lines in each `design.md`. It exits 1 and lists any task that cites an id that does not exist and any criterion that no task cites. The section "Tasks whose proof is a result file" is curated: the script keeps it and appends any task whose `_Test:` names no test file. Run `node scripts/traceability.mjs --check` to see whether this file is stale.
 
@@ -53,7 +53,7 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | FRIGHT-R4 | 4 | 4 | 2 | 0 | FRIGHT 1.4, FRIGHT 2.3 |
 | FRIGHT-R5 | 7 | 7 | 3 | 0 | FRIGHT 2.1, FRIGHT 2.4, FRIGHT 3.1 |
 | FRIGHT-R6 | 5 | 5 | 3 | 0 | FRIGHT 2.5, FRIGHT 3.2, FRIGHT 3.3 |
-| FRIGHT-R7 | 6 | 6 | 2 | 0 | FRIGHT 0.1, FRIGHT 4.1 |
+| FRIGHT-R7 | 6 | 6 | 2 | 1 | FRIGHT 4.1 |
 | FRIGHT-R8 | 7 | 7 | 5 | 0 | FRIGHT 1.5, FRIGHT 1.6, FRIGHT 2.8, FRIGHT 3.4, FRIGHT 3.5 |
 | FRIGHT-R9 | 6 | 6 | 5 | 0 | READ 6.5, FRIGHT 1.1, FRIGHT 1.6, FRIGHT 2.9, FRIGHT 3.5 |
 | FRIGHT-R10 | 6 | 6 | 1 | 0 | FRIGHT 2.6 |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 0 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 1 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

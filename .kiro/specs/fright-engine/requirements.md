@@ -6,7 +6,7 @@ Ids: `FRIGHT-R<n>`, criteria `FRIGHT-R<n>.<m>`. Source: `docs/build-plan.md` R3,
 
 Fright is a first-class, adult-first feature with a budget, as scary as the owner allows and configurable: a dread budget of scored scare events, an intensity ladder with a level above Full Dark, sound that leads, a lamp that narrows, flickers, shrinks and dies, words that fade or drop as the threat nears, optional phone vibration on a peak, a creature that creeps while the reader leaves it unlit, held silence, and the playable Seven Stones climax of `auta-dodo`. Every effect has a safe off switch. Reader layout, Listen mode and the animation layer are `reader-engine` (READ).
 
-**Rule in force (read first).** The `fright-budget` and `silence-check` hooks still enforce the OLD one-shock rule until the owner applies `docs/hook-patches.md` (owner action; hooks are owner-only; `docs/spec-issues.md` TATSU-SI-57). Until then FRIGHT-R7.1 to R7.4 are the rule in force for tale JSON: a tale must pass the old rule, and the dread budget (FRIGHT-R8) is specified and built behind it. Task 0.1 of this spec is the gate that precedes every other task.
+**Rule in force (read first).** The owner applied the dread-budget replacement of `fright-budget` and `silence-check` on 18 Nov 2026 (`docs/hook-patches.md`, patches 5 to 7; `docs/spec-issues.md` TATSU-SI-57), so the hooks now enforce the dread budget (FRIGHT-R8) and FRIGHT-R7.1 to R7.4 describe the old rule it replaced. Task 0.1 of this spec stays unticked until the owner records the result in `docs/hook-patches.md`; it still precedes every other task.
 
 ## Glossary
 

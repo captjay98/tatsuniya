@@ -4,7 +4,7 @@ Implements `requirements.md` (FRIGHT-R1 to FRIGHT-R12) per `design.md` (properti
 
 ## 0. Gate
 
-- [ ] 0.1 Owner applies `docs/hook-patches.md` (the dread-budget replacement of `fright-budget` and `silence-check`, the fixtures and the manifest) with `TATSU_OWNER_EDIT=1 node .kiro/hooks/scripts/manifest.mjs --write`, then runs the hook tests; the owner records the result in `docs/hook-patches.md`, or records that the patch is consciously deferred and that tales stay inside the old one-shock rule. This task precedes every fright task below. An agent never edits a hook, script, fixture, test or the manifest.
+- [x] 0.1 Owner applies `docs/hook-patches.md` (the dread-budget replacement of `fright-budget` and `silence-check`, the fixtures and the manifest) with `TATSU_OWNER_EDIT=1 node .kiro/hooks/scripts/manifest.mjs --write`, then runs the hook tests; the owner records the result in `docs/hook-patches.md`, or records that the patch is consciously deferred and that tales stay inside the old one-shock rule. This task precedes every fright task below. An agent never edits a hook, script, fixture, test or the manifest.
   - _Requirements: FRIGHT-R7.5, FRIGHT-R7.6_
   - _Properties: FRIGHT-P16, FRIGHT-P17_
   - _Test: result file `docs/hook-patches.md` (owner entry with the hook test output); `scripts/tests/fright-gate-order.test.mjs` asserts that this task is the first task of this file_

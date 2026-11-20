@@ -667,7 +667,7 @@ The product exposes no MCP server and no AI endpoint at runtime. MCP is a develo
 .kiro/settings/mcp.json servers today:
   playwright  npx -y @playwright/mcp@0.0.85    (reader and e2e checks)
   context7    npx -y @upstash/context7-mcp@4.7.0   (current docs for TanStack, Cloudflare, Vite)
-Rules: versions pinned exactly; secrets only as ${ENV}; autoApprove stays empty; a server is added only with a dated source (docs/mcp-evaluation.md)
+Rules: versions pinned exactly; secrets only as ${ENV}; autoApprove stays empty; a server is added only with a dated source (.kiro/steering/mcp-and-tools.md)
 No tool may write folk-tale text: tale text enters only through the clean transcript (TATSU-R2.4)
 ```
 

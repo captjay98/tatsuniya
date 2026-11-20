@@ -27,7 +27,7 @@ An offline-first, bilingual Hausa/English shadow-theater reader and scholarly ed
 - Guards (PreToolUse, fail closed, exit 2): fright budget, silence check, reduced-motion fallback, provenance lock, no AI-written plot text, no external requests, self-hosting, bundle budget, 44 px targets, secrets, secret reads, `protect-kiro`, `tick-gate`.
 - Lifecycle: `stop-gate` (retry cap 3), `session-log`, `devlog-auto`, `build-state`, `session-rules`, reminders, `post-task-verify`.
 - Limit stated plainly: the shell guard of `protect-kiro` matches text and can be bypassed; the SHA-256 `manifest.lock` makes an edit visible at the end of a turn and does not prevent it (`docs/hook-patches.md`, "Honest limits").
-- **Real blocks: 4 lines in `.kiro/hooks/logs/blocks.jsonl` (20 Nov 2026, count with `wc -l` again before publishing).** Two `no-secret-read` blocks were false positives (the words ".env files" inside a script body), two `protect-kiro` blocks stopped read-only commands that named `.kiro/hooks`. Quote the lines verbatim from the file; say plainly that all four were blocks on the assistant's own helper scripts, not on a bad tale or a leaked secret.
+- **Real blocks: 13 lines in `.kiro/hooks/logs/blocks.jsonl` at 03:11 UTC on 20 Nov 2026 (count with `wc -l` again before publishing).** Three `no-secret-read` blocks were false positives (the words ".env files" inside a script body or a diagnostic command), ten `protect-kiro` blocks stopped commands that named `.kiro/hooks` or a spec `tasks.md` next to an interpreter, most of them read-only. Quote the lines verbatim from the file; say plainly that every one was a block on the assistant's own shell commands, not on a bad tale or a leaked secret, and that they show the guard is strict, sometimes too strict (owner patch 9 addresses the first kind).
 
 ## Agents, skills, workflows, power
 
@@ -37,7 +37,7 @@ An offline-first, bilingual Hausa/English shadow-theater reader and scholarly ed
 
 ## MCP
 
-Five servers in `.kiro/settings/mcp.json`: three enabled (`playwright`, `context7`, `cloudflare-docs`), two disabled (`aws-docs`, `semgrep`), with reasons in `docs/mcp-evaluation.md`. FILL: what each was used for in a session; today, none was used from Kiro. Tatsuniya ships no product MCP server.
+Five servers in `.kiro/settings/mcp.json`: three enabled (`playwright`, `context7`, `cloudflare-docs`), two disabled (`aws-docs`, `semgrep`), with reasons in `.kiro/steering/mcp-and-tools.md`. FILL: what each was used for in a session; today, none was used from Kiro. Tatsuniya ships no product MCP server.
 
 ## Property tests and the tale pipeline
 
@@ -65,7 +65,7 @@ Four pieces of work that pair a Kiro skill and agent with a real script. Each sc
 - **Hooks.** 21 hook files, 22 entries, 13 rule directories of fixtures; last full runner result recorded was `1132/1132 checks passed.` (17 Nov). On 18 Nov `node scripts/kiro-ready.mjs` printed `PASS 157 FAIL 1 MANUAL 3 PLANNED 10`, `NOT READY`; the one FAIL is the hook runner reporting `guard-secrets violating env-file.txt` exiting 0 in three payload shapes, cause not found (see `docs/HANDOVER.md`). TODO: no hook has been seen firing inside Kiro (`blocks.jsonl` absent).
 - **Spec-driven versus vibe coding.** Nine specs, 64 requirement headings, 147 tasks, traceability check current, 0 ticked. The four plays were scripts written red first (narration: `docs/evidence/narrate-red.txt`), but not through `/spec run`. TODO: the share of work done by spec execution is zero until a task is ticked.
 - **Steering.** 19 files in four inclusion modes. TODO: no recorded moment where a steering rule changed an agent's output.
-- **MCP.** Five servers configured, three enabled. None was used from a Kiro session (`docs/mcp-evaluation.md`). Tatsuniya has no product MCP server.
+- **MCP.** Five servers configured, three enabled. None was used from a Kiro session (`.kiro/steering/mcp-and-tools.md`). Tatsuniya has no product MCP server.
 - **Property-based testing, and what it caught.** TODO: none. Properties are named in the specs (133 in `docs/traceability.md`); no property test exists because no application code exists. The unit tests of the plays caught one defect in the first narration run (a tale lookup matching the file name instead of the JSON `id`), found by running the script rather than by a property test.
 - **Powers.** One power, `tatsuniya`, 14 skills, installed and reinstalled locally, not published. TODO: no recorded session in which one of its skills was loaded by Kiro.
 - **Third-party tooling.** Spitch (blocked, no key used), playwright-core 1.65.0, agent-device 0.21.36 with the Android SDK emulator, archive.org OCR files over plain HTTP, Context7 4.7.3 (probed only).

@@ -118,11 +118,11 @@ if (exists(".kiro/settings/mcp.json")) {
         // A hosted server has no version to pin. Require https, no literal secret in headers, an empty autoApprove.
         const hdr = Object.values(s.headers ?? {}).some((v) => !/\$\{[A-Z0-9_]+\}/.test(String(v)));
         const ok = /^https:\/\//.test(s.url) && !hdr && (s.autoApprove ?? []).length === 0;
-        add("mcp", name, ok ? "PASS" : "FAIL", ok ? `${state}; hosted, not pinnable (docs/mcp-evaluation.md)` : "remote server needs https, ${ENV}-only headers and an empty autoApprove");
+        add("mcp", name, ok ? "PASS" : "FAIL", ok ? `${state}; hosted, not pinnable (.kiro/steering/mcp-and-tools.md)` : "remote server needs https, ${ENV}-only headers and an empty autoApprove");
         continue;
       }
       if (!["npx", "uvx", "bunx", "pipx"].includes(s.command)) {
-        add("mcp", name, "MANUAL", `${state}; local binary "${s.command}", its version is the installed one (docs/mcp-evaluation.md)`);
+        add("mcp", name, "MANUAL", `${state}; local binary "${s.command}", its version is the installed one (.kiro/steering/mcp-and-tools.md)`);
         continue;
       }
       const last = (s.args ?? []).filter((x) => !x.startsWith("-")).pop() ?? "";

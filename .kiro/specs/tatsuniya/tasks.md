@@ -116,7 +116,7 @@ Red first: each test is written and watched failing before its script. The scrip
   - _Requirements: TATSU-R7.3_
   - _Properties: TATSU-P13_
   - _Test: `scripts/tests/agents.test.mjs`, `scripts/tests/agent-smoke.test.mjs`_
-- [ ] 5.3 Add the five new agents (`tatsuniya-conductor`, `plate-renderer`, `sound-designer`, `visual-reviewer`, `review-pack-builder`) and the proposal-only upgrade of `transcript-proofreader`, then run each once on real work during the autopilot and record the run in `docs/kiro-usage-tracker.md`.
+- [ ] 5.3 Add the four new agents (`tatsuniya-conductor`, `plate-renderer`, `sound-designer`, `visual-reviewer`; `review-pack-builder` was dropped on 20 Nov 2026) and the proposal-only upgrade of `transcript-proofreader`, then run each once on real work during the autopilot and record the run in `docs/kiro-usage-tracker.md`.
   - _Requirements: TATSU-R7.3_
   - _Properties: TATSU-P13_
   - _Test: `scripts/tests/agents.test.mjs` and result file `docs/kiro-usage-tracker.md` (a dated row per agent with a real-work run)_

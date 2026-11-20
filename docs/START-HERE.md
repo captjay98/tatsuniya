@@ -1,6 +1,6 @@
 # Start here (18 Nov 2026)
 
-One page for the first build session. Longer history is in `docs/HANDOVER.md`; decisions are in `docs/decisions.md` (D1 to D22); open questions are in `docs/spec-issues.md`.
+One page for the first build session. Longer history is in `docs/devlog.md`; decisions are in `docs/decisions.md` (D1 to D22); open questions are in `docs/spec-issues.md`.
 
 ## Run it hands-off
 
@@ -37,7 +37,7 @@ Checked on 18 Nov 2026 (commands in brackets):
 - Agents: 18 load as v3 format (`kiro-cli agent list`), each with a `model` (five reviewers `claude-opus-5.5`, the rest `auto`); the smoke run passed 18 of 18 (`docs/evidence/agents/smoke-summary.md`).
 - Tools present: node v26.3.0, npm, bun, pnpm, wrangler, npx, agy, Orca CLI, Android emulator (Pixel 5 AVD, Chrome 91).
 - Secrets: `.env` holds `SPITCH_API_KEY` (valid on 18 Nov: voices endpoint 200, a Hausa synthesis returned an Ogg Opus file). It is git-ignored and listed in `.kiroignore`, so a Kiro agent cannot read it. There is no `.env.example`; the scaffold task creates it.
-- One baseline commit exists on `main` ("initial Tatsuniya repo") but the work since is uncommitted (about 200 changed or untracked entries, including the staged deletion of the old `.kiro/specs/tatsuniya/*`); see "Open points" in `docs/HANDOVER.md`. Remote repo: later (D14).
+- Four commits exist on `main` (the initial repo, the `.kiro` baseline and two D26 notes on 20 Nov 2026); later work is uncommitted until the owner runs `bash scripts/checkpoint.sh` (dry run first with `--dry-run`). Remote repo: later (D14).
 - Live hook behaviour inside an interactive Kiro session is unverified: `sessions.jsonl` has 19 rows, all from headless runs of 18 Nov (SessionStart/Stop hooks fire there); no `blocks.jsonl` exists. See `docs/evidence/autopilot/interactive-findings.md`. The conductor's first action reports it for your session.
 
 ### Blockers, exactly
@@ -48,7 +48,7 @@ Still yours, blocking nothing: the Hausa glance at "tsoro" and "Ga ta nan", the 
 
 ## Hook patches: done (18 Nov 2026)
 
-Backup of the previous files: the `tatsu-owner-backup-20261118-134948-aCT8rE` folder in the system temp directory. To add a patch later, in your own terminal in `~/projects/tatsuniya`: `TATSU_OWNER_EDIT=1 bash scripts/owner-apply-patches.sh` (dry run), then add `--apply`. What the bundle holds: `docs/owner-patches/README.md`.
+Backup of the previous files: the `tatsu-owner-backup-20261118-134948-aCT8rE` folder in the system temp directory. Start with `bash scripts/owner-unblock.sh` (read-only: what blocks the build and the exact next commands). The next owner patch is patch 9 (`no-secret-read` stops blocking prose): `TATSU_OWNER_EDIT=1 bash scripts/owner-unblock.sh --apply` installs it and verifies the tree; `bash scripts/owner-unblock.sh --commit` shows what `scripts/checkpoint.sh` would commit and asks first. The patch alone: `TATSU_OWNER_EDIT=1 bash docs/owner-patches/patch-9/apply.sh` (dry run), then add `--apply`. What it holds: `docs/owner-patches/patch-9/README.md`. The old patch 5 to 7 bundle was applied and removed.
 
 ## Decided on 18 Nov (override any time)
 
@@ -66,7 +66,7 @@ Made by the assistant under the owner's delegation ("you can decide all of these
 
 - The voice pair by ear, and a glance at `tsoro` and "Ga ta nan".
 - `agy` output terms, and the pack clip budget after the first measured pack ("Points still open" in `docs/decisions.md`).
-- The baseline commit decision (`docs/HANDOVER.md`, "Open points").
+- Committing the work since the baseline (`bash scripts/checkpoint.sh --dry-run`, owner).
 
 ## How to start the session
 

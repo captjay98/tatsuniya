@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: ["src/**", "wrangler.*", "vite.config.*", "package.json", "migrations/**"]
+fileMatchPattern: ["src/server/**", "src/server.*", "src/router.*", "src/start.*", "wrangler.*", "vite.config.*", "package.json", "migrations/**", "public/sw.js"]
 ---
 # TanStack Start on Cloudflare
 

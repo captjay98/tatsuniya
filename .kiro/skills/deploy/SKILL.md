@@ -4,7 +4,7 @@ description: Deploy Tatsuniya to the owner's chosen host and verify the live URL
 ---
 # Deploy and verify
 
-The host is an open owner decision (`docs/decisions.md`). Cloudflare Workers with static assets is the working plan (`start-on-cloudflare`); AWS (S3 + CloudFront + Lambda) is an unbuilt alternative (`start-on-aws`). The deploy spec (`.kiro/specs/deploy/`) is target-agnostic; the `DeployTarget` shape is in `docs/interfaces.md` section 13.
+The host is Cloudflare Workers with static assets and D1 (owner decision D12, `docs/decisions.md`; steering `start-on-cloudflare`). The AWS alternative was dropped on 20 Nov 2026. The deploy spec (`.kiro/specs/deploy/`) is target-agnostic; the `DeployTarget` shape is in `docs/interfaces.md` section 13.
 
 Before anything
 1. The owner has said which host and said "deploy". Without that, stop. Production changes and secrets are theirs.

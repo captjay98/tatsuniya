@@ -22,7 +22,7 @@ The runbook is `docs/AUTOPILOT.md`; the paste-in prompts are `docs/AUTOPILOT-PRO
 - Never pause and never ask the owner: he is away until the end. A warning, an approval prompt or a loop that waits for a person stalls the run, so use a `BLOCKED: <reason>` line instead.
 - BLOCKED is recorded with `ledger.mjs block <id> --reason ... --owner "<exact command or decision>"` and the run continues with independent work. Examples: the Hausa review and sign-off, a Spitch top-up (real audio; the fake provider still runs), `npx wrangler login` (deploy), three failed review rounds, the same write blocked by a hook twice.
 - A hook block is information. Fix the code; never retry the same write more than twice, never edit a hook, and never route around it.
-- The owner-only files (hooks, their scripts, fixtures and tests, `manifest.lock`, `.kiroignore`, `.env`) are never touched; a needed hook change becomes a numbered patch under `docs/owner-patches/` for the owner.
+- The owner-only files (hooks, their scripts, fixtures and tests, `manifest.lock`, `.kiroignore`, `.env`) are never touched; a needed hook change becomes a numbered patch in `docs/hook-patches.md` for the owner.
 
 ## Delegate, do not do
 

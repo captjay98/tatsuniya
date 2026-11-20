@@ -11,7 +11,7 @@ Deadline: Kiroween freeze 4 Dec 2026, 2:00 pm PT. Written 18 Nov 2026.
 
 - It never edits code, specs, hooks or the ledger by hand. It has no write tool. It delegates (subagent calls to the lane
   agents), reads each result's last line (`VERDICT: ...`), and records it with `scripts/ledger.mjs`.
-- Builders build; reviewers review (`claude-opus-5.5`, 2x credits, see `docs/agent-models.md`). A builder never reviews or
+- Builders build; reviewers review (`claude-opus-5.5`, 2x credits, see the agents table in `.kiro/README.md`). A builder never reviews or
   ticks its own work. A task is ticked only by `task-auditor`, after a green
   `node .kiro/hooks/scripts/post-task-verify.mjs` on the exact tree, with no write in between (the tick-gate hook enforces it;
   a ledger write changes the fingerprint, so the conductor writes the ledger only after the auditor has ticked).
@@ -109,7 +109,7 @@ Each is recorded with `ledger.mjs block` and the run continues with independent 
 | `spitch-real-audio` | No key in the session, or the probe or the first synthesis answered 402 (no credits); narration then stays on the fake provider, labelled fake. | Top up Spitch, `set -a; . ./.env; set +a`, then `node scripts/narrate.mjs --tale <slug> --include-unreviewed --max-usd 2.50` (the exact line is in each tale's narration report). |
 | `wrangler-login` | Cloudflare login is not done; D1 and the real deploy need it. | `npx wrangler login`, then run the `deploy-and-verify` recipe with the live URL. |
 | `owner-decisions` | Nightmare (tsoro), "Ga ta nan", top-up, deploy login. | Listed on the review board; answer there. |
-| any hook, manifest or `.kiroignore` change | Owner-only files. | Written as a patch under `docs/owner-patches/` (number 9 or higher) and applied with `TATSU_OWNER_EDIT=1 bash scripts/owner-apply-patches.sh --apply` after a dry run. |
+| any hook, manifest or `.kiroignore` change | Owner-only files. | Written as a bundle under `docs/owner-patches/patch-<n>/` (n is 10 or higher; copy the layout of `patch-9/`: `files/hooks/...`, `apply.sh`, `README.md`, a test) and applied by the owner with `TATSU_OWNER_EDIT=1 bash docs/owner-patches/patch-<n>/apply.sh --apply` after a dry run. |
 | a failing tale or batch | Three review rounds used, or the same write blocked by a hook twice. | The open findings are in the ledger and the morning report. |
 
 ## Commands per lane (checked by test)
@@ -167,7 +167,7 @@ a deny rule. Whether Kiro prompts for a command outside the rules inside a subag
 - Reviewer lanes run on `claude-opus-5.5` at 2x credits: `tatsuniya-reviewer`, `task-auditor`, `tale-auditor`,
   `visual-reviewer` (four lanes; `a11y-perf-auditor` moved to `auto` on 19 Nov 2026 because its checks are script-measured). Everything else is `auto` at 1x. Start the session with the plain
   command, no `--model` flag (a session model may outrank an agent's own `model`: UNVERIFIED). The conductor makes each reviewer
-  state its model and records it; a reviewer that does not report `claude-opus-5.5` is BLOCKED. Table in `docs/agent-models.md`.
+  state its model and records it; a reviewer that does not report `claude-opus-5.5` is BLOCKED. Table in `.kiro/README.md`.
 - Opus is spent on: one reviewer and one task audit per `deliver-spec-tasks` round (the aggregate runs on `auto`; up to 2 rounds per batch), one `tale-auditor` per tale per
   round, one visual set per tale and per UI stage (the a11y gate at the end runs on `auto`). The conductor calls no reviewer for a trivial check
   and runs one review per batch per round.

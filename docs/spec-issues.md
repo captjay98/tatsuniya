@@ -402,11 +402,11 @@ Entries below were found while applying `docs/decisions.md`. The Spitch licence 
 - **Reading used.** D3. The steering and skill are edited by the specs-and-steering step; this entry lists them so none is missed.
 - **Status.** Plan fixed; steering and skills named for the steering step.
 
-## TATSU-SI-57: The fright hooks still enforce the old one-shock rule
+## TATSU-SI-57: The fright hooks enforced the old one-shock rule (applied 18 Nov 2026)
 
 - **Where.** `.kiro/hooks/scripts/fright-budget.mjs` (lines 66, 135), `.kiro/hooks/fright-budget.json`, `.kiro/hooks/session-rules.json`, and the silence-check script.
 - **Reading used.** Hooks are owner-only. The replacement is written in `docs/hook-patches.md`; until applied, a new-style `fright` block would be blocked by the old hook, so the hook task comes before any fright task.
-- **Status.** Needs the owner to apply patch 6. Its content is settled: the level id is `nightmare` (D15), the numbers are the D19 table, and `peakThreshold` and `minRecoverySeconds` are floors (D19).
+- **Status.** Applied by the owner on 18 Nov 2026 (patches 5 to 7, `docs/hook-patches.md`; hook runner passing, 1406 of 1406 checks on 20 Nov 2026). Still open: the owner's FRIGHT 0.1 entry with the runner output, which gates ticking the other fright tasks. The old text of this entry: needs the owner to apply patch 6. Its content is settled: the level id is `nightmare` (D15), the numbers are the D19 table, and `peakThreshold` and `minRecoverySeconds` are floors (D19).
 
 ## TATSU-SI-58: Plan section 9 gated Spitch on "verifying commercial terms" and on a score
 
@@ -426,6 +426,15 @@ Entries below were found while applying `docs/decisions.md`. The Spitch licence 
 - **Reading used.** D7 makes these requirements. Per D8 the app ports the mock code, so the fix must be made while porting.
 - **Status.** Open until the reader build task.
 
+## TATSU-SI-61: The narration skills describe Gemini, `scripts/narrate.mjs` is still Spitch only
+
+- **Where.** `.kiro/skills/synthetic-narration/SKILL.md`, `.kiro/skills/narrate-tale/SKILL.md`, `docs/interfaces.md` section 9 and the memory of the owner's provider preference say the default is Gemini 3.8 Flash TTS through a `SpeechAdapter` configured by `config/voices.json`. `scripts/narrate.mjs` accepts `--provider spitch|fake` only (line 185), reads `SPITCH_API_KEY`, writes `<nn>.spitch.opus` (line 43) and `scripts/tests/narrate.test.mjs` pins those names. `config/voices.json` does not exist.
+- **Second disagreement.** D17 names the voices `aliyu` and `amina`; an earlier skill text named two Gemini Voice Design ids (`voice_qeanv3czt2hb`, `voice_zv4j2l3z45uf`). Per-character voices need adapter support that the script lacks (one `--voice` per run).
+- **Reading used.** The merged skill states both the code today and the target, and tells the agent to follow the code for file names and kinds. No code was changed.
+- **Status.** Open. D26 (20 Nov 2026) records the Gemini choice and lists the same code, config, spec and test changes as not yet made; this entry adds the voice-id disagreement. Needs a build task (adapter, `config/voices.json`, file names, `kind`) and an owner decision on the voice ids.
+
+---
+
 ---
 
 ## Counts
@@ -439,3 +448,5 @@ Added 17 Nov 2026 (owner decisions D1 to D14): SI-54 to SI-60. Resolved: SI-36 (
 Delegated decisions pass (18 Nov 2026, D15 to D19, decided by the assistant under the owner's delegation: "you can decide all of these open decisions"). Closed: SI-24 (D16), SI-54 (patch 8, applied and verified 18 Nov 2026). Updated: SI-5 (D15, Nightmare), SI-15 (D17, voices decided, per-tale badge still waits on the listening test), SI-31 (D19, numbers), SI-57 (content of patch 6 settled; applying it is still the owner's action). The marketing points MKT-OP1 to MKT-OP5 (`.kiro/specs/marketing-site/design.md`, not SI entries) are closed by D18. SI-51 (the `auta-dodo` citation) is resolved by evidence in D20.
 
 Owner decision D22 (18 Nov 2026, launch set of seven tales). Updated: SI-36 (all ten becomes all seven launch tales; stretch tales labelled "Coming"), SI-44 (clean-transcript scope) and the corpus-gate remark that named "the ten tales". No new SI entry; the two open points are in D22.
+
+Added 20 Nov 2026 (`.kiro` trim): SI-61 (narration skills versus `scripts/narrate.mjs`). Open.

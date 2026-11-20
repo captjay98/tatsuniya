@@ -17,11 +17,11 @@ One tale at a time. Each stage names who does it, what it writes and what proves
 | 1 | Raw to clean: apply the five cleanup rules of the master plan §B (apparatus to notes, Ajami gibberish, headers, hyphenation) | owner or engineer | `corpus/clean/<id>.json` (draft) | open decision TATSU-SI-2: cleanup output is not a proofread |
 | 2 | Proofread against the scans (`proofread-transcript` skill, agent `transcript-proofreader`); a person supplies the images | proofreader, then a Hausa reader | `corpus/proofread/<id>.md` | records say `agent-vision` until a human signs |
 | 3 | Compile (`compile-tale`, agent `tale-compiler`) | compiler | tale JSON, `corpus/clean/<id>.boko.md` | `node scripts/verify-tales.mjs <id>` output pasted |
-| 4 | Independent audit (agent `tale-auditor`) | auditor | nothing | `PASS` or `NEEDS_CHANGES`; at most 3 rounds, then ask the owner |
+| 4 | Independent audit (agent `tale-auditor`) | auditor | nothing | `PASS` or `NEEDS_CHANGES`; at most 2 rounds, then ask the owner |
 | 5 | Fright curve (agent `fright-director`), applied by the engineer | director, engineer | `fright` block | `fright-budget` and `silence-check` hooks; `dread.length` equals beats |
 | 6 | Plate briefs and alt text (`plate-brief-art-direction`, agent `plate-brief-writer`) | writer | `art/briefs/<id>.md` | brief per scene; `baby-witch-town` shows no violence |
 | 7 | Word notes and Hausa review pack (`hausa-review`) | engineer | `docs/review-packs/<id>.md` | the owner or a native reviewer fills the verdicts, never the agent |
-| 8 | Narration: synthetic with `spitch-narration`, or human with `narration-handoff` | engineer, narrator | `public/audio/<id>/` | `beat.audio` stays `null` until the files exist |
+| 8 | Narration: synthetic with `synthetic-narration`, or human with `narration-handoff` | engineer, narrator | `public/audio/<id>/` | `beat.audio` stays `null` until the files exist |
 | 9 | Evaluate (`tale-eval`) | auditor, a11y auditor | report | all rows PASS or named UNVERIFIED |
 | 10 | Complete: a named native reviewer signs; set `review.by`, `review.date`, `haSha256` | the reviewer, the owner | tale JSON | `verify-tales` passes; the label "Modern Boko draft" disappears |
 

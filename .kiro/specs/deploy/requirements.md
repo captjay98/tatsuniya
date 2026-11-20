@@ -1,6 +1,6 @@
 # Requirements: Deploy (target-agnostic)
 
-Ids: `DEPLOY-R<n>`, criteria `DEPLOY-R<n>.<m>`. Source: `docs/build-plan.md` R10, R6.3 and R9.3 (server functions), design §1, §5.1, Groups 2B and 9; `.kiro/steering/start-on-cloudflare.md`, `start-on-aws.md`; `docs/framework-pins.md`, `docs/hosting-options.md`, `docs/decisions.md` D3, D12, D14. Where the build plan and this file differ, this file wins (`docs/spec-issues.md`).
+Ids: `DEPLOY-R<n>`, criteria `DEPLOY-R<n>.<m>`. Source: `docs/build-plan.md` R10, R6.3 and R9.3 (server functions), design §1, §5.1, Groups 2B and 9; `.kiro/steering/start-on-cloudflare.md`; `docs/framework-pins.md`, `docs/hosting-options.md`, `docs/decisions.md` D3, D12, D14. Where the build plan and this file differ, this file wins (`docs/spec-issues.md`).
 
 ## Introduction
 

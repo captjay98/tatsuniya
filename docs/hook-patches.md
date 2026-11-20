@@ -957,7 +957,7 @@ Patch 8 is already applied (18 Nov 2026, orchestrator); the diffs above are hist
 | 6 | 2026-11-18 | PROPOSED, not applied: dread-budget replacement of `fright-budget` and `silence-check` (D5): scripts, 22 new fixtures (generator), registration descriptions | `.kiro/hooks/scripts/fright-budget.mjs`, `.kiro/hooks/scripts/silence-check.mjs`, `.kiro/hooks/fright-budget.json`, `.kiro/hooks/silence-check.json`, `.kiro/hooks/fixtures/{fright-budget,silence-check}/**`, manifest |
 | 7 | 2026-11-18 | PROPOSED, not applied: `guard-secrets` path rules always enforced (a real `.env` on disk made the env-file fixture pass), and the `sk-` literal in `narrate.test.mjs` | `.kiro/hooks/scripts/guard-secrets.mjs`, `scripts/tests/narrate.test.mjs`, manifest |
 | 8 | 2026-11-18 | **DONE 18 Nov 2026** (applied by the orchestrator, not an owner action): remove the licence-gate read from `narrate.mjs` and its tests (D10) | `scripts/narrate.mjs`, `scripts/tests/narrate.test.mjs` |
-| 9 | 2026-11-20 | PROPOSED, not applied: `no-secret-read` stops matching prose (see section below) | `.kiro/hooks/scripts/no-secret-read.mjs`, its fixtures |
+| 9 | 2026-11-20 | BUNDLE READY, not applied (owner runs `docs/owner-patches/patch-9/apply.sh`): `no-secret-read` stops matching prose (see section below) | `.kiro/hooks/scripts/no-secret-read.mjs`, 11 new fixtures |
 
 ## Open hook work (not built; owner decision)
 
@@ -997,8 +997,10 @@ Owner decision D22 (seven launch tales, three stretch) was checked against every
 
 **Cause.** `SECRET` in `.kiro/hooks/scripts/no-secret-read.mjs` is tested against every string of the tool input, so any command whose text contains `.env` between whitespace or quotes is blocked, including heredoc bodies and quoted prose.
 
-**Proposed change.** Test only the command words that open files (`cat`, `head`, `tail`, `less`, `more`, `source`, `.`, `grep`, `rg`, `sed`, `awk`, `cp`, `scp`, `base64`, `xxd`, `open`, `bat`) and their path arguments, and the read tools' `path` fields, and ignore heredoc bodies (text between `<<TAG` and `TAG`) and anything inside quotes that follows `echo`/`printf`. Keep blocking `cat .env`, `source .env`, `. ./.env` and `grep KEY .env.production`. Keep allowing `.env.example` and `git check-ignore`.
+**Change as built (bundle `docs/owner-patches/patch-9/`).** The quoted words of an `echo` or `printf` statement (single quotes, or double quotes without `$` or a backtick) and the body of a quoted-delimiter heredoc written by `cat >` or `tee` are not matched, unless a line of the heredoc body starts a reader command and names a secret path. Heredocs fed to an interpreter, `bash -c "..."`, `echo "$(cat ...)"` and every existing violating fixture are still blocked. Honest limit: it stays a text check; a script written by `cat > run.sh <<'E'` and run later is not caught unless its body names a reader and a secret path on one line.
 
-**Fixtures to add (violating):** `cat .env`, `head -n1 ./.env.local`, `set -a; . ./.env`, `grep SECRET .env.production`. **Compliant:** a heredoc whose body says "Never read .env files", `echo "do not read .env files"`, `cat .env.example`.
+**Fixtures added (11).** Violating: `bash -c "cat .env"`, `echo ok && cat .env`, `echo ok | cat .env`, `echo "$(cat .env)"`, `. ./.env`, a python heredoc that opens `.env`, a `cat > run.sh` heredoc whose body is `cat .env`. Compliant: `echo` and `printf` prose that mentions ".env files", a `cat >>` heredoc and a `tee` heredoc with the same prose.
 
-**To apply.** Edit as the owner with `TATSU_OWNER_EDIT=1`, then `TATSU_OWNER_EDIT=1 node .kiro/hooks/scripts/manifest.mjs --write` and `node .kiro/hooks/tests/run.mjs`. Not applied by an agent.
+**Checked before the owner runs it.** `scripts/tests/owner-patch-9.test.mjs` (5 tests, red first, then green) copies the patched script next to the live `lib.mjs` in a temp folder and runs it against all existing and new fixtures. Nothing under `.kiro/hooks` was changed by an agent.
+
+**To apply (owner, own shell).** `TATSU_OWNER_EDIT=1 bash docs/owner-patches/patch-9/apply.sh` is a dry run with a diff; add `--apply` to install, rewrite the manifest and run the hook runner and `kiro-ready`, restoring a backup on any failure. Then paste the output here.

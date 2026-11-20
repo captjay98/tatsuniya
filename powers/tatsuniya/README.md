@@ -12,7 +12,7 @@ Version 0.1.0, Agent Plugins 1.0.0 layout (`plugin.json`, `skills/`, `mcp.json`)
 | `proofread-transcript` | Proofread a transcript against scan images and report corrections with evidence |
 | `compile-tale` | Turn a proofread transcript into beats, scenes, notes and a fright block |
 | `hausa-review` | Build a native-review pack and apply verdicts without ever marking anything reviewed |
-| `spitch-narration` | Generate synthetic narration through a Spitch adapter, name and label it, control cost and keys |
+| `synthetic-narration` | Generate synthetic narration through the SpeechAdapter (Gemini target, Spitch in the script today), name and label it, control cost and keys |
 | `narration-handoff` | Take a human narrator's recording to per-beat opus files with timings |
 | `plate-brief-art-direction` | Write plate briefs in the soot-and-lamp style without drawn violence or caricature |
 | `tale-eval` | Evaluate a compiled tale end to end with PASS, FAIL or UNVERIFIED per row |

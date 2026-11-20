@@ -45,4 +45,4 @@ Not verified: that all listed versions build together (never installed here); th
 | `@playwright/mcp` | 0.0.85 | 0.0.85 (`latest`; `next` is 0.0.79-alpha) |
 | `@upstash/context7-mcp` | 4.7.0 | 4.7.3 |
 
-Details are in `docs/mcp-evaluation.md`.
+Details are in `.kiro/steering/mcp-and-tools.md`.
