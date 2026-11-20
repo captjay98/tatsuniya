@@ -1,1 +1,0 @@
-echo ok | cat .env

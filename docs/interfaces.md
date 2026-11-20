@@ -602,7 +602,6 @@ Script                          Status   Command                                
 scripts/check-tale-sync.mjs     exists   node scripts/check-tale-sync.mjs                      0 / 1 (throws) CORP 1.7
 scripts/make-contract.mjs       exists   node scripts/make-contract.mjs [readerDir]            0 / 1 (throws) READ 2.2
 scripts/kiro-ready.mjs          exists   node scripts/kiro-ready.mjs [--live] [--strict]       1 if any FAIL (or any MANUAL/PLANNED with --strict); --live spends credits   TATSU 1.9
-scripts/kiro-hook-smoke.sh      exists   scripts/kiro-hook-smoke.sh [hook...]                  count of failed hooks   (not in the gate: spends credits)
 scripts/traceability.mjs        new      node scripts/traceability.mjs [--date "D Mon YYYY"] [--check] [--root <dir>]   0 / 1 (stale or unknown id)   TATSU 1.1
 scripts/verify-interfaces.mjs   new      node scripts/verify-interfaces.mjs                    0 / 1        IFACE 1.1
 scripts/verify-tales.mjs        new      node scripts/verify-tales.mjs [--viewport] [--root <dir>] [--json]   0 / 1 / 2   CORP 2.1

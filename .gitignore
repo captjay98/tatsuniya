@@ -27,3 +27,27 @@ review/
 # other agents' scratch work and the discarded monster comparison (local only)
 /.agents/
 /mocks/monster-compare/
+
+# local secrets that tools create (mirrors .kiroignore so a plain `git add` never stages them)
+.dev.vars
+*.pem
+*.key
+secrets.json
+.wrangler/
+.autopilot-stop
+
+# build, test and cache output (S1 creates these)
+.output/
+.tanstack/
+.vinxi/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# raw recordings and masters. A human narration is committed only as the encoded per-beat opus files, with its written agreement (docs/narration/<slug>.md)
+*.wav
+*.aiff
+*.flac
+audio-masters/
+raw-recordings/

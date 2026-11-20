@@ -74,7 +74,7 @@ Evidence: after the change `node scripts/kiro-ready.mjs` prints `playwright`, `c
 
 **No hook, hook script, fixture, hook test, `.kiroignore` or `scripts/` file was edited in this pass.** Evidence: the pass wrote only `docs/devlog.md`, `docs/kiro-usage-log.md`, `docs/kiro-usage-tracker.md`, `docs/kiro-writeup.md`, `docs/kiro-parity-checklist.md`, `docs/HANDOVER.md`, this file and `.github/workflows/ci.yml`; `node .kiro/hooks/tests/run.mjs` printed `1132/1132 checks passed.` before and after, so `manifest.lock` did not need rewriting. The only effect on the checker is that three FAIL rows in `node scripts/kiro-ready.mjs` (`docs/kiro-parity-checklist.md`, `docs/kiro-usage-tracker.md`, "30 paths named") named files this pass created.
 
-## Patch 5 (PROPOSED, not applied): `audio-label` guard for the narration pipeline (2026-11-18)
+## Patch 5 (APPLIED 18 Nov 2026): `audio-label` guard for the narration pipeline (2026-11-18)
 
 Owner action. The narration pass edited no hook, script, fixture, test, manifest or `.kiroignore`; this section is the exact patch to apply. Why: `provenance-lock` already blocks a beat whose `audio.src` is outside `audio/<slug>/`, but nothing checks that a beat's `kind` agrees with its file name (CORP-R5.3, CORP-R5.5, CORP-R5.6). A tale JSON that says `kind: "human"` over a `<nn>.spitch.opus` file would show the wrong badge, and a `kind: "spitch"` over a human `<nn>.opus` would label a person's recording as synthetic.
 
@@ -86,43 +86,7 @@ Steps:
 2. Create `.kiro/hooks/audio-label.json`: the same shape as `provenance-lock.json` with `"name": "audio-label"`, a description of the rule, `"command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/audio-label.mjs || exit 2"`, `"timeout": 10`.
 3. Create `.kiro/hooks/scripts/audio-label.mjs`:
 
-```js
-import { guardText } from "./lib.mjs";
-import { SCOPES } from "./guard-scopes.mjs";
-
-/**
- * audio-label (PreToolUse, tale JSON). A beat's audio label must agree with its file:
- *  kind "spitch" <-> src ends .spitch.opus; kind "human" <-> src ends .opus (not .spitch.opus);
- *  the two-digit number in the name is the beat number; the folder is audio/<slug>/ of this tale.
- */
-const HOOK = "audio-label";
-const slugOf = (t) => String(t.slug || String(t.id || "").replace(/^\d+-/, ""));
-
-function violations(text) {
-  let tale;
-  try { tale = JSON.parse(text); } catch { return []; }
-  if (!tale || typeof tale !== "object" || Array.isArray(tale)) return [];
-  const out = [];
-  const slug = slugOf(tale);
-  for (const [i, b] of (Array.isArray(tale.beats) ? tale.beats : []).entries()) {
-    const a = b?.audio;
-    if (a === null || a === undefined) continue;
-    const n = b?.n ?? i + 1;
-    const v = (id, msg) => out.push({ id: `${id}.${n}`, msg: `beat ${n} ${msg}` });
-    if (typeof a !== "object" || typeof a.src !== "string") { v("shape", "audio must be null or { src, kind, durationSec }"); continue; }
-    if (a.kind !== "human" && a.kind !== "spitch") { v("kind", `audio.kind "${a.kind}" must be "human" or "spitch"`); continue; }
-    const m = a.src.replace(/^\.?\/?(?:public\/)?/, "").match(/^audio\/([^/]+)\/(\d{2})(\.spitch)?\.opus$/);
-    if (!m) { v("name", `audio.src "${a.src}" must be audio/${slug}/<nn>.opus or <nn>.spitch.opus`); continue; }
-    if (m[1] !== slug) v("slug", `audio.src "${a.src}" is not under audio/${slug}/`);
-    if (Number(m[2]) !== Number(n)) v("number", `audio.src "${a.src}" carries ${m[2]} but the beat is ${String(n).padStart(2, "0")}`);
-    if (a.kind === "spitch" && !m[3]) v("label.spitch", `kind "spitch" over a human file name ${a.src}: a person's recording must not be labelled synthetic`);
-    if (a.kind === "human" && m[3]) v("label.human", `kind "human" over a synthetic file name ${a.src}: synthetic audio must be labelled "synthetic voice (Spitch)"`);
-  }
-  return out;
-}
-
-guardText(HOOK, SCOPES[HOOK], violations);
-```
+> Code block removed on 20 Nov 2026 to keep this file short. It is installed under `.kiro/hooks/` and is in git history (baseline commit `1d9e84d`).
 
 4. Fixtures. Each starts with the line `// @target public/data/tales/18-dodo-magic-door.json`, as the `provenance-lock` fixtures do, then a minimal tale `{ "schemaVersion": 2, "id": "18-dodo-magic-door", "slug": "dodo-magic-door", "review": { "status": "retelling-draft", "by": null, "date": null, "needsNativeReview": true }, "provenanceLabel": "Modern Boko draft", "beats": [ B ] }` where B is one beat `{ "n": 1, "ha": "Ga ta nan.", "colonial1913": "Ga ta nan.", "sourcePage": "HA p. 1 · EN p. 2", "audio": A }` and A is:
    - `fixtures/audio-label/compliant/spitch-ok.json`: `{ "src": "audio/dodo-magic-door/01.spitch.opus", "kind": "spitch", "durationSec": 3 }`
@@ -138,7 +102,7 @@ Licence note (D10, patch 8 done): this guard has no licence, permission or revie
 
 Not verified: none of the above has been run. The script follows the pattern of `provenance-lock.mjs` (read on 18 Nov), but it has not been executed against the fixtures.
 
-## Patch 6 (PROPOSED, not applied): dread-budget replacement of `fright-budget` and `silence-check` (owner decision D5, 2026-11-18)
+## Patch 6 (APPLIED 18 Nov 2026): dread-budget replacement of `fright-budget` and `silence-check` (owner decision D5, 2026-11-18)
 
 Owner action (FRIGHT task 0.1). **Nothing under `.kiro/hooks` was edited to write this section.** The scripts, fixtures and registration below were written and run in a scratch copy of the repository under `/tmp` (a copy of the tree with its own `git init`, a fake `.env`, and `.kiro/hooks` as in the repo), never in the repository. Result there, with patches 6, 7 and 8 applied and `TATSU_OWNER_EDIT=1 node .kiro/hooks/scripts/manifest.mjs --write` run: `1308/1308 checks passed.` (the repo's current runner is 1132 checks; the new fixtures add 176 payload checks: 17 fright-budget and 5 silence-check fixtures x 8 shapes, and a few). Before patch 6 to 8 in the same scratch copy: `1125/1132` (the 7 failures are patch 7's subject).
 
@@ -202,506 +166,31 @@ Compliant: `fright-budget/compliant/18-dread-budget-monster.json` (3 peaks incl.
 
 One generated fixture in full (all share this shape; `events`, `budget`, `silenceBefore` and `dread` differ):
 
-```json
-// @target public/data/tales/18-dodo-magic-door.json
-{
-  "schemaVersion": 2,
-  "id": "18-dodo-magic-door",
-  "review": {
-    "status": "retelling-draft",
-    "by": null,
-    "date": null,
-    "haSha256": "7407c1e271ec829a903a4873a3c988ddcc53fa8772c32a4c697c6555b3abff00",
-    "needsNativeReview": true
-  },
-  "fright": {
-    "level": "full-dark",
-    "dread": [
-      0.1,
-      0.2,
-      0.3,
-      0.4,
-      0.6,
-      0.3,
-      0.2,
-      0.6,
-      0.3,
-      0.1
-    ],
-    "silenceBefore": [],
-    "interactive": null,
-    "events": [
-      {
-        "beat": 5,
-        "kind": "creature",
-        "score": 4
-      }
-    ],
-    "budget": {
-      "peakThreshold": 4,
-      "maxPeaks": 3,
-      "maxTotalScore": 18,
-      "minRecoverySeconds": 8,
-      "maxVibrationPulses": 2
-    }
-  },
-  "beats": [
-    {
-      "n": 1,
-      "ha": "Ga ta nan."
-    },
-    {
-      "n": 2,
-      "ha": "Ga ta nan ku."
-    },
-    {
-      "n": 3,
-      "ha": "Sai Dodo ya ce."
-    },
-    {
-      "n": 4,
-      "ha": "Ka bude kofa."
-    },
-    {
-      "n": 5,
-      "ha": "Ya zo kusa."
-    },
-    {
-      "n": 6,
-      "ha": "Ya tafi."
-    },
-    {
-      "n": 7,
-      "ha": "Ya dawo."
-    },
-    {
-      "n": 8,
-      "ha": "Ya tsaya a bakin kofa."
-    },
-    {
-      "n": 9,
-      "ha": "Gari ya waye."
-    },
-    {
-      "n": 10,
-      "ha": "Kunkuru ya tsira."
-    }
-  ]
-}
-```
+> Code block removed on 20 Nov 2026 to keep this file short. It is installed under `.kiro/hooks/` and is in git history (baseline commit `1d9e84d`).
 
 #### `.kiro/hooks/scripts/fright-budget.mjs` (full content)
 
-```js
-import crypto from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
-import { guardText } from "./lib.mjs";
-import { SCOPES } from "./guard-scopes.mjs";
-
-/**
- * fright-budget (PreToolUse, tale JSON). Enforces the per-tale DREAD BUDGET of owner decision D5
- * (.kiro/specs/fright-engine FRIGHT-R8, R9; docs/interfaces.md section 1.1 `fright`, section 1.5 `config/fright.json`).
- * It replaces the old one-shock rule.
- *
- * A tale JSON has `fright.events[]` ({ beat, kind, score }) and `fright.budget`
- * ({ peakThreshold, maxPeaks, maxTotalScore, minRecoverySeconds, maxVibrationPulses }).
- * Checked here (everything that can be judged from the file alone):
- *   shape        schemaVersion 2; level in gentle|night|full-dark|nightmare; dread[] one value in [0,1] per beat;
- *                silenceBefore[] in 1..N; events and budget both present; no legacy `shock` next to them;
- *   events       beat in 1..N, kind in the closed list, score an integer 1..5, at most the level's score cap
- *                (gentle 0, night 3, full-dark 4, nightmare 5);
- *   budget       numbers present and within the ceilings of config/fright.json (built-in proposal if absent);
- *   peaks        count of events with score >= peakThreshold <= maxPeaks; sum of scores <= maxTotalScore;
- *   quiet start  no peak in the first 20 percent of the beats; quiet close: no peak on the last beat;
- *   recovery     after a peak on beat p, no event scoring 2 or more on beats p+1 and p+2;
- *   haptics      at most maxVibrationPulses `haptic` events, each one a peak;
- *   review.haSha256 equals the SHA-256 of beats[].ha (unchanged from the old rule).
- * NOT checked here (needs reading time or playback): `minRecoverySeconds` in seconds, silence before each peak
- * (silence-check), and the per-session drop rule. The compiler, verify-tales and the stage check those.
- *
- * LEGACY MODE: a tale with neither `events` nor `budget` is judged by the old rule (at most one `fright.shock`),
- * so the pre-D5 mock instance (mocks/theater/data/tales/86-auta-da-dodo.json) still passes. Remove this mode
- * when that instance is migrated.
- */
-const HOOK = "fright-budget";
-const LEVELS = ["gentle", "night", "full-dark", "nightmare"];
-const CAP = { gentle: 0, night: 3, "full-dark": 4, nightmare: 5 };
-const KINDS = ["sound", "lamp", "text", "creature", "clip", "haptic"];
-const DEFAULT_CEILINGS = { peakThreshold: 4, maxPeaks: 3, maxTotalScore: 18, minRecoverySeconds: 8, maxVibrationPulses: 2 };
-
-/** Site ceilings: config/fright.json `ceilings` if present and readable, else the D19 starting values (docs/decisions.md). */
-function ceilings() {
-  try {
-    const cfg = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "config/fright.json"), "utf8"));
-    return { ...DEFAULT_CEILINGS, ...(cfg && typeof cfg.ceilings === "object" ? cfg.ceilings : {}) };
-  } catch {
-    return DEFAULT_CEILINGS;
-  }
-}
-
-const isInt = (x) => Number.isInteger(x);
-const isNum = (x) => typeof x === "number" && Number.isFinite(x);
-
-function legacyShock(fright, n, v) {
-  const s = fright.shock;
-  if (s === null || s === undefined) return;
-  if (typeof s !== "object" || Array.isArray(s)) return v("shock.type", "fright.shock must be a single object or null");
-  if (s.once === false) v("shock.once", "fright.shock.once must be true (legacy tale: at most one shock)");
-  if (s.count !== undefined && (typeof s.count !== "number" || s.count < 0 || s.count > 1)) {
-    v("shock.count", `fright.shock.count (${s.count}) exceeds the legacy budget of 1`);
-  }
-  if (s.once !== true && s.count !== 1 && s.once !== false) v("shock.declare", "fright.shock must declare once: true or count: 1");
-  if (!isInt(s.beat) || s.beat < 1 || s.beat > n) v("shock.beat", `fright.shock.beat (${s.beat}) is out of range 1..${n}`);
-}
-
-function budgetViolations(fright, n, v) {
-  const { events, budget } = fright;
-  if (Object.hasOwn(fright, "shock")) v("shock.key", "fright.shock is the pre-dread-budget field and must not appear beside events and budget");
-  if (!Array.isArray(events)) v("events.type", "fright.events must be an array");
-  if (!budget || typeof budget !== "object" || Array.isArray(budget)) {
-    v("budget.type", "fright.budget must be an object { peakThreshold, maxPeaks, maxTotalScore, minRecoverySeconds, maxVibrationPulses }");
-  }
-  if (!Array.isArray(events) || !budget || typeof budget !== "object" || Array.isArray(budget)) return;
-
-  const ceil = ceilings();
-  const ints = ["peakThreshold", "maxPeaks", "maxTotalScore", "maxVibrationPulses"];
-  let budgetOk = true;
-  for (const k of ints) {
-    if (!isInt(budget[k]) || budget[k] < 0) { v(`budget.${k}`, `fright.budget.${k} must be a non-negative integer`); budgetOk = false; }
-  }
-  if (!isNum(budget.minRecoverySeconds) || budget.minRecoverySeconds < 0) {
-    v("budget.minRecoverySeconds", "fright.budget.minRecoverySeconds must be a non-negative number");
-    budgetOk = false;
-  }
-  if (isInt(budget.peakThreshold) && (budget.peakThreshold < 1 || budget.peakThreshold > 5)) {
-    v("budget.peakThreshold.range", `fright.budget.peakThreshold (${budget.peakThreshold}) must be 1..5`);
-    budgetOk = false;
-  }
-  if (budgetOk) {
-    // Upper ceilings: counts and totals. Floors: a tale may be stricter, never looser, on the threshold and the recovery time.
-    for (const k of ["maxPeaks", "maxTotalScore", "maxVibrationPulses"]) {
-      if (budget[k] > ceil[k]) v(`ceiling.${k}`, `fright.budget.${k} (${budget[k]}) is above the site ceiling ${ceil[k]} in config/fright.json`);
-    }
-    if (budget.peakThreshold < ceil.peakThreshold) v("ceiling.peakThreshold", `fright.budget.peakThreshold (${budget.peakThreshold}) is below the site minimum ${ceil.peakThreshold}`);
-    if (budget.minRecoverySeconds < ceil.minRecoverySeconds) v("ceiling.minRecoverySeconds", `fright.budget.minRecoverySeconds (${budget.minRecoverySeconds}) is below the site minimum ${ceil.minRecoverySeconds}`);
-  }
-
-  const cap = CAP[fright.level];
-  const good = [];
-  events.forEach((e, i) => {
-    const at = `fright.events[${i}]`;
-    let ok = true;
-    if (!e || typeof e !== "object" || Array.isArray(e)) return v(`event.${i}`, `${at} must be { beat, kind, score }`);
-    if (!isInt(e.beat) || e.beat < 1 || e.beat > n) { v(`event.${i}.beat`, `${at}.beat (${e.beat}) is out of range 1..${n}`); ok = false; }
-    if (!KINDS.includes(e.kind)) { v(`event.${i}.kind`, `${at}.kind "${e.kind}" must be one of ${KINDS.join(", ")}`); ok = false; }
-    if (!isInt(e.score) || e.score < 1 || e.score > 5) { v(`event.${i}.score`, `${at}.score (${e.score}) must be an integer 1..5`); ok = false; }
-    else if (cap !== undefined && e.score > cap) { v(`event.${i}.cap`, `${at}.score (${e.score}) is above the cap ${cap} of level "${fright.level}"`); }
-    if (ok) good.push(e);
-  });
-  if (!budgetOk) return;
-
-  const peaks = good.filter((e) => e.score >= budget.peakThreshold);
-  if (peaks.length > budget.maxPeaks) v("peaks", `${peaks.length} peaks (score >= ${budget.peakThreshold}) exceed fright.budget.maxPeaks ${budget.maxPeaks}`);
-  const total = good.reduce((s, e) => s + e.score, 0);
-  if (total > budget.maxTotalScore) v("total", `the event scores add up to ${total}, above fright.budget.maxTotalScore ${budget.maxTotalScore}`);
-  for (const p of peaks) {
-    if (p.beat <= 0.2 * n) v(`quiet-start.${p.beat}`, `a peak on beat ${p.beat} falls in the first 20 percent of ${n} beats`);
-    if (p.beat === n) v("quiet-close", `a peak on the last beat (${n}): the closing beat must be quiet`);
-    const loud = good.filter((e) => e.beat > p.beat && e.beat <= p.beat + 2 && e.score >= 2);
-    if (loud.length) v(`recovery.${p.beat}`, `beat(s) ${[...new Set(loud.map((e) => e.beat))].join(", ")} carry an event scoring 2 or more within 2 beats after the peak on beat ${p.beat}`);
-  }
-  const haptics = good.filter((e) => e.kind === "haptic");
-  if (haptics.length > budget.maxVibrationPulses) v("haptic.count", `${haptics.length} haptic events exceed fright.budget.maxVibrationPulses ${budget.maxVibrationPulses}`);
-  for (const h of haptics) if (h.score < budget.peakThreshold) v(`haptic.peak.${h.beat}`, `the haptic event on beat ${h.beat} (score ${h.score}) is not a peak: vibration is allowed only on a peak`);
-}
-
-function violations(text) {
-  const t = text.trim();
-  if (!t.startsWith("{")) return fragmentViolations(t);
-  let tale;
-  try {
-    tale = JSON.parse(t);
-  } catch (err) {
-    return [{ id: "json", msg: `is not valid JSON: ${err.message}` }];
-  }
-  const out = [];
-  const v = (id, msg) => out.push({ id, msg });
-  if (!tale || typeof tale !== "object" || Array.isArray(tale)) return [{ id: "not-object", msg: "is not a JSON object" }];
-  if (tale.schemaVersion !== 2) v("schema", "must declare schemaVersion: 2");
-  const beats = Array.isArray(tale.beats) ? tale.beats : null;
-  if (!beats || beats.length === 0) v("beats", "must contain a non-empty beats[] array");
-  const n = beats ? beats.length : 0;
-
-  const fright = tale.fright;
-  if (!fright || typeof fright !== "object") {
-    v("fright", "is missing required fright block");
-    return out;
-  }
-  if (!LEVELS.includes(fright.level)) v("level", `has invalid fright.level "${fright.level}" (expected ${LEVELS.join(", ")})`);
-  if (!Array.isArray(fright.dread) || fright.dread.length !== n) v("dread.length", `fright.dread length (${fright.dread?.length}) must equal beats.length (${n})`);
-  (Array.isArray(fright.dread) ? fright.dread : []).forEach((d, i) => {
-    if (!isNum(d) || d < 0 || d > 1) v(`dread.${i}`, `fright.dread[${i}] = ${d} is outside [0, 1]`);
-  });
-  if (!Array.isArray(fright.silenceBefore)) {
-    v("silence", "fright.silenceBefore must be an array of beat numbers");
-  } else {
-    for (const b of fright.silenceBefore) if (!isInt(b) || b < 1 || b > n) v(`silence.${b}`, `fright.silenceBefore beat ${b} is out of range 1..${n}`);
-  }
-
-  const modern = fright.events !== undefined || fright.budget !== undefined;
-  if (modern) {
-    if (fright.events === undefined) v("events.missing", "fright.budget is declared without fright.events");
-    if (fright.budget === undefined) v("budget.missing", "fright.events is declared without fright.budget");
-    budgetViolations(fright, n, v);
-  } else {
-    if (fright.level === "nightmare") v("nightmare.legacy", 'fright.level "nightmare" needs fright.events and fright.budget');
-    legacyShock(fright, n, v);
-  }
-
-  if (beats) {
-    const expected = crypto.createHash("sha256").update(beats.map((b) => String(b?.ha || "").trim()).join("\n"), "utf8").digest("hex");
-    const got = tale.review?.haSha256;
-    if (typeof got !== "string" || !/^[a-f0-9]{64}$/.test(got)) v("sha.format", "review.haSha256 must be a 64-character hex SHA-256 digest");
-    else if (got !== expected) v("sha.match", `review.haSha256 (${got}) does not match beats[].ha SHA-256 (${expected})`);
-  }
-  return out;
-}
-
-/** A partial snippet (patch hunk, edit to a file not on disk): only what is visible in the snippet can be judged. */
-function fragmentViolations(t) {
-  const out = [];
-  const v = (id, msg) => out.push({ id, msg });
-  if (/"level"\s*:\s*"(?!(?:gentle|night|full-dark|nightmare)")[^"]*"/.test(t)) v("level", `sets an invalid fright.level (must be ${LEVELS.join(", ")})`);
-  for (const m of t.matchAll(/"score"\s*:\s*(-?\d+(?:\.\d+)?)/g)) {
-    const s = Number(m[1]);
-    if (!Number.isInteger(s) || s < 1 || s > 5) v(`score:${m[1]}`, `has a scare event score ${m[1]} outside the integers 1..5`);
-  }
-  if (/"once"\s*:\s*false/.test(t)) v("shock.once", "fright.shock.once must be true (legacy tale: at most one shock)");
-  if (/"count"\s*:\s*(?:[2-9]|\d{2,}|-\d+)/.test(t) && /"shock"/.test(t)) v("shock.count", "exceeds the legacy shock count of 1");
-  const dread = t.match(/"dread"\s*:\s*\[([^\]]*)\]/s);
-  if (dread && dread[1].split(",").map((s) => s.trim()).filter(Boolean).map(Number).some((x) => !Number.isFinite(x) || x < 0 || x > 1)) {
-    v("dread.range", "has a fright.dread value outside [0, 1]");
-  }
-  return out;
-}
-
-guardText(HOOK, SCOPES[HOOK], violations);
-```
+> Code block removed on 20 Nov 2026 to keep this file short. It is installed under `.kiro/hooks/` and is in git history (baseline commit `1d9e84d`).
 
 #### `.kiro/hooks/scripts/silence-check.mjs` (full content)
 
-```js
-import { guardText } from "./lib.mjs";
-import { SCOPES } from "./guard-scopes.mjs";
-
-/**
- * silence-check (PreToolUse, tale JSON). Held silence around the dread budget of owner decision D5
- * (FRIGHT-R1.2, FRIGHT-R10.3, FRIGHT-R8.3; docs/interfaces.md section 1 `fright`).
- *   1. Every PEAK (a `fright.events[]` entry with score >= fright.budget.peakThreshold, default 4 when no budget)
- *      needs its beat in `fright.silenceBefore`: the held silence before each peak.
- *   2. A run of more than four consecutive beats with dread above 0.7 needs a `silenceBefore` beat inside the run
- *      (kept from the old rule: sustained dread without a pause is not pacing).
- *   3. A tale that reaches dread 0.75 or more, or uses "seven-stones", needs a non-empty `silenceBefore`
- *      (kept; for a tale with events rule 1 is the sharper test, for a legacy tale this is the whole rule).
- * The silence length in milliseconds (900) and `minRecoverySeconds` are playback matters: the stage and the
- * compiler check them. fright-budget checks the shape and the budget; this hook never repeats those checks, and
- * ignores events it cannot read.
- */
-const HOOK = "silence-check";
-const isInt = Number.isInteger;
-
-function silenceViolations(fright) {
-  const out = [];
-  const { dread, silenceBefore, interactive } = fright;
-  if (!Array.isArray(dread) || !Array.isArray(silenceBefore)) {
-    out.push({ id: "arrays", msg: `must define fright.dread[] and fright.silenceBefore[] arrays` });
-    return out;
-  }
-
-  // Rule 1: a held silence before each peak.
-  if (Array.isArray(fright.events)) {
-    const threshold = isInt(fright.budget?.peakThreshold) ? fright.budget.peakThreshold : 4;
-    const silent = new Set(silenceBefore);
-    const missing = new Set();
-    for (const e of fright.events) {
-      if (e && isInt(e.beat) && isInt(e.score) && e.score >= threshold && !silent.has(e.beat)) missing.add(e.beat);
-    }
-    for (const b of [...missing].sort((a, c) => a - c)) {
-      out.push({ id: `peak-silence.${b}`, msg: `has a peak on beat ${b} with no silence held before it (add ${b} to fright.silenceBefore)` });
-    }
-  }
-
-  // Rule 2: any consecutive run of dread > 0.7 longer than 4 beats must contain a beat in silenceBefore.
-  let runStart = -1;
-  let runLen = 0;
-  for (let i = 0; i <= dread.length; i++) {
-    const val = i < dread.length ? dread[i] : 0;
-    if (val > 0.7) {
-      if (runStart === -1) runStart = i;
-      runLen++;
-    } else {
-      if (runLen > 4) {
-        const hasSilenceInRun = silenceBefore.some((b) => b >= runStart + 1 && b <= runStart + runLen);
-        if (!hasSilenceInRun) {
-          out.push({
-            id: `run:${runStart + 1}-${runStart + runLen}`,
-            msg: `has ${runLen} consecutive beats (beats ${runStart + 1}..${runStart + runLen}) with dread > 0.7 without a silenceBefore pause`,
-          });
-        }
-      }
-      runStart = -1;
-      runLen = 0;
-    }
-  }
-
-  // Rule 3: peak dread >= 0.75 or seven-stones needs at least one silenceBefore beat.
-  const maxDread = dread.reduce((m, x) => Math.max(m, typeof x === "number" ? x : 0), 0);
-  if ((maxDread >= 0.75 || interactive === "seven-stones") && silenceBefore.length === 0) {
-    out.push({ id: "peak", msg: `reaches peak dread ${maxDread} (or uses seven-stones) with an empty fright.silenceBefore[]` });
-  }
-  return out;
-}
-
-function violations(text, targetPath) {
-  const t = text.trim();
-  if (!t.startsWith("{")) {
-    // A partial snippet holding both arrays can still be judged; anything else is left to the whole-file check.
-    const d = t.match(/"dread"\s*:\s*\[([^\]]*)\]/s);
-    const s = t.match(/"silenceBefore"\s*:\s*\[([^\]]*)\]/s);
-    if (!d || !s) return [];
-    const nums = (m) => m[1].split(",").map((x) => x.trim()).filter(Boolean).map(Number);
-    return silenceViolations({ dread: nums(d), silenceBefore: nums(s) });
-  }
-  let tale;
-  try {
-    tale = JSON.parse(t);
-  } catch {
-    return []; // fright-budget reports invalid JSON
-  }
-  const f = tale?.fright;
-  if (!f || typeof f !== "object") return [{ id: "fright", msg: "is missing required fright block" }];
-  return silenceViolations(f);
-}
-
-guardText(HOOK, SCOPES[HOOK], violations);
-```
+> Code block removed on 20 Nov 2026 to keep this file short. It is installed under `.kiro/hooks/` and is in git history (baseline commit `1d9e84d`).
 
 #### `.kiro/hooks/fright-budget.json` (full content)
 
-```json
-{
-  "version": "v1",
-  "hooks": [
-    {
-      "name": "fright-budget",
-      "description": "Tale JSON: the per-tale dread budget (fright.events and fright.budget): peaks and total score within the declared budget and the config/fright.json ceilings, no peak in the first 20 percent or the last beat, 2 quiet beats after a peak, haptics only on peaks, scores within the level cap; also dread in [0,1], silenceBefore in range, haSha256 of beats[].ha. A tale with neither events nor budget is judged by the old one-shock rule. Blocks a write that introduces a violation.",
-      "trigger": "PreToolUse",
-      "matcher": "write|fs_write|fsWrite|create_file|str_replace|strReplace|fs_append|fsAppend|edit_file|apply_patch",
-      "action": {
-        "type": "command",
-        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/fright-budget.mjs || exit 2"
-      },
-      "timeout": 10
-    }
-  ]
-}
-```
+> Code block removed on 20 Nov 2026 to keep this file short. It is installed under `.kiro/hooks/` and is in git history (baseline commit `1d9e84d`).
 
 #### `.kiro/hooks/silence-check.json` (full content)
 
-```json
-{
-  "version": "v1",
-  "hooks": [
-    {
-      "name": "silence-check",
-      "description": "Tale JSON: every peak event (score at or above the budget's peakThreshold) needs its beat in fright.silenceBefore; more than four consecutive beats with dread above 0.7 need a silenceBefore beat inside the run; a tale peaking at 0.75 dread or more (or using seven-stones) needs a non-empty silenceBefore. Blocks a write that introduces a violation.",
-      "trigger": "PreToolUse",
-      "matcher": "write|fs_write|fsWrite|create_file|str_replace|strReplace|fs_append|fsAppend|edit_file|apply_patch",
-      "action": {
-        "type": "command",
-        "command": "cd \"$(git rev-parse --show-toplevel)\" && node .kiro/hooks/scripts/silence-check.mjs || exit 2"
-      },
-      "timeout": 10
-    }
-  ]
-}
-```
+> Code block removed on 20 Nov 2026 to keep this file short. It is installed under `.kiro/hooks/` and is in git history (baseline commit `1d9e84d`).
 
 #### `gen-fixtures.mjs` (full content; writes the fixtures above)
 
-```js
-// Generates the proposed fright-budget and silence-check fixtures: node gen-fixtures.mjs <fixtures-dir>
-import crypto from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
-
-const out = path.resolve(process.argv[2] || "/tmp/proposed/fixtures"); // owner: pass .kiro/hooks/fixtures
-const TARGET = "public/data/tales/18-dodo-magic-door.json";
-const HA = ["Ga ta nan.", "Ga ta nan ku.", "Sai Dodo ya ce.", "Ka bude kofa.", "Ya zo kusa.", "Ya tafi.", "Ya dawo.", "Ya tsaya a bakin kofa.", "Gari ya waye.", "Kunkuru ya tsira."];
-const N = HA.length;
-const sha = (a) => crypto.createHash("sha256").update(a.map((s) => s.trim()).join("\n"), "utf8").digest("hex");
-const B = { peakThreshold: 4, maxPeaks: 3, maxTotalScore: 18, minRecoverySeconds: 8, maxVibrationPulses: 2 };
-const ONE = { peakThreshold: 4, maxPeaks: 1, maxTotalScore: 8, minRecoverySeconds: 8, maxVibrationPulses: 2 };
-const DREAD = [0.1, 0.2, 0.3, 0.5, 0.8, 0.3, 0.2, 0.85, 0.3, 0.1];
-const LOWDREAD = [0.1, 0.2, 0.3, 0.4, 0.6, 0.3, 0.2, 0.6, 0.3, 0.1]; // stays under 0.75, so only the peak-silence rule can fire
-
-function tale({ level = "full-dark", dread = DREAD, silenceBefore = [5, 8], events, budget = B, shock, haSha = sha(HA), noBudget = false }) {
-  const fright = { level, dread, silenceBefore, interactive: null };
-  if (shock) fright.shock = shock;
-  if (events) fright.events = events;
-  if (!noBudget && budget) fright.budget = budget;
-  return {
-    schemaVersion: 2,
-    id: "18-dodo-magic-door",
-    review: { status: "retelling-draft", by: null, date: null, haSha256: haSha, needsNativeReview: true },
-    fright,
-    beats: HA.map((ha, i) => ({ n: i + 1, ha })),
-  };
-}
-const ev = (beat, kind, score) => ({ beat, kind, score });
-
-function put(hook, kind, name, t) {
-  const dir = path.join(out, hook, kind);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, name), `// @target ${TARGET}\n${JSON.stringify(t, null, 2)}\n`);
-}
-
-// ---------- fright-budget
-const FB = (kind, name, t) => put("fright-budget", kind, name, t);
-FB("compliant", "18-dread-budget-monster.json", tale({ events: [ev(3, "sound", 2), ev(5, "creature", 4), ev(8, "lamp", 4), ev(8, "haptic", 4)] }));
-FB("compliant", "18-dread-budget-one-peak.json", tale({ budget: ONE, silenceBefore: [6], events: [ev(4, "sound", 2), ev(6, "creature", 4)] }));
-FB("compliant", "18-gentle-no-events.json", tale({ level: "gentle", dread: LOWDREAD, silenceBefore: [], budget: ONE, events: [] }));
-FB("compliant", "18-nightmare-top-level.json", tale({ level: "nightmare", events: [ev(5, "creature", 5), ev(8, "sound", 5)] }));
-
-FB("violating", "18-too-many-peaks.json", tale({ budget: ONE, events: [ev(5, "creature", 4), ev(8, "lamp", 4)] }));
-FB("violating", "18-over-total-score.json", tale({ budget: { ...B, maxTotalScore: 8 }, events: [ev(3, "sound", 3), ev(5, "creature", 4), ev(8, "lamp", 4)] }));
-FB("violating", "18-no-recovery.json", tale({ events: [ev(5, "creature", 4), ev(7, "lamp", 3)] }));
-FB("violating", "18-peak-in-quiet-start.json", tale({ events: [ev(2, "creature", 4)] }));
-FB("violating", "18-peak-on-last-beat.json", tale({ events: [ev(10, "creature", 4)] }));
-FB("violating", "18-budget-above-ceiling.json", tale({ budget: { ...B, maxPeaks: 4 }, events: [ev(5, "creature", 4)] }));
-FB("violating", "18-score-out-of-range.json", tale({ events: [ev(5, "creature", 6)] }));
-FB("violating", "18-score-over-level-cap.json", tale({ level: "night", budget: ONE, events: [ev(5, "creature", 4)] }));
-FB("violating", "18-legacy-shock-with-events.json", tale({ events: [ev(5, "creature", 4)], shock: { count: 1, beat: 5 } }));
-FB("violating", "18-events-without-budget.json", tale({ events: [ev(5, "creature", 4)], noBudget: true }));
-FB("violating", "18-vibration-over-budget.json", tale({ silenceBefore: [3, 6, 9], events: [ev(3, "haptic", 4), ev(6, "haptic", 4), ev(9, "haptic", 4)] }));
-FB("violating", "18-haptic-not-a-peak.json", tale({ events: [ev(5, "haptic", 3)] }));
-FB("violating", "18-sha-mismatch.json", tale({ events: [ev(5, "creature", 4)], haSha: "0".repeat(64) }));
-
-// ---------- silence-check
-const SC = (kind, name, t) => put("silence-check", kind, name, t);
-SC("compliant", "18-silence-before-each-peak.json", tale({ events: [ev(5, "creature", 4), ev(8, "lamp", 4)], silenceBefore: [5, 8] }));
-SC("compliant", "18-gentle-quiet.json", tale({ level: "gentle", dread: LOWDREAD, silenceBefore: [], budget: ONE, events: [] }));
-SC("violating", "18-peak-without-silence.json", tale({ dread: LOWDREAD, events: [ev(5, "creature", 4)], silenceBefore: [] }));
-SC("violating", "18-silence-on-wrong-beat.json", tale({ dread: LOWDREAD, events: [ev(5, "creature", 4)], silenceBefore: [4] }));
-SC("violating", "18-one-peak-left-unsilenced.json", tale({ dread: LOWDREAD, events: [ev(5, "creature", 4), ev(8, "lamp", 4)], silenceBefore: [5] }));
-console.log("fixtures written");
-```
+> Code block removed on 20 Nov 2026 to keep this file short. It is installed under `.kiro/hooks/` and is in git history (baseline commit `1d9e84d`).
 
 Verification done (scratch copy only): the fright and silence fixtures block (exit 2, with the `[hook] blocked` line) and allow (exit 0) in all 8 payload shapes; the live mock `86-auta-da-dodo.json` passes both hooks; the old fixtures still pass; the runner's "fixes a violation" edit still passes; the manifest check passes after `--write`. Not verified: that Kiro fires these hooks (see "Honest limits"), and `config/fright.json` ceilings (the file does not exist; defaults used).
 
-## Patch 7 (PROPOSED, not applied; owner-only): `guard-secrets` NOT READY diagnosis and fix (2026-11-18)
+## Patch 7 (APPLIED 18 Nov 2026; owner-only): `guard-secrets` NOT READY diagnosis and fix (2026-11-18)
 
 ### Symptom, reproduced
 
@@ -715,77 +204,7 @@ This is not only a test artefact. **While a real `.env` exists, an agent's `writ
 
 Fix: the path rules are decided by path alone and must always apply; only content patterns use the before/after comparison. New `.kiro/hooks/scripts/guard-secrets.mjs` (full content; it needs nothing new from `lib.mjs`):
 
-```js
-import {
-  allow,
-  block,
-  blockOnNew,
-  extractAddedContent,
-  extractTargetPath,
-  readPayload,
-  resultingFile,
-  stripTargetHeader,
-} from "./lib.mjs";
-import { SCOPES } from "./guard-scopes.mjs";
-
-/**
- * guard-secrets (PreToolUse, every path). No key, token or private key is ever written into the repo, and a real
- * .env file is never written by an agent (only .env.example, with empty values). Secrets live in the environment
- * and are referenced as ${NAME} or process.env.NAME.
- *
- * Two kinds of check:
- *  - PATH rules (a real .env, a credential file): decided by the path alone, so ALWAYS enforced. They are not
- *    "violations an edit introduces": a file that already exists on disk (the owner's real .env) must not make an
- *    agent's overwrite of it look like an old, tolerated problem.
- *  - CONTENT rules (key-like strings): judged on the whole file as it would be after the call, and only a problem
- *    the call introduces blocks (so a write that removes a leaked key is allowed).
- */
-const HOOK = "guard-secrets";
-const PATTERNS = [
-  ["private key block", /-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----/],
-  ["AWS access key id", /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/],
-  ["GitHub token", /\bgh[pousr]_[A-Za-z0-9]{36,}\b/],
-  ["secret-style API key (sk-...)", /\bsk-[A-Za-z0-9_-]{20,}\b/],
-  ["Slack token", /\bxox[abpr]-[A-Za-z0-9-]{10,}\b/],
-  ["Google API key", /\bAIza[0-9A-Za-z_-]{35}\b/],
-  ["Stripe/Paystack-style secret key", /\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}\b/],
-  ["bearer token literal", /\bBearer\s+[A-Za-z0-9._-]{30,}\b/],
-  ["credential assignment", /\b[A-Z][A-Z0-9_]*(?:API_KEY|SECRET|TOKEN|PASSWORD|PRIVATE_KEY)["']?\s*[:=]\s*["']?(?![\s"'$<{(])(?!(?:process|import|env|Deno|Bun)\b)[A-Za-z0-9_\-+/=]{20,}["']?/],
-];
-
-function pathViolations(target) {
-  const out = [];
-  if (/(?:^|\/)\.env(?:\.[\w.-]+)?$/.test(target) && !/(?:^|\/)\.env\.example$/.test(target)) {
-    out.push("writes a real .env file: secrets are set by the owner in the environment, and only .env.example (empty values) is written by an agent");
-  }
-  if (/(?:^|\/)(?:\.dev\.vars|id_rsa|id_ed25519|credentials)$|\.pem$|\.p12$|\.pfx$/.test(target)) {
-    out.push("writes a credential file");
-  }
-  return out;
-}
-
-const contentViolations = (text) =>
-  PATTERNS.filter(([, re]) => re.test(text)).map(([label]) => ({ id: `secret:${label}`, msg: `contains a ${label} (the value is not repeated here)` }));
-
-const payload = readPayload();
-const targetPath = extractTargetPath(payload.tool_input);
-if (SCOPES[HOOK] && !SCOPES[HOOK].test(targetPath)) allow();
-
-// 1. Path rules: always enforced, whatever is on disk.
-const byPath = pathViolations(targetPath);
-if (byPath.length) block(HOOK, byPath.map((m) => `${targetPath} ${m}`).join("; "));
-
-// 2. Content rules: only what this call introduces.
-const judge = (text) => contentViolations(stripTargetHeader(text)).map((v) => ({ id: v.id, msg: `${targetPath} ${v.msg}` }));
-const result = resultingFile(payload, targetPath);
-if (result) {
-  blockOnNew(HOOK, result.before === null ? [] : judge(result.before), judge(result.after));
-  allow();
-}
-const found = judge(extractAddedContent(payload.tool_input));
-if (found.length) block(HOOK, found.map((v) => v.msg).join("; "));
-allow();
-```
+> Code block removed on 20 Nov 2026 to keep this file short. It is installed under `.kiro/hooks/` and is in git history (baseline commit `1d9e84d`).
 
 Result in scratch: all 6 `env-file.txt` failures gone; the other `guard-secrets` fixtures, the block-log test and the fail-closed tests unchanged. No fixture or test change is needed for this fix, and the fixtures are not edited.
 
@@ -808,140 +227,11 @@ Grep on 18 Nov (`spitch-permission`, `licence gate`, `NOT OBTAINED`, `review-onl
 
 Patch, as applied (unified diffs against the files as of 18 Nov; the one removed `KEY` line is redacted here so this document passes `guard-secrets`, so apply that hunk by hand; tested in scratch: `node --test scripts/tests/narrate.test.mjs` -> 20 pass, 0 fail; the count goes from 22 to 20 because three gate tests become one). `scripts/narrate.mjs`:
 
-```diff
---- orig/scripts/narrate.mjs	2026-11-18 03:47:36
-+++ new/scripts/narrate.mjs	2026-11-18 03:47:37
-@@ -156,13 +156,6 @@
-   throw new Error(`no tale JSON found for ${id} (looked in ${candidates.map((c) => path.relative(root, c)).join(", ")})`);
- }
- 
--export function readLicenceStatus(root) {
--  try {
--    const m = /^Status:\s*([A-Za-z ]+?)\s*$/m.exec(fs.readFileSync(path.join(root, "docs/licences/spitch-permission.md"), "utf8"));
--    return m ? m[1].toUpperCase() : "NOT OBTAINED";
--  } catch { return "NOT OBTAINED"; }
--}
--
- export async function run(argv, ctx = {}) {
-   const here = path.dirname(fileURLToPath(import.meta.url));
-   const env = ctx.env ?? process.env;
-@@ -189,10 +182,8 @@
-   const providerName = ctx.provider?.name ?? o.provider;
-   const el = eligibility(tale, { includeUnreviewed: o.includeUnreviewed });
-   const publicDir = path.join(root, "public/audio", slug);
--  const licence = readLicenceStatus(root);
--  // Only a CONFIRMED written licence lets real-provider audio into the shipped folder; everything else is review-only.
--  const outDir = providerName === "fake" ? path.join(root, "build/narration-fake", slug)
--    : licence === "CONFIRMED" ? publicDir : path.join(root, "build/narration-review", slug);
-+  // The licence gate was removed by owner decision D10 (17 Nov 2026): real-provider audio goes to the shipped folder.
-+  const outDir = providerName === "fake" ? path.join(root, "build/narration-fake", slug) : publicDir;
-   const cacheDir = path.join(path.dirname(outDir), ".cache");
- 
-   if (el.taleReason) { stderr(`narrate: ${slug}: ${el.taleReason}`); return 1; }
-@@ -223,7 +214,6 @@
-     }
-   }
- 
--  if (providerName !== "fake" && licence !== "CONFIRMED") stdout(`NOTICE: Spitch written permission NOT OBTAINED; output goes to ${path.relative(root, outDir)} (review-only, not the shipped folder)`);
-   fs.mkdirSync(outDir, { recursive: true });
-   fs.mkdirSync(cacheDir, { recursive: true });
-   const limiter = createLimiter({ sleep });
-@@ -265,8 +255,6 @@
-     provider: providerName,
-     voice: o.voice, speed: o.speed, format: o.format,
-     paidPack: o.paidPack,
--    licence: licence === "CONFIRMED" ? "CONFIRMED" : "NOT OBTAINED",
--    ...(providerName !== "fake" && licence !== "CONFIRMED" ? { reviewOnly: "Spitch written permission NOT OBTAINED: review-only output, do not copy into public/audio" } : {}),
-     haReview: el.unreviewed ? "unreviewed (listening material)" : "reviewed",
-     ...(providerName === "fake" ? { warning: "fake provider: files are placeholder bytes, not audio" } : {}),
-     entries,
-```
+> Code block removed on 20 Nov 2026 to keep this file short. It is installed under `.kiro/hooks/` and is in git history (baseline commit `1d9e84d`).
 
 `scripts/tests/narrate.test.mjs` (includes the `KEY` fix of patch 7):
 
-```diff
---- orig/scripts/tests/narrate.test.mjs	2026-11-18 03:47:36
-+++ new/scripts/tests/narrate.test.mjs	2026-11-18 03:47:37
-@@ -8,11 +8,11 @@
- import crypto from "node:crypto";
- import {
-   cacheKey, beatFileName, eligibility, createLimiter,
--  createSpitchProvider, createFakeProvider, SpeechError, run, estimateSeconds, readLicenceStatus,
-+  createSpitchProvider, createFakeProvider, SpeechError, run, estimateSeconds,
- } from "../narrate.mjs";
- 
- const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
--const KEY = "sk-<existing fake key literal, redacted in this doc>";
-+const KEY = ["sk", "x".repeat(24)].join("-"); // built at run time: a literal sk- string trips the guard-secrets tree scan
- 
- function makeTale(over = {}) {
-   const beats = [
-@@ -26,14 +26,10 @@
-   };
-   return Object.assign(tale, over);
- }
--function makeRoot(tale = makeTale(), permission) {
-+function makeRoot(tale = makeTale()) {
-   const root = fs.mkdtempSync(path.join(os.tmpdir(), "narrate-"));
-   fs.mkdirSync(path.join(root, "public/data/tales"), { recursive: true });
-   fs.writeFileSync(path.join(root, `public/data/tales/${tale.id}.json`), JSON.stringify(tale));
--  if (permission !== undefined) {
--    fs.mkdirSync(path.join(root, "docs/licences"), { recursive: true });
--    fs.writeFileSync(path.join(root, "docs/licences/spitch-permission.md"), permission);
--  }
-   return root;
- }
- function sink() {
-@@ -233,43 +229,22 @@
-   assert.equal(fs.readdirSync(path.join(root, "build/narration-fake/auta-dodo")).filter((f) => f.endsWith(".opus")).length, 3);
- });
- 
--test("without a CONFIRMED licence a real-provider run is not refused but writes only to build/narration-review", async () => {
-+test("a real-provider run writes to public/audio with no licence key or notice (gate removed, D10)", async () => {
-   const root = makeRoot(makeTale());
-   const io = sink();
-   const provider = { name: "spitch", speak: async ({ text }) => ({ bytes: Buffer.from("x" + text) }) };
-   const code = await run(["--tale", "auta-dodo", "--include-unreviewed", "--paid-pack"], { root, env: { SPITCH_API_KEY: KEY }, ...io, sleep: noSleep, provider });
-   assert.equal(code, 0);
--  assert.ok(!fs.existsSync(path.join(root, "public/audio")));
--  const dir = path.join(root, "build/narration-review/auta-dodo");
-+  assert.ok(!fs.existsSync(path.join(root, "build/narration-review")));
-+  const dir = path.join(root, "public/audio/auta-dodo");
-   assert.deepEqual(fs.readdirSync(dir).filter((f) => f.endsWith(".opus")).sort(), ["01.spitch.opus", "02.spitch.opus", "03.spitch.opus"]);
-   const m = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8"));
-   assert.equal(m.label, "synthetic");
--  assert.equal(m.licence, "NOT OBTAINED");
--  assert.ok(io.out.some((l) => /NOT OBTAINED/.test(l)));
-+  assert.ok(!("licence" in m) && !("reviewOnly" in m));
-+  assert.ok(!io.out.concat(io.err).some((l) => /NOT OBTAINED|permission/i.test(l)));
-   assert.ok(!(io.out.concat(io.err).join("\n")).includes(KEY));
- });
- 
--test("PENDING, PARTIAL and a missing permission file all count as NOT OBTAINED and stay review-only", async () => {
--  for (const perm of ["Status: PENDING\n", "Status: PARTIAL\n", "no status line\n", undefined]) {
--    const root = makeRoot(makeTale(), perm);
--    assert.notEqual(readLicenceStatus(root), "CONFIRMED");
--    const provider = { name: "spitch", speak: async () => ({ bytes: Buffer.from("x") }) };
--    const code = await run(["--tale", "auta-dodo", "--include-unreviewed"], { root, env: { SPITCH_API_KEY: KEY }, ...sink(), sleep: noSleep, provider });
--    assert.equal(code, 0);
--    assert.ok(!fs.existsSync(path.join(root, "public/audio")), String(perm));
--    assert.ok(fs.existsSync(path.join(root, "build/narration-review/auta-dodo/01.spitch.opus")));
--  }
--});
--
--test("only Status: CONFIRMED lets a real-provider run write to public/audio", async () => {
--  const root = makeRoot(makeTale(), "# x\n\nStatus: CONFIRMED\n");
--  const provider = { name: "spitch", speak: async ({ text }) => ({ bytes: Buffer.from("x" + text) }) };
--  const code = await run(["--tale", "auta-dodo", "--include-unreviewed"], { root, env: { SPITCH_API_KEY: KEY }, ...sink(), sleep: noSleep, provider });
--  assert.equal(code, 0);
--  assert.ok(fs.existsSync(path.join(root, "public/audio/auta-dodo/01.spitch.opus")));
--  assert.equal(JSON.parse(fs.readFileSync(path.join(root, "public/audio/auta-dodo/manifest.json"), "utf8")).licence, "CONFIRMED");
--});
--
- test("the live spitch provider without SPITCH_API_KEY is a usage error that names the variable and prints no value", async () => {
-   const io = sink();
-   const code = await run(["--tale", "auta-dodo", "--include-unreviewed"], { root: makeRoot(), env: {}, ...io });
-```
+> Code block removed on 20 Nov 2026 to keep this file short. It is installed under `.kiro/hooks/` and is in git history (baseline commit `1d9e84d`).
 
 Patch 8 is already applied (18 Nov 2026, orchestrator); the diffs above are history, not steps. The two files are not under the hook folder, so no manifest rewrite was needed for them; the manifest rewrite applies to patches 5, 6 and 7 only. After patches 6 and 7, `node scripts/kiro-ready.mjs` should report the `hooks` group passing; the remaining `references` FAIL rows are a separate matter.
 
@@ -957,7 +247,7 @@ Patch 8 is already applied (18 Nov 2026, orchestrator); the diffs above are hist
 | 6 | 2026-11-18 | PROPOSED, not applied: dread-budget replacement of `fright-budget` and `silence-check` (D5): scripts, 22 new fixtures (generator), registration descriptions | `.kiro/hooks/scripts/fright-budget.mjs`, `.kiro/hooks/scripts/silence-check.mjs`, `.kiro/hooks/fright-budget.json`, `.kiro/hooks/silence-check.json`, `.kiro/hooks/fixtures/{fright-budget,silence-check}/**`, manifest |
 | 7 | 2026-11-18 | PROPOSED, not applied: `guard-secrets` path rules always enforced (a real `.env` on disk made the env-file fixture pass), and the `sk-` literal in `narrate.test.mjs` | `.kiro/hooks/scripts/guard-secrets.mjs`, `scripts/tests/narrate.test.mjs`, manifest |
 | 8 | 2026-11-18 | **DONE 18 Nov 2026** (applied by the orchestrator, not an owner action): remove the licence-gate read from `narrate.mjs` and its tests (D10) | `scripts/narrate.mjs`, `scripts/tests/narrate.test.mjs` |
-| 9 | 2026-11-20 | BUNDLE READY, not applied (owner runs `docs/owner-patches/patch-9/apply.sh`): `no-secret-read` stops matching prose (see section below) | `.kiro/hooks/scripts/no-secret-read.mjs`, 11 new fixtures |
+| 9 | 2026-11-20 | **APPLIED 20 Nov 2026** (owner, commit `02229fb`): `no-secret-read` stops matching prose (see the last section) | `.kiro/hooks/scripts/no-secret-read.mjs`, 11 new fixtures, `manifest.lock` |
 
 ## Open hook work (not built; owner decision)
 
@@ -991,16 +281,12 @@ Owner decision D22 (seven launch tales, three stretch) was checked against every
 
 ---
 
-## Patch 9, PROPOSED 20 Nov 2026 (owner only, not applied): `no-secret-read` blocks prose
+## Patch 9, APPLIED 20 Nov 2026 (owner): `no-secret-read` stops blocking prose
 
-**Evidence.** `.kiro/hooks/logs/blocks.jsonl`, two lines on 20 Nov 2026 (`hook: no-secret-read`, `tool: execute_bash`): a python heredoc that only contained the words ".env files" inside a prompt string, and a devlog append that did the same. Nothing was read.
+**Evidence for the change.** `.kiro/hooks/logs/blocks.jsonl` had three `no-secret-read` blocks on 20 Nov 2026 for shell commands that only contained the words ".env files" inside a script or a diagnostic. Nothing was read.
 
-**Cause.** `SECRET` in `.kiro/hooks/scripts/no-secret-read.mjs` is tested against every string of the tool input, so any command whose text contains `.env` between whitespace or quotes is blocked, including heredoc bodies and quoted prose.
+**Change as built.** The quoted words of an `echo` or `printf` statement (single quotes, or double quotes without `$` or a backtick) and the body of a quoted-delimiter heredoc written by `cat >` or `tee` are not matched, unless a line of the heredoc body starts a reader command and names a secret path. Heredocs fed to an interpreter, `bash -c "..."`, `echo "$(cat ...)"` and every earlier violating fixture are still blocked. Honest limit: it stays a text check; a script written by `cat > run.sh <<'E'` and run later is not caught unless its body names a reader and a secret path on one line. Eleven fixtures were added (seven violating, four compliant).
 
-**Change as built (bundle `docs/owner-patches/patch-9/`).** The quoted words of an `echo` or `printf` statement (single quotes, or double quotes without `$` or a backtick) and the body of a quoted-delimiter heredoc written by `cat >` or `tee` are not matched, unless a line of the heredoc body starts a reader command and names a secret path. Heredocs fed to an interpreter, `bash -c "..."`, `echo "$(cat ...)"` and every existing violating fixture are still blocked. Honest limit: it stays a text check; a script written by `cat > run.sh <<'E'` and run later is not caught unless its body names a reader and a secret path on one line.
+**Result.** The first apply on 20 Nov 2026 failed and rolled back: `1315/1450 checks passed. 135 hook check(s) failed.` The apply script had run the hook runner with `TATSU_OWNER_EDIT=1` still exported, which makes `protect-kiro` let every protected write through (134 of its must-block fixtures failed, plus 1 manifest check). Reproduced in a sandbox copy of the repo with the real hooks untouched; with the switch unset the same tree passed `1450/1450`. The apply script was fixed (the switch is kept only for `manifest.mjs --write`), the owner applied it again, and the checkpoint commit `02229fb` holds the result. Verified afterwards by the assistant, not pasted by the owner: the installed script equals the bundle, `manifest ok: 209 protected files match`, the hook runner printed `1450/1450 checks passed.`, and `git status` was clean. The owner's raw apply output is not recorded here.
 
-**Fixtures added (11).** Violating: `bash -c "cat .env"`, `echo ok && cat .env`, `echo ok | cat .env`, `echo "$(cat .env)"`, `. ./.env`, a python heredoc that opens `.env`, a `cat > run.sh` heredoc whose body is `cat .env`. Compliant: `echo` and `printf` prose that mentions ".env files", a `cat >>` heredoc and a `tee` heredoc with the same prose.
-
-**Checked before the owner runs it.** `scripts/tests/owner-patch-9.test.mjs` (5 tests, red first, then green) copies the patched script next to the live `lib.mjs` in a temp folder and runs it against all existing and new fixtures. Nothing under `.kiro/hooks` was changed by an agent.
-
-**To apply (owner, own shell).** `TATSU_OWNER_EDIT=1 bash docs/owner-patches/patch-9/apply.sh` is a dry run with a diff; add `--apply` to install, rewrite the manifest and run the hook runner and `kiro-ready`, restoring a backup on any failure. Then paste the output here.
+**Bundle.** The patch files, the apply script and their tests were removed from the working tree on 20 Nov 2026 (cleanup). They are in git history: `git show 02229fb:docs/owner-patches/patch-9/README.md`.

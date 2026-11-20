@@ -10,7 +10,7 @@ The reader stage (its DOM ids, CSS tokens, layers, bottom bar and dialogs) is th
 - The six tokens `--soot`, `--lamp`, `--lx`, `--ly`, `--creep` and `--dawn` are each declared exactly once, in `:root`.
 - In the TanStack Start app the reader is a client-only island that mounts once. React never renders, diffs or re-renders the stage markup, and the engine initialises exactly once per page. Shell pages may be React; the stage is not.
 - Font sizes, spacing and colours are not part of the contract. They may change when a rule in `tech-and-budgets` requires it.
-- Changing the contract needs Jamal's approval. Regenerate it with `node scripts/make-contract.mjs`, record the approval in the contract's `amendments`, and say so in `docs/kiro-usage-log.md`.
+- Changing the contract needs Jamal's approval. Regenerate it with `node scripts/make-contract.mjs`, record the approval in the contract's `amendments`, and say so in `docs/devlog.md` (section Kiro usage log).
 
 ## Amendments (recorded in `contract/stage-contract.json` under `amendments`)
 - **Amendment 1** (Jamal, 2026-11-15, stated in chat): one Hausa transcript, so six dual-text ids were retired. It is superseded.

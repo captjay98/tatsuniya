@@ -30,6 +30,7 @@ Owner decisions recorded 17 Nov 2026 from the owner's chat messages (verbatim re
 | D22 | 18 Nov 2026 | Launch set of seven tales (five scary, two gentle); `goat-hyena`, `gizo-hyena-cubs`, `gizo-lion` become stretch |
 | D23 | 18 Nov 2026 | Orca lanes are optional and used when `orca status` is ready; the dedicated branch `autopilot/run-1` stays the default |
 | D26 | 20 Nov 2026 | Narration: Gemini 3.8 Flash TTS is the default synthetic narrator, the owner is the Hausa reviewer, Spitch stays as a supported fallback (assumption); the code and specs are not yet changed |
+| D27 | 20 Nov 2026 | One working branch (`autopilot/run-1`, off `main`), a commit per ticked task, merge to `main` at the end; no per-turn checkpoints; never push; the kiro-usage-log is merged into the devlog |
 
 D15 to D19 were **decided by the assistant under the owner's delegation: "you can decide all of these open decisions"** (owner message, 18 Nov 2026). Each can be changed by the owner; a change is a new dated entry here, not an edit of these. D20 (the `auta-dodo` citation, TATSU-SI-51, and the provenance checker) is decided below on the same basis.
 
@@ -369,3 +370,12 @@ Every review loop is capped at 2 rounds; the `render-plates` retry at 1. `aggreg
 6. A Hausa listening test for Gemini 3.8 Flash TTS, then the ear check of D17 (the voice pair) repeated for the new provider.
 
 **Closes.** The readiness gate's manual item "Hausa narrator and native reviewer named" now reads this section.
+
+## D27 One working branch, and the cleanup of 20 Nov 2026 (20 Nov 2026)
+
+**Decision (owner, chat message of 20 Nov 2026: "we should work on one branch off main").**
+- All work happens on one branch, `autopilot/run-1`, which was branched from `main` and is not renamed (agent prompts, tests and the checkpoint script name it). `main` stays the stable line.
+- A commit per ticked task, made by `tatsuniya-engineer` locally when a task asks (D24), or by the owner with `bash scripts/checkpoint.sh`. No per-turn checkpoint commits. Nothing is ever pushed; there is no remote (D14).
+- When the build is done, the branch is merged into `main` (fast-forward). Whether the history is squashed first, and when a public remote is added for the contest submission, are still open.
+
+**Cleanup the owner approved the same day** (map in the devlog): the patch 9 bundle and its scripts, `scripts/kiro-hook-smoke.sh`, `scripts/agent-smoke.mjs`, the "this file is gone" tests, the code blocks of the applied patches in `docs/hook-patches.md` (75 KB to 40 KB), and a shorter `.kiro/README.md`; and `docs/kiro-usage-log.md` merged into the "Kiro usage log" section of `docs/devlog.md`. Parked, not deleted: the conductor, `scripts/ledger.mjs`, `scripts/morning-report.mjs`, `docs/AUTOPILOT.md` and `docs/AUTOPILOT-PROMPT.md`, and seven of the eight workflows (all but `deliver-spec-tasks` are used later: per tale, per screen, or at the final gates). Kept because a spec task needs them: all five Spitch voice samples (CORP 7.3).

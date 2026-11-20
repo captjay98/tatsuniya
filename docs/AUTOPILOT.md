@@ -109,7 +109,7 @@ Each is recorded with `ledger.mjs block` and the run continues with independent 
 | `spitch-real-audio` | No key in the session, or the probe or the first synthesis answered 402 (no credits); narration then stays on the fake provider, labelled fake. | Top up Spitch, `set -a; . ./.env; set +a`, then `node scripts/narrate.mjs --tale <slug> --include-unreviewed --max-usd 2.50` (the exact line is in each tale's narration report). |
 | `wrangler-login` | Cloudflare login is not done; D1 and the real deploy need it. | `npx wrangler login`, then run the `deploy-and-verify` recipe with the live URL. |
 | `owner-decisions` | Nightmare (tsoro), "Ga ta nan", top-up, deploy login. | Listed on the review board; answer there. |
-| any hook, manifest or `.kiroignore` change | Owner-only files. | Written as a bundle under `docs/owner-patches/patch-<n>/` (n is 10 or higher; copy the layout of `patch-9/`: `files/hooks/...`, `apply.sh`, `README.md`, a test) and applied by the owner with `TATSU_OWNER_EDIT=1 bash docs/owner-patches/patch-<n>/apply.sh --apply` after a dry run. |
+| any hook, manifest or `.kiroignore` change | Owner-only files. | Written out in `docs/hook-patches.md` and applied by the owner by hand with `TATSU_OWNER_EDIT=1`, then `node .kiro/hooks/scripts/manifest.mjs --write` and the hook runner with the switch unset (patch 9 was applied this way on 20 Nov 2026). |
 | a failing tale or batch | Three review rounds used, or the same write blocked by a hook twice. | The open findings are in the ledger and the morning report. |
 
 ## Commands per lane (checked by test)

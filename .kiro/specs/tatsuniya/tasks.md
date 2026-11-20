@@ -98,7 +98,7 @@ Implements `requirements.md` (TATSU-R1 to TATSU-R6) per `design.md` (properties 
   - _Test: `tests/e2e/shelf-catalogue.spec.ts`_
 - [ ] 4.5 Check that every claim in the write-up and README cites a log or a command output.
   - _Requirements: TATSU-R2.6_
-  - _Test: result file `docs/kiro-writeup.md` reviewed against `docs/kiro-usage-log.md` by an independent agent_
+  - _Test: result file `docs/kiro-writeup.md` reviewed against `docs/devlog.md` (section Kiro usage log) by an independent agent_
 - [ ] 4.6 Add the stretch labelling and honest count test (D22): the shelf shows seven playable tales and the three stretch tales as "Coming" with no Read link; no public string says "ten tales"; no stretch tale appears in the free tier, the Night Edition copy or a class packet count. Red first.
   - _Requirements: TATSU-R1.7, TATSU-R1.8_
   - _Properties: TATSU-P2_
@@ -112,10 +112,10 @@ Red first: each test is written and watched failing before its script. The scrip
   - _Requirements: TATSU-R7.1, TATSU-R7.2_
   - _Properties: TATSU-P12_
   - _Test: `scripts/tests/ledger.test.mjs`_
-- [ ] 5.2 Add the agent definition checks and the agent smoke harness: model per agent, bound skills and MCP, deny rules, `VERDICT:` line, workflow `modelId` equal to the agent's model, and `scripts/agent-smoke.mjs` with its parser (the live smoke run spends credits and is recorded under `docs/evidence/agents/`).
+- [ ] 5.2 Add the agent definition checks: model per agent, bound skills and MCP, deny rules, `VERDICT:` line, and workflow `modelId` equal to the agent's model. (The one-off live smoke harness `scripts/agent-smoke.mjs` ran on 18 Nov 2026, its evidence is under `docs/evidence/agents/`, and it was removed on 20 Nov 2026; it is in git history.)
   - _Requirements: TATSU-R7.3_
   - _Properties: TATSU-P13_
-  - _Test: `scripts/tests/agents.test.mjs`, `scripts/tests/agent-smoke.test.mjs`_
+  - _Test: `scripts/tests/agents.test.mjs`_
 - [ ] 5.3 Add the four new agents (`tatsuniya-conductor`, `plate-renderer`, `sound-designer`, `visual-reviewer`; `review-pack-builder` was dropped on 20 Nov 2026) and the proposal-only upgrade of `transcript-proofreader`, then run each once on real work during the autopilot and record the run in `docs/kiro-usage-tracker.md`.
   - _Requirements: TATSU-R7.3_
   - _Properties: TATSU-P13_

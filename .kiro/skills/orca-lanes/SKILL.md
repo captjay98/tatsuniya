@@ -67,4 +67,4 @@ Build the board with `node scripts/review-board.mjs` as usual. If Orca is ready,
 
 ## Evidence to record
 
-In `docs/kiro-usage-log.md` for every lane that used Orca, one row: the date, the lane, the exact commands (with page and terminal ids), the result (exit state, screenshot paths under `docs/evidence/`), and `orca: not available (<reason>)` for a lane that took the fallback. Say `not run` for any Orca command that was not run.
+In `docs/devlog.md` (section Kiro usage log) for every lane that used Orca, one row: the date, the lane, the exact commands (with page and terminal ids), the result (exit state, screenshot paths under `docs/evidence/`), and `orca: not available (<reason>)` for a lane that took the fallback. Say `not run` for any Orca command that was not run.

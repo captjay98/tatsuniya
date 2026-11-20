@@ -65,7 +65,7 @@
       "type": "step",
       "id": "record",
       "agent": "tatsuniya-engineer",
-      "prompt": "Spec {{spec}} tasks {{tasks}}. The tick step said: {{tick.output}}. Run node .kiro/hooks/tests/run.mjs and paste the output. Add a [live] entry to docs/devlog.md and a row to docs/kiro-usage-log.md saying this workflow ran only if it did, with what surprised us. You cannot and must not tick anything. End with VERDICT: DONE or VERDICT: BLOCKED: <reason>. Do not commit. Never read .env files or print a secret. Never push. Commit only locally on branch autopilot/run-1 (never main) and only when the conductor's task asks for it; otherwise leave the changes uncommitted. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+      "prompt": "Spec {{spec}} tasks {{tasks}}. The tick step said: {{tick.output}}. Run node .kiro/hooks/tests/run.mjs and paste the output. Add a [live] entry to docs/devlog.md and a row to docs/devlog.md (section Kiro usage log) saying this workflow ran only if it did, with what surprised us. You cannot and must not tick anything. End with VERDICT: DONE or VERDICT: BLOCKED: <reason>. Do not commit. Never read .env files or print a secret. Never push. Commit only locally on branch autopilot/run-1 (never main) and only when the conductor's task asks for it; otherwise leave the changes uncommitted. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
       "modelId": "auto"
     }
   ]

@@ -23,5 +23,5 @@ One tale at a time. Each stage names who does it, what it writes and what proves
 Rules for every stage
 - Print text changes only to fix an OCR fault against the scan. `ha` re-spells it; it never changes a word.
 - Never set `complete`, a reviewer, a hash or an audio path yourself.
-- Record the work in `docs/kiro-usage-log.md` and, when a piece ends, `docs/devlog.md`.
+- Record the work in `docs/devlog.md` (section Kiro usage log) and, when a piece ends, `docs/devlog.md`.
 - If a stage's input is missing (no scan, no clean transcript, no reviewer), stop and say exactly which.

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds contract/stage-contract.json from the reader's index.html and CSS.
 // The contract lists the DOM ids and CSS tokens that must never be removed or renamed.
-// Run it only when Jamal approves a contract change, and say so in docs/kiro-usage-log.md.
+// Run it only when Jamal approves a contract change, and say so in docs/devlog.md (section Kiro usage log).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

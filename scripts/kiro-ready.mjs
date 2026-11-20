@@ -275,7 +275,7 @@ if (guards.length) {
   const ig = spawnSync("git", ["check-ignore", "-v", ".kiro/steering/product-and-scope.md", "contract/stage-contract.json", ".kiro/hooks/logs/blocks.jsonl"], { cwd: root, encoding: "utf8" });
   add("repo", ".kiro, contract and block log are not gitignored", ig.stdout.trim() ? "FAIL" : "PASS", ig.stdout.trim().slice(0, 100));
   add("repo", "LICENSE present", exists("LICENSE") ? "PASS" : "FAIL");
-  add("repo", "docs/kiro-usage-log.md present", exists("docs/kiro-usage-log.md") ? "PASS" : "FAIL");
+  add("repo", "docs/devlog.md has the Kiro usage log section", exists("docs/devlog.md") && /^## Kiro usage log$/m.test(read("docs/devlog.md")) ? "PASS" : "FAIL");
   const secrets = spawnSync("grep", ["-rEl", "--exclude-dir=fixtures", "(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)", ".kiro", "docs", "scripts", "contract"], { cwd: root, encoding: "utf8" });
   add("repo", "no key-like strings in .kiro (fixtures excluded: they hold fake keys on purpose), docs, scripts", secrets.stdout.trim() ? "FAIL" : "PASS", secrets.stdout.trim().slice(0, 100));
 }
@@ -308,10 +308,6 @@ if (live) {
       const r = kiro(["chat", "--v3", "--no-interactive", "--trust-all-tools", "--agent", name, "Reply with the single word READY and nothing else."], 180000);
       const out = ((r.stdout || "") + (r.stderr || "")).replace(/\x1b\[[0-9;]*m/g, "");
       add("live", `${name} loads on V3`, /READY/.test(out) ? "PASS" : "FAIL", /READY/.test(out) ? "" : out.split("\n").filter((l) => l && !l.startsWith("[INFO]")).slice(-2).join(" | ").slice(0, 120));
-    }
-    if (exists("scripts/kiro-hook-smoke.sh")) {
-      const r = spawnSync("bash", [abs("scripts/kiro-hook-smoke.sh")], { cwd: root, encoding: "utf8", timeout: 900000 });
-      add("live", "kiro-hook-smoke.sh", r.status === 0 ? "PASS" : "FAIL", r.status === 0 ? "" : (r.stdout || "").split("\n").filter((l) => /FAIL/.test(l)).slice(0, 3).join(" | "));
     }
   }
 } else add("live", "agent loads on V3 and smoke script", "MANUAL", "run with --live (spends credits)");

@@ -17,7 +17,7 @@ Then paste the first-message block of `docs/AUTOPILOT-PROMPT.md`. Trust the fold
 **Prerequisites: none are required.** Recommended before you start:
 - Top up Spitch (balance is 0). Without it narration runs with the fake provider and real audio is recorded as BLOCKED with the exact command; nothing is faked.
 - `npx wrangler login`. Without it the run builds and verifies locally and stops at a deploy-ready state; the real deploy is recorded as BLOCKED.
-- A baseline: the repo has one commit ("initial Tatsuniya repo") but the tree is dirty. Commit your work yourself, or run `bash scripts/checkpoint.sh --dry-run` then `bash scripts/checkpoint.sh` (a LOCAL commit on `autopilot/run-1`; it refuses `main`, never pushes). Agents never commit; with neither, nothing is committed.
+- Work happens on one branch, `autopilot/run-1`, off `main` (D27). Commit a ticked task with the engineer, or run `bash scripts/checkpoint.sh --dry-run` then `bash scripts/checkpoint.sh` (local, never a push).
 
 **Watch:** the session itself; `node scripts/ledger.mjs resume` in a second terminal (stage, open batches, last verdict, blockers); `tail -f .kiro/hooks/logs/sessions.jsonl` and `blocks.jsonl` in the same terminal (the conductor's first action is a hooks self-check that reports whether Kiro fired the hooks in your session).
 
@@ -48,7 +48,7 @@ Still yours, blocking nothing: the Hausa glance at "tsoro" and "Ga ta nan", the 
 
 ## Hook patches: done (18 Nov 2026)
 
-Backup of the previous files: the `tatsu-owner-backup-20261118-134948-aCT8rE` folder in the system temp directory. Start with `bash scripts/owner-unblock.sh` (read-only: what blocks the build and the exact next commands). The next owner patch is patch 9 (`no-secret-read` stops blocking prose): `TATSU_OWNER_EDIT=1 bash scripts/owner-unblock.sh --apply` installs it and verifies the tree; `bash scripts/owner-unblock.sh --commit` shows what `scripts/checkpoint.sh` would commit and asks first. The patch alone: `TATSU_OWNER_EDIT=1 bash docs/owner-patches/patch-9/apply.sh` (dry run), then add `--apply`. What it holds: `docs/owner-patches/patch-9/README.md`. The old patch 5 to 7 bundle was applied and removed.
+Backup of the previous files: the `tatsu-owner-backup-20261118-134948-aCT8rE` folder in the system temp directory. Hook patches 5 to 9 are all applied (patch 9 on 20 Nov 2026, `docs/hook-patches.md`); their bundles are in git history. A future patch is written out in `docs/hook-patches.md` and applied by the owner by hand with `TATSU_OWNER_EDIT=1`, then `node .kiro/hooks/scripts/manifest.mjs --write` and the hook runner (run the runner with the switch unset).
 
 ## Decided on 18 Nov (override any time)
 

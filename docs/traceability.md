@@ -135,7 +135,7 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | TATSU-R2.3 | TATSU 1.4 | `scripts/tests/audio-ownership.test.mjs` |
 | TATSU-R2.4 | TATSU 3.6 | `scripts/tests/plot-text-sync.test.mjs` |
 | TATSU-R2.5 | TATSU 3.1 | `tests/unit/LicenceAndCreditsTest.ts` |
-| TATSU-R2.6 | TATSU 4.5 | result file `docs/kiro-writeup.md` reviewed against `docs/kiro-usage-log.md` by an independent agent |
+| TATSU-R2.6 | TATSU 4.5 | result file `docs/kiro-writeup.md` reviewed against `docs/devlog.md` (section Kiro usage log) by an independent agent |
 | TATSU-R2.7 | TATSU 3.7 | `tests/property/ClosedLabelListPropertyTest.ts` |
 | TATSU-R2.8 | TATSU 3.7 | `tests/property/ClosedLabelListPropertyTest.ts` |
 | TATSU-R3.1 | TATSU 4.1 | `scripts/tests/source-of-truth.test.mjs` |
@@ -161,7 +161,7 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | TATSU-R6.6 | TATSU 1.5 | `scripts/tests/no-external-requests.test.mjs`, `.kiro/hooks/tests/run.mjs` |
 | TATSU-R7.1 | TATSU 5.1, TATSU 5.9, TATSU 5.7 | `scripts/tests/ledger.test.mjs`; result file `docs/kiro-usage-tracker.md`; result file `docs/MORNING-REPORT.md` (dated, with the ledger summary and the hooks self-check line) |
 | TATSU-R7.2 | TATSU 5.1, TATSU 5.7 | `scripts/tests/ledger.test.mjs`; result file `docs/MORNING-REPORT.md` (dated, with the ledger summary and the hooks self-check line) |
-| TATSU-R7.3 | TATSU 5.2, TATSU 5.3, TATSU 5.8 | `scripts/tests/agents.test.mjs`, `scripts/tests/agent-smoke.test.mjs`; `scripts/tests/agents.test.mjs` and result file `docs/kiro-usage-tracker.md` (a dated row per agent with a real-work run); `scripts/tests/workflows.test.mjs` and `scripts/tests/ledger.test.mjs` |
+| TATSU-R7.3 | TATSU 5.2, TATSU 5.3, TATSU 5.8 | `scripts/tests/agents.test.mjs`; `scripts/tests/agents.test.mjs` and result file `docs/kiro-usage-tracker.md` (a dated row per agent with a real-work run); `scripts/tests/workflows.test.mjs` and `scripts/tests/ledger.test.mjs` |
 | TATSU-R7.4 | TATSU 5.4 | `scripts/tests/review-kit.test.mjs` |
 | TATSU-R7.5 | TATSU 5.5 | `scripts/tests/review-kit.test.mjs` |
 | TATSU-R7.6 | TATSU 5.6 | `scripts/tests/checkpoint.test.mjs` |

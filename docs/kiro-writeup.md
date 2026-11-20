@@ -45,7 +45,7 @@ Each design property becomes a test named in `tasks.md`. Built: none. The only r
 
 ## What was done outside Kiro, and what did not work
 
-- The `.kiro` layer was written by assistant sessions in workflow steps, not by Kiro agents (`docs/kiro-usage-log.md`).
+- The `.kiro` layer was written by assistant sessions in workflow steps, not by Kiro agents (`docs/devlog.md` (section Kiro usage log)).
 - Failures recorded in the devlog: a 109-FAIL red run before the hook scripts existed; `kiro-ready.mjs` rejecting correct hooks and MCP entries until patched; a generator that appended an agent limits block twice; a devlog whose header was split by a misplaced entry.
 - Not done: live hook evidence, an agent run, a workflow run, a ticked task, CI on a remote, native Hausa review, a human narrator, deployment.
 

@@ -10,7 +10,7 @@ Facts only. Every sentence points at a file, a log line, a commit or a command o
 1. `docs/kiro-usage-tracker.md`: the feature table and its statuses ("seen live", "script tested only", "not run").
 2. `.kiro/hooks/logs/blocks.jsonl`: real refused writes (hook, rule, file, reason, time). Count with `wc -l`. If the file does not exist, no hook has been seen blocking inside Kiro: write that.
 3. `.kiro/hooks/logs/sessions.jsonl` and the `[auto]` entries in `docs/devlog.md`.
-4. `docs/devlog.md` `[live]` entries, `docs/kiro-usage-log.md` and `docs/hook-patches.md`: what happened, and what was done outside Kiro.
+4. `docs/devlog.md` `[live]` entries, `docs/devlog.md` (section Kiro usage log) and `docs/hook-patches.md`: what happened, and what was done outside Kiro.
 5. `git log`: which work came from which agent, workflow or hand edit. If nothing is committed yet, say so.
 6. `.kiro/` itself and the output of `node .kiro/hooks/tests/run.mjs`, `node scripts/kiro-ready.mjs` and `node scripts/traceability.mjs --check`, run now.
 
