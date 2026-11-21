@@ -579,7 +579,7 @@ Primary provider ("gemini"):
   base      https://generativelanguage.googleapis.com/v1beta
   endpoint  POST /models/gemini-nano-banana-2.1:generateContent
   auth      header x-goog-api-key: ${GEMINI_API_KEY} (env only; key never placed in URL or error text)
-  cost/cap  ~$0.0336 per 1K 16:9 image (1376x768); SHA-256 cached in build/art-scratch/<tale>/render-cache.json
+  cost/cap  ~$0.05 per image (1376x768; live cost $0.042 to $0.051, list price $0.0336 for output alone); SHA-256 cached in build/art-scratch/<tale>/render-cache.json
   cutouts   opaque flat backdrop auto-matted to RGBA PNG via ImageMagick (`magick`)
 Fallback:   agy CLI (--model gemini-4-hydrogen-high --effort high --print-timeout 300s --mode accept-edits) when GEMINI_API_KEY is absent
 Exits:      0 ok | 1 render/cap error | 2 missing key/bad args | 3 BLOCKED (402/429 quota/credits)

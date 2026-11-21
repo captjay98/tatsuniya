@@ -214,7 +214,12 @@ test("gap 4: the cost recorded is the real token usage when the API returns it, 
   const res2 = await run(baseArgs(root2), { env: { GEMINI_API_KEY: "K1" }, fetchImpl: async () => imageResponse(pngB64("1376x768")) });
   assert.equal(res2.code, 0);
   const cache2 = JSON.parse(fs.readFileSync(path.join(root2, "build/art-scratch/auta-dodo/render-cache.json"), "utf8"));
-  assert.equal(cache2.totalUsd, 0.0336);
+  assert.equal(cache2.totalUsd, mod.DEFAULT_USD_PER_IMAGE);
+});
+
+test("the pre-call estimate is not below what live generation actually cost (22 Nov 2026: $0.0508 plate, $0.0419 cutout)", () => {
+  assert.ok(mod.DEFAULT_USD_PER_IMAGE >= 0.05, `estimate ${mod.DEFAULT_USD_PER_IMAGE} is below the live-measured $0.0508`);
+  assert.ok(mod.DEFAULT_USD_PER_IMAGE <= 0.1, "and not absurdly high");
 });
 
 test("gap 5: the cache key includes the target size", () => {

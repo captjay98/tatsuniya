@@ -32,7 +32,7 @@ Owner decisions recorded 17 Nov 2026 from the owner's chat messages (verbatim re
 | D26 | 20 Nov 2026 | Narration: Gemini 3.8 Flash TTS is the default synthetic narrator, the owner is the Hausa reviewer, Spitch stays as a supported fallback (assumption); the code and specs are not yet changed |
 | D27 | 20 Nov 2026 | One working branch (`autopilot/run-1`, off `main`), a commit per finished batch (usually a spec section, about 4 tasks), merge to `main` at the end; no per-turn checkpoints; never push; the kiro-usage-log is merged into the devlog |
 | D28 | 21 Nov 2026 | Plates: `agy` with `gemini-4-hydrogen-high` at `--effort high` (owner's choice after a four-way bench); the image quota, not the model, is the main limit |
-| D30 | 21 Nov 2026 | Gemini narration voices: three Voice Design ids reported from the listening bench, PROVISIONAL until the owner confirms them |
+| D30 | 21 Nov 2026 | Gemini narration voices: three Voice Design ids from the listening bench, confirmed by the owner on 22 Nov 2026 |
 | D29 | 21 Nov 2026 | Primary plate renderer: Direct Gemini Image API (`models/gemini-nano-banana-2.1` via `GEMINI_API_KEY` and `scripts/render-plate.mjs` + `magick` cutout matte extraction), keeping `agy` (`gemini-4-hydrogen-high`) as offline/no-key fallback |
 
 D15 to D19 were **decided by the assistant under the owner's delegation: "you can decide all of these open decisions"** (owner message, 18 Nov 2026). Each can be changed by the owner; a change is a new dated entry here, not an edit of these. D20 (the `auta-dodo` citation, TATSU-SI-51, and the provenance checker) is decided below on the same basis.
@@ -400,7 +400,7 @@ Every review loop is capped at 2 rounds; the `render-plates` retry at 1. `aggreg
 
 **Safeguards built into `scripts/render-plate.mjs`.**
 1. One image at a time, sequential, SHA-256 cached (`build/art-scratch/<tale>/render-cache.json`) so retries never re-pay.
-2. `--dry-run`, `--probe`, and `--max-usd` cap (`$0.0336`/image at 1K `1376x768`, default cap `$2.00`/tale/run; ~55–80 images across the 7 launch tales is ~$1.85–$2.70 before retries, ~$3–$4 with retries).
+2. `--dry-run`, `--probe`, and `--max-usd` cap (pre-call estimate `$0.05`/image at `1376x768` (live cost was $0.042 to $0.051; the list price of $0.0336 covers image output only), default cap `$2.00`/tale/run; ~55–80 images across the 7 launch tales is about $2.60–$3.70 before retries, roughly $4–$6 with retries).
 3. Stops immediately with exit `3` (`BLOCKED`) on `402`/`429` with key redaction; never fakes output.
 4. Creature cutouts request a flat chroma backdrop and extract true RGBA transparency locally with ImageMagick (`magick`); share cutouts across tales where appropriate (e.g. `dodo` across `auta-dodo` and `dodo-magic-door`).
 
@@ -409,23 +409,16 @@ Every review loop is capped at 2 rounds; the `render-plates` retry at 1. `aggreg
 - **Approval source.** The Antigravity session reports the owner's message of 21 Nov 2026 at 22:53 (WAT) answering "yes" to using `gemini-nano-banana-2.1` through `GEMINI_API_KEY` in place of `agy`. The key came from the owner (labelled disposable) and was written to `.env` with the owner's "yes please" at 13:11. The key was never found in any tracked file.
 - **Terms read (21 Nov 2026, [Gemini API Additional Terms](https://aistudio.google.com/docs/terms)).** Google says it will not claim ownership of generated content; it may generate the same or similar content for others (art made this way is not exclusive); the user is responsible for the use of the content; only Paid Services may be used when serving API clients in the EEA, Switzerland or the UK (Tatsuniya has no runtime API, so probably not applicable). The page says nothing about SynthID or labelling; those claims are unverified, and the "AI-assisted art" label stays. The owner's explicit commercial-use sign-off is still to be recorded in `docs/`.
 - **Renderer hardening (test first, `scripts/tests/render-plate.test.mjs`, 15 of 15).** The output is normalised to the target size (`--size`, default 1376x768) with a logged note; the cutout matte keys out every pixel near `#00FF00` (holes included) and despills the fringe, and always writes a real RGBA PNG; the cost is booked from the API's real token usage when present; the cache key includes the size; a 200 answer with no image names its `finishReason` and costs nothing.
-- **Not yet proven.** No image has been generated through `scripts/render-plate.mjs` itself against the live API. Only `--probe` and mocks have run; the two real images came from a standalone script. Run one plate and one cutout before relying on it (about $0.07), from `~/projects/tatsuniya`, in a shell that has the key (the script never opens `.env`, so load it yourself):
+- **Proven live (22 Nov 2026, run by the owner's session through `scripts/render-plate.mjs`, verified by me from the files on disk).** `--probe`: `HTTP 200`. Plate `lair-plate.png`: 1376x768 RGB PNG, 1,400,025 bytes, sha256 `17e0fc84ff6fd7c7ff96cdf0a2ce881d503f3eebf7789034899287a1627a8413`, real cost $0.0508. Cutout `lair-creature.png`: 1376x768 RGBA PNG, 834,023 bytes, sha256 `cdc0b544c25563c4f27bc8a828d33b81e82aeb694e73eae064d810809ae88fbb`, 87.1 % transparent, real cost $0.0419, 0 % opaque pixels with green dominating. Cache total $0.0927 (`build/art-scratch/auta-dodo/render-cache.json`). Files are in `build/art-scratch/auta-dodo/lair/` (gitignored); copies in `docs/evidence/art/live-proof/` (local).
+- **What I saw.** The plate is the best of the bench so far: a mud-walled ruin with a lit doorway and thorn trees, a dark quiet foreground, no creature. The cutout is a true silhouette with two ember eyes, clean on light and nearly invisible on dark. **Open for the Hausa reader:** the creature has branching stag-like antlers, not the horned Dodo of the brief; whether that shape belongs to the Dodo is the owner's call (`cultural-respect-and-content-safety`).
+- **Owner sign-off, relayed in chat on 22 Nov 2026.** Commercial use of the generated art is approved under the Gemini API terms above (non-exclusive outputs, Google claims no ownership), keeping the "AI-assisted art" label. The 10:14 edits of 21 Nov (`task-auditor` on `auto`, the reviewer-list tests, the root `README.md`) are kept as committed in `c458e3a`; the author is still unidentified.
 
-```
-set -a; . ./.env; set +a
-node scripts/render-plate.mjs --probe
-node scripts/render-plate.mjs --tale auta-dodo --scene lair --kind plate --prompt "A darkened mud-walled Hausa compound ruin with a zaure entrance porch and thorn trees at night, the open doorway holding a faint ember amber lamp glow, the dread of something unseen about to arrive; hand-painted gouache or woodcut warmth, ember amber lamplight on near-black soot, not photoreal, not glossy, not cartoon; lower third dark and quiet" --negative "photoreal, glossy, 3D render, cartoon, anime, gore, blood, a clear face, text, watermark, European architecture, a real person"
-node scripts/render-plate.mjs --tale auta-dodo --scene lair --kind cutout --prompt "The Dodo of the Hausa folk-tale Auta da Dodo: a tall horned creature stooping forward, a solid near-black form with two faint ember amber eyes, never a clear face, no gore; hand-painted gouache or woodcut warmth"
-```
+## D30 Gemini narration voices (21 Nov 2026, confirmed 22 Nov 2026)
 
-The files land in `build/art-scratch/auta-dodo/lair/` (gitignored). Look at them, and check the cutout on a light and a dark background for green fringe.
-
-## D30 Gemini narration voices, provisional (21 Nov 2026)
-
-Reported by the Antigravity session from its listening bench (`hausa-bench`, kept outside this repository, in its scratch folder) and **not yet confirmed by the owner in this repository**:
+Reported by the Antigravity session from its listening bench (`hausa-bench`, kept outside this repository, in its scratch folder). **Confirmed by the owner in chat on 22 Nov 2026** (the owner's relayed confirmation names all three):
 - Primary narrator, male storyteller (Kano): `voice_qeanv3czt2hb`
 - Option 2, female elder: `voice_zv4j2l3z45uf`
 - Dodo dialogue (multi-speaker test `b4-gemini38-dodo-dialogue.wav`): `voice_bm03xb340plq`
 
-These are Gemini Voice Design voices created in the owner's project. They supersede the D17 Spitch pair `aliyu` and `amina` only when the owner confirms; until then `config/voices.json` (still not built, TATSU-SI-61) must not be created with them as final. Hausa quality is untested (D26): a blind listening test comes before any audio ships.
+These are Gemini Voice Design voices created in the owner's project. They supersede the D17 Spitch pair `aliyu` and `amina`. `config/voices.json` (still not built, TATSU-SI-61) will hold them. Hausa quality is untested (D26): a blind listening test comes before any audio ships.
 

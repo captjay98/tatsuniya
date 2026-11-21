@@ -21,7 +21,7 @@ import { pathToFileURL } from "node:url";
 
 const API_BASE = "https://generativelanguage.googleapis.com/v1beta";
 export const DEFAULT_MODEL = "gemini-nano-banana-2.1";
-export const DEFAULT_USD_PER_IMAGE = 0.0336; // 1K 16:9 tier (~1376x768)
+export const DEFAULT_USD_PER_IMAGE = 0.05; // pre-call estimate; live cost on 22 Nov 2026 was $0.0508 (plate) and $0.0419 (cutout), the list price for 1K is $0.0336 before input and thinking tokens
 export const DEFAULT_MAX_USD = 2.0; // per tale per run (~60 images at 1K; protects accidental runaway loops)
 const SLUG = /^[a-z0-9-]+$/;
 

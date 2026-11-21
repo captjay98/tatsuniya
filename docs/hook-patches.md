@@ -302,3 +302,4 @@ Reported by the Antigravity session (a tool without Kiro hooks) in answer to rev
 
 **Rule, restated.** An agent in any tool never sets `TATSU_OWNER_EDIT` and never refreshes the manifest. If a protected file has to change, the change is written out in this file and the owner applies it by hand (patch 9 was applied that way).
 
+**Owner follow-up, relayed in chat on 22 Nov 2026.** The owner has told the Antigravity session never to set `TATSU_OWNER_EDIT=1` and never to refresh `manifest.lock`. Item 1 above (the 19 Nov hook edits) is still unconfirmed by the owner.
