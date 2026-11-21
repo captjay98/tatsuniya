@@ -29,15 +29,15 @@ Orca is an accelerator, never a dependency. Every lane has a sequential path tha
 
 No agent may start terminals: `orca terminal create`, `terminal split`, `worktree create`, `agent launch` and `orchestration dispatch` are denied for the conductor, plate-renderer, tatsuniya-qa and visual-reviewer, because `--command` would run anything and slip past the git and delete denies. Agents may only read terminals the owner started (`orca terminal list`, `show`, `read`, `wait`).
 
-Owner-run pattern (one terminal per scene brief, the exact command from `.kiro/steering/art-direction.md`, writing to `build/art-scratch/<tale>/<scene>/`, at most 3 at once):
+Owner-run pattern (one terminal per scene brief, writing to `build/art-scratch/<tale>/<scene>/`, at most 3 at once; fallback `agy --model gemini-4-hydrogen-high --effort high` only when `GEMINI_API_KEY` is absent):
 
 ```text
-orca terminal create --title "plate <tale>/<scene>" --command "mkdir -p build/art-scratch/<tale>/<scene> && agy --model gemini-4-hydrogen-medium --effort medium --print-timeout 300s --mode accept-edits -p '<brief text>'" --json
+orca terminal create --title "plate <tale>/<scene>" --command "mkdir -p build/art-scratch/<tale>/<scene> && node scripts/render-plate.mjs --tale <tale> --scene <scene> --kind plate --prompt '<brief text>'" --json
 ```
 
-The plate-renderer then reads the owner's terminals (`orca terminal wait --terminal <handle> --for exit`, `orca terminal read`), checks that an image file exists, and runs the normal path (size and hash checks, `cwebp` or `avifenc`, copy into the reader's art folder). Record each handle, exit state and file path.
+The plate-renderer then reads the owner's terminals (`orca terminal wait --terminal <handle> --for exit`, `orca terminal read`), checks that an image file exists, and runs the normal path (size, alpha on cutouts, hash checks, `cwebp` or `avifenc`, copy into the reader's art folder). Record each handle, exit state and file path.
 
-Agent path (default): render the briefs one after another with the same `agy` command in the agent's own shell.
+Agent path (default): render one image at a time with `node scripts/render-plate.mjs` (`gemini-nano-banana-2.1` primary, or fallback `agy --model gemini-4-hydrogen-high --effort high --print-timeout 300s --mode accept-edits -p '<brief>'`) in the agent's own shell.
 
 ## (b) Isolated per-tale lanes (owner-run only)
 

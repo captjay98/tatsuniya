@@ -15,7 +15,7 @@
           "id": "repo-gate",
           "agent": "task-auditor",
           "prompt": "Run and paste the output of: node .kiro/hooks/tests/run.mjs, node scripts/kiro-ready.mjs (static, never --live), node scripts/traceability.mjs --check, git status --short. Count ticked and unticked tasks across .kiro/specs/*/tasks.md with grep. List every ticked task that has no passing named test (read the task text) as a task that must be unticked. Check .kiro/hooks/logs/ exists and say whether blocks.jsonl or sessions.jsonl contain any line: if not, no hook has been seen firing inside Kiro. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
-          "modelId": "claude-opus-5.5"
+          "modelId": "auto"
         },
         {
           "type": "step",

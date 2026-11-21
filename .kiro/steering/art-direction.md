@@ -20,9 +20,10 @@ Include this file (`#art-direction`) when writing or reviewing a plate brief.
 Allowed: (a) multi-plane parallax layers; (b) creature sprite or frame sequences (WebP or AVIF atlas, 8 to 24 frames) revealed only inside the lamp aperture; (c) Canvas, WebGL or shader fog, flicker, embers and soot dissolve; (d) short looping WebM or AV1 clips (configured maximum bytes; proposal: at most 2 per monster tale, 1 MB each, none on trickster tales), lazy-loaded inside the pack, composited through the lamp mask, independent of narration speed and Loop line, poster frame for Reduced Motion, disabled in Gentle; (e) one interactive moment per tale where it serves the tale (Seven Stones is the model).
 What the old exclusions protected, and how it is kept: pack size (clips are few, short, byte-budgeted, lazy); lamp discovery (clips are masked by the lamp, so you still sweep to find them); playback speed and Loop line (clips are decoupled from narration); performance and thermals (no full 3D; reader JS stays within 200 KB gzipped, so shader and clip code is small or lazy); Reduced Motion, the flash limit and Gentle (unchanged).
 
-## Generation workflow (D11)
-- Tool: `agy` CLI, model `gemini-4-hydrogen-medium`, `--effort medium`, if it can produce images. Test ONE plate first and record the real result in `docs/evidence/art/`. Claim it works only if an image file was produced. If not, use another available image tool and say which.
-- Briefs live in `art/briefs/<tale-id>.md`: tool, prompt, date and the tool's commercial-use terms.
+## Generation workflow (D11, D28, D29)
+- Primary tool: `node scripts/render-plate.mjs` calling **`models/gemini-nano-banana-2.1`** via `GEMINI_API_KEY` (one image at a time, SHA-256 prompt cache, `--max-usd` cap, stopping cleanly on `402`/`429`), plus `magick` flat-backdrop alpha extraction for transparent creature cutouts (`~40–60` scenes / `~55–80` images across the 7 launch tales; reuse creature cutouts across tales such as `dodo` in `auta-dodo` & `dodo-magic-door`).
+- Fallback tool (if `GEMINI_API_KEY` is unavailable): `agy` CLI (`--model gemini-4-hydrogen-high --effort high --print-timeout 300s --mode accept-edits`), testing ONE plate first in `docs/evidence/art/`.
+- Briefs live in `art/briefs/<tale-id>.md`: tool/model, prompt, date and commercial-use terms (`AI-assisted art`; owner review required).
 - Plates are labelled AI-assisted in the product. Every plate gets the owner's Hausa-reader review before it ships.
-- Orca CLI runs parallel workers (one tale or plate batch each) and its embedded browser does visual checks (see `design-quality`).
+- Orca CLI can monitor owner-started parallel plate terminals, and its embedded browser does visual checks (see `design-quality`).
 - Mock code is PORTED into the app, never regenerated (see `design-quality`).

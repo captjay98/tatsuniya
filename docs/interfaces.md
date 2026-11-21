@@ -527,20 +527,28 @@ Owner: `corpus-and-tale-pipeline`. Status: `mock` (`spikes/spitch/run.mjs` calls
 <!-- iface:speech-adapter -->
 ```
 SpeechAdapter {
-  speak(text: string, voice: string) -> Promise<{ bytes: Uint8Array, format: "mp3" | "wav" | "opus" }>
+  speak(text: string, voice: string, opts?: { style?: string, speakers?: SpeakerTurn[] }) -> Promise<{ bytes: Uint8Array, format: "mp3" | "wav" | "opus" }>
   align(audio: Uint8Array, text: string) -> Promise<{ w: string, t0: number, t1: number }[]>
 }
-Spitch implementation (observed in spikes/spitch/run.mjs, not re-verified today):
-  base      https://api.spitch.app/v1
-  speech    POST /speech          json { text, voice, language: "ha", speed: 1.0, format: "mp3" }
-  align     POST /transcriptions  multipart, word timestamps
-  auth      Authorization: Bearer ${SPITCH_API_KEY}      key from the environment only
-  voices: GET /v1/voices lists 31 system voices (aliyu, amara, amina, boma, comfort, daniel, ebuka, favour, femi, funmi, haile, hana, hasan, henry, john, jude, justice, kani, kingsley, lina, lucy, ngozi, obinna, remi, sade, segun, tega, tena, tesfaye, ufoma, zainab) with no gender field (checked 17 Nov 2026 with the owner's key, voices 200)
-  voices tried in the spike: hasan, aliyu, amina, zainab; owner listening-test candidates: aliyu, hasan, amina, hana, zainab
-  two voices ship, narrator-male and narrator-female, mapped by config/voices.json (1.5). Provisional pair (D17, 18 Nov 2026): male aliyu, female amina, an assumption from Hausa-typical names because the API has no gender field, to be confirmed by the owner's ear (reviewer Jamal Ibrahim Umar); samples of the same Hausa lines in docs/narration/voice-samples/{aliyu,hasan,amina,hana,zainab}.opus (5.3 to 9.7 s each, about 141 to 155 kbps measured with ffprobe)
-  the API's output is far above the shipping size (the 18 Nov samples measure about 141 to 155 kbps): every file is re-encoded to ogg_opus at about 28 kbps, mono, 24 kHz before it ships (9.2, D17)
-  no licence gate: removed by owner decision on 17 Nov 2026 (the owner pays for and holds the output); the orchestrator reports the read removed from scripts/narrate.mjs on 18 Nov 2026 (patch 8, done; TATSU-SI-54)
-Errors: SpeechError { status: integer, body: string (first 300 chars) } - never includes the key
+Pluggable adapter configured by config/voices.json (default provider: "gemini", fallback: "spitch"):
+  1) Default — Gemini 3.8 Flash TTS (docs/narration/gemini-tts-spec.md, verified 19 Nov 2026):
+     base      https://generativelanguage.googleapis.com/v1beta
+     speech    POST /models/gemini-3.8-flash-tts:generateContent (or batchGenerateContent for catalog runs)
+     auth      GEMINI_API_KEY from the environment only
+     voices    Voice Design IDs locked on project:
+                 primary narrator (male):   voice_qeanv3czt2hb
+                 option 2 (female/elder):   voice_zv4j2l3z45uf
+                 scary monster (Dodo):      voice_bm03xb340plq (via multiSpeakerVoiceConfig)
+     payload   verbatim NFC beats[].ha in text; tonation/acting in speechMetadata.style; speechConfig.voiceConfig.voice
+  2) Fallback — Spitch implementation (spikes/spitch/run.mjs):
+     base      https://api.spitch.app/v1
+     speech    POST /speech          json { text, voice, language: "ha", speed: 1.0, format: "mp3" }
+     align     POST /transcriptions  multipart, word timestamps
+     auth      Authorization: Bearer ${SPITCH_API_KEY}      key from the environment only
+     voices    hasan, aliyu, amina, zainab
+  encoding     re-encode provider output to ogg_opus at about 28 kbps, mono, 24 kHz before it ships (9.2, D17)
+  no licence gate: removed by owner decision on 17 Nov 2026 (patch 8, TATSU-SI-54)
+Errors: SpeechError { status: integer, body: string (first 300 chars) } - never includes any API key
 Fake adapter for tests: deterministic bytes and evenly spaced words.
 ```
 
@@ -549,15 +557,34 @@ Fake adapter for tests: deterministic bytes and evenly spaced words.
 <!-- iface:audio-names -->
 ```
 public/audio/<slug>/<nn>.opus            human narration       nn = beat number padded to 2 digits
-public/audio/<slug>/<nn>.spitch.opus     synthetic narration
+public/audio/<slug>/<nn>.synthetic.opus  synthetic narration   (legacy .spitch.opus also accepted by audio-label)
 Encoding (D17): ogg_opus, mono, 24 kHz, about 28 kbps (ffmpeg -i in -ac 1 -ar 24000 -c:a libopus -b:a 28k out.opus; config/voices.json `encode`), <= 100 KB per beat
-BeatAudio.src = "audio/<slug>/<nn>.opus" | "audio/<slug>/<nn>.spitch.opus"; kind = "human" | "spitch"
+BeatAudio.src = "audio/<slug>/<nn>.opus" | "audio/<slug>/<nn>.synthetic.opus"; kind = "human" | "synthetic" (legacy "spitch" accepted)
 Duration rule: durationSec >= words[last].t1 - 0.05
 Raw recordings, WAV masters and spike output stay out of the bundle (.kiroignore, .gitignore)
-Today: the build plan writes public/audio/86/*.opus (by number) and narration-handoff writes audio/<tale-id>/<nn>.opus; this file uses the slug (TATSU-SI-14)
 ```
 
-Labels shown to the reader: human narration with the narrator's credit; "synthetic voice (Spitch)" for the other kind; never both unlabelled in one tale. The `beat.audio.voice` value is the voice used (one of the two chosen); the label never names a voice the beats do not use.
+Labels shown to the reader: human narration with the narrator's credit; `"synthetic voice"` (or provider-qualified from config, e.g. `"synthetic voice (Gemini)"`) for the other kind; never both unlabelled in one tale. The `beat.audio.voice` value is the voice used; the label never names a voice the beats do not use.
+
+### 9.3 `RenderAdapter` and `scripts/render-plate.mjs` (D29)
+
+<!-- iface:render-adapter -->
+```
+CLI:
+  node scripts/render-plate.mjs --probe
+  node scripts/render-plate.mjs --tale <slug> --scene <scene> --kind <plate|cutout> --prompt "<text>"
+       [--negative "<text>"] [--out <path>] [--provider gemini|fake] [--model gemini-nano-banana-2.1]
+       [--max-usd 2.00] [--dry-run] [--no-matte]
+Primary provider ("gemini"):
+  base      https://generativelanguage.googleapis.com/v1beta
+  endpoint  POST /models/gemini-nano-banana-2.1:generateContent
+  auth      header x-goog-api-key: ${GEMINI_API_KEY} (env only; key never placed in URL or error text)
+  cost/cap  ~$0.0336 per 1K 16:9 image (1376x768); SHA-256 cached in build/art-scratch/<tale>/render-cache.json
+  cutouts   opaque flat backdrop auto-matted to RGBA PNG via ImageMagick (`magick`)
+Fallback:   agy CLI (--model gemini-4-hydrogen-high --effort high --print-timeout 300s --mode accept-edits) when GEMINI_API_KEY is absent
+Exits:      0 ok | 1 render/cap error | 2 missing key/bad args | 3 BLOCKED (402/429 quota/credits)
+Errors:     RenderError { status: integer, body: string (first 300 chars) } - never includes GEMINI_API_KEY
+```
 
 ---
 

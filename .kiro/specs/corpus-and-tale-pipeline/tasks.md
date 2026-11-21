@@ -172,7 +172,7 @@ Implements `requirements.md` (CORP-R1 to CORP-R13) per `design.md` (properties C
 
 ## 8. Plates and art provenance (D11)
 
-- [ ] 8.1 Test the `agy` CLI (`gemini-4-hydrogen-medium`, `--effort medium`) with one plate and save the command, the date and the result in `docs/evidence/art/`; write that it works only if an image file was produced, otherwise name the fallback tool.
+- [ ] 8.1 Test the `agy` CLI (`gemini-4-hydrogen-high`, `--effort high`) with one plate and save the command, the date and the result in `docs/evidence/art/`; write that it works only if an image file was produced, otherwise name the fallback tool.
   - _Requirements: CORP-R13.3_
   - _Properties: CORP-P23_
   - _Test: result file `docs/evidence/art/agy-test.md` and `scripts/tests/art-evidence.test.mjs` (an "it works" claim fails without an image file)_

@@ -11,7 +11,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const WF_DIR = join(ROOT, ".kiro/workflows");
 const AGENT_DIR = join(ROOT, ".kiro/agents");
 const OPUS = "claude-opus-5.5";
-const REVIEWERS = ["tatsuniya-reviewer", "task-auditor", "tale-auditor", "visual-reviewer"];
+const REVIEWERS = ["tatsuniya-reviewer", "tale-auditor", "visual-reviewer"];
 const SEVEN = [
   "compile-and-audit-a-tale", "deliver-spec-tasks", "demo-rehearsal", "deploy-and-verify", "narrate-a-tale",
   "render-plates", "submission-readiness", "visual-gate",
@@ -147,7 +147,7 @@ test("render-plates: brief, render, reviewer loop of at most 2 retries, owner de
   const loop = w.steps.find((s) => s.type === "repeat");
   assert.ok(loop && loop.maxIterations <= 1, "retry loop: first review plus at most 1 retry");
   const text = JSON.stringify(w);
-  for (const s of ["owner decision", "build/art-scratch", "config/pack.json", "gemini-4-hydrogen-medium", "--print-timeout 300s", "accept-edits",
+  for (const s of ["owner decision", "build/art-scratch", "config/pack.json", "gemini-nano-banana-2.1", "render-plate.mjs", "gemini-4-hydrogen-high", "--print-timeout 300s", "accept-edits",
     "EMPTY", "transparent", "orca status", "baby-witch-town", "review/plates", "manifest"]) assert.ok(text.includes(s), `render-plates lacks ${s}`);
 });
 
@@ -230,7 +230,7 @@ test("render-plates: first review before the loop, loop is retry then review, at
   assert.equal(loop.maxIterations, 1);
   assert.deepEqual(loop.steps.map((s) => s.id), ["retry", "review"]);
   const text = JSON.stringify(w);
-  assert.match(text, /commercial-use terms of agy output NOT confirmed by the owner/);
+  assert.match(text, /commercial-use terms NOT confirmed by the owner/);
   assert.match(text, /build\/art-scratch\/\{\{tale\}\}\/<scene>\//);
   assert.ok(w.steps[4].prompt.includes("NOT confirmed"), "gallery states the terms caveat");
 });
@@ -313,4 +313,19 @@ test("docs/AUTOPILOT.md runs submission-readiness after S5 and at S9 only, and v
   assert.doesNotMatch(row, /after S3/);
   const vg = doc.split("\n").find((l) => l.startsWith("| `visual-gate`"));
   assert.match(vg, /per tale.*reader screen|that tale's reader screen/i);
+});
+
+test("plate rendering uses gemini-nano-banana-2.1 primary (D29) and keeps gemini-4-hydrogen-high fallback everywhere it is configured (D28)", () => {
+  const files = [".kiro/agents/plate-renderer.json", ".kiro/workflows/render-plates.workflow.json", ".kiro/steering/art-direction.md", ".kiro/skills/orca-lanes/SKILL.md", "powers/tatsuniya/skills/orca-lanes/SKILL.md"];
+  for (const f of files) {
+    const t = readFileSync(join(ROOT, f), "utf8");
+    assert.match(t, /gemini-nano-banana-2\.1/, `${f} lacks D29 primary model`);
+    assert.match(t, /render-plate\.mjs/, `${f} lacks render-plate.mjs`);
+    assert.match(t, /gemini-4-hydrogen-high/, `${f} lacks D28 fallback model`);
+    assert.doesNotMatch(t, /gemini-4-hydrogen-medium/, `${f} still names the old model`);
+    assert.doesNotMatch(t, /--effort medium/, `${f} still names the old effort`);
+  }
+  const agent = JSON.parse(readFileSync(join(ROOT, ".kiro/agents/plate-renderer.json"), "utf8"));
+  assert.ok(JSON.stringify(agent).includes("node scripts/render-plate.mjs*"), "the shell allow pattern must allow render-plate.mjs");
+  assert.ok(JSON.stringify(agent).includes("agy --model gemini-4-hydrogen-high --effort high --print-timeout 300s --mode accept-edits -p *"), "the fallback shell allow pattern must stay configured");
 });

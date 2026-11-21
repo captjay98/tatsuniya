@@ -10,8 +10,8 @@
       "type": "step",
       "id": "preflight",
       "agent": "task-auditor",
-      "prompt": "Host: {{host}}. Run and paste: node .kiro/hooks/tests/run.mjs, node scripts/kiro-ready.mjs (static), node scripts/traceability.mjs --check, node scripts/bundle-budget.mjs (if it exists). Check the pins are exact (no ^ or ~) in package.json if it exists, that no secret is in the tree, and that docs/hosting-options.md records the owner's choice of host. If the owner has not chosen a host, end with `PREFLIGHT: BLOCKED: host not chosen`. Otherwise end with `PREFLIGHT: OK` or `PREFLIGHT: BLOCKED: <reason>`. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
-      "modelId": "claude-opus-5.5"
+      "prompt": "Host: {{host}}. Run and paste: node .kiro/hooks/tests/run.mjs, node scripts/kiro-ready.mjs (static), node scripts/traceability.mjs --check, node scripts/bundle-budget.mjs (if it exists). Check the pins are exact (no ^ or ~) in package.json if it exists, that no secret is in the tree, and that docs/decisions.md (D12) records the owner's choice of host. If the owner has not chosen a host, end with `PREFLIGHT: BLOCKED: host not chosen`. Otherwise end with `PREFLIGHT: OK` or `PREFLIGHT: BLOCKED: <reason>`. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+      "modelId": "auto"
     },
     {
       "type": "step",

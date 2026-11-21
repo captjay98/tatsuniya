@@ -431,7 +431,7 @@ Entries below were found while applying `docs/decisions.md`. The Spitch licence 
 - **Where.** `.kiro/skills/synthetic-narration/SKILL.md`, `.kiro/skills/narrate-tale/SKILL.md`, `docs/interfaces.md` section 9 and the memory of the owner's provider preference say the default is Gemini 3.8 Flash TTS through a `SpeechAdapter` configured by `config/voices.json`. `scripts/narrate.mjs` accepts `--provider spitch|fake` only (line 185), reads `SPITCH_API_KEY`, writes `<nn>.spitch.opus` (line 43) and `scripts/tests/narrate.test.mjs` pins those names. `config/voices.json` does not exist.
 - **Second disagreement.** D17 names the voices `aliyu` and `amina`; an earlier skill text named two Gemini Voice Design ids (`voice_qeanv3czt2hb`, `voice_zv4j2l3z45uf`). Per-character voices need adapter support that the script lacks (one `--voice` per run).
 - **Reading used.** The merged skill states both the code today and the target, and tells the agent to follow the code for file names and kinds. No code was changed.
-- **Status.** Open. D26 (20 Nov 2026) records the Gemini choice and lists the same code, config, spec and test changes as not yet made; this entry adds the voice-id disagreement. Needs a build task (adapter, `config/voices.json`, file names, `kind`) and an owner decision on the voice ids.
+- **Status.** Open. D26 (20 Nov 2026) records the Gemini choice and lists the same code, config, spec and test changes as not yet made; this entry adds the voice-id disagreement. Needs a build task (adapter, `config/voices.json`, file names, `kind`). The voice ids are now reported in D30 (provisional); the owner confirms them.
 
 ---
 

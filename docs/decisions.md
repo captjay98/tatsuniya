@@ -30,7 +30,10 @@ Owner decisions recorded 17 Nov 2026 from the owner's chat messages (verbatim re
 | D22 | 18 Nov 2026 | Launch set of seven tales (five scary, two gentle); `goat-hyena`, `gizo-hyena-cubs`, `gizo-lion` become stretch |
 | D23 | 18 Nov 2026 | Orca lanes are optional and used when `orca status` is ready; the dedicated branch `autopilot/run-1` stays the default |
 | D26 | 20 Nov 2026 | Narration: Gemini 3.8 Flash TTS is the default synthetic narrator, the owner is the Hausa reviewer, Spitch stays as a supported fallback (assumption); the code and specs are not yet changed |
-| D27 | 20 Nov 2026 | One working branch (`autopilot/run-1`, off `main`), a commit per ticked task, merge to `main` at the end; no per-turn checkpoints; never push; the kiro-usage-log is merged into the devlog |
+| D27 | 20 Nov 2026 | One working branch (`autopilot/run-1`, off `main`), a commit per finished batch (usually a spec section, about 4 tasks), merge to `main` at the end; no per-turn checkpoints; never push; the kiro-usage-log is merged into the devlog |
+| D28 | 21 Nov 2026 | Plates: `agy` with `gemini-4-hydrogen-high` at `--effort high` (owner's choice after a four-way bench); the image quota, not the model, is the main limit |
+| D30 | 21 Nov 2026 | Gemini narration voices: three Voice Design ids reported from the listening bench, PROVISIONAL until the owner confirms them |
+| D29 | 21 Nov 2026 | Primary plate renderer: Direct Gemini Image API (`models/gemini-nano-banana-2.1` via `GEMINI_API_KEY` and `scripts/render-plate.mjs` + `magick` cutout matte extraction), keeping `agy` (`gemini-4-hydrogen-high`) as offline/no-key fallback |
 
 D15 to D19 were **decided by the assistant under the owner's delegation: "you can decide all of these open decisions"** (owner message, 18 Nov 2026). Each can be changed by the owner; a change is a new dated entry here, not an edit of these. D20 (the `auta-dodo` citation, TATSU-SI-51, and the provenance checker) is decided below on the same basis.
 
@@ -375,7 +378,54 @@ Every review loop is capped at 2 rounds; the `render-plates` retry at 1. `aggreg
 
 **Decision (owner, chat message of 20 Nov 2026: "we should work on one branch off main").**
 - All work happens on one branch, `autopilot/run-1`, which was branched from `main` and is not renamed (agent prompts, tests and the checkpoint script name it). `main` stays the stable line.
-- A commit per ticked task, made by `tatsuniya-engineer` locally when a task asks (D24), or by the owner with `bash scripts/checkpoint.sh`. No per-turn checkpoint commits. Nothing is ever pushed; there is no remote (D14).
+- One commit per finished batch, not per task: when a batch's tasks are ticked by the `task-auditor` and the gates pass (usually a spec section; the 281 tasks fall in 65 sections, a task is about 144 characters of text, so per task would be about 281 noisy commits). Made by `tatsuniya-engineer` locally when a task asks (D24), by the assistant when the owner asks, or by the owner with `bash scripts/checkpoint.sh`. No per-turn checkpoint commits. Nothing is ever pushed; there is no remote (D14).
 - When the build is done, the branch is merged into `main` (fast-forward). Whether the history is squashed first, and when a public remote is added for the contest submission, are still open.
 
 **Cleanup the owner approved the same day** (map in the devlog): the patch 9 bundle and its scripts, `scripts/kiro-hook-smoke.sh`, `scripts/agent-smoke.mjs`, the "this file is gone" tests, the code blocks of the applied patches in `docs/hook-patches.md` (75 KB to 40 KB), and a shorter `.kiro/README.md`; and `docs/kiro-usage-log.md` merged into the "Kiro usage log" section of `docs/devlog.md`. Parked, not deleted: the conductor, `scripts/ledger.mjs`, `scripts/morning-report.mjs`, `docs/AUTOPILOT.md` and `docs/AUTOPILOT-PROMPT.md`, and seven of the eight workflows (all but `deliver-spec-tasks` are used later: per tale, per screen, or at the final gates). Kept because a spec task needs them: all five Spitch voice samples (CORP 7.3).
+
+## D28 Plate model: gemini-4-hydrogen-high at high effort (21 Nov 2026)
+
+**Decision (owner, chat message of 21 Nov 2026: "hydrogen high should do").** The `plate-renderer`, the `render-plates` workflow, the art-direction steering and the Orca lane skill use `agy --model gemini-4-hydrogen-high --effort high --print-timeout 300s --mode accept-edits`. D11 (the `agy` pipeline) stands; only the model and effort change from `gemini-4-hydrogen-medium` at `--effort medium`.
+
+**Evidence.** A bench of four configurations (hydrogen medium, hydrogen high, neon medium, neon high) on one scene with identical production prompts: `docs/evidence/art/agy-model-bench.md` and the five images in `docs/evidence/art/model-bench/` (local, not committed). Hydrogen high gave the darkest and most dread plate (mean brightness 0.062, lower third 0.039) in 85 s. The other three were: the old model (graphic style, a moon artifact), neon medium (closest to woodcut warmth, lightest lower third, 128 s) and neon high (close to photoreal, lamp barely visible).
+
+**Honest limits.**
+- One sample per configuration; every image is made by the same tool (`gemini-3.1-flash-image`), so style differences are partly sampling noise. No plate has had a Hausa reader's review, and the commercial-use terms of `agy` output are still not confirmed.
+- The creature cutout was NOT tested on hydrogen high: its call hit the image quota (`429`, reset `2026-11-21T14:32:23Z`). Only the old model produced a cutout (a real alpha channel, made by post-processing the image). Re-run the hydrogen-high cutout after the reset before relying on it.
+- Quota: the image tool stopped after about 8 images in 5 minutes. Across the seven launch tales the product needs roughly 40 to 60 scenes of art plus creature cutouts (D-record on the seven-tale scope), so about 55 to 80 images before retries. Renders must be one image at a time, spread over time, and a `429` must end the run as BLOCKED with the reset time. (An earlier line here said a single tale needs 40 to 60 plates; that was wrong, corrected 21 Nov 2026.)
+
+## D29 Primary plate renderer: Direct Gemini Image API (gemini-nano-banana-2.1) with agy fallback (21 Nov 2026)
+
+**Decision (owner approval, 21 Nov 2026).** Because `agy` stops at roughly 8 images per 5-hour quota window (`D28`) while `GEMINI_API_KEY` in `.env` is verified live (`HTTP 200` on `models/gemini-nano-banana-2.1` and `models/gemini-3.8-flash-tts`), `scripts/render-plate.mjs` calling **`models/gemini-nano-banana-2.1`** via `x-goog-api-key: $GEMINI_API_KEY` becomes the primary plate and cutout renderer, while `agy --model gemini-4-hydrogen-high --effort high --print-timeout 300s --mode accept-edits` stays as the offline/no-key fallback.
+
+**Safeguards built into `scripts/render-plate.mjs`.**
+1. One image at a time, sequential, SHA-256 cached (`build/art-scratch/<tale>/render-cache.json`) so retries never re-pay.
+2. `--dry-run`, `--probe`, and `--max-usd` cap (`$0.0336`/image at 1K `1376x768`, default cap `$2.00`/tale/run; ~55–80 images across the 7 launch tales is ~$1.85–$2.70 before retries, ~$3–$4 with retries).
+3. Stops immediately with exit `3` (`BLOCKED`) on `402`/`429` with key redaction; never fakes output.
+4. Creature cutouts request a flat chroma backdrop and extract true RGBA transparency locally with ImageMagick (`magick`); share cutouts across tales where appropriate (e.g. `dodo` across `auta-dodo` and `dodo-magic-door`).
+
+### D29 addendum (21 Nov 2026, after review)
+
+- **Approval source.** The Antigravity session reports the owner's message of 21 Nov 2026 at 22:53 (WAT) answering "yes" to using `gemini-nano-banana-2.1` through `GEMINI_API_KEY` in place of `agy`. The key came from the owner (labelled disposable) and was written to `.env` with the owner's "yes please" at 13:11. The key was never found in any tracked file.
+- **Terms read (21 Nov 2026, [Gemini API Additional Terms](https://aistudio.google.com/docs/terms)).** Google says it will not claim ownership of generated content; it may generate the same or similar content for others (art made this way is not exclusive); the user is responsible for the use of the content; only Paid Services may be used when serving API clients in the EEA, Switzerland or the UK (Tatsuniya has no runtime API, so probably not applicable). The page says nothing about SynthID or labelling; those claims are unverified, and the "AI-assisted art" label stays. The owner's explicit commercial-use sign-off is still to be recorded in `docs/`.
+- **Renderer hardening (test first, `scripts/tests/render-plate.test.mjs`, 15 of 15).** The output is normalised to the target size (`--size`, default 1376x768) with a logged note; the cutout matte keys out every pixel near `#00FF00` (holes included) and despills the fringe, and always writes a real RGBA PNG; the cost is booked from the API's real token usage when present; the cache key includes the size; a 200 answer with no image names its `finishReason` and costs nothing.
+- **Not yet proven.** No image has been generated through `scripts/render-plate.mjs` itself against the live API. Only `--probe` and mocks have run; the two real images came from a standalone script. Run one plate and one cutout before relying on it (about $0.07), from `~/projects/tatsuniya`, in a shell that has the key (the script never opens `.env`, so load it yourself):
+
+```
+set -a; . ./.env; set +a
+node scripts/render-plate.mjs --probe
+node scripts/render-plate.mjs --tale auta-dodo --scene lair --kind plate --prompt "A darkened mud-walled Hausa compound ruin with a zaure entrance porch and thorn trees at night, the open doorway holding a faint ember amber lamp glow, the dread of something unseen about to arrive; hand-painted gouache or woodcut warmth, ember amber lamplight on near-black soot, not photoreal, not glossy, not cartoon; lower third dark and quiet" --negative "photoreal, glossy, 3D render, cartoon, anime, gore, blood, a clear face, text, watermark, European architecture, a real person"
+node scripts/render-plate.mjs --tale auta-dodo --scene lair --kind cutout --prompt "The Dodo of the Hausa folk-tale Auta da Dodo: a tall horned creature stooping forward, a solid near-black form with two faint ember amber eyes, never a clear face, no gore; hand-painted gouache or woodcut warmth"
+```
+
+The files land in `build/art-scratch/auta-dodo/lair/` (gitignored). Look at them, and check the cutout on a light and a dark background for green fringe.
+
+## D30 Gemini narration voices, provisional (21 Nov 2026)
+
+Reported by the Antigravity session from its listening bench (`hausa-bench`, kept outside this repository, in its scratch folder) and **not yet confirmed by the owner in this repository**:
+- Primary narrator, male storyteller (Kano): `voice_qeanv3czt2hb`
+- Option 2, female elder: `voice_zv4j2l3z45uf`
+- Dodo dialogue (multi-speaker test `b4-gemini38-dodo-dialogue.wav`): `voice_bm03xb340plq`
+
+These are Gemini Voice Design voices created in the owner's project. They supersede the D17 Spitch pair `aliyu` and `amina` only when the owner confirms; until then `config/voices.json` (still not built, TATSU-SI-61) must not be created with them as final. Hausa quality is untested (D26): a blind listening test comes before any audio ships.
+

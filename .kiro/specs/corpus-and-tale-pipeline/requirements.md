@@ -164,5 +164,5 @@ _User story: As the owner and a judge, I want every plate to say how it was made
 
 1. THE SYSTEM SHALL keep a brief for each tale in `art/briefs/<slug>.md` recording, per plate, the tool, the prompt, the date, the commercial-use terms of the tool and the owner's review result, and SHALL fail a tale whose scene `brief` path does not exist.
 2. THE SYSTEM SHALL mark every scene `aiAssisted: true` unless a brief records a hand-made plate, and SHALL show the label "AI-assisted art" wherever a plate appears (TATSU-R2).
-3. THE SYSTEM SHALL test the `agy` CLI (`gemini-4-hydrogen-medium`, `--effort medium`) with one plate first, record the real result in `docs/evidence/art/`, and SHALL claim that it produces images only if an image file exists there; otherwise the brief names the other tool used (decision D11).
+3. THE SYSTEM SHALL test the `agy` CLI (`gemini-4-hydrogen-high`, `--effort high`) with one plate first, record the real result in `docs/evidence/art/`, and SHALL claim that it produces images only if an image file exists there; otherwise the brief names the other tool used (decision D11).
 4. THE SYSTEM SHALL fail a plate with a recorded flag (sacred-text subject, gore, a drawn act listed in FRIGHT-R6.1) and SHALL require the owner's review result before a scene counts as done.

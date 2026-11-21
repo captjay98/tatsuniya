@@ -21,8 +21,8 @@ test("conductor hooks self-check note uses the format morning-report parses", ()
 });
 
 const OPUS = "claude-opus-5.5";
-// 19 Nov 2026: four Opus lanes. a11y-perf-auditor runs mechanical checks and moved to auto.
-const REVIEWERS = ["tatsuniya-reviewer", "task-auditor", "tale-auditor", "visual-reviewer"];
+// 21 Nov 2026: three Opus lanes (high-judgment code, literary, visual). a11y-perf-auditor and task-auditor run mechanical checks on auto.
+const REVIEWERS = ["tatsuniya-reviewer", "tale-auditor", "visual-reviewer"];
 const EXPECTED = [
   "a11y-perf-auditor", "fright-director", "narration-pipeline", "plate-brief-writer",
   "provenance-checker", "tale-auditor", "tale-compiler", "task-auditor", "tatsuniya-engineer",

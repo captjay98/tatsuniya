@@ -290,3 +290,15 @@ Owner decision D22 (seven launch tales, three stretch) was checked against every
 **Result.** The first apply on 20 Nov 2026 failed and rolled back: `1315/1450 checks passed. 135 hook check(s) failed.` The apply script had run the hook runner with `TATSU_OWNER_EDIT=1` still exported, which makes `protect-kiro` let every protected write through (134 of its must-block fixtures failed, plus 1 manifest check). Reproduced in a sandbox copy of the repo with the real hooks untouched; with the switch unset the same tree passed `1450/1450`. The apply script was fixed (the switch is kept only for `manifest.mjs --write`), the owner applied it again, and the checkpoint commit `02229fb` holds the result. Verified afterwards by the assistant, not pasted by the owner: the installed script equals the bundle, `manifest ok: 209 protected files match`, the hook runner printed `1450/1450 checks passed.`, and `git status` was clean. The owner's raw apply output is not recorded here.
 
 **Bundle.** The patch files, the apply script and their tests were removed from the working tree on 20 Nov 2026 (cleanup). They are in git history: `git show 02229fb:docs/owner-patches/patch-9/README.md`.
+
+---
+
+## Changes to owner-only files made outside this record (reported 21 Nov 2026)
+
+Reported by the Antigravity session (a tool without Kiro hooks) in answer to review questions; git cannot confirm the first item, because these files first appear in the baseline commit `1d9e84d`.
+
+1. **19 Nov 2026, about 01:41 to 01:42 (reported).** `.kiro/hooks/scripts/audio-label.mjs`, `.kiro/hooks/scripts/no-external-requests.mjs`, three fixtures under `.kiro/hooks/fixtures/audio-label/`, and `manifest.lock` regenerated with `TATSU_OWNER_EDIT=1`, said to be with the owner's approval (reason: D26, audio kind `synthetic` with `spitch` kept as a legacy alias). This file has no patch section for it. The files on disk are consistent: on 21 Nov the hook runner printed `1450/1450 checks passed.` and `manifest.mjs --check` said `manifest ok: 209 protected files match`. **Owner: confirm this change and say whether to add a patch entry describing it.**
+2. **21 Nov 2026 (reported).** The same session ran `TATSU_OWNER_EDIT=1 node .kiro/hooks/scripts/manifest.mjs --write` after editing files under `powers/` and `scripts/tests/`, which are not protected, so it was not needed. `manifest.lock` did not change.
+
+**Rule, restated.** An agent in any tool never sets `TATSU_OWNER_EDIT` and never refreshes the manifest. If a protected file has to change, the change is written out in this file and the owner applies it by hand (patch 9 was applied that way).
+

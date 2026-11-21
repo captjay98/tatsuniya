@@ -38,7 +38,7 @@
               "id": "task-audit",
               "agent": "task-auditor",
               "prompt": "Audit tasks {{tasks}} of .kiro/specs/{{spec}}/tasks.md: is each really done (code, named test run by you, requirement ids)? One line per task: DONE, NOT DONE or UNVERIFIED with evidence. End with the list of tasks that may be ticked. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
-              "modelId": "claude-opus-5.5"
+              "modelId": "auto"
             }
           ]
         },
@@ -59,7 +59,7 @@
       "id": "tick",
       "agent": "task-auditor",
       "prompt": "Spec {{spec}} tasks {{tasks}} were approved. Follow your TICK PROTOCOL: run node .kiro/hooks/scripts/post-task-verify.mjs, and only if it is green and with no write in between, tick in .kiro/specs/{{spec}}/tasks.md exactly the tasks that the task-audit section of .kiro/workflow-output/review.md lists as DONE and that you re-verified yourself. Never tick CORP 9.x Hausa review or sign-off items: report them as pending owner. Then run node scripts/traceability.mjs and node scripts/traceability.mjs --check and paste the output. End with VERDICT: DONE (ticks made and recorded) or VERDICT: BLOCKED: <reason>. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
-      "modelId": "claude-opus-5.5"
+      "modelId": "auto"
     },
     {
       "type": "step",

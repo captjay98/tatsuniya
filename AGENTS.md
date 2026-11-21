@@ -20,7 +20,7 @@ Specs, steering, hooks, agents, skills, workflows and a power exist (`.kiro/READ
 - The product has no accounts, no live checkout and no AI endpoint at runtime. MCP is a development aid only.
 - Hooks, their scripts, fixtures and tests, `.kiroignore` and `.kiro/hooks/manifest.lock` are owner-only. If a hook blocks you, fix your code; never edit the hook or reword a payload to dodge it.
 - Never claim a hook, workflow or agent ran unless a log, a commit or pasted output shows it. A passing hook test suite proves the script, not that Kiro fired it.
-- Never push. One working branch, `autopilot/run-1`, branched from `main`, merged into `main` when the build is done (D27). Only `tatsuniya-engineer` commits, locally, on that branch, when a task asks (D24); everyone else leaves changes uncommitted unless the owner asks. Take dates from `date`.
+- Never push. One working branch, `autopilot/run-1`, branched from `main`, merged into `main` when the build is done; one commit per finished batch (usually a spec section), not per task (D27). Only `tatsuniya-engineer` commits, locally, on that branch, when a task asks (D24); everyone else leaves changes uncommitted unless the owner asks. Take dates from `date`.
 
 ## Commands
 - `node .kiro/hooks/tests/run.mjs`: the hook test runner (run before any commit).

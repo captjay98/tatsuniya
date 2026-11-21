@@ -80,7 +80,7 @@ ours must do real work or be dropped. A workflow that has not run once by the en
 | --- | --- | --- | --- |
 | `deliver-spec-tasks` | inputs: `spec`, `tasks` | S1, S2, S3, S6, S7 | Build, one reviewer lane (rules and behaviour passes) plus a task audit, loop of 2, then the auditor ticks. |
 | `compile-and-audit-a-tale` | inputs: `tale` | S4, S5 | Compile, independent audit (loop of 3), then fright curve, plate briefs and the sound cue sheet in parallel, then the review pack. |
-| `render-plates` | inputs: `tale` | S4, S5 | Briefs, EMPTY plate plus transparent creature cutout per scene with `agy`, AVIF and WebP within `config/pack.json`, opus review, at most 2 retries, then a gallery with 'owner decision' for what stays rejected. |
+| `render-plates` | inputs: `tale` | S4, S5 | Briefs, EMPTY plate plus transparent creature cutout per scene with `scripts/render-plate.mjs` (`gemini-nano-banana-2.1`, fallback `agy`) + `magick` matte extraction, AVIF and WebP within `config/pack.json`, opus review, at most 2 retries, then a gallery with 'owner decision' for what stays rejected. |
 | `narrate-a-tale` | inputs: `tale`, `maxUsd` | S4, S5 | Dry-run estimate, fake-provider proof, then a live run only with `SPITCH_API_KEY` in the environment, the cap (default 2.50 dollars, `--max-usd`) and a passing `--probe` (a key check only: it cannot see credits, and the cap applies to the estimate, not to billing); a 402 is BLOCKED; then an audit. |
 | `visual-gate` | inputs: `screens`, `label` | S4, S5, S7, S9 | `qa-matrix`, screenshots at 360x800, 390x844 and 1440x900 per fright level, opus review against the mock, the rules and READ-R19, engineer fixes, 2 rounds then pause; the verdict line is written by the engineer on `auto`. In S4 and S5 run it per tale on that tale's reader screen only; the full screen set runs once at S9. |
 | `demo-rehearsal` | inputs: `url`, `script` | S9 | Read-only cold read on a phone, every moment of `docs/demo-script.md` run with PASS or FAIL and a screenshot, opus verdict, never fixes. Distinct from `visual-gate` (pixels) and `submission-readiness` (repo and checklist). Inspired by the cold-reader agent in Dead-Air's ship-check and the independent release review in cowboys-vs-wizards; not copied. |
@@ -158,6 +158,9 @@ a deny rule. Whether Kiro prompts for a command outside the rules inside a subag
 | a11y-perf-auditor | `node scripts/bundle-budget.mjs` |
 | tale-auditor | `node scripts/verify-tales.mjs --tale auta-dodo` |
 | narration-pipeline | `node scripts/narrate.mjs --tale auta-dodo --provider fake` |
+| plate-renderer | `node scripts/render-plate.mjs --probe` |
+| plate-renderer | `node scripts/render-plate.mjs --tale auta-dodo --scene s1 --kind plate --prompt x` |
+| plate-renderer | `magick identify -format "%A" build/art-scratch/auta-dodo/s1/s1-creature.png` |
 | transcript-proofreader | `node scripts/fetch-scan.mjs --archive <archive id> --leaf <n>` |
 | provenance-checker | `node scripts/check-provenance.mjs` |
 <!-- /lane-commands -->

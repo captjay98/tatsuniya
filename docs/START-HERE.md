@@ -17,7 +17,7 @@ Then paste the first-message block of `docs/AUTOPILOT-PROMPT.md`. Trust the fold
 **Prerequisites: none are required.** Recommended before you start:
 - Top up Spitch (balance is 0). Without it narration runs with the fake provider and real audio is recorded as BLOCKED with the exact command; nothing is faked.
 - `npx wrangler login`. Without it the run builds and verifies locally and stops at a deploy-ready state; the real deploy is recorded as BLOCKED.
-- Work happens on one branch, `autopilot/run-1`, off `main` (D27). Commit a ticked task with the engineer, or run `bash scripts/checkpoint.sh --dry-run` then `bash scripts/checkpoint.sh` (local, never a push).
+- Work happens on one branch, `autopilot/run-1`, off `main` (D27). Commit once per finished batch (usually a spec section, about 4 tasks), not per task, with the engineer or when you ask me, or run `bash scripts/checkpoint.sh --dry-run` then `bash scripts/checkpoint.sh` (local, never a push).
 
 **Watch:** the session itself; `node scripts/ledger.mjs resume` in a second terminal (stage, open batches, last verdict, blockers); `tail -f .kiro/hooks/logs/sessions.jsonl` and `blocks.jsonl` in the same terminal (the conductor's first action is a hooks self-check that reports whether Kiro fired the hooks in your session).
 
@@ -90,7 +90,7 @@ Suggested first prompt: "Read docs/START-HERE.md and .kiro/README.md, run `node 
 
 ## Art (D11)
 
-`agy` works: `agy --model gemini-4-hydrogen-medium --effort medium --print-timeout 300s --mode accept-edits -p "<prompt>"` produced a 1376x768 plate in about 93 seconds (`docs/evidence/art/agy-test.md`). Two things to design for: the test plate had the monster baked in (production needs an empty plate plus a creature cutout), and it was 1.35 MB PNG against the 250 KB target (convert to AVIF/WebP). Record tool, prompt, date and terms in `art/briefs/<tale-id>.md`. Every plate needs your review.
+`agy` works: `agy --model gemini-4-hydrogen-high --effort high --print-timeout 300s --mode accept-edits -p "<prompt>"` produced a 1376x768 plate in about 93 seconds (`docs/evidence/art/agy-test.md`). Two things to design for: the test plate had the monster baked in (production needs an empty plate plus a creature cutout), and it was 1.35 MB PNG against the 250 KB target (convert to AVIF/WebP). Record tool, prompt, date and terms in `art/briefs/<tale-id>.md`. Every plate needs your review.
 
 ## Deadlines
 
