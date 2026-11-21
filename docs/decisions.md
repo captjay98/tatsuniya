@@ -422,3 +422,5 @@ Reported by the Antigravity session from its listening bench (`hausa-bench`, kep
 
 These are Gemini Voice Design voices created in the owner's project. They supersede the D17 Spitch pair `aliyu` and `amina`. `config/voices.json` (still not built, TATSU-SI-61) will hold them. Hausa quality is untested (D26): a blind listening test comes before any audio ships.
 
+**Dodo prompt revised (22 Nov 2026).** After the live cutout came back with branching stag-like antlers, the owner asked for heavy curved bull or ram horns on a towering ogre shape, without deer antlers. The prompt, the negative prompt (it names deer antlers, branching and tines) and the run command are in `art/briefs/auta-dodo.md`, section "Creature `dodo`"; the old antlered render stays on disk for comparison. The re-render needs the key in the owner's shell and has not been run.
+
