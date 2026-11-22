@@ -87,6 +87,29 @@ describe("READ-P14 and READ-R7.4 scans are listed and linked", () => {
     }
   });
 
+  it("every sourceSpread image path in the tale file exists under public/ as written, and every box is within 0-100", () => {
+    for (const beat of tale.beats) {
+      const sp = beat.sourceSpread;
+      for (const k of ["ajamiImg", "textImg"]) {
+        expect(sp[k], `beat ${beat.n} ${k}`).toMatch(/^\/scans\/auta-dodo\/[a-z0-9-]+\.webp$/);
+        expect(fs.existsSync(path.join(root, "public", sp[k])), `beat ${beat.n} ${k} exists`).toBe(true);
+      }
+      for (const k of ["ajamiBox", "textBox"]) {
+        const b = sp[k];
+        for (const v of [b.left, b.top, b.width, b.height]) expect(v >= 0 && v <= 100, `beat ${beat.n} ${k}`).toBe(true);
+        expect(b.left + b.width, `beat ${beat.n} ${k} right edge`).toBeLessThanOrEqual(100);
+        expect(b.top + b.height, `beat ${beat.n} ${k} bottom edge`).toBeLessThanOrEqual(100);
+      }
+    }
+  });
+
+  it("each beat's scan page is the page its text is on (evidence: auta-dodo-scanboxes.md)", () => {
+    const pages = tale.beats.map((b: any) => [b.sourceSpread.ajamiImg, b.sourceSpread.textImg].map((s: string) => /p(\d+)\.webp$/.exec(s)?.[1]));
+    expect(pages).toEqual([
+      ["151", "408"], ["151", "409"], ["151", "409"], ["151", "409"], ["151", "409"], ["152", "410"],
+    ]);
+  });
+
   it("scanPath maps the mock's page-relative jpg to the tale's webp", () => {
     expect(scanPath("./scans/tremearne-p409.jpg", "auta-dodo")).toBe("/scans/auta-dodo/tremearne-p409.webp");
   });

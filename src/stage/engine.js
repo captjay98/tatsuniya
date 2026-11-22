@@ -997,7 +997,13 @@ function renderBeat({ fromSettings = false } = {}) {
   // Fails closed: hidden only for a signed review (needsNativeReview false, a named reviewer and a date).
   const rv = state.tale?.review;
   if (draftBadge) draftBadge.hidden = Boolean(rv && rv.needsNativeReview === false && rv.by && rv.date);
-  els.storyKicker.textContent = `${creditLine()} · No. ${state.tale?.number || "86"} · ${beat.sourcePage} · ${scene.label}`;
+  els.storyKicker.textContent = "";
+  els.storyKicker.append(`${creditLine()} · `, `${beat.sourcePage}`);
+  // S2-F1: the number and the scene label drop out on a phone (until the provenance toggle opens the full line).
+  const extra = document.createElement("span");
+  extra.className = "kick-extra";
+  extra.textContent = ` · No. ${state.tale?.number || "86"} · ${scene.label}`;
+  els.storyKicker.append(extra);
   // port: honest badge (READ-R9.3); the mock said "Human Narration" for any audio and "Full main telling" for none.
   els.audioBadge.textContent = badgeFor(beat);
   els.beatCounter.textContent = `${beat.n} / ${state.tale.beats.length}`;
@@ -1312,13 +1318,16 @@ function wireEvents() {
     const open = root.dataset.enOpen !== "true";
     setEnOpen(open);
   });
-  function setEnOpen(open) {
+  function setEnOpen(open, remember = true) {
     root.dataset.enOpen = String(open);
-    store.set(KEY.en, open ? "1" : "0");
+    if (remember) store.set(KEY.en, open ? "1" : "0");
     showEnBtn.setAttribute("aria-expanded", String(open));
     showEnBtn.textContent = open ? "Hide English" : "Show English";
   }
-  if (showEnBtn && store.get(KEY.en) === "1") setEnOpen(true);
+  // English is shown by default on a wide screen and collapsed by default on a phone; the reader's own choice wins (F6).
+  const storedEn = store.get(KEY.en);
+  const wide = typeof window.matchMedia === "function" && window.matchMedia("(min-width: 481px)").matches;
+  if (showEnBtn && (storedEn === "1" || (storedEn == null && wide))) setEnOpen(true, storedEn != null);
 
   document.getElementById("btn-ritual").addEventListener("click", () => {
     // port: the hour comes from the injectable clock and the wording matches the gate (READ-R4.2, READ-R4.5).

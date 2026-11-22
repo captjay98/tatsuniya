@@ -19,7 +19,7 @@
     "year": 1913,
     "hausaYear": 1914,
     "story": 86,
-    "pages": "EN pp. 408–410 · HA p. 151",
+    "pages": "EN pp. 408–410 · HA pp. 151–152",
     "hasAjami": false,
     "scans": {
       "primary": "https://archive.org/details/cu31924026472278/page/n435/mode/1up",
@@ -38,7 +38,7 @@
     "haSha256": "e1e08c81afa2459b4fc4719518dac75b0a6ff7afc7097ca50b5fa53700fa5db8",
     "needsNativeReview": true,
     "linguistToneReviewed": false,
-    "note": "Unabridged 6-paragraph main telling from Tremearne Story 86 (1914 Hausa p. 151; 1913 English pp. 408–410, variant appendix stripped). Modern Kano Boko spelling is a draft awaiting native reviewer sign-off."
+    "note": "Unabridged 6-paragraph main telling from Tremearne Story 86 (1914 Hausa pp. 151–152; 1913 English pp. 408–410, variant appendix stripped). Modern Kano Boko spelling is a draft awaiting native reviewer sign-off."
   },
   "contentNotes": [
     "killing",
@@ -159,23 +159,23 @@
       "ha": "Wani Dodo ya zo gari, yana kuka, yana cewa: ‘A garin nan wane ne ni?’ Duk gari sun ɓuya. Sai dare ya yi kuma, su duka sun ɓuya a cikin rumbu.",
       "colonial1913": "Wanni Dodo ya zo gari, yana kuka, yana chewa “A garin nan wane ni?” Duk gari sun boya. Sai dare ya yi kuma, su duk sun boya achikkin rafoniya.",
       "en": "A certain Dodo came to the town, and began calling out \"In this town who is able to fight with me?\" And the whole of the People hid, and at night they even lay in the grain-binns.",
-      "sourcePage": "HA p. 151 · EN p. 409",
+      "sourcePage": "HA p. 151 · EN p. 408",
       "sourceSpread": {
-        "ajamiImg": "./scans/hausa-folk-tales-p151.jpg",
-        "textImg": "./scans/tremearne-p409.jpg",
+        "ajamiImg": "/scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "/scans/auta-dodo/tremearne-p408.webp",
         "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
-        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (English)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 408 (English)",
         "ajamiBox": {
           "left": 10,
-          "top": 12,
+          "top": 33.5,
           "width": 80,
-          "height": 11
+          "height": 7
         },
         "textBox": {
           "left": 10,
-          "top": 8,
+          "top": 70.5,
           "width": 80,
-          "height": 12
+          "height": 9
         }
       },
       "audio": null,
@@ -397,21 +397,21 @@
       "en": "Now a certain boy called Auta [Little Mite] heard about this, and he came and stopped at the house of an Old Woman in the town. And when night came, and Dodo was calling out \"Who is my equal in this town?\" Auta said \"I am.\" But the Old Woman said \"Are you mad, Boy? Come into the house quickly, Dodo is coming.\" But Auta said \"You go to sleep in peace.\" Then he picked up seven stones, and put them in the fire, and Dodo was calling out, and Auta answering back, until at last Dodo came up close to the door!",
       "sourcePage": "HA p. 151 · EN p. 409",
       "sourceSpread": {
-        "ajamiImg": "./scans/hausa-folk-tales-p151.jpg",
-        "textImg": "./scans/tremearne-p409.jpg",
+        "ajamiImg": "/scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "/scans/auta-dodo/tremearne-p409.webp",
         "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (lines 4–12)",
-        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (para. 2)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (para. 2, begins on p. 408)",
         "ajamiBox": {
           "left": 10,
-          "top": 22,
+          "top": 39.5,
           "width": 80,
-          "height": 18
+          "height": 12.5
         },
         "textBox": {
           "left": 10,
-          "top": 19,
+          "top": 11,
           "width": 80,
-          "height": 22
+          "height": 16
         }
       },
       "audio": null,
@@ -883,21 +883,21 @@
       "en": "Then Dodo said \"Where is he who is equal to me?\" And Auta replied \"See me.\" Then Dodo stooped down, so that he might enter the porch to seize Auta, but Auta took one of the stones and threw it into his mouth, and when Dodo had swallowed it, he went outside again and stood up.",
       "sourcePage": "HA p. 151 · EN p. 409",
       "sourceSpread": {
-        "ajamiImg": "./scans/hausa-folk-tales-p151.jpg",
-        "textImg": "./scans/tremearne-p409.jpg",
+        "ajamiImg": "/scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "/scans/auta-dodo/tremearne-p409.webp",
         "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (lines 13–16)",
         "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (para. 3)",
         "ajamiBox": {
           "left": 10,
-          "top": 40,
+          "top": 52,
           "width": 80,
-          "height": 11
+          "height": 7.5
         },
         "textBox": {
           "left": 10,
-          "top": 41,
+          "top": 27,
           "width": 80,
-          "height": 13
+          "height": 14
         }
       },
       "audio": null,
@@ -1144,21 +1144,21 @@
       "en": "Then again Dodo said \"Who is equal to me?\" And Auta replied \"I am equal to you.\" So Dodo again tried to enter the porch, but Auta took another stone, and threw it, and Dodo swallowed it, and went outside again. And Dodo kept on coming, and Auta kept on throwing stones until the seven were finished. Then Dodo went outside again, and stayed until the dawn, when he died. [But Auta went out during the night and cut off Dodo's tail, and hid it in the house.]",
       "sourcePage": "HA p. 151 · EN p. 409",
       "sourceSpread": {
-        "ajamiImg": "./scans/hausa-folk-tales-p151.jpg",
-        "textImg": "./scans/tremearne-p409.jpg",
+        "ajamiImg": "/scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "/scans/auta-dodo/tremearne-p409.webp",
         "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (seven stones passage)",
         "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (seven stones passage)",
         "ajamiBox": {
           "left": 10,
-          "top": 51,
+          "top": 59,
           "width": 80,
-          "height": 15
+          "height": 9.5
         },
         "textBox": {
           "left": 10,
-          "top": 54,
+          "top": 41,
           "width": 80,
-          "height": 17
+          "height": 21
         }
       },
       "audio": null,
@@ -1501,21 +1501,21 @@
       "en": "Now in the morning, the Women came out of their houses to go to the stream, but, as they were going, they saw Dodo lying where he had died. Then they put their hands to their mouths and gave the alarm, calling out \"U, U, U.\" Then the King told the Drummers to beat the assembly, and said to his Soldiers \"Go to where Dodo is, and see if he be alive or not, to him who has killed him I will give ten Slaves.\" But as each one came near, his Horse saw Dodo, and at once bolted, until at last the Sarikin Karma, the Swordsman, came, and when he had examined Dodo, he saw that he was lifeless, so he went and said to the Townsmen \"Come, look, he is dead.\" So then they all arose, and their Horses also, and went to where Dodo was.",
       "sourcePage": "HA p. 151 · EN pp. 409–410",
       "sourceSpread": {
-        "ajamiImg": "./scans/hausa-folk-tales-p151.jpg",
-        "textImg": "./scans/tremearne-p409.jpg",
+        "ajamiImg": "/scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "/scans/auta-dodo/tremearne-p409.webp",
         "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (morning alarm)",
-        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, pp. 409–410",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, pp. 409–410 (p. 409 shown)",
         "ajamiBox": {
           "left": 10,
-          "top": 66,
+          "top": 68,
           "width": 80,
-          "height": 18
+          "height": 22
         },
         "textBox": {
           "left": 10,
-          "top": 71,
+          "top": 62,
           "width": 80,
-          "height": 22
+          "height": 28
         }
       },
       "audio": null,
@@ -2213,23 +2213,23 @@
       "ha": "Sa’annan Sarki ya nema a cikin gari duka, ba ya samu mai kisa ba. Sa’annan wani ya ce: ‘Ina ji wani yaro yana amsa wa Dodo magana a gidan tsohuwa.’ Ya ce: ‘To, ka tafi gidan, ka duba, idan yaro na nan, a zo da shi.’ Aka tafi, aka zo da yaron. Sa’annan yaro ya zo da wutsiyar Dodo. Ya miƙa wa Sarki. Sarki ya kama bayi goma ya ba shi, ya kawo ’yarsa ya ba shi, ya nema gida ya ba shi. Wannan ya ƙare.",
       "colonial1913": "Sa’anan sariki ya nema achikkin gari duk, ba ya samu maikissa ba. Sa’anan wanni ya che “Ina ji wanni yaro shina amsa ma Dodo magana a gidan kamacha.” Ya che “To, ka taffi gidan, ka duba, idan yaro na nan, azo da shi.” Aka tafii, akazo da yaron. Sa’anan yaro ya zo da wuchiar Dodo. Ya mika ma sariki. Sariki ya kama bawa goma ya ba shi, ya kawo yarshi ya ba shi, ya nema gida ya ba shi. Wannan ya kare.",
       "en": "Then the King sought all over the city, but could not find his Slayer, until one Man said \"I heard a certain Boy answering Dodo back from the Old Woman's house.\" So the King said \"Is that so? Go to the house, and see, and if the Boy is there bring him.\" So they went and brought Auta, and he brought Dodo's tail, and showed it to the King. Then the King chose ten Slaves and gave them to him, he brought his Daughter and married her to him, and he chose a house and gave it to him. That is all.",
-      "sourcePage": "HA p. 151 · EN p. 410",
+      "sourcePage": "HA p. 152 · EN p. 410",
       "sourceSpread": {
-        "ajamiImg": "./scans/hausa-folk-tales-p151.jpg",
-        "textImg": "./scans/tremearne-p409.jpg",
-        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (closing lines)",
+        "ajamiImg": "/scans/auta-dodo/hausa-folk-tales-p152.webp",
+        "textImg": "/scans/auta-dodo/tremearne-p410.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 152 (closing lines)",
         "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 410 (closing lines)",
         "ajamiBox": {
           "left": 10,
-          "top": 83,
+          "top": 11.8,
           "width": 80,
-          "height": 14
+          "height": 14.5
         },
         "textBox": {
           "left": 10,
-          "top": 82,
+          "top": 17.5,
           "width": 80,
-          "height": 15
+          "height": 26
         }
       },
       "audio": null,
@@ -2697,6 +2697,6 @@
   "hikima": {
     "ha": "Yaro ya zo da wutsiyar Dodo, ya miƙa wa Sarki. Wannan ya ƙare.",
     "en": "Little Auta stood when the whole city hid — and brought Dodo's tail at dawn. That is all.",
-    "provenance": "Tremearne 1913 (p. 410) & 1914 (p. 151), Story 86 (unabridged main telling)"
+    "provenance": "Tatsuniya's own closing note, not part of the 1913-1914 text. The telling it closes is Tremearne 1913 (pp. 408-410) and 1914 (pp. 151-152), Story 86."
   }
 }

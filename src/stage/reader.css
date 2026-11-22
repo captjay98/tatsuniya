@@ -508,6 +508,7 @@ html[data-fright="nightmare"] {
   gap: 8px;
   min-block-size: 44px;
   padding: 4px 11px 4px 8px;
+  white-space: nowrap; /* S2-F3: a label is one line in a pill, never a wrapped circle */
   border-radius: 999px;
   border: 1px solid rgba(224, 167, 96, 0.5);
   background: rgba(16, 11, 8, 0.84);

@@ -121,6 +121,9 @@ Kiroween 2026. Newest entries go first, above "## Next". `[auto]` entries (commi
 **[auto] 22 Nov 21:58 UTC.** 1 commit, tasks ticked 45 of 281 (+3).
 - feat(deploy): deploy target, waitlist and mistake-report server functions, rate limit, no-PII migration check (ran: npm test, 40 files, 341 passed 1 skipped)
 
+**[auto] 22 Nov 22:33 UTC.** 1 commit, tasks ticked 48 of 281 (+3).
+- feat(deploy): hosting facts, header and asset checks, wrangler config, request body cap (ran: npm test 352 passed 1 skipped; node --test scripts/tests 413 passed 1 skipped)
+
 ## Next
 
 - Run the build with `tatsuniya/` as the Kiro workspace so the hooks fire; the first `blocks.jsonl` or `sessions.jsonl` line is the proof.
