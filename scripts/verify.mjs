@@ -1,0 +1,58 @@
+// DEPLOY 1.3 (the gate behind `npm run verify`). Usage: node scripts/verify.mjs [--steps <json file>]
+// Exit: 0 every built step passed, 1 a step failed, 2 usage or read error.
+// A step with `notBuilt` is printed as SKIPPED and is never counted as a pass.
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const node = process.execPath;
+const bin = (name) => path.join(root, "node_modules/.bin", name);
+const hasTests = (dir) => fs.existsSync(path.join(root, dir));
+
+const scriptStep = (name, script, why) =>
+  fs.existsSync(path.join(root, script)) ? { name, cmd: [node, script] } : { name, notBuilt: `${script}, ${why}` };
+
+export const STEPS = [
+  { name: "hook-tests", cmd: [node, ".kiro/hooks/tests/run.mjs"] },
+  { name: "check-pins", cmd: [node, "scripts/check-pins.mjs"] },
+  { name: "script-tests", cmd: [node, "--test", ...fs.readdirSync(path.join(root, "scripts/tests")).filter((f) => f.endsWith(".test.mjs")).map((f) => `scripts/tests/${f}`)] },
+  // The remaining TATSU-R5.1 commands.
+  { name: "check-tale-sync", cmd: [node, "scripts/check-tale-sync.mjs"] },
+  { name: "traceability", cmd: [node, "scripts/traceability.mjs", "--check"] },
+  { name: "kiro-ready", cmd: [node, "scripts/kiro-ready.mjs"] }, // static only; never --live
+  scriptStep("verify-interfaces", "scripts/verify-interfaces.mjs", "IFACE 1.1"),
+  { name: "types", cmd: [bin("tsc"), "--noEmit"] },
+  hasTests("tests/unit") || hasTests("tests/property")
+    ? { name: "unit-tests", cmd: [bin("vitest"), "run"] }
+    : { name: "unit-tests", notBuilt: "no tests/unit or tests/property yet" },
+  { name: "e2e", cmd: [bin("playwright"), "test"] },
+  scriptStep("verify-tales", "scripts/verify-tales.mjs", "CORP 2.1"),
+  scriptStep("bundle-budget", "scripts/bundle-budget.mjs", "not written yet"),
+];
+
+export function runSteps(steps, { log = console.log, cwd = root } = {}) {
+  const failed = [];
+  const skipped = [];
+  for (const s of steps) {
+    if (s.notBuilt) { skipped.push(s.name); log(`SKIPPED ${s.name} (not built: ${s.notBuilt})`); continue; }
+    log(`RUN ${s.name}: ${s.cmd.join(" ")}`);
+    const r = spawnSync(s.cmd[0], s.cmd.slice(1), { cwd, stdio: "inherit" });
+    if (r.error || r.status !== 0) { failed.push(s.name); log(`FAIL ${s.name}${r.error ? ` (${r.error.code ?? r.error.message})` : ` (exit ${r.status})`}`); }
+    else log(`PASS ${s.name}`);
+  }
+  log(`verify: ${steps.length - failed.length - skipped.length} passed, ${failed.length} failed, ${skipped.length} skipped`);
+  return { code: failed.length ? 1 : 0, failed, skipped };
+}
+
+function main(argv) {
+  let steps = STEPS;
+  if (argv.length) {
+    if (argv[0] !== "--steps" || !argv[1]) { console.error("usage: node scripts/verify.mjs [--steps <json file>]"); return 2; }
+    try { steps = JSON.parse(fs.readFileSync(argv[1], "utf8")); } catch (e) { console.error(`cannot read steps: ${e.message}`); return 2; }
+  }
+  return runSteps(steps).code;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));

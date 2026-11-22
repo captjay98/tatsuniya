@@ -96,14 +96,14 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | MKT-R16 | 5 | 5 | 3 | 0 | MKT 2.1, MKT 2.2, MKT 5.2 |
 | MKT-R17 | 4 | 4 | 4 | 0 | MKT 4.4, MKT 4.5, MKT 5.4, MKT 6.3 |
 | DEPLOY-R1 | 3 | 3 | 3 | 0 | DEPLOY 5.1, DEPLOY 5.2, DEPLOY 5.3 |
-| DEPLOY-R2 | 4 | 4 | 3 | 0 | DEPLOY 1.1, DEPLOY 1.2, DEPLOY 1.3 |
+| DEPLOY-R2 | 4 | 4 | 3 | 3 |  |
 | DEPLOY-R3 | 6 | 6 | 3 | 0 | DEPLOY 3.1, DEPLOY 4.1, DEPLOY 4.2 |
 | DEPLOY-R4 | 5 | 5 | 1 | 0 | DEPLOY 4.3 |
-| DEPLOY-R5 | 4 | 4 | 1 | 0 | DEPLOY 2.1 |
-| DEPLOY-R6 | 4 | 4 | 2 | 0 | DEPLOY 1.1, DEPLOY 1.2 |
+| DEPLOY-R5 | 4 | 4 | 1 | 1 |  |
+| DEPLOY-R6 | 4 | 4 | 2 | 2 |  |
 | DEPLOY-R7 | 7 | 7 | 3 | 0 | DEPLOY 3.2, DEPLOY 3.3, DEPLOY 3.4 |
 | DEPLOY-R8 | 5 | 5 | 3 | 0 | DEPLOY 5.2, DEPLOY 5.3, DEPLOY 5.4 |
-| DEPLOY-R9 | 4 | 4 | 2 | 0 | DEPLOY 1.4, DEPLOY 1.5 |
+| DEPLOY-R9 | 4 | 4 | 2 | 2 |  |
 | DEPLOY-R10 | 5 | 5 | 2 | 0 | DEPLOY 4.4, DEPLOY 5.5 |
 | IFACE-R1 | 5 | 5 | 2 | 0 | IFACE 1.1, IFACE 1.2 |
 | IFACE-R2 | 4 | 4 | 2 | 0 | IFACE 2.1, IFACE 2.2 |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 1 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 7 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

@@ -47,7 +47,7 @@ A failing Post* hook only warns the user and the agent never sees it, so a rule 
 
 ## Agents
 
-Every agent sets `model` (the four reviewer lanes `claude-opus-5.5`, the rest `auto`), binds only the MCP servers and skills it needs, and has deny rules for push, reset, clean, checkout, stash, `TATSU_OWNER_EDIT`, owner-only paths and `.env*`. Only the engineer may `git add <files>` and `git commit -m` (D24). `scripts/tests/agents.test.mjs` checks all of it without spending credits. A builder never audits its own work and never ticks a task.
+Every agent sets `model` (the three high-judgment reviewer lanes `tatsuniya-reviewer`, `tale-auditor`, and `visual-reviewer` on `claude-opus-5.5`; the rest `auto`), binds only the MCP servers and skills it needs, and has deny rules for push, reset, clean, checkout, stash, `TATSU_OWNER_EDIT`, owner-only paths and `.env*`. Only the engineer may `git add <files>` and `git commit -m` (D24). `scripts/tests/agents.test.mjs` checks all of it without spending credits. A builder never audits its own work and never ticks a task.
 
 | Agent | Model | Role | May write |
 | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ Every agent sets `model` (the four reviewer lanes `claude-opus-5.5`, the rest `a
 | `narration-pipeline` | auto | Plans and checks narration | narration manifests |
 | `tatsuniya-qa`, `a11y-perf-auditor` | auto | Browser QA matrix; accessibility and budget audit | `docs/evidence/qa/**`, `docs/evidence/ui/**` |
 | `tale-auditor` | claude-opus-5.5 | Independent tale audit | nothing |
-| `task-auditor` | claude-opus-5.5 | Independent task check; the only lane that ticks | spec `tasks.md` checkboxes only |
+| `task-auditor` | auto | Independent task check (moved off Opus 21 Nov 2026 in `c458e3a`); the only lane that ticks | spec `tasks.md` checkboxes only |
 | `visual-reviewer` | claude-opus-5.5 | Reviews screenshots at 360x800, 390x844, 1440x900 | `docs/evidence/visual/**` |
 | `tatsuniya-reviewer` | claude-opus-5.5 | Independent diff review | `.kiro/workflow-output/**` |
 

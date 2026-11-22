@@ -47,10 +47,11 @@
         "capability": "fs_write",
         "effect": "allow",
         "match": [
+          "public/audio/**/*.synthetic.opus",
           "public/audio/**/*.spitch.opus",
           "public/audio/**/manifest.json",
           "build/narration-fake/**",
-          "docs/narration/spitch-run.md"
+          "docs/narration/*.md"
         ]
       },
       {
@@ -60,24 +61,21 @@
           "**"
         ],
         "exclude": [
+          "public/audio/**/*.synthetic.opus",
           "public/audio/**/*.spitch.opus",
           "public/audio/**/manifest.json",
           "build/narration-fake/**",
-          "docs/narration/spitch-run.md"
+          "docs/narration/*.md"
         ]
       },
       {
         "capability": "shell",
         "effect": "allow",
         "match": [
-          "node scripts/narrate.mjs*--dry-run*",
-          "node scripts/narrate.mjs*--provider fake*",
+          "node scripts/narrate.mjs *",
           "node --test scripts/tests/narrate.test.mjs*",
           "node scripts/verify-tales.mjs *",
-          "node scripts/check-tale-sync.mjs*",
-          "node scripts/narrate.mjs --probe",
-          "node scripts/narrate.mjs --tale * --include-unreviewed --max-usd *",
-          "node scripts/narrate.mjs --tale * --include-unreviewed"
+          "node scripts/check-tale-sync.mjs*"
         ]
       },
       {
@@ -101,6 +99,7 @@
           "env",
           "export *",
           "echo $SPITCH*",
+          "echo $GEMINI*",
           "node -e*",
           "TATSU_OWNER_EDIT*",
           "ffmpeg *",

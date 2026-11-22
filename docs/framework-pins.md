@@ -1,6 +1,6 @@
 # Framework pins and sources
 
-Checked 2026-11-17 with `npm view` (registry output pasted below), the TanStack docs, a web search and Context7. No package was installed; `src/` does not exist yet.
+Checked 2026-11-17 with `npm view` (registry output pasted below), the TanStack docs, a web search and Context7. Superseded on 2026-11-22: the scaffold now exists (`package.json`, `src/`, installed packages); the 2026-11-17 sections below are the pre-scaffold record and the "Scaffold-day record" section is current.
 
 ## TanStack Start: name, status, RC vs stable
 
@@ -36,7 +36,36 @@ Difference from `.kiro/steering/start-on-cloudflare.md` (checked 2026-11-15): on
 
 Recommendation (owner to confirm): keep the steering's consistent pair (1.69.1 + 4.162.0) until scaffolding; re-run `npm view` the day the scaffold task starts and pin that pair in `package.json` without `^` or `~`. I did not edit the steering file.
 
-Not verified: that all listed versions build together (never installed here); the `typescript` 7.0.2 notes in the steering (no `baseUrl`, no `typescript-eslint`) were not re-tested.
+Not verified on 2026-11-17 (superseded: on 2026-11-22 the set was installed and `vite build` and `tsc --noEmit` passed, see the Scaffold-day record): that all listed versions build together; the `typescript` 7.0.2 notes in the steering (no `baseUrl`, no `typescript-eslint`) were not re-tested.
+
+## Scaffold-day record (DEPLOY 1.1, 1.5)
+
+Scaffold pin record: 2026-11-22
+Cloudflare pair chosen: newer (@cloudflare/vite-plugin 1.70.1 + wrangler 4.166.0)
+
+Registry output of `npm view <pkg> version`, 2026-11-22 (Node v26.3.0 locally; `engines.node` pinned to 26.3.0):
+
+```
+@tanstack/react-start      1.169.7   (steering table said 1.169.5; peer vite >=8; depends on @tanstack/react-router 1.170.46)
+@tanstack/react-router     1.170.46
+@cloudflare/vite-plugin    1.70.1    (peer vite ^6.1||^7||^8, wrangler ^4.164.0)
+wrangler                   4.166.0
+vite                       8.3.8
+@vitejs/plugin-react       6.3.0
+react / react-dom          19.3.1
+zod                        4.6.7
+typescript                 7.0.2
+vitest                     5.1.1     (engines node ^22.12||^24||>=26; peer vite ^6.4||^7||^8)
+@types/react, @types/react-dom  19.3.0
+@types/node                26.6.6
+@playwright/test           1.65.1
+```
+
+Choice: the newer Cloudflare pair, not the steering's 1.69.1 + 4.162.0. The two move together and the plugin 1.70.1 peer needs `wrangler ^4.164.0`, which 4.166.0 meets. The steering table (`start-on-cloudflare.md`, owner-maintained) still lists the older numbers; it is not edited here. Not exercised: the Cloudflare plugin is installed and pinned but `vite.config.ts` does not load it yet (it needs `wrangler.jsonc`, DEPLOY 4.3).
+
+What was run on the scaffold day: `npm install --save-exact` (214 packages, 0 vulnerabilities reported), `npx vite build` (client and ssr environments built), `npx tsc --noEmit` (no output), and a `vite dev` fetch of `/` (200, an empty `<main>`). The browser console check ran later the same day with Playwright (see the next paragraph), and is now a step of `npm run verify`. `npm approve-scripts` was not run: npm warned that the install scripts of `esbuild` and `workerd` are not covered by `allowScripts`.
+
+Dev-dependency added 2026-11-22 for the zero-console-errors check (DEPLOY 1.2): `@playwright/test` 1.65.1 (`npm view @playwright/test version` on 2026-11-22), pinned exactly in `devDependencies`. It brings the optional `fsevents` (install script, not approved). `tests/e2e/scaffold-blank.spec.ts` ran green against `vite dev` at 360x800 and 1440x900 with the locally cached Chromium (`npx playwright test`: 2 passed): no console error or warning, no page error, no off-origin request, no horizontal scroll. It is a step (`e2e`) of `npm run verify` since 22 Nov 2026. `vitest.config.ts` keeps Vitest away from `tests/e2e`.
 
 ## Tool pins (MCP, from the same registry check)
 

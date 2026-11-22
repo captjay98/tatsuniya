@@ -303,3 +303,11 @@ Reported by the Antigravity session (a tool without Kiro hooks) in answer to rev
 **Rule, restated.** An agent in any tool never sets `TATSU_OWNER_EDIT` and never refreshes the manifest. If a protected file has to change, the change is written out in this file and the owner applies it by hand (patch 9 was applied that way).
 
 **Owner follow-up, relayed in chat on 22 Nov 2026.** The owner has told the Antigravity session never to set `TATSU_OWNER_EDIT=1` and never to refresh `manifest.lock`. Item 1 above (the 19 Nov hook edits) is still unconfirmed by the owner.
+
+---
+
+## Patch 10, APPLIED 22 Nov 2026 (owner): `bundle-budget` scans all `dependencies` blocks
+
+Once a real `package.json` existed in S1, `fsAppend` concatenated the violating `gsap` fixture onto the clean `package.json`, and single `.match()` only inspected the first block (`1449/1450`). Replaced with global `.matchAll(.../gs)` by the owner (Jamal) in his own shell on 22 Nov 2026 using the Antigravity-prepared command, and `manifest.lock` refreshed (`209` protected files match); `hook-tests` 1450/1450, `npm run verify` 9 passed, 0 failed, 3 skipped (`verify-interfaces`, `verify-tales`, `bundle-budget`).
+
+**Owner confirmation (22 Nov 2026):** Owner confirms applying Patch 10 and refreshing `manifest.lock` in his own shell, and confirms keeping the 19 Nov hook edits in item 1 (`audio-label.mjs`, `no-external-requests.mjs`, fixtures, `manifest.lock`).

@@ -33,6 +33,8 @@ Owner decisions recorded 17 Nov 2026 from the owner's chat messages (verbatim re
 | D27 | 20 Nov 2026 | One working branch (`autopilot/run-1`, off `main`), a commit per finished batch (usually a spec section, about 4 tasks), merge to `main` at the end; no per-turn checkpoints; never push; the kiro-usage-log is merged into the devlog |
 | D28 | 21 Nov 2026 | Plates: `agy` with `gemini-4-hydrogen-high` at `--effort high` (owner's choice after a four-way bench); the image quota, not the model, is the main limit |
 | D30 | 21 Nov 2026 | Gemini narration voices: three Voice Design ids from the listening bench, confirmed by the owner on 22 Nov 2026 |
+| D32 | 22 Nov 2026 | Owner approves `YarnGPT2` (`saheedniyi/YarnGPT2`, Apache-2.0) as local fallback if Gemini TTS fails (`Spitch` cloud fallback; `Murya`/`MMS`/`Soro` CC-BY-NC kept non-shipping) |
+| D31 | 22 Nov 2026 | Owner approves `deploy 1.2` `package.json` scaffold + Nov 22 exact pins, `.kiro/agents/` updates (`c458e3a`/S1–S10), `TATSU-SI-4` contract ids (`#threshold-gate`, `#player-bar`), and remaining `S2–S9` defaults so autopilot runs continuously to `S10` |
 | D29 | 21 Nov 2026 | Primary plate renderer: Direct Gemini Image API (`models/gemini-nano-banana-2.1` via `GEMINI_API_KEY` and `scripts/render-plate.mjs` + `magick` cutout matte extraction), keeping `agy` (`gemini-4-hydrogen-high`) as offline/no-key fallback |
 
 D15 to D19 were **decided by the assistant under the owner's delegation: "you can decide all of these open decisions"** (owner message, 18 Nov 2026). Each can be changed by the owner; a change is a new dated entry here, not an edit of these. D20 (the `auta-dodo` citation, TATSU-SI-51, and the provenance checker) is decided below on the same basis.
@@ -424,3 +426,21 @@ These are Gemini Voice Design voices created in the owner's project. They supers
 
 **Dodo prompt revised (22 Nov 2026).** After the live cutout came back with branching stag-like antlers, the owner asked for heavy curved bull or ram horns on a towering ogre shape, without deer antlers. The prompt, the negative prompt (it names deer antlers, branching and tines) and the run command are in `art/briefs/auta-dodo.md`, section "Creature `dodo`"; the old antlered render stays on disk for comparison. The re-render needs the key in the owner's shell and has not been run.
 
+
+## D31. Scaffold, agent permissions, and S2–S9 pre-approvals (22 Nov 2026, owner confirmed)
+
+**Decision (owner run in shell on 22 Nov 2026).**
+- **Local scaffold (`deploy 1.2`):** Owner approves creating local `package.json`, `vite.config.ts`, `tsconfig.json`, `.env.example`, tests, and the blank root route on branch `autopilot/run-1` (no remote repo, no push) with the 2026-11-22 exact npm pins (`@tanstack/react-start` `1.169.7`, `@tanstack/react-router` `1.170.46`, `@cloudflare/vite-plugin` `1.70.1`, `wrangler` `4.166.0`, `vite` `8.3.8`, `@vitejs/plugin-react` `6.3.0`, `react`/`react-dom` `19.3.1`, `zod` `4.6.7`, `typescript` `7.0.2`, `vitest` `5.1.1`, `@playwright/test` `1.65.1`, `@types/node` `26.6.6`, `@types/react`/`@types/react-dom` `19.3.0`).
+- **Agent rules (`.kiro/agents/`):** Owner confirms keeping the 22 Nov permission updates across `tatsuniya-conductor.json` (Kiro V3 parent-rule delegation fix, delegated local add-by-name / `commit -m` on `autopilot/run-1`, `**/.env.example` exclude, 3-lane Opus alignment with `c458e3a`, continuous run rule), `tatsuniya-engineer.json` (`**/.env.example` exclude, `contract/stage-contract.json` open for owner-approved id additions only, no shell heredoc writes), `narration-pipeline.json` (`.synthetic.opus` + `node scripts/narrate.mjs *`), `task-auditor.json`, and `tatsuniya-reviewer.json`, matching `scripts/tests/agents.test.mjs`.
+- **Pre-approved S2–S9 build decisions:**
+  1. `TATSU-SI-4` (`reader-engine 2.2`): Owner approves adding `#threshold-gate` and `#player-bar` to `contract/stage-contract.json` and updating its `amendments` while keeping all existing ids and tokens unchanged.
+  2. `TATSU-SI-6`: Free tier stays `auta-dodo`, `gizo-greedy-birds`, `lion-leopard` (all tales unlocked during judging).
+  3. `TATSU-SI-52`: Verified scan page citations live in `scripts/provenance-citations.json` (extending D20).
+  4. `config/marketing.json`: Optional contact line stays omitted unless set later; local placeholder origin stays offline until owner live-deploy go-ahead (`DEPLOY 5.3`).
+  5. `D5`/`D19`/`D22`/`D26`/`D30`: Run cleanly with `D19` starting dread defaults, `D22` seven launch tales, and `D30` Gemini voices in `config/voices.json` (`TATSU-SI-61`). Only genuinely human tasks (Hausa proofreading sign-off `CORP 9.x`, visual-gate signatures, playtest tuning `FRIGHT 3.5`, live paid audio if keys/credits are absent, live `wrangler` deploy) defer cleanly to `S10` without halting `S2–S9`.
+
+## D32. Local commercial TTS fallback: YarnGPT2 (22 Nov 2026, owner confirmed)
+
+**Decision (owner confirmed in shell on 22 Nov 2026).**
+- **Fallback chain (`TATSU-SI-61`):** Primary synthetic narration stays Gemini 3.8 Flash TTS with the `D30` voices. If Gemini fails or hits quota/key limits, `scripts/narrate.mjs` and `config/voices.json` may fall back to local **`YarnGPT2`** (`saheedniyi/YarnGPT2`, **Apache-2.0**, speakers `hausa_male2` / `hausa_female2` with `num_beams=5`, e.g. via the `hausa-bench` Python runner when present locally), alongside **Spitch** as cloud fallback and `--provider fake` for offline pipeline proofs.
+- **Licence guard:** Local `CC-BY-NC*` models tested in the bench (`Murya`, `Meta MMS-TTS`, `Soro-TTS`) remain draft/pipeline-only and must never be shipped in `public/audio/` without a separate commercial licence.

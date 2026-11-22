@@ -11,7 +11,7 @@ Deadline: Kiroween freeze 4 Dec 2026, 2:00 pm PT. Written 18 Nov 2026.
 
 - It never edits code, specs, hooks or the ledger by hand. It has no write tool. It delegates (subagent calls to the lane
   agents), reads each result's last line (`VERDICT: ...`), and records it with `scripts/ledger.mjs`.
-- Builders build; reviewers review (`claude-opus-5.5`, 2x credits, see the agents table in `.kiro/README.md`). A builder never reviews or
+- Builders build; high-judgment reviewers review (`tatsuniya-reviewer`, `tale-auditor`, `visual-reviewer` on `claude-opus-5.5`, 2x credits; `task-auditor` and `a11y-perf-auditor` run mechanical checks on `auto`, see `.kiro/README.md`). A builder never reviews or
   ticks its own work. A task is ticked only by `task-auditor`, after a green
   `node .kiro/hooks/scripts/post-task-verify.mjs` on the exact tree, with no write in between (the tick-gate hook enforces it;
   a ledger write changes the fingerprint, so the conductor writes the ledger only after the auditor has ticked).
@@ -167,10 +167,10 @@ a deny rule. Whether Kiro prompts for a command outside the rules inside a subag
 
 ## Budgets and where credits go
 
-- Reviewer lanes run on `claude-opus-5.5` at 2x credits: `tatsuniya-reviewer`, `task-auditor`, `tale-auditor`,
-  `visual-reviewer` (four lanes; `a11y-perf-auditor` moved to `auto` on 19 Nov 2026 because its checks are script-measured). Everything else is `auto` at 1x. Start the session with the plain
-  command, no `--model` flag (a session model may outrank an agent's own `model`: UNVERIFIED). The conductor makes each reviewer
-  state its model and records it; a reviewer that does not report `claude-opus-5.5` is BLOCKED. Table in `.kiro/README.md`.
+- High-judgment reviewer lanes run on `claude-opus-5.5` at 2x credits: `tatsuniya-reviewer`, `tale-auditor`,
+  `visual-reviewer` (three lanes; `a11y-perf-auditor` moved to `auto` on 19 Nov 2026 and `task-auditor` moved to `auto` on 21 Nov 2026 in `c458e3a` because their checks are script-measured). Everything else is `auto` at 1x. Start the session with the plain
+  command, no `--model` flag (a session model may outrank an agent's own `model`: UNVERIFIED). The conductor makes each Opus reviewer
+  state its model and records it; an Opus reviewer lane that does not report `claude-opus-5.5` is BLOCKED. Table in `.kiro/README.md`.
 - Opus is spent on: one reviewer and one task audit per `deliver-spec-tasks` round (the aggregate runs on `auto`; up to 2 rounds per batch), one `tale-auditor` per tale per
   round, one visual set per tale and per UI stage (the a11y gate at the end runs on `auto`). The conductor calls no reviewer for a trivial check
   and runs one review per batch per round.
@@ -255,13 +255,13 @@ conversion to real credits is unknown until the owner reads his dashboard after 
 
 | Part | Assumption (all assumed, none measured) | Units |
 | --- | --- | --- |
-| Spec batches outside the tales | about 224 open tasks in 9 specs (`grep -cE '^- \[ \]'` over the spec task lists, minus corpus 9.x), 3 tasks per batch, about 75 batches; a `deliver-spec-tasks` round is 1 builder (1u) + 1 `tatsuniya-reviewer` (2u) + 1 `task-auditor` (2u) = 5u (19 Nov 2026 change; was 9u with the old three-lane estimate), plus the tick (2u) once per batch; 1.5 rounds on average | about 700 |
+| Spec batches outside the tales | about 224 open tasks in 9 specs (`grep -cE '^- \[ \]'` over the spec task lists, minus corpus 9.x), 3 tasks per batch, about 75 batches; a `deliver-spec-tasks` round is 1 builder (1u) + 1 `tatsuniya-reviewer` (2u) + 1 `task-auditor` (1u, moved to `auto` 21 Nov `c458e3a`) = 4u, plus the tick (1u) once per batch; 1.5 rounds on average | about 525 |
 | Seven tales | per tale: proofread 1u, compile 1.5u, `tale-auditor` 2 rounds at 2u = 4u, six scenes of plates 6u, fright 1u, narration (fake) 1u, QA 1u, `visual-reviewer` 2 sets at 2u = 4u; about 20u | about 140 |
 | Conductor | about 600 delegations at 0.3u of conductor context and ledger calls; compaction repeats context | about 180 |
 | Final gates and review pack | `a11y-perf-auditor`, `submission-readiness` | about 40 |
-| **Total** | | **about 1,000 units; plausible range 600 to 2,000** (assumed, not measured) |
+| **Total** | | **about 885 units; plausible range 550 to 1,800** (assumed, not measured) |
 
-- Opus is most of the batch cost (4u of the 5u per round: one reviewer and the auditor), so the reviewer count is the lever.
+- Opus is most of the batch cost (`tatsuniya-reviewer`, `tale-auditor`, `visual-reviewer`), so reviewer rounds remain the lever.
   **Saving:** the workflow now runs one `tatsuniya-reviewer` (rules and behaviour passes in one lane) instead of two, and a
   batch is blocked after two rounds.
 - The smoke run is the only measured thing (run on 18 Nov 2026 with 18 agents, before two were dropped): one trivial turn each, 24 to 27 s on `auto` and 33 to 40 s on opus

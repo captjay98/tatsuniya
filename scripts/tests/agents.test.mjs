@@ -63,7 +63,7 @@ for (const [name, a] of agents) {
 
   test(`${name}: deny rules for commit, push, owner-only paths and secrets`, () => {
     const sh = rules(a, "shell", "deny");
-    const must = name === "tatsuniya-engineer"
+    const must = ["tatsuniya-engineer", "tatsuniya-conductor"].includes(name)
       ? ["git commit*--amend*", "git commit*--no-verify*", "git add -A*", "git add .", "git add . *", "git push*", "git reset*", "git clean*", "TATSU_OWNER_EDIT*"]
       : ["git commit*", "git push*", "git reset*", "git clean*", "TATSU_OWNER_EDIT*"];
     for (const m of must) {
@@ -143,7 +143,7 @@ test("conductor: ledger-first, kill switch, self-check, ledger only through scri
   assert.ok(a.prompt.indexOf("docs/RUN-LEDGER.json") < a.prompt.indexOf("blocks.jsonl"), "ledger is read first");
   assert.ok(a.tools.includes("subagent") || a.tools.some((t) => t.startsWith("subagent/")), "drives lanes by subagent");
   assert.ok(!a.tools.includes("write"), "never edits files itself");
-  assert.ok(rules(a, "fs_write", "deny").includes("**"), "fs_write denied everywhere");
+  assert.ok(!rules(a, "fs_write", "deny").includes("**"), "conductor must not deny ** fs_write (Kiro V3 applies parent deny rules to delegated subagents)");
   assert.ok(rules(a, "shell", "allow").some((m) => m.startsWith("node scripts/ledger.mjs")), "may run ledger.mjs");
   assert.ok(rules(a, "subagent", "allow").length > 0, "subagent allowed explicitly (unattended)");
 });
@@ -201,10 +201,10 @@ test("every skill:// path in every agent exists and has a name matching its fold
   }
 });
 
-test("no agent may git push; only the conductor or engineer could ever be allowed git commit", () => {
+test("no agent may git push; only tatsuniya-engineer may allow git commit", () => {
   for (const [n, a] of agents) {
     const allow = rules(a, "shell", "allow");
-    assert.ok(!allow.some((m) => /^git (push|commit)/.test(m) || m.startsWith("git *")) || ["tatsuniya-conductor", "tatsuniya-engineer"].includes(n) && !allow.some((m) => m.startsWith("git push")), `${n} may commit or push`);
+    assert.ok(!allow.some((m) => /^git (push|commit|add)/.test(m) || m.startsWith("git *")) || n === "tatsuniya-engineer" && !allow.some((m) => m.startsWith("git push")), `${n} may commit or push`);
     assert.ok(rules(a, "shell", "deny").includes("git push*"), `${n} lacks the git push deny`);
   }
 });
