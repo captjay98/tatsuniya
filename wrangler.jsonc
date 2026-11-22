@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tatsuniya",
+  // Pinned (DEPLOY-R4.1). Move it only on purpose, after reading the Workers compatibility changelog.
+  "compatibility_date": "2026-11-15",
+  "main": "@tanstack/react-start/server-entry",
+  "observability": { "enabled": true },
+  // OWNER FILLS: replace <owner-domain> with the portfolio domain. A custom domain cannot sit on a hostname that already has a CNAME.
+  "routes": [{ "pattern": "tatsuniya.<owner-domain>", "custom_domain": true }],
+  "d1_databases": [
+    // OWNER FILLS: database_id comes from `wrangler d1 create tatsuniya`. Nothing is created by this repo.
+    { "binding": "DB", "database_name": "tatsuniya", "database_id": "<from-wrangler-d1-create>", "migrations_dir": "migrations" }
+  ],
+  "ratelimits": [
+    { "name": "WRITE_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ]
+}
