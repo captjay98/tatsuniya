@@ -17,6 +17,8 @@ const scriptStep = (name, script, why) =>
 export const STEPS = [
   { name: "hook-tests", cmd: [node, ".kiro/hooks/tests/run.mjs"] },
   { name: "check-pins", cmd: [node, "scripts/check-pins.mjs"] },
+  // READ 8.6: bundle-budget measures dist/, and bundle-budget.test.mjs measures the real build, so build first.
+  { name: "build", cmd: [bin("vite"), "build"] },
   { name: "script-tests", cmd: [node, "--test", ...fs.readdirSync(path.join(root, "scripts/tests")).filter((f) => f.endsWith(".test.mjs")).map((f) => `scripts/tests/${f}`)] },
   // The remaining TATSU-R5.1 commands.
   { name: "check-tale-sync", cmd: [node, "scripts/check-tale-sync.mjs"] },
@@ -30,7 +32,7 @@ export const STEPS = [
     : { name: "unit-tests", notBuilt: "no tests/unit or tests/property yet" },
   { name: "e2e", cmd: [bin("playwright"), "test"] },
   scriptStep("verify-tales", "scripts/verify-tales.mjs", "CORP 2.1"),
-  scriptStep("bundle-budget", "scripts/bundle-budget.mjs", "not written yet"),
+  scriptStep("bundle-budget", "scripts/bundle-budget.mjs", "READ 8.3"),
 ];
 
 export function runSteps(steps, { log = console.log, cwd = root } = {}) {

@@ -12,8 +12,10 @@ import { createIdleTimer, firstBeatPath, idleSweep } from "./lamp-motion.js";
 import { startLevel, goDarker, LEVELS, normLevel, levelCeiling, levelCap, levelRank } from "./first-run.js";
 import { placeMenu } from "./place-menu.js";
 import { planeDepths, layersFrozen, parallaxOffset, mountLayerImages } from "./layers.js";
+import { interactiveBeat, skipLabel, skipAriaLabel } from "./interactive.js";
 import readerCfg from "../../config/reader.json";
 import frightCfg from "../../config/fright.json";
+import packCfg from "../../config/pack.json";
 
 export function startEngine({ tale, settings = {}, emit = () => {}, clock = () => new Date() }) {
 /* port: every window listener goes through track() so dispose can remove it. */
@@ -612,6 +614,7 @@ function updateCameraForBeat(beat) {
   const cam = getCam(beat);
   const scene = getScene(beat);
   applySceneLayers(scene);
+  syncClip(beat, scene);
 
   if (els.stageArt.dataset.sceneId !== scene.id) {
     els.stageArt.classList.add("is-fading");
@@ -797,9 +800,23 @@ function applySceneLayers(scene) {
   });
   // READ 8.2: the creature atlas, loaded lazily and only for a scene that has one (READ-R18.6).
   let dropCreature = () => {};
-  dropLayerImages = () => { dropImgs(); dropCreature(); dropCreature = () => {}; };
-  if (!scene.atlas) return;
+  let dropEffects = () => {};
+  dropLayerImages = () => { dropImgs(); dropCreature(); dropCreature = () => {}; dropEffects(); dropEffects = () => {}; };
   const forScene = scene.id;
+  // READ 8.3: fog, flicker, embers and soot, loaded lazily and only for a scene that has effects (READ-R18.6).
+  if (Array.isArray(scene.effects) && scene.effects.length) {
+    import("./effects.js").then(({ mountEffects }) => {
+      if (disposed || layerSceneId !== forScene) return;
+      const plane = document.getElementById("plane-mid");
+      if (!plane) return;
+      dropEffects = mountEffects(plane, scene.effects, {
+        reducedMotion: () => state.reducedMotion,
+        frozen: parallaxFrozen,
+        onError: (message) => emit({ type: "error", code: "image", message }),
+      });
+    }).catch(() => emit({ type: "error", code: "image", message: "the effects module failed to load" }));
+  }
+  if (!scene.atlas) return;
   import("./atlas.js").then(({ atlasValid, mountAtlasCreature }) => {
     if (disposed || layerSceneId !== forScene) return;
     if (!atlasValid(scene.atlas)) {
@@ -811,9 +828,41 @@ function applySceneLayers(scene) {
     dropCreature = mountAtlasCreature(plane, scene.atlas, {
       asset,
       frozen: parallaxFrozen,
+      depth: depths["plane-mid"],
       onError: (message) => { dropCreature = () => {}; emit({ type: "error", code: "image", message }); },
     });
   }).catch(() => emit({ type: "error", code: "image", message: "the creature module failed to load" }));
+}
+
+/* READ-R18.4 (READ 8.4): a scene's looping clip, on its own beat only. "poster" whenever the planes are frozen
+   (Reduced Motion, Gentle, baby-witch-town); the limits come from config/pack.json. */
+let clipKey = "";
+let dropClip = () => {};
+function syncClip(beat, scene) {
+  const clip = (Array.isArray(scene?.clips) ? scene.clips : []).find((c) => c?.beat === beat?.n);
+  const mode = parallaxFrozen() ? "poster" : "play";
+  const key = clip ? `${scene.id}|${clip.src}|${mode}` : "";
+  if (key === clipKey) return;
+  dropClip();
+  dropClip = () => {};
+  clipKey = key;
+  if (!clip) return;
+  const sceneId = scene.id;
+  import("./clips.js").then(({ clipValid, clipProblem, mountClip }) => {
+    if (disposed || clipKey !== key) return;
+    if (!clipValid(clip, packCfg)) {
+      emit({ type: "error", code: "image", message: clipProblem(clip, packCfg) });
+      return;
+    }
+    const plane = document.getElementById("plane-mid");
+    if (!plane) return;
+    dropClip = mountClip(plane, clip, {
+      mode,
+      asset,
+      onState: (s) => emit({ type: "clip", sceneId, state: s }),
+      onError: (message) => { dropClip = () => {}; emit({ type: "error", code: "image", message }); },
+    });
+  }).catch(() => emit({ type: "error", code: "image", message: "the clip module failed to load" }));
 }
 
 /* Move the lamp to a point in plate fractions. Used by the pointer, the first-beat drift and the idle sweep. */
@@ -919,10 +968,16 @@ function renderSteps() {
 
 function renderStones(beat) {
   if (!els.stonesBar) return;
-  const showStones = Boolean(beat.monster) && !state.stonesSkipped;
+  // READ-R18.5: the one interactive moment, on the beat the tale names, never on every monster beat.
+  const showStones = state.beatIdx === interactiveBeat(state.tale) && !state.stonesSkipped;
   els.stonesBar.hidden = !showStones;
   document.documentElement.dataset.stones = String(showStones);
   if (!showStones) return;
+  if (els.btnSkipStones) {
+    els.btnSkipStones.textContent = skipLabel(state.tale);
+    els.btnSkipStones.setAttribute("aria-label", skipAriaLabel(state.tale));
+    els.btnSkipStones.hidden = false;
+  }
 
   els.stonesDots.innerHTML = "";
   for (let i = 0; i < 7; i++) {
@@ -1449,7 +1504,7 @@ function wireEvents() {
   if (els.btnThrowStone) {
     els.btnThrowStone.addEventListener("click", () => {
       const beat = getBeat();
-      if (!beat.monster) return;
+      if (state.beatIdx !== interactiveBeat(state.tale) || state.stonesSkipped) return;
       state.stonesThrown = Math.min(7, state.stonesThrown + 1);
       state.creepPx = Math.max(0, state.creepPx - 8);
       root.style.setProperty("--threat-creep", `${state.creepPx}px`);
@@ -1604,6 +1659,9 @@ return {
     tracked.forEach((off) => off());
     timers.forEach((t) => clearTimeout(t));
     dropLayerImages();
+    dropClip();
+    dropClip = () => {};
+    clipKey = "";
     for (const p of ["--voice-glow", "--cam-x", "--cam-y", "--cam-zoom", "--dawn", "--lamp-x", "--lamp-y", "--lx", "--ly", "--px", "--py", "--threat-creep", "--creep", "--ambient-floor"]) root.style.removeProperty(p);
     delete root.dataset.fright;
     delete root.dataset.density;

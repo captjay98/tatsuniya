@@ -74,3 +74,17 @@ test("--steps <json> runs a stub list (exit code passes through)", () => {
   assert.equal(r.status, 1);
   assert.match(r.stdout, /FAIL x/);
 });
+
+// READ 8.6: bundle-budget measures dist/, so the gate builds before the script tests (bundle-budget.test.mjs measures
+// the real build too) and before the bundle-budget step; it is a real step now, never SKIPPED.
+test("a vite build step runs before script-tests and before bundle-budget, and bundle-budget is a real step", () => {
+  const names = STEPS.map((s) => s.name);
+  const build = names.indexOf("build");
+  assert.ok(build >= 0, "no build step");
+  assert.deepEqual(STEPS[build].cmd.slice(-1), ["build"]);
+  assert.ok(build < names.indexOf("script-tests"), "build runs before script-tests");
+  assert.ok(build < names.indexOf("bundle-budget"), "build runs before bundle-budget");
+  const bb = STEPS.find((s) => s.name === "bundle-budget");
+  assert.equal(bb.notBuilt, undefined);
+  assert.deepEqual(bb.cmd.slice(1), ["scripts/bundle-budget.mjs"]);
+});

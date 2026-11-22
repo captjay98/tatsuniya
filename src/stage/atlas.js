@@ -45,7 +45,7 @@ export function frameTransform(i, atlas) {
  * @param {{asset: (s: string) => string, frozen: () => boolean, onError: (m: string) => void}} opts
  * @returns {() => void} removes the creature and stops its timer
  */
-export function mountAtlasCreature(plane, atlas, { asset, frozen, onError }) {
+export function mountAtlasCreature(plane, atlas, { asset, frozen, onError, depth }) {
   const doc = plane.ownerDocument;
   const wrap = doc.createElement("div");
   wrap.className = "atlas-creature";
@@ -64,6 +64,8 @@ export function mountAtlasCreature(plane, atlas, { asset, frozen, onError }) {
   frame.append(img);
   const mover = doc.createElement("div");
   mover.className = "atlas-mover depth-plane plane-mid";
+  // The mover is not inside #plane-mid, so it carries the scene's mid depth itself (SF-B).
+  if (Number.isFinite(depth)) mover.style.setProperty("--layer-depth", String(depth));
 
   let ticks = 0;
   let timer = null;

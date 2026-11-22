@@ -266,6 +266,33 @@ button {
   max-inline-size: none;
 }
 
+/* Canvas effects (READ 8.3, READ-R18.3): fog, flicker, embers and soot on one canvas over the mid plane. Drawn by
+   effects.js, which holds one still frame under Reduced Motion, in Gentle and in baby-witch-town; no CSS animation. */
+.fx-layer {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+/* Looping clips (READ 8.4, READ-R18.4): composited through the lamp mask like the creature. The video loops on its
+   own clock, muted; Reduced Motion and Gentle show only the poster image (clips.js), so nothing here animates. */
+.clip-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at var(--lamp-x) var(--lamp-y), #000 0, #000 calc(var(--lamp-inner) * 0.6), transparent var(--lamp-inner));
+  mask-image: radial-gradient(circle at var(--lamp-x) var(--lamp-y), #000 0, #000 calc(var(--lamp-inner) * 0.6), transparent var(--lamp-inner));
+}
+.clip-layer video,
+.clip-layer img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
 .hotspot-plane {
   position: absolute;
   inset: 0;
@@ -883,6 +910,7 @@ html[data-fright="nightmare"] .hotspot-pin.is-monster[data-lit="true"] {
 
 .stone-skip-btn {
   min-block-size: 44px;
+  min-inline-size: 44px;
   padding: 0 10px;
   border-radius: 999px;
   border: 1px solid var(--hair);

@@ -108,6 +108,23 @@ describe("the engine shows the creature", () => {
     Object.defineProperty(style, "transform", { configurable: true, get: () => v, set: (x: string) => { writes += 1; v = x; } });
     await vi.advanceTimersByTimeAsync(2000);
     expect(writes).toBe(0);
+    // SF-C: lift the freeze; the creature moves again within a poll.
+    h.setSettings({ reducedMotion: false });
+    h.setSettings({ frightMode: "night" }); // Reduced Motion had forced Gentle (D16); the level is chosen after it lifts
+    await vi.advanceTimersByTimeAsync(1200);
+    expect([document.documentElement.dataset.reducedMotion, document.documentElement.dataset.fright]).toEqual(["false", "night"]);
+    expect(writes).toBeGreaterThan(0);
+    h.destroy();
+  });
+
+  // SF-B: the mover sits outside #plane-mid, so it carries the scene's mid depth itself.
+  it("gives the mover the scene's mid-plane depth, not the 0.75 fallback", async () => {
+    const t = taleWithAtlas();
+    t.scenes.courtyard.layers = [{ role: "mid", id: "svg-courtyard-mid", depth: 0.6 }];
+    const { h } = await mount(t);
+    const mover = document.querySelector<HTMLElement>(".atlas-mover")!;
+    expect(mover.style.getPropertyValue("--layer-depth")).toBe("0.6");
+    expect(document.getElementById("plane-mid")!.style.getPropertyValue("--layer-depth")).toBe("0.6");
     h.destroy();
   });
 
