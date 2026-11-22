@@ -452,3 +452,57 @@ Owner decision D22 (18 Nov 2026, launch set of seven tales). Updated: SI-36 (all
 Added 20 Nov 2026 (`.kiro` trim): SI-61 (narration skills versus `scripts/narrate.mjs`). Open.
 
 - **RESOLVED 22 Nov 2026 by owner Patch 10 (`docs/hook-patches.md`; engineer re-ran the hook suite: 1450/1450; the reviewer asks the owner to confirm who applied the patch).** Hook fixture `bundle-budget` / `heavy-dependency.json` (fsAppend) fails once a real `package.json` exists (22 Nov 2026, engineer, DEPLOY 1.2). Original report: `node .kiro/hooks/tests/run.mjs` printed `1449/1450 checks passed.`: the fsAppend variant appends the fixture to the real `package.json`, and the hook's `"dependencies"` regex reads the first (clean) block, so it exits 0. It passed before the scaffold because no `package.json` existed. The hook and fixture are owner-only and were not touched; `npm run verify` stays red on `hook-tests` until the owner patches the fixture or the hook (record in `docs/hook-patches.md`).
+
+## TATSU-SI-62: `clampPin` cannot keep a pin inside [8, W-8] when pinW + 16 > view.w
+
+- **Where.** `docs/interfaces.md` section 5 post-condition ("rect.left >= 8 and rect.right <= view.w - 8"); `src/stage/stage.js` `clampPin`; `tests/property/ClampPinPropertyTest.ts` (excludes those cases).
+- **Reading used.** When `pinW + 16 > view.w` no centre satisfies the post-condition, so `clampPin` pins the centre at `halfW` and the pin overflows on one side. The property test excludes that case.
+- **Proposed fix (owner or spec decision).** Either cap `.hotspot-pin` width in CSS to `view.w - 16` (preferred, keeps the post-condition universal), or qualify the post-condition in section 5 with "when pinW + 16 <= view.w".
+- **Status.** Open (22 Nov 2026, engineer). Neither the interface text nor the code was changed.
+
+## TATSU-SI-63: `plateToView` takes the plate size as a third argument; interfaces section 5 omits it
+
+- **Where.** `docs/interfaces.md` section 5 lists `plateToView(hotspot{x,y}, crop) -> { px, py }`; `src/stage/stage.js` implements `plateToView(hotspot, crop, plate)` because the crop scale applies to plate pixels.
+- **Reading used.** The code signature (three arguments) is correct; the plate size is needed to turn fractions into pixels.
+- **Status.** Open until section 5 is amended (22 Nov 2026, engineer; `docs/interfaces.md` not edited here).
+
+## TATSU-SI-64: Interfaces section 2 token defaults differ from the mock and `tokens.css`
+
+- **Where.** `docs/interfaces.md` section 2 gives `--soot: #09070a` and `--lx: 50%`; `mocks/theater/motion-theater.css` and `src/styles/tokens.css` use `--soot: #0b0907` and `--lx: 52%`.
+- **Reading used.** The mock values (the ported baseline, D8) are kept in the app; READ 2.1 only tests that each token is declared once.
+- **Status.** Open until the owner confirms which values are the defaults and section 2 or the CSS is amended (22 Nov 2026, engineer).
+
+## TATSU-SI-65: Reader port gaps found during READ 2.2 to 4.2 (22 Nov 2026, engineer)
+
+- **Fonts (READ-R2.1) — RESOLVED 22 Nov 2026 by D33.** Amended `READ-R2.1` and `READ 2.3` to the mock's actual five self-hosted faces (ten `latin` + `latin-ext` `.woff2` files in `public/fonts/` and `src/styles/fonts.css`: Gentium Plus 400, 400 italic, 700; Cormorant Garamond 500, 500 italic).
+- **Gate wording (READ-R4.2 against the mock).** The requirement's reply is "Ga ta nan, Let it come" (`docs/ui/screens.md` S4 says "Ga ta nan"); the mock's ritual dialog says "Reply: Ta je, ta komo!" and a different night line. The app uses the requirement text in both the gate and the ritual dialog (`src/stage/gate.js`). The Hausa wording of this product feature needs the Hausa reviewer's glance.
+- **`#stage` (READ-R4.1).** The requirement makes "`#stage` and `#player-bar`" inert; no `#stage` id exists in the mock or the contract. The app masks `#theater-shell` (which holds `#stage-viewport` and `#player-bar`) and `#player-bar`.
+- **Contract write (READ 2.2, READ-R1.3) — RESOLVED 22 Nov 2026.** Removed the duplicate `"contract/stage-contract.json"` line in `.kiro/agents/tatsuniya-engineer.json` (`D31`), added `player-bar` + `threshold-gate` + Amendment 3 (`D31`) to `contract/stage-contract.json`, and updated `scripts/kiro-ready.mjs` and `scripts/make-contract.mjs` to support approved `addedIds`.
+- **Status.** Fonts (`D33`) and contract (`D31`) closed; gate wording (`READ-R4.2`) remains open for Hausa reviewer glance, `#stage` note stays documented.
+
+## TATSU-SI-66: Reader config and local keys differ from `docs/interfaces.md` sections 1.5, 3 and 8 (22 Nov 2026, engineer; reader-engine 5.2 to 6.5 review round 1, B6)
+
+- **Fixed in code.** `config/fright.json` now uses `maxIntensity` and `levelThresholds` (section 1.5) instead of the invented `maxLevel`; `idleSweepSeconds` and `ambientFloor` are read from `config/fright.json`; `settings.firstRunDone` and `settings.density` are honoured; the reader's `intensityCap` only lowers the ceiling; Nightmare is capped by the tale's own level (FRIGHT-R9.3).
+- **Still open (section 8 gap).** The engine writes five `localStorage` keys that section 8 does not list: `tatsuniya_first_run_done`, `tatsuniya_fright_choice`, `tatsuniya_density`, `tatsuniya_en_open`, `tatsuniya_drag_hint_done` (plus the mock's `tatsuniya_motion_words` and `tatsuniya_motion_bookmarks`). Section 8 says they belong in `tatsuniya.settings.v2` (`firstRunDone`, `density`, `seenDragHint`) and the `savedWords` and `bookmarks` stores, owned by `library-offline-pwa`. Moving them waits for that spec (LIB 1.1).
+- **Still open.** `topLevelEnabled` is read as a setting (test and judge convenience); section 3 lists it only in `config/fright.json`. `idleSweepSeconds` also remains in `config/reader.json`, unused.
+- **Event numbering.** Section 4 does not say whether `beat` in `word` and `show-text` is zero- or one-based. The code now uses the beat number `n` (one-based) for `word`, `save-word` and `show-text`, and the zero-based `index` only in `beat`.
+- **Status.** Open until section 8 and section 4 are amended.
+
+## TATSU-SI-67: reader-engine 6.5 asks for shelf and landing badges that need routes another spec owns (22 Nov 2026, engineer; round 2 review B3)
+
+- **Gap.** Task 6.5 says the shelf and landing badges name Nightmare. `src/routes/shelf/index.tsx` and `src/routes/index.tsx` are blank placeholders; the shelf belongs to `library-offline-pwa` and the landing page to `marketing-site`, which have not run. There is nothing to badge yet.
+- **Done in 6.5.** The reader side: four-level segmented control, mode chip, "Go darker" to Nightmare, disabled option with its reason in text (`tests/unit/FrightLabelsTest.ts`, `tests/e2e/settings-nightmare.spec.ts`).
+- **Open.** The shelf and landing badges: the task-auditor should not tick 6.5 whole. Owner decision: split it, or carry the badge requirement as a task in the shelf and marketing specs.
+- **Also open (layout, reader-engine 7.5).** `tests/e2e/phone-not-too-full.spec.ts` "plate keeps its share" fails on the "reading" chrome sum (0.55 to 0.57, limit 0.505) and with the More sheet open in "listening" at 390x844 (0.438, minimum 0.495). This is the phone layout budget of 7.5, not 5.2 to 6.5.
+
+## TATSU-SI-68: reader-engine 7.5 round 4: open items (22 Nov 2026, engineer)
+
+- **Fixed in code.** BL1 (own `#draft-badge`; `#prov-toggle` 44 px button, `data-prov-open`), BL2 (no-Popover fallback: class `:popover-open`, `data-no-popover`), SF1 (`#mode-chip` is a button that opens Settings), SF3 (layout flags cleared in `init` and `dispose`), SF4 (`inAppReduced` OR-ed with the OS setting), N5. Tests: `tests/unit/ReaderReviewRound4Test.ts`, `tests/e2e/phone-provenance-and-sheet.spec.ts`.
+- **SF1 residual.** `#mode-chip` is still about 20 px tall on a phone; a 44 px hit area needs a header-budget decision (READ-R19.1 against READ target size).
+- **SF2.** `config/reader.json` (`plateShare`, `chromeShare`, `phone.*`) is not in `docs/interfaces.md`; CSS still hard-codes 48, 28, 56 and the caption cap, and `readerCfg` is unused in `engine.js`. Interfaces section needs the key list; the e2e reads the config, the CSS does not.
+- **SF5, SF6.** `R3-S2` cannot fail without the guard (the cue emits no event); no demo beat has audio, so READ-R11.3 with real audio is untested. Needs a fixture beat with audio and a `dread` event.
+- **SF7.** Auta-dodo values fill in for any tale; plates are JPEG, not AVIF/WebP; the stage shows no AI-assisted label. Not changed here.
+- **SF8.** The production build strips the `vh` fallbacks before `dvh`; `node scripts/check-viewport-units.mjs` exits 1 on `dist/` (6 declarations). It is not in the verify gate. Needs a build-config decision (CSS minifier setting).
+- **Status.** Open for the owner on SF2, SF5 to SF8 and the SF1 residual.
+
+- **READ 7.5 round 5 (22 Nov 2026): `docs/interfaces.md:162` is weaker than the honesty rule.** The reader now shows "Modern Boko draft" unless `review.needsNativeReview === false` and `review.by` and `review.date` are set; `mountStage` already rejects a tale with no `review`. Owner to align the interfaces text. Also open: `config/reader.json` is not listed in `docs/interfaces.md` (TATSU-SI-66).

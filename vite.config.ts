@@ -20,6 +20,9 @@ const taleSlugs = [
 ];
 
 export default defineConfig({
+  // The CSS minifier merges a vh fallback away when a dvh line follows it, which breaks Chrome 91 class browsers
+  // (READ-R14, TATSU-SI-60); the stylesheet is small, so it ships unminified and `check-viewport-units` guards dist.
+  build: { cssTarget: "chrome91", cssMinify: false },
   plugins: [
     tanstackStart({
       prerender: { enabled: true, crawlLinks: true, failOnError: true },

@@ -153,10 +153,12 @@ if (exists("contract/stage-contract.json") && exists("mocks/theater/index.html")
   const html = read("mocks/theater/index.html");
   const css = read("mocks/theater/motion-theater.css");
   const have = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-  // An id may be absent only if an approved amendment retires it.
-  const retired = new Set((c.amendments ?? []).filter((a) => a.approvedBy).flatMap((a) => a.retiredIds ?? []));
-  const gone = c.ids.filter((i) => !have.has(i) && !retired.has(i));
-  add("contract", "locked ids present in the reader", gone.length ? "FAIL" : "PASS", gone.length ? `missing: ${gone.slice(0, 6).join(", ")}${gone.length > 6 ? "..." : ""}` : `${c.ids.length} ids (${retired.size} retired by amendment)`);
+  // An id may be absent from the mock only if an approved amendment retires it or adds it for the ported app.
+  const approved = (c.amendments ?? []).filter((a) => a.approvedBy);
+  const retired = new Set(approved.flatMap((a) => a.retiredIds ?? []));
+  const added = new Set(approved.flatMap((a) => a.addedIds ?? []));
+  const gone = c.ids.filter((i) => !have.has(i) && !retired.has(i) && !added.has(i));
+  add("contract", "locked ids present in the reader", gone.length ? "FAIL" : "PASS", gone.length ? `missing: ${gone.slice(0, 6).join(", ")}${gone.length > 6 ? "..." : ""}` : `${c.ids.length} ids (${retired.size} retired, ${added.size} added by amendment)`);
   const bad = c.tokens.filter((t) => (css.match(new RegExp(`${t}\\s*:`, "g")) ?? []).length !== 1);
   add("contract", "tokens declared exactly once", bad.length ? "FAIL" : "PASS", bad.join(", "));
 }

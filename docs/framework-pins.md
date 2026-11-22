@@ -67,6 +67,12 @@ What was run on the scaffold day: `npm install --save-exact` (214 packages, 0 vu
 
 Dev-dependency added 2026-11-22 for the zero-console-errors check (DEPLOY 1.2): `@playwright/test` 1.65.1 (`npm view @playwright/test version` on 2026-11-22), pinned exactly in `devDependencies`. It brings the optional `fsevents` (install script, not approved). `tests/e2e/scaffold-blank.spec.ts` ran green against `vite dev` at 360x800 and 1440x900 with the locally cached Chromium (`npx playwright test`: 2 passed): no console error or warning, no page error, no off-origin request, no horizontal scroll. It is a step (`e2e`) of `npm run verify` since 22 Nov 2026. `vitest.config.ts` keeps Vitest away from `tests/e2e`.
 
+Dev-dependency added 2026-11-22 for the reader-engine property tests (READ 1.1 to 1.4): fast-check 4.11.0 (`npm view fast-check version` on 2026-11-22), pinned exactly in `devDependencies`. Used by `tests/property/*`; seeded runs print the seed on failure.
+
+Dev-dependency added 2026-11-22 for the reader-engine DOM tests (READ 3.1 to 4.1): jsdom 31.0.1 (`npm view jsdom version` on 2026-11-22; engines `^22.22.2 || ^24.15.0 || >=26.0.0`, so Node 26.3.0 is supported), pinned exactly in `devDependencies`. Used through `// @vitest-environment jsdom` in `tests/unit/*Test.ts` and `tests/property/*Test.ts`; never shipped to the browser.
+
+Dev-dependency added 2026-11-22 for the reader-engine accessibility checks (READ 4.3, 5.3, 7.3: "with axe"): @axe-core/playwright 4.14.0 (`npm view @axe-core/playwright version` on 2026-11-22), pinned exactly in `devDependencies`. Used only by `tests/e2e/*.spec.ts`; never shipped to the browser.
+
 ## Tool pins (MCP, from the same registry check)
 
 | Package | `.kiro/settings/mcp.json` today | registry 2026-11-17 |

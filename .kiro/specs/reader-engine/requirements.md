@@ -29,7 +29,7 @@ _User story: As a maintainer, I want the stage's ids and tokens to be locked, so
 
 _User story: As a Hausa reader offline, I want the hooked letters to render with no network, so that the text is correct anywhere._
 
-1. THE SYSTEM SHALL self-host Gentium Plus (400, 400 italic, 700, 700 italic) and Cormorant Garamond (500, 600, 600 italic, 700) as `.woff2` under `public/fonts/` and set `font-src 'self'`.
+1. THE SYSTEM SHALL self-host the mock's five font faces — Gentium Plus (400, 400 italic, 700) and Cormorant Garamond (500, 500 italic), ten `latin` and `latin-ext` `.woff2` files — under `public/fonts/` and set `font-src 'self'` (D33, TATSU-SI-65).
 2. THE SYSTEM SHALL render `ɓ ɗ ƙ ƴ Ɓ Ɗ Ƙ Ƴ` from those files with zero external requests and zero console errors over HTTP and `file://`.
 
 ### READ-R3: Viewport-clamped hotspots and touch targets

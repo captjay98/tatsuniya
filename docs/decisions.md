@@ -36,6 +36,7 @@ Owner decisions recorded 17 Nov 2026 from the owner's chat messages (verbatim re
 | D32 | 22 Nov 2026 | Owner approves `YarnGPT2` (`saheedniyi/YarnGPT2`, Apache-2.0) as local fallback if Gemini TTS fails (`Spitch` cloud fallback; `Murya`/`MMS`/`Soro` CC-BY-NC kept non-shipping) |
 | D31 | 22 Nov 2026 | Owner approves `deploy 1.2` `package.json` scaffold + Nov 22 exact pins, `.kiro/agents/` updates (`c458e3a`/S1–S10), `TATSU-SI-4` contract ids (`#threshold-gate`, `#player-bar`), and remaining `S2–S9` defaults so autopilot runs continuously to `S10` |
 | D29 | 21 Nov 2026 | Primary plate renderer: Direct Gemini Image API (`models/gemini-nano-banana-2.1` via `GEMINI_API_KEY` and `scripts/render-plate.mjs` + `magick` cutout matte extraction), keeping `agy` (`gemini-4-hydrogen-high`) as offline/no-key fallback |
+| D33 | 22 Nov 2026 | Reader fonts (`READ-R2.1`, `TATSU-SI-65`): self-host the mock's five faces (`Gentium Plus` 400/400i/700, `Cormorant Garamond` 500/500i — ten `latin`/`latin-ext` `.woff2` files); do not add unused 600/700i faces |
 
 D15 to D19 were **decided by the assistant under the owner's delegation: "you can decide all of these open decisions"** (owner message, 18 Nov 2026). Each can be changed by the owner; a change is a new dated entry here, not an edit of these. D20 (the `auta-dodo` citation, TATSU-SI-51, and the provenance checker) is decided below on the same basis.
 
@@ -444,3 +445,9 @@ These are Gemini Voice Design voices created in the owner's project. They supers
 **Decision (owner confirmed in shell on 22 Nov 2026).**
 - **Fallback chain (`TATSU-SI-61`):** Primary synthetic narration stays Gemini 3.8 Flash TTS with the `D30` voices. If Gemini fails or hits quota/key limits, `scripts/narrate.mjs` and `config/voices.json` may fall back to local **`YarnGPT2`** (`saheedniyi/YarnGPT2`, **Apache-2.0**, speakers `hausa_male2` / `hausa_female2` with `num_beams=5`, e.g. via the `hausa-bench` Python runner when present locally), alongside **Spitch** as cloud fallback and `--provider fake` for offline pipeline proofs.
 - **Licence guard:** Local `CC-BY-NC*` models tested in the bench (`Murya`, `Meta MMS-TTS`, `Soro-TTS`) remain draft/pipeline-only and must never be shipped in `public/audio/` without a separate commercial licence.
+
+## D33. Reader self-hosted fonts follow the mock's five faces (22 Nov 2026, owner approved)
+
+**Decision (`READ-R2.1`, `READ 2.3`, `TATSU-SI-65`, 22 Nov 2026).**
+- `READ-R2.1` and `READ 2.3` are amended to self-host the mock's actual **five font faces** (`10` `.woff2` files across `latin` and `latin-ext` in `public/fonts/` and `src/styles/fonts.css`): **Gentium Plus** `400`, `400 italic`, `700` and **Cormorant Garamond** `500`, `500 italic`.
+- The CSS in `src/stage/reader.css` (ported from `mocks/theater/motion-theater.css`) uses weights `400` and `500`; the four extra weights (`Gentium Plus 700 italic`, `Cormorant Garamond 600, 600 italic, 700`) never shipped in the mock and are not added. All eight hooked Hausa glyphs (`ɓɗƙƴƁƊƘƳ`) remain verified offline by `scripts/tests/font-glyphs.test.mjs` and `tests/e2e/fonts-offline.spec.ts`.

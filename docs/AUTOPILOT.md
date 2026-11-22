@@ -15,11 +15,9 @@ Deadline: Kiroween freeze 4 Dec 2026, 2:00 pm PT. Written 18 Nov 2026.
   ticks its own work. A task is ticked only by `task-auditor`, after a green
   `node .kiro/hooks/scripts/post-task-verify.mjs` on the exact tree, with no write in between (the tick-gate hook enforces it;
   a ledger write changes the fingerprint, so the conductor writes the ledger only after the auditor has ticked).
-- Recipes: `.kiro/workflows/*.workflow.json`. Launching a recipe from an interactive session is UNVERIFIED
-  (`docs/evidence/autopilot/interactive-findings.md`). The conductor therefore runs the recipe's steps itself as subagent
-  calls: same agent, the step's prompt text, the same loop limit and stop condition. If a launcher exists in the session,
-  it may use it; a recipe that would end with `onMaxIterations: pause` is run by hand instead, so nothing waits for a person.
-- Each delegation is one block: `DELEGATING TO / TASK / CONTEXT / CONSTRAINT / ACCEPTANCE`. At most three lanes in parallel.
+- Recipes: `.kiro/workflows/*.workflow.json`. `tatsuniya-conductor` has `run_workflow`, `inspect_workflow`, `update_workflow` and `send_message` in its `tools` array (`run_workflow` accepts workspace recipe paths `/Users/captjay98/projects/tatsuniya/.kiro/workflows/<name>.workflow.json`, confirmed against `workspaceTrusted: true` and `@kiro/agent` tool filtering). Prefer launching each stage's `.workflow.json` recipe natively with `run_workflow` (recording each `wf_*` id via `ledger.mjs note`) so every recipe runs in Kiro's workflow engine and completes via automatic notification wakeups; fall back to `subagent/...` calls only for single-lane tasks or if `run_workflow` refuses, and close paused `onMaxIterations: pause` loops cleanly via `inspect_workflow` + `update_workflow` (`update_status`, `aborted`) after logging `BLOCKED`.
+- Commit staging rule: `protect-kiro` blocks any shell `git add`/`git commit` naming `.kiro/hooks/**`, `.kiroignore`, or `.kiro/specs/*/tasks.md`. Agent commits via `tatsuniya-engineer` stage ONLY non-protected batch files (`src/`, `tests/`, `scripts/`, `public/`, docs, `docs/RUN-LEDGER.json`) by name; ticked `tasks.md`, hook logs and hook/manifest files stay unstaged for owner `scripts/checkpoint.sh`.
+- Each delegation is one block: `DELEGATING TO / TASK / CONTEXT / CONSTRAINT / ACCEPTANCE`. Keep each `deliver-spec-tasks` or engineer batch small (3–5 tasks max per call) so subagents don't stall on oversized turns; run at most three independent lanes in parallel.
 
 ## Ledger commands (the only way to write the ledger)
 
@@ -219,7 +217,7 @@ re-checks by observation: a `blocks.jsonl` line, a hook message in the session, 
 
 `bash scripts/checkpoint.sh --dry-run` shows the files; `bash scripts/checkpoint.sh` makes a LOCAL commit on
 `autopilot/run-1`. It refuses `main` and `master`, never pushes, never stages `.env`, `.env.*` (so not `.env.example` either: commit that one yourself), keys or `.autopilot-stop`. Run it before
-the start and after the run, or between sessions. The engineer may also commit locally on `autopilot/run-1` when the conductor's task asks (D24); the script is the owner's fallback.
+the start and after the run, or between sessions. `tatsuniya-engineer` also commits non-protected batch files locally on `autopilot/run-1` when the conductor's task asks (D24), explicitly excluding `.kiro/hooks/**`, `.kiroignore`, and `.kiro/specs/*/tasks.md` (`protect-kiro` blocks shell `git add`/`commit` naming them); `scripts/checkpoint.sh` commits those remaining ticked `tasks.md` and hook files safely as owner.
 
 ## The end
 

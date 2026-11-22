@@ -20,6 +20,7 @@ export const STEPS = [
   { name: "script-tests", cmd: [node, "--test", ...fs.readdirSync(path.join(root, "scripts/tests")).filter((f) => f.endsWith(".test.mjs")).map((f) => `scripts/tests/${f}`)] },
   // The remaining TATSU-R5.1 commands.
   { name: "check-tale-sync", cmd: [node, "scripts/check-tale-sync.mjs"] },
+  { name: "viewport-units", cmd: [node, "scripts/check-viewport-units.mjs"] }, // src, and dist when it exists (SF8)
   { name: "traceability", cmd: [node, "scripts/traceability.mjs", "--check"] },
   { name: "kiro-ready", cmd: [node, "scripts/kiro-ready.mjs"] }, // static only; never --live
   scriptStep("verify-interfaces", "scripts/verify-interfaces.mjs", "IFACE 1.1"),

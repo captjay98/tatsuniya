@@ -1,0 +1,98 @@
+// @vitest-environment jsdom
+// READ 3.5. Properties READ-P13, READ-P14. Requirements READ-R7.1, READ-R7.4, READ-R7.5, READ-R7.6.
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { renderSourceSheet, spreadLabel, scanPath, markBox } from "../../src/stage/source-sheet.js";
+
+const root = path.resolve(__dirname, "../..");
+const markup = fs.readFileSync(path.join(root, "src/stage/stage.html"), "utf8");
+const tale = JSON.parse(fs.readFileSync(path.join(root, "public/demo/auta-dodo.json"), "utf8"));
+const $ = (id: string) => document.getElementById(id) as HTMLElement;
+
+beforeEach(() => { document.body.innerHTML = markup; });
+afterEach(() => { document.body.innerHTML = ""; });
+
+describe("READ-R7.1 the spread label", () => {
+  it("Tremearne: 1914 Hausa p. <n> | 1913 English pp. <a>-<b>", () => {
+    expect(spreadLabel(tale, tale.beats[0])).toBe("1914 Hausa p. 151 | 1913 English pp. 408–410");
+  });
+  it("Rattray: Facing Ajami leaf | 1913 Romanised + English", () => {
+    const r = { ...tale, source: { ...tale.source, collection: "rattray-1913", hasAjami: true } };
+    expect(spreadLabel(r, tale.beats[0])).toBe("Facing Ajami leaf | 1913 Romanised + English");
+  });
+});
+
+describe("READ-P13 the sheet matches the beat", () => {
+  for (const beat of tale.beats) {
+    it(`beat ${beat.n}`, () => {
+      renderSourceSheet(document, tale, beat);
+      const dialog = $("source-dialog");
+      expect((dialog.querySelector(".src-spread-label") as HTMLElement).textContent).toBe(spreadLabel(tale, beat));
+      expect((dialog.querySelector(".src-beat-page") as HTMLElement).textContent).toBe(beat.sourcePage);
+      const boxes = markBox(beat.sourceSpread);
+      for (const [id, box] of [["src-ajami-box", boxes.ajami], ["src-text-box", boxes.text]] as const) {
+        const s = $(id).style;
+        if (box) expect({ top: s.top, left: s.left, width: s.width, height: s.height }).toEqual(box);
+        else expect($(id).hidden).toBe(true);
+      }
+      expect($("src-colonial-line").textContent).toContain(beat.colonial1913);
+      expect($("src-modern-line").textContent).toContain(beat.ha);
+      expect(($("src-corpus-note").textContent ?? "").length).toBeGreaterThan(0);
+    });
+  }
+
+  it("READ-R7.5 there is no Ajami toggle anywhere (Option B)", () => {
+    renderSourceSheet(document, tale, tale.beats[0]);
+    expect(document.getElementById("chk-ajami")).toBeNull();
+    expect(document.getElementById("sub-ajami-wrap")).toBeNull();
+    expect(document.querySelectorAll('[data-toggle="ajami"]').length).toBe(0);
+  });
+});
+
+describe("READ-R7.6 every scan is labelled with volume, story and page", () => {
+  it("each leaf caption names the volume year, the story number and a page", () => {
+    renderSourceSheet(document, tale, tale.beats[2]);
+    for (const id of ["src-left-caption", "src-text-caption"]) {
+      const t = $(id).textContent ?? "";
+      expect(t).toMatch(/19(13|14)/);
+      expect(t).toMatch(/No\. 86/);
+      expect(t).toMatch(/pp?\. \d+/);
+    }
+    for (const id of ["src-ajami-img", "src-text-img"]) expect(($(id) as HTMLImageElement).alt).toMatch(/p\. \d+/);
+  });
+});
+
+describe("READ-P14 and READ-R7.4 scans are listed and linked", () => {
+  it("each scan links to its Internet Archive page from source.scans", () => {
+    renderSourceSheet(document, tale, tale.beats[0]);
+    const links = [...$("source-dialog").querySelectorAll<HTMLAnchorElement>("a.scan-link")];
+    expect(links.map((a) => a.href)).toEqual([tale.source.scans.hausa, tale.source.scans.primary]);
+    for (const a of links) {
+      expect(a.href.startsWith("https://archive.org/")).toBe(true);
+      expect(a.rel).toContain("noopener");
+    }
+  });
+
+  it("every scan src is an allowed local path public/scans/<slug>/<file>.webp that exists and is at most 140 KB", () => {
+    for (const beat of tale.beats) {
+      renderSourceSheet(document, tale, beat);
+      for (const id of ["src-ajami-img", "src-text-img"]) {
+        const src = $(id).getAttribute("src") ?? "";
+        expect(src).toMatch(/^\/scans\/auta-dodo\/[a-z0-9-]+\.webp$/);
+        const file = path.join(root, "public", src);
+        expect(fs.existsSync(file)).toBe(true);
+        expect(fs.statSync(file).size).toBeLessThanOrEqual(140 * 1024);
+      }
+    }
+  });
+
+  it("scanPath maps the mock's page-relative jpg to the tale's webp", () => {
+    expect(scanPath("./scans/tremearne-p409.jpg", "auta-dodo")).toBe("/scans/auta-dodo/tremearne-p409.webp");
+  });
+
+  it("the static markup bundles no other scan", () => {
+    const srcs = [...markup.matchAll(/src="([^"]*scans[^"]*)"/g)].map((m) => m[1]);
+    for (const s of srcs) expect(s).toMatch(/^\/scans\/auta-dodo\/[a-z0-9-]+\.webp$/);
+  });
+});

@@ -21,10 +21,10 @@ The runbook is `docs/AUTOPILOT.md`; the paste-in prompts are `docs/AUTOPILOT-PRO
 
 ## Delegate, do not do
 
-- The conductor has no write tool. Each delegation is one block: `DELEGATING TO / TASK / CONTEXT / CONSTRAINT / ACCEPTANCE`; at most three lanes in parallel. Read the last line of each result (`VERDICT: ...`) and record it with `ledger.mjs verdict`.
+- The conductor has no write tool. Each delegation is one block: `DELEGATING TO / TASK / CONTEXT / CONSTRAINT / ACCEPTANCE`; keep each `deliver-spec-tasks` or build batch small (3–5 tasks max per call) and run at most three lanes in parallel. Read the last line of each result (`VERDICT: ...`) and record it with `ledger.mjs verdict`.
 - Builders build; reviewers (`claude-opus-5.5`, 2x credits) review; a builder never reviews or ticks its own work. Only `task-auditor` ticks, after a green post-task verify on the exact tree with nothing written in between. Write the ledger only after the tick.
 - A review round is capped at three per batch; the ledger refuses a fourth.
-- If a workflow recipe cannot be launched from the session, run its steps as sub-agent calls with the same agents and prompts.
+- `tatsuniya-conductor` has `run_workflow`, `inspect_workflow`, `update_workflow`, and `send_message` in its tool belt: launch `.kiro/workflows/<name>.workflow.json` via `run_workflow` (recording each `wf_*` id via `ledger.mjs note`), falling back to sub-agent calls only if `run_workflow` refuses or for narrow single-lane fixes/commits.
 
 ## Honesty rules that stay on
 
@@ -36,7 +36,7 @@ Run `node scripts/review-board.mjs`, then `node scripts/morning-report.mjs`, and
 
 ## Workflows per stage (D24)
 
-The conductor chains flat workflows (nested ones are not supported) and runs their steps as sub-agent calls if no launcher exists. `node scripts/ledger.mjs resume` prints the chain for the stage; the map is `STAGE_WORKFLOWS` in `scripts/ledger.mjs`.
+The conductor chains flat workflows (nested ones are not supported) via `run_workflow` using `/Users/captjay98/projects/tatsuniya/.kiro/workflows/<name>.workflow.json`, falling back to sub-agent calls only if `run_workflow` refuses. `node scripts/ledger.mjs resume` prints the chain for the stage; the map is `STAGE_WORKFLOWS` in `scripts/ledger.mjs`.
 
 - S1, S2, S3, S6: `deliver-spec-tasks`.
 - S4 (`auta-dodo`) and S5 (each other tale, one at a time): `compile-and-audit-a-tale`, then `render-plates`, then `narrate-a-tale` (live only with `SPITCH_API_KEY`, a cap and a passing `--probe`; else fake), then `visual-gate`.
@@ -44,4 +44,4 @@ The conductor chains flat workflows (nested ones are not supported) and runs the
 - S8: `deploy-and-verify` (preflight only; the real deploy is the owner's).
 - S9: `visual-gate`, then `demo-rehearsal` (url, script `docs/demo-script.md`; read-only, never fixes), then `submission-readiness`, which also runs after S3 and after S5.
 - S10: not a workflow: `node scripts/review-board.mjs`, then `node scripts/morning-report.mjs`.
-- Commit policy: only the conductor's task may ask the engineer to commit, locally, on `autopilot/run-1`; never push; never on `main`.
+- Commit policy: only the conductor's task may ask the engineer to commit, locally, on `autopilot/run-1`; never push; never on `main`; always exclude `.kiro/hooks/**`, `.kiroignore`, and `.kiro/specs/*/tasks.md` from `git add` (`protect-kiro` blocks them; owner `scripts/checkpoint.sh` commits them).

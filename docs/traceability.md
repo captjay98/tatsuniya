@@ -28,25 +28,25 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | CORP-R11 | 7 | 7 | 5 | 0 | CORP 7.1, CORP 7.2, CORP 7.3, CORP 7.4, CORP 7.5 |
 | CORP-R12 | 6 | 6 | 11 | 0 | CORP 9.0, CORP 9.1, CORP 9.2, CORP 9.3, CORP 9.4, CORP 9.5, CORP 9.6, CORP 9.7, CORP 9.8, CORP 9.9, CORP 9.10 |
 | CORP-R13 | 4 | 4 | 3 | 0 | CORP 8.1, CORP 8.2, CORP 8.3 |
-| READ-R1 | 5 | 5 | 4 | 0 | READ 2.1, READ 2.2, READ 4.1, READ 4.2 |
-| READ-R2 | 2 | 2 | 1 | 0 | READ 2.3 |
-| READ-R3 | 5 | 5 | 3 | 0 | READ 1.1, READ 3.2, READ 4.5 |
-| READ-R4 | 6 | 6 | 2 | 0 | READ 1.2, READ 3.1 |
-| READ-R5 | 4 | 4 | 2 | 0 | READ 1.3, READ 3.3 |
+| READ-R1 | 5 | 5 | 4 | 2 | READ 4.1, READ 4.2 |
+| READ-R2 | 2 | 2 | 1 | 1 |  |
+| READ-R3 | 5 | 5 | 3 | 2 | READ 4.5 |
+| READ-R4 | 6 | 6 | 2 | 2 |  |
+| READ-R5 | 4 | 4 | 2 | 2 |  |
 | READ-R6 | 4 | 4 | 1 | 0 | READ 3.4 |
-| READ-R7 | 6 | 6 | 2 | 0 | READ 1.4, READ 3.5 |
+| READ-R7 | 6 | 6 | 2 | 1 | READ 3.5 |
 | READ-R8 | 4 | 4 | 2 | 0 | READ 4.1, READ 4.2 |
 | READ-R9 | 6 | 6 | 2 | 0 | READ 3.6, READ 3.7 |
 | READ-R10 | 5 | 5 | 3 | 0 | READ 4.3, READ 4.4, READ 4.5 |
-| READ-R11 | 7 | 7 | 3 | 0 | READ 5.1, READ 5.2, READ 5.3 |
-| READ-R12 | 6 | 6 | 3 | 0 | READ 6.1, READ 6.2, READ 6.3 |
-| READ-R13 | 3 | 3 | 2 | 0 | READ 6.4, READ 6.5 |
+| READ-R11 | 7 | 7 | 3 | 1 | READ 5.1, READ 5.2 |
+| READ-R12 | 6 | 6 | 3 | 1 | READ 6.2, READ 6.3 |
+| READ-R13 | 3 | 3 | 2 | 1 | READ 6.5 |
 | READ-R14 | 3 | 3 | 1 | 0 | READ 7.1 |
 | READ-R15 | 3 | 3 | 1 | 0 | READ 7.2 |
 | READ-R16 | 3 | 3 | 1 | 0 | READ 7.3 |
 | READ-R17 | 3 | 3 | 1 | 0 | READ 7.4 |
 | READ-R18 | 8 | 8 | 6 | 0 | READ 8.1, READ 8.2, READ 8.3, READ 8.4, READ 8.5, READ 8.6 |
-| READ-R19 | 5 | 5 | 2 | 0 | READ 7.5, READ 7.6 |
+| READ-R19 | 5 | 5 | 2 | 1 | READ 7.6 |
 | FRIGHT-R1 | 4 | 4 | 2 | 0 | FRIGHT 1.1, FRIGHT 2.8 |
 | FRIGHT-R2 | 4 | 4 | 2 | 0 | FRIGHT 1.2, FRIGHT 2.1 |
 | FRIGHT-R3 | 7 | 7 | 2 | 0 | FRIGHT 1.3, FRIGHT 2.2 |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 7 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 21 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

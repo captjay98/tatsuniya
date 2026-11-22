@@ -67,6 +67,7 @@
     "plane-mid",
     "play-icon",
     "play-voice-ring",
+    "player-bar",
     "report-context",
     "report-dialog",
     "report-form",
@@ -112,6 +113,7 @@
     "svg-courtyard-mid",
     "svg-door-glow",
     "theater-shell",
+    "threshold-gate",
     "wordbook-list",
     "wordbook-total"
   ],
@@ -148,6 +150,16 @@
         "note-pop-diff"
       ],
       "supersedes": 1
+    },
+    {
+      "id": 3,
+      "date": "2026-11-22",
+      "approvedBy": "Owner D31 (TATSU-SI-4)",
+      "reason": "Addition only: add #threshold-gate and #player-bar for the ported React/DOM stage seam (READ 2.2 / TATSU-SI-4).",
+      "addedIds": [
+        "threshold-gate",
+        "player-bar"
+      ]
     }
   ]
 }

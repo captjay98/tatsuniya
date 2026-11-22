@@ -1,0 +1,8 @@
+{
+  "maxIntensity": 1,
+  "levelThresholds": { "nightmare": 0.9, "fulldark": 0.5, "night": 0.2 },
+  "firstRunLevel": "night",
+  "idleSweepSeconds": 4,
+  "ambientFloor": 0.18,
+  "topLevelEnabled": true
+}

@@ -1,0 +1,1540 @@
+/* Ported from mocks/theater/motion-theater.js (D8: port, never regenerate). The body is unchanged except where a comment
+   says "port:". It runs once per mount inside startEngine() and returns a dispose function (READ-R8.3). */
+import { createShadowTheater } from "./shadows.js";
+import { createHauntedAudio } from "./audio.js";
+import { coverCrop, plateToView, clampPin } from "./geometry.js";
+import { ritualForClock, GATE_CALL, GATE_REPLY, TSINKE_NOTICE } from "./gate.js";
+import { renderTokens, markCurrent, tokenAt, badgeFor, renderCaptions, afterBeatEnd, cadenceDuration } from "./player.js";
+import { createNotePopover } from "./note-popover.js";
+import { renderSourceSheet } from "./source-sheet.js";
+import { densityFor, revealedCount, DENSITIES } from "./density.js";
+import { createIdleTimer, firstBeatPath, idleSweep } from "./lamp-motion.js";
+import { startLevel, goDarker, LEVELS, normLevel, levelCeiling, levelCap, levelRank } from "./first-run.js";
+import { placeMenu } from "./place-menu.js";
+import readerCfg from "../../config/reader.json";
+import frightCfg from "../../config/fright.json";
+
+export function startEngine({ tale, settings = {}, emit = () => {}, clock = () => new Date() }) {
+/* port: every window listener goes through track() so dispose can remove it. */
+const tracked = [];
+function track(target, type, fn, opts) {
+  target.addEventListener(type, fn, opts);
+  tracked.push(() => target.removeEventListener(type, fn, opts));
+}
+const timers = new Set();
+/* port: no sound before the reader's first gesture (READ-R9.6, READ-P17). A programmatic play() or a sound: true
+   setting only records the wish; the first pointerdown or keydown on the page lets audio start. */
+let hasGesture = false;
+/* Blocked or corrupt localStorage never stops the reader (S10): reads fall back, writes are ignored. */
+function readJson(key, fallback) {
+  try {
+    const v = JSON.parse(localStorage.getItem(key) || "null");
+    return Array.isArray(v) ? v : fallback;
+  } catch {
+    return fallback;
+  }
+}
+function later(fn, ms) {
+  const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
+  timers.add(id);
+  return id;
+}
+/* port: every dialog opens through here so the open event fires (docs/interfaces.md section 4). */
+function openDialog(name) {
+  const d = document.getElementById(`${name}-dialog`);
+  if (!d) return;
+  d.showModal();
+  emit({ type: "open", dialog: name });
+}
+/* port: the mock's tale data uses page-relative paths ("./art/..."); the app serves them from the origin root. */
+const asset = (p) => (typeof p === "string" ? p.replace(/^\.\//, "/") : p);
+/* =========================================================================
+   DATA HELPERS: v2 Schema (scenes[beat.sceneId], artFocus, artZoom, fright.dread)
+   - Reads directly from state.tale (86-auta-da-dodo.json, schemaVersion: 2)
+   ========================================================================= */
+function getScene(beat) {
+  const scenes = state.tale?.scenes || {};
+  return scenes[beat.sceneId] || {
+    id: beat.sceneId || "courtyard",
+    label: beat.sceneId || "Scene 1",
+    src: beat.art || "/art/tale-29-cow.jpg",
+    alt: beat.artAlt || ""
+  };
+}
+
+function getCam(beat) {
+  const dreadArr = state.tale?.fright?.dread || [];
+  const firstNote = beat.notes?.[0];
+  const firstDiff = firstNote?.diff1913 || firstNote?.gloss || "";
+  return {
+    sceneId: beat.sceneId || "courtyard",
+    focus: beat.artFocus || [0.5, 0.5],
+    zoom: beat.artZoom || 1.05,
+    dread: dreadArr[beat.n - 1] ?? 0.2,
+    ajamiCrop: beat.sourceSpread?.ajamiImg || beat.sourceImages?.ajami || "/scans/hausa-folk-tales-p151.jpg",
+    diff: firstDiff
+  };
+}
+
+/* =========================================================================
+   STATE
+   ========================================================================= */
+const root = document.documentElement;
+const prefersReducedOS = window.matchMedia("(prefers-reduced-motion: reduce)");
+let automaticLamp = false;
+// The reader's own Reduced Motion choice; OR-ed with the OS setting so the OS turning it off keeps it (D16, SF4).
+let inAppReduced = false;
+// Layout flags on <html> from a previous reader never carry into this one (SF3).
+const LAYOUT_FLAGS = ["sheetOpen", "enOpen", "stones", "provOpen", "noPopover"];
+for (const k of LAYOUT_FLAGS) delete document.documentElement.dataset[k];
+
+const state = {
+  tale, // port: set at once so a destroy before the first render is safe
+  beatIdx: 0,
+  fright: "night",
+  reducedMotion: prefersReducedOS.matches,
+  speed: 1,
+  loopLine: false,
+  examMode: false,
+  showEn: true,
+  showAjami: false,
+  playing: false,
+  lampX: 0.52,
+  lampY: 0.44,
+  savedWords: readJson("tatsuniya_motion_words", []),
+  bookmarks: new Set(readJson("tatsuniya_motion_bookmarks", [])),
+  activeNote: null,
+  activeWordTiming: null,
+  creepTimer: null,
+  creepPx: 0,
+  dodoLit: false,
+  coldCueShownForBeat: -1,
+  stonesThrown: 0,
+  stonesSkipped: false
+};
+
+/* READ 5 to 7: reader state added on top of the port. */
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage may be blocked; the reader still works */ } },
+};
+const KEY = { firstRun: "tatsuniya_first_run_done", choice: "tatsuniya_fright_choice", density: "tatsuniya_density", en: "tatsuniya_en_open", hint: "tatsuniya_drag_hint_done" };
+const frightLimits = {
+  maxIntensity: frightCfg.maxIntensity,
+  levelThresholds: frightCfg.levelThresholds,
+  topLevelEnabled: frightCfg.topLevelEnabled,
+  firstRunLevel: frightCfg.firstRunLevel,
+};
+const LEVEL_LABEL = { gentle: "Gentle (sauƙi)", night: "Night (dare)", fulldark: "Full Dark (duhu)", nightmare: "Nightmare (tsoro)" };
+const extra = {
+  densityChoice: DENSITIES.includes(store.get(KEY.density)) ? store.get(KEY.density) : undefined,
+  density: "reading",
+  textShown: false,
+  lineComplete: false,
+  hintDone: store.get(KEY.hint) === "1",
+  lampLit: false,
+};
+const idle = createIdleTimer({ idleSweepSeconds: frightCfg.idleSweepSeconds });
+const nowSec = () => performance.now() / 1000;
+let lampInterval = 0;
+
+/* DOM Refs */
+const els = {
+  stageViewport: document.getElementById("stage-viewport"),
+  stageArt: document.getElementById("stage-art"),
+  hotspotPlane: document.getElementById("hotspot-plane"),
+  shadowCanvas: document.getElementById("shadow-canvas"),
+  dodoThreatPlane: document.getElementById("dodo-threat-plane"),
+  svgCourtyardMid: document.getElementById("svg-courtyard-mid"),
+  stageCue: document.getElementById("stage-cue"),
+
+  stonesBar: document.getElementById("stones-bar"),
+  stonesDots: document.getElementById("stones-dots"),
+  btnThrowStone: document.getElementById("btn-throw-stone"),
+  btnSkipStones: document.getElementById("btn-skip-stones"),
+
+  storyKicker: document.getElementById("story-kicker"),
+  audioBadge: document.getElementById("audio-badge"),
+  subBoko: document.getElementById("sub-boko"),
+  subEn: document.getElementById("sub-en"),
+  hikimaCard: document.getElementById("hikima-card"),
+  hikimaHa: document.getElementById("hikima-ha"),
+  hikimaEn: document.getElementById("hikima-en"),
+
+  steps: document.getElementById("steps"),
+  beatCounter: document.getElementById("beat-counter"),
+  btnPrev: document.getElementById("btn-prev"),
+  btnPlay: document.getElementById("btn-play"),
+  playIcon: document.getElementById("play-icon"),
+  btnNext: document.getElementById("btn-next"),
+
+  judgeDrawer: document.getElementById("judge-drawer"),
+  btnJudgeTour: document.getElementById("btn-judge-tour"),
+  closeJudgeTour: document.getElementById("close-judge-tour"),
+
+  morePopover: document.getElementById("more-popover"),
+  notePopover: document.getElementById("note-popover"),
+  noteTerm: document.getElementById("note-pop-term"),
+  notePos: document.getElementById("note-pop-pos"),
+  noteGloss: document.getElementById("note-pop-gloss"),
+  noteDiff: document.getElementById("note-pop-diff"),
+  btnHearWord: document.getElementById("btn-hear-word"),
+  btnSaveWord: document.getElementById("btn-save-word"),
+  btnNoteSource: document.getElementById("btn-note-source"),
+
+  savedCountBadge: document.getElementById("saved-count-badge"),
+  bookmarkState: document.getElementById("bookmark-state"),
+  btnShowText: document.getElementById("btn-show-text"),
+  btnDensity: document.getElementById("btn-density"),
+  btnGoDarker: document.getElementById("btn-go-darker"),
+  btnLightLamp: document.getElementById("btn-light-lamp"),
+  modeChip: document.getElementById("mode-chip"),
+  frightReason: document.getElementById("fright-reason"),
+  densityReason: document.getElementById("density-reason"),
+
+  srcAjamiImg: document.getElementById("src-ajami-img"),
+  srcAjamiBox: document.getElementById("src-ajami-box"),
+  srcTextImg: document.getElementById("src-text-img"),
+  srcTextBox: document.getElementById("src-text-box"),
+  srcTextCaption: document.getElementById("src-text-caption"),
+  srcColonialLine: document.getElementById("src-colonial-line"),
+  srcModernLine: document.getElementById("src-modern-line"),
+  srcCorpusNote: document.getElementById("src-corpus-note"),
+
+  ritualClockLabel: document.getElementById("ritual-clock-label"),
+  ritualDesc: document.getElementById("ritual-desc"),
+  btnRitualConfirm: document.getElementById("btn-ritual-confirm"),
+
+  shareCanvas: document.getElementById("share-canvas"),
+  wordbookTotal: document.getElementById("wordbook-total"),
+  wordbookList: document.getElementById("wordbook-list"),
+  packetTableBody: document.getElementById("packet-table-body"),
+
+  reportContext: document.getElementById("report-context"),
+  reportForm: document.getElementById("report-form"),
+  reportKind: document.getElementById("report-kind"),
+  reportNotes: document.getElementById("report-notes"),
+  reportStatus: document.getElementById("report-status")
+};
+
+/* =========================================================================
+   MODERN WEB GUIDANCE: TOP-LAYER ANIMATION & CLOSED-BY FALLBACK
+   ========================================================================= */
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
+}
+
+async function closeTopLayer(dialog) {
+  if (!dialog.open) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute("data-closing", "");
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 400))
+      ]);
+    }
+    if (!dialog.hasAttribute("data-closing")) return;
+    dialog.removeAttribute("data-closing");
+  }
+  dialog.close();
+}
+
+function setupDialogFallbacks() {
+  const dialogs = document.querySelectorAll("dialog");
+  const needsClosedByFallback = !("closedBy" in HTMLDialogElement.prototype);
+  const outside = (e, dialog) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+
+  for (const dialog of dialogs) {
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeTopLayer(dialog);
+    });
+
+    if (needsClosedByFallback && dialog.getAttribute("closedby") === "any") {
+      let pressedOutside = false;
+      dialog.addEventListener("pointerdown", (e) => {
+        pressedOutside = outside(e, dialog);
+      });
+      dialog.addEventListener("pointerup", (e) => {
+        if (pressedOutside && outside(e, dialog)) closeTopLayer(dialog);
+      });
+    }
+  }
+
+  document.querySelectorAll("[data-close-dialog]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.closeDialog);
+      if (target) closeTopLayer(target);
+    });
+  });
+}
+
+/* =========================================================================
+   ENGINES: SHADOW CANVAS + HAUNTED AMBIENT AUDIO + VOICE-REACTIVE FITILA
+   ========================================================================= */
+const shadows = createShadowTheater(els.shadowCanvas);
+const ambient = createHauntedAudio();
+
+let beatAudio = null;
+let audioCtx = null;
+let mediaSrc = null;
+let analyser = null;
+let analyserBins = null;
+let playbackRaf = 0;
+let wordClipEndTimer = 0;
+let cadenceStartTime = 0;
+let pausedOffset = 0;
+
+function ensureVoiceGraph(audioUrl) {
+  if (!audioUrl) return;
+  if (!beatAudio || beatAudio.dataset.src !== audioUrl) {
+    beatAudio = new Audio(audioUrl);
+    beatAudio.dataset.src = audioUrl;
+    beatAudio.preload = "auto";
+    beatAudio.crossOrigin = "anonymous";
+  }
+  if (!analyser) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      mediaSrc = audioCtx.createMediaElementSource(beatAudio);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.72;
+      mediaSrc.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      analyserBins = new Uint8Array(analyser.frequencyBinCount);
+    } catch (_) {
+      analyser = null;
+    }
+  }
+}
+
+function setVoiceGlow(level) {
+  const clamped = state.reducedMotion ? 0 : Math.max(0, Math.min(1, level));
+  root.style.setProperty("--voice-glow", clamped.toFixed(3));
+}
+
+function sampleVoiceLevel(elapsedSec) {
+  if (analyser && analyserBins && beatAudio && !beatAudio.paused) {
+    analyser.getByteTimeDomainData(analyserBins);
+    let sumSq = 0;
+    for (let i = 0; i < analyserBins.length; i++) {
+      const v = (analyserBins[i] - 128) / 128;
+      sumSq += v * v;
+    }
+    const rms = Math.sqrt(sumSq / analyserBins.length);
+    return Math.min(1, rms * 5.2);
+  }
+  // Gentle cadence contour glow during synthetic preview beats
+  return 0.25 + 0.32 * Math.abs(Math.sin(elapsedSec * 4.2));
+}
+
+function updateWordHighlights(elapsed) {
+  // port: one current token from tokenAt (READ-P10), marked by player.js
+  markCurrent(els.subBoko, elapsed < 0 ? -1 : tokenAt(getBeat().words, elapsed), getBeat().words, elapsed < 0 ? NaN : elapsed);
+  syncReveal(elapsed);
+}
+
+/* Listen mode (READ-R11): which words of the line are revealed. Every token stays in the DOM and in the accessibility tree. */
+function syncReveal(elapsed) {
+  const tokens = els.subBoko.querySelectorAll(".word-token");
+  const beat = getBeat();
+  let n;
+  if (extra.density === "reading" || extra.textShown) n = tokens.length;
+  else if (extra.density === "immersive") n = 0;
+  else if (extra.lineComplete) n = tokens.length;
+  else n = revealedCount(beat.words, elapsed < 0 ? Number.NaN : elapsed, "listening", Boolean(beat.audio) && hasGesture);
+  tokens.forEach((t, i) => {
+    const v = String(i < n);
+    if (t.dataset.revealed !== v) t.dataset.revealed = v;
+  });
+  const showText = els.btnShowText;
+  if (showText) showText.hidden = extra.density === "reading" || n >= tokens.length;
+}
+
+/* Where the voice is in the beat: live while playing, held while paused mid-beat, none before play (S4). */
+function heldElapsed() {
+  return state.playing || pausedOffset > 0 ? pausedOffset : -1;
+}
+
+/* The current density from the tale's level, the reader's choice, Gentle and reduced motion (READ-R11.1, READ-R11.7). */
+function applyDensity() {
+  const taleLevel = normLevel(state.tale?.fright?.level);
+  const before = extra.density;
+  extra.density = densityFor(taleLevel, extra.densityChoice, { reducedMotion: state.reducedMotion, frightSetting: state.fright });
+  root.dataset.density = extra.density;
+  if (started && before !== extra.density) emit({ type: "density", density: extra.density });
+  document.querySelectorAll("[data-set-density]").forEach((b) => b.classList.toggle("is-active", b.dataset.setDensity === extra.density));
+  const label = extra.density[0].toUpperCase() + extra.density.slice(1);
+  if (els.btnDensity) {
+    els.btnDensity.textContent = `Text: ${label}`;
+    els.btnDensity.setAttribute("aria-label", `Text density: ${extra.density}. Change`);
+  }
+  const st = document.getElementById("act-density-state");
+  if (st) st.textContent = `(${label})`;
+  if (state.tale && els.subBoko) syncReveal(heldElapsed());
+}
+
+function densityReasonText() {
+  if (state.reducedMotion) return "Reduced Motion keeps plain reading. Turn Reduced Motion off to change the text density.";
+  if (state.fright === "gentle" || taleLevelId() === "gentle") return "Gentle keeps plain reading. Choose Night or darker to change the text density.";
+  return "";
+}
+
+function chooseDensity(d) {
+  if (!DENSITIES.includes(d)) return;
+  extra.densityChoice = d;
+  store.set(KEY.density, d);
+  extra.textShown = false;
+  applyDensity();
+  const why = extra.density !== d ? densityReasonText() : "";
+  if (els.densityReason) {
+    els.densityReason.textContent = why;
+    els.densityReason.hidden = why === "";
+  }
+}
+
+/* The fright level (READ-R13, FRIGHT-R9): one place sets it, clamps it and refreshes the chip, the segmented
+   control, the reason line and "Go darker". Reduced Motion forces Gentle (D16). */
+let topLevelEnabled = settings.topLevelEnabled ?? frightLimits.topLevelEnabled;
+let intensityCap = settings.intensityCap;
+let started = false;
+const limits = () => ({ ...frightLimits, topLevelEnabled, intensityCap });
+const taleLevelId = () => normLevel(state.tale?.fright?.level);
+/** The highest level this tale offers now: its own level, the global ceiling, Reduced Motion (FRIGHT-R9.3, D16). */
+const effectiveCap = () => (state.reducedMotion ? "gentle" : levelCap(taleLevelId(), limits()));
+
+function frightReasonText() {
+  if (state.reducedMotion) return "Reduced Motion keeps Gentle. Turn Reduced Motion off to choose a darker level.";
+  const global = levelCeiling(limits());
+  if (levelRank(global) < LEVELS.length - 1) {
+    if (topLevelEnabled === false && levelRank(global) === LEVELS.length - 2) return "Nightmare is switched off on this device.";
+    return `Levels above ${LEVEL_LABEL[global]} are switched off on this device.`;
+  }
+  const cap = effectiveCap();
+  if (levelRank(cap) >= LEVELS.length - 1) return "";
+  return `This tale goes no darker than ${LEVEL_LABEL[cap]}.`;
+}
+
+function refreshLightLamp() {
+  if (els.btnLightLamp) els.btnLightLamp.hidden = !(state.reducedMotion && !extra.lampLit);
+}
+
+function refreshFrightUi() {
+  refreshLightLamp();
+  const cap = effectiveCap();
+  document.querySelectorAll("[data-set-fright]").forEach((b) => {
+    const id = normLevel(b.dataset.setFright);
+    b.classList.toggle("is-active", id === state.fright);
+    b.setAttribute("aria-pressed", String(id === state.fright));
+    const off = levelRank(id) > levelRank(cap);
+    b.disabled = off;
+    b.setAttribute("aria-disabled", String(off));
+  });
+  const reason = frightReasonText();
+  if (els.frightReason) {
+    els.frightReason.textContent = reason;
+    els.frightReason.hidden = reason === "";
+  }
+  if (els.modeChip) {
+    const lvl = LEVEL_LABEL[state.fright] || LEVEL_LABEL.night;
+    els.modeChip.textContent = lvl;
+    els.modeChip.setAttribute("aria-label", `Fright level: ${lvl}. Open settings`);
+  }
+  if (els.btnGoDarker) els.btnGoDarker.hidden = state.reducedMotion || goDarker(state.fright, limits(), taleLevelId()) === state.fright;
+}
+
+function setFrightLevel(level, { explicit = false, why } = {}) {
+  const from = state.fright;
+  let lv = normLevel(level);
+  let reason = why ?? "reader";
+  if (state.reducedMotion) { if (lv !== "gentle") reason = "intensity"; lv = "gentle"; }
+  else if (levelRank(lv) > levelRank(effectiveCap())) { lv = effectiveCap(); reason = "intensity"; }
+  state.fright = lv;
+  ambient.setReducedMotion(state.reducedMotion);
+  root.dataset.fright = lv;
+  if (explicit) store.set(KEY.choice, lv);
+  refreshFrightUi();
+  if (state.tale && els.subBoko) applyDensity();
+  if (started && from !== lv) emit({ type: "level", from, to: lv, why: reason });
+  if (started) {
+    updateCameraForBeat(getBeat());
+    evaluateLampProximity();
+  }
+}
+
+function stopPlayback(resetWords = false) {
+  if (state.playing) emit({ type: "pause" });
+  state.playing = false;
+  if (playbackRaf) cancelAnimationFrame(playbackRaf);
+  playbackRaf = 0;
+  if (beatAudio && !beatAudio.paused) {
+    pausedOffset = beatAudio.currentTime || 0;
+    beatAudio.pause();
+  }
+  setVoiceGlow(0);
+  els.playIcon.innerHTML = "&#9654;";
+  els.btnPlay.setAttribute("aria-label", "Play narration (kunna karatu)");
+  if (resetWords) {
+    pausedOffset = 0;
+    updateWordHighlights(-1);
+  }
+}
+
+function finishBeatPlayback() {
+  const next = afterBeatEnd({ loop: state.loopLine, index: state.beatIdx, count: state.tale.beats.length });
+  extra.lineComplete = true; // the whole line stays after the last word, also when it loops (READ-R11.4)
+  if (next === "replay") {
+    pausedOffset = 0;
+    startPlayback(0);
+    return;
+  }
+  stopPlayback(true);
+  if (next === "next") goBeat(state.beatIdx + 1, { autoPlayNext: true });
+  else emit({ type: "ended" });
+}
+
+function startPlayback(fromOffset = pausedOffset) {
+  // port fix: a second play while playing used to start a second tick loop and lose the first frame id (READ-P15).
+  if (playbackRaf) cancelAnimationFrame(playbackRaf);
+  playbackRaf = 0;
+  const beat = getBeat();
+  const duration = cadenceDuration(beat.words);
+
+  state.playing = true;
+  emit({ type: "play" });
+  els.playIcon.innerHTML = "&#10074;&#10074;";
+  els.btnPlay.setAttribute("aria-label", "Pause narration (dakata)");
+
+  const hasWav = Boolean(beat.audio) && hasGesture;
+  if (hasWav) {
+    ensureVoiceGraph(beat.audio);
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    beatAudio.playbackRate = state.speed;
+    beatAudio.currentTime = Math.min(fromOffset, Math.max(0, duration - 0.15));
+    beatAudio.play().catch(() => {});
+  }
+
+  cadenceStartTime = performance.now() - (fromOffset / state.speed) * 1000;
+
+  const tick = () => {
+    if (!state.playing) return;
+    const elapsed = hasWav && beatAudio && !beatAudio.paused
+      ? beatAudio.currentTime
+      : ((performance.now() - cadenceStartTime) / 1000) * state.speed;
+
+    pausedOffset = elapsed;
+    updateWordHighlights(elapsed);
+    setVoiceGlow(sampleVoiceLevel(elapsed));
+
+    if (elapsed >= duration) {
+      finishBeatPlayback();
+      return;
+    }
+    playbackRaf = requestAnimationFrame(tick);
+  };
+  playbackRaf = requestAnimationFrame(tick);
+}
+
+function playWordClip(wordObj) {
+  const beat = getBeat();
+  if (!beat.audio || !wordObj || !hasGesture) return;
+  stopPlayback(false);
+  ensureVoiceGraph(beat.audio);
+  if (audioCtx && audioCtx.state === "suspended") {
+    audioCtx.resume().catch(() => {});
+  }
+  if (wordClipEndTimer) clearTimeout(wordClipEndTimer);
+
+  const clipStart = Math.max(0, wordObj.t0 - 0.03);
+  const clipDur = Math.max(0.28, (wordObj.t1 + 0.06) - clipStart);
+  beatAudio.playbackRate = state.speed;
+  beatAudio.currentTime = clipStart;
+  beatAudio.play().catch(() => {});
+  setVoiceGlow(0.75);
+
+  wordClipEndTimer = setTimeout(() => {
+    beatAudio.pause();
+    setVoiceGlow(0);
+  }, (clipDur / state.speed) * 1000);
+}
+
+/* =========================================================================
+   2.5D LIGHTING, CAMERA RIG & CROP-ACCURATE HOTSPOTS
+   ========================================================================= */
+function updateCameraForBeat(beat) {
+  const cam = getCam(beat);
+  const scene = getScene(beat);
+
+  if (els.stageArt.dataset.sceneId !== scene.id) {
+    els.stageArt.classList.add("is-fading");
+    const nextSrc = asset(scene.src);
+    later(() => {
+      els.stageArt.src = nextSrc;
+      els.stageArt.alt = beat.artAlt || scene.alt;
+      els.stageArt.dataset.sceneId = scene.id;
+      els.stageArt.classList.remove("is-fading");
+    }, state.reducedMotion ? 40 : 180);
+  }
+
+  // Compute safe subtle camera shift + focal object-position for portrait viewports
+  const [fx, fy] = cam.focus;
+  els.stageArt.style.objectPosition = `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%`;
+  const zoom = state.reducedMotion ? 1.0 : cam.zoom;
+  const maxShift = Math.max(0, (zoom - 1) * 32);
+  const shiftX = ((0.5 - fx) * maxShift).toFixed(2);
+  const shiftY = ((0.5 - fy) * maxShift).toFixed(2);
+
+  root.style.setProperty("--cam-x", `${shiftX}%`);
+  root.style.setProperty("--cam-y", `${shiftY}%`);
+  root.style.setProperty("--cam-zoom", String(zoom));
+
+  // Courtyard spider silhouette shows cleanly only in Scene 1
+  els.svgCourtyardMid.hidden = scene.id !== "courtyard";
+
+  // Independent Dodo Threat Silhouette Layer active on Beast/Monster Beat 4
+  const isThreat = Boolean(beat.monster);
+  els.dodoThreatPlane.hidden = !isThreat;
+  startOrStopCreep(isThreat);
+
+  // Sync haunted shadow canvas & audio tension
+  shadows.setState({
+    taleId: state.tale?.id || "86",
+    beatIndex: beat.n - 1,
+    caution: cam.dread >= 0.7,
+    wickPct: Math.max(22, Math.round((1 - cam.dread) * 100)),
+    motion: state.reducedMotion ? "still" : "drift"
+  });
+  ambient.setTension(cam.dread);
+}
+
+function startOrStopCreep(active) {
+  if (state.creepTimer) clearInterval(state.creepTimer);
+  state.creepTimer = null;
+  state.creepPx = 0;
+  root.style.setProperty("--threat-creep", "0px");
+  if (!active || state.reducedMotion || state.fright === "gentle") return;
+
+  state.creepTimer = setInterval(() => {
+    if (state.dodoLit || state.reducedMotion) return;
+    state.creepPx = Math.min(26, state.creepPx + 1.5);
+    root.style.setProperty("--threat-creep", `${state.creepPx}px`);
+  }, 600);
+}
+
+function positionHotspots() {
+  const beat = getBeat();
+  const cam = getCam(beat);
+  const view = els.stageViewport.getBoundingClientRect();
+  if (!view.width || !view.height) return;
+
+  // port: geometry from the pure functions in stage.js (docs/interfaces.md section 5), plate size from the scene.
+  const plate = getScene(beat).artSize || { w: 1376, h: 768 };
+  const vw = { w: view.width, h: view.height };
+  const zoom = state.reducedMotion ? 1.0 : cam.zoom;
+  const crop = coverCrop(plate, vw, cam.focus, zoom);
+  const planeW = view.width * 1.08;
+  const planeH = view.height * 1.08;
+  const maxShift = Math.max(0, (zoom - 1) * 32);
+  const camShiftPxX = (((0.5 - cam.focus[0]) * maxShift) / 100) * planeW;
+  const camShiftPxY = (((0.5 - cam.focus[1]) * maxShift) / 100) * planeH;
+
+  const pins = els.hotspotPlane.querySelectorAll(".hotspot-pin");
+  const hudEl = document.getElementById("stage-hud");
+  const safe = { minY: 68, maxY: view.height - (hudEl ? hudEl.offsetHeight : 170) - 28 };
+  const placed = [];
+
+  pins.forEach((pin, idx) => {
+    const hs = beat.hotspots[idx];
+    if (!hs) return;
+    const raw = plateToView(hs, crop, plate);
+    const pinW = pin.offsetWidth;
+    const pinH = pin.offsetHeight;
+    let { px, py } = clampPin(raw.px, raw.py, pinW, pinH, vw, safe);
+    const w = pinW || 180;
+    const halfH = Math.ceil((pinH || 38) / 2) + 4;
+    const minY = safe.minY + halfH;
+    const maxY = Math.max(minY, safe.maxY - halfH);
+
+    // Prevent pin overlap on narrow portrait crops (mock behaviour; only y moves, so the x clamp holds)
+    for (const prev of placed) {
+      const minSepX = Math.max(130, Math.ceil((w + prev.w) / 2) + 8);
+      if (Math.abs(px - prev.x) < minSepX && Math.abs(py - prev.y) < 52) {
+        py = prev.y - 56 >= minY ? prev.y - 56 : Math.min(maxY, prev.y + 56);
+      }
+    }
+    placed.push({ x: px, y: py, w });
+
+    pin.style.left = `${px}px`;
+    pin.style.top = `${py}px`;
+
+    if (hs.monster && els.dodoThreatPlane) {
+      const midX = ((px - view.width * 0.5) - camShiftPxX * 1.15) / zoom + planeW * 0.5;
+      const midY = ((py - view.height * 0.5) - camShiftPxY * 1.15) / zoom + planeH * 0.5;
+      els.dodoThreatPlane.style.left = `${midX.toFixed(1)}px`;
+      els.dodoThreatPlane.style.top = `${midY.toFixed(1)}px`;
+    }
+  });
+}
+
+/* Full Dark and Nightmare light only what the lamp reaches. */
+const isDark = () => levelRank(state.fright) >= levelRank("fulldark");
+
+function evaluateLampProximity() {
+  const beat = getBeat();
+  const view = els.stageViewport.getBoundingClientRect();
+  if (!view.width || !view.height) return;
+
+  const pins = els.hotspotPlane.querySelectorAll(".hotspot-pin");
+  let threatWasLit = false;
+
+  pins.forEach((pin, idx) => {
+    const hs = beat.hotspots[idx];
+    if (!hs) return;
+    const pinX = parseFloat(pin.style.left || "0") / view.width;
+    const pinY = parseFloat(pin.style.top || "0") / view.height;
+    const dist = Math.hypot(state.lampX - pinX, state.lampY - pinY);
+    const hitRadius = isDark() ? 0.17 : 0.28;
+    const lit = state.fright === "gentle" || dist <= hitRadius;
+    pin.dataset.lit = String(lit);
+    if (hs.monster && lit) {
+      threatWasLit = true;
+    }
+  });
+
+  state.dodoLit = threatWasLit;
+  els.dodoThreatPlane.dataset.lit = String(threatWasLit);
+
+  if (beat.monster && threatWasLit) {
+    state.creepPx = 0;
+    root.style.setProperty("--threat-creep", "0px");
+    if (isDark() && !automaticLamp && state.coldCueShownForBeat !== beat.n) {
+      state.coldCueShownForBeat = beat.n;
+      els.stageCue.textContent = "Cold air stirs — your lamp catches Dodo watching.";
+      els.stageCue.hidden = false;
+      ambient.playOmen("danger");
+      later(() => {
+        if (getBeat().n === beat.n) els.stageCue.hidden = true;
+      }, 3200);
+    }
+  }
+}
+
+function handlePointerMove(clientX, clientY) {
+  idle.input(nowSec());
+  const rect = els.stageViewport.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const nx = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+  const ny = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+  setLamp(nx, ny);
+}
+
+/* Move the lamp to a point in plate fractions. Used by the pointer, the first-beat drift and the idle sweep. */
+function setLamp(nx, ny) {
+  state.lampX = nx;
+  state.lampY = ny;
+
+  root.style.setProperty("--lamp-x", `${(nx * 100).toFixed(2)}%`);
+  root.style.setProperty("--lamp-y", `${(ny * 100).toFixed(2)}%`);
+  root.style.setProperty("--lx", `${(nx * 100).toFixed(2)}%`);
+  root.style.setProperty("--ly", `${(ny * 100).toFixed(2)}%`);
+
+  if (!state.reducedMotion) {
+    root.style.setProperty("--px", `${((0.5 - nx) * 18).toFixed(2)}px`);
+    root.style.setProperty("--py", `${((0.5 - ny) * 12).toFixed(2)}px`);
+  }
+
+  shadows.setState({ lampNormX: nx, lampNormY: ny });
+  ambient.setLampPosition(nx, ny);
+  evaluateLampProximity();
+}
+
+/* =========================================================================
+   RENDER BEAT + WORD NOTES + MODALS
+   ========================================================================= */
+function getBeat() {
+  return state.tale.beats[state.beatIdx];
+}
+
+/* port: the note popover lives in note-popover.js (READ-R6). */
+const notePop = createNotePopover({
+  root: document,
+  getVoices: () => (typeof speechSynthesis !== "undefined" ? speechSynthesis.getVoices() : []),
+  hasAudio: () => Boolean(getBeat().audio),
+  onHear: (h) => {
+    if (h.mode === "seek") playWordClip(state.activeWordTiming);
+    else if (h.mode === "speech" && hasGesture && typeof SpeechSynthesisUtterance !== "undefined") {
+      const u = new SpeechSynthesisUtterance(h.w);
+      u.lang = "ha-NG";
+      speechSynthesis.speak(u);
+    }
+  },
+  onSave: (note) => {
+    const term = note.w || note.label?.ha || "";
+    const gloss = note.gloss || note.note || "";
+    const word = { term, gloss, beat: getBeat().n };
+    if (!state.savedWords.some((x) => x.term === term)) {
+      state.savedWords.push(word);
+      try { localStorage.setItem("tatsuniya_motion_words", JSON.stringify(state.savedWords)); } catch { emit({ type: "error", code: "storage", message: "could not save the word" }); }
+      emit({ type: "save-word", word });
+    }
+    els.savedCountBadge.textContent = `(${state.savedWords.length})`;
+    els.btnSaveWord.textContent = "Saved!";
+    later(() => { els.btnSaveWord.textContent = "Save word (ajiye)"; }, 1200);
+  },
+  onSource: () => {
+    syncSourceDialog();
+    openDialog("source");
+  },
+});
+
+function renderHotspots(beat) {
+  els.hotspotPlane.innerHTML = "";
+  beat.hotspots.forEach((hs) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `hotspot-pin${hs.monster ? " is-monster" : ""}`;
+    btn.dataset.lit = state.fright === "gentle" ? "true" : "false";
+    const span = document.createElement("span");
+    span.textContent = hs.label.en;
+    const dot = document.createElement("span");
+    dot.className = "hotspot-dot";
+    dot.setAttribute("aria-hidden", "true");
+    btn.append(dot, span);
+    btn.addEventListener("click", () => {
+      if (state.playing) stopPlayback(false);
+      state.activeWordTiming = null;
+      notePop.open({
+        w: `${hs.label.en} (${hs.label.ha})`,
+        label: hs.label,
+        gloss: hs.note
+      }, null, btn);
+    });
+    els.hotspotPlane.appendChild(btn);
+  });
+  positionHotspots();
+  evaluateLampProximity();
+}
+
+function renderSteps() {
+  els.steps.innerHTML = "";
+  state.tale.beats.forEach((b, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `step-dot${b.monster ? " is-fear" : ""}${idx === state.beatIdx ? " is-current" : ""}`;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", String(idx === state.beatIdx));
+    btn.setAttribute("aria-label", `Beat ${b.n}`);
+    btn.addEventListener("click", () => goBeat(idx));
+    els.steps.appendChild(btn);
+  });
+}
+
+function renderStones(beat) {
+  if (!els.stonesBar) return;
+  const showStones = Boolean(beat.monster) && !state.stonesSkipped;
+  els.stonesBar.hidden = !showStones;
+  document.documentElement.dataset.stones = String(showStones);
+  if (!showStones) return;
+
+  els.stonesDots.innerHTML = "";
+  for (let i = 0; i < 7; i++) {
+    const dot = document.createElement("span");
+    dot.className = `stone-dot${i < state.stonesThrown ? " is-used" : ""}`;
+    els.stonesDots.appendChild(dot);
+  }
+}
+
+function renderBeat({ fromSettings = false } = {}) {
+  const beat = getBeat();
+  const cam = getCam(beat);
+  const scene = getScene(beat);
+
+  // The draft label is its own badge so the phone line can never truncate it (READ-R19.3, honesty rules).
+  const draftBadge = document.getElementById("draft-badge");
+  // Fails closed: hidden only for a signed review (needsNativeReview false, a named reviewer and a date).
+  const rv = state.tale?.review;
+  if (draftBadge) draftBadge.hidden = Boolean(rv && rv.needsNativeReview === false && rv.by && rv.date);
+  els.storyKicker.textContent = `${creditLine()} · No. ${state.tale?.number || "86"} · ${beat.sourcePage} · ${scene.label}`;
+  // port: honest badge (READ-R9.3); the mock said "Human Narration" for any audio and "Full main telling" for none.
+  els.audioBadge.textContent = badgeFor(beat);
+  els.beatCounter.textContent = `${beat.n} / ${state.tale.beats.length}`;
+  els.btnPrev.disabled = state.beatIdx === 0;
+  els.btnNext.disabled = state.beatIdx === state.tale.beats.length - 1;
+
+  // port: word tokens from player.js (READ-R5); a token with no note opens nothing (READ-R6.4).
+  // A settings change keeps the tokens (and keyboard focus) and emits no beat event.
+  if (!fromSettings) renderTokens(els.subBoko, beat, {
+    onNote: (note, timing, btn) => {
+      if (state.playing) stopPlayback(false);
+      state.activeWordTiming = timing;
+      notePop.open(note, timing, btn);
+      emit({ type: "word", beat: getBeat().n, index: Number(btn.dataset.i), w: btn.textContent });
+    },
+  });
+
+  // English layer, Exam mode and the hikima card (READ-R9.1, READ-R9.5)
+  renderCaptions(document, state.tale, beat, { showEn: state.showEn, exam: state.examMode });
+
+  // Update bookmark state in overflow menu
+  const isMarked = state.bookmarks.has(beat.n);
+  els.bookmarkState.textContent = isMarked ? "Saved" : "";
+
+  updateCameraForBeat(beat);
+  renderHotspots(beat);
+  renderStones(beat);
+  renderSteps();
+  syncReveal(heldElapsed());
+  if (!fromSettings) emit({ type: "beat", index: state.beatIdx, n: beat.n });
+}
+
+/* The credit comes from the tale's own source block, never a fixed name (READ-R9.3). */
+function creditLine() {
+  const src = state.tale?.source ?? {};
+  const who = String(src.collectorTranslator || "").trim().split(/\s+/).pop() || "Source";
+  const a = src.year, b = src.hausaYear;
+  const years = a && b && a !== b ? `${Math.min(a, b)}–${Math.max(a, b)}` : String(a || b || "");
+  return years ? `${who} ${years}` : who;
+}
+
+function goBeat(nextIdx, { autoPlayNext = false } = {}) {
+  const clamped = Math.max(0, Math.min(state.tale.beats.length - 1, nextIdx));
+  stopPlayback(true);
+  state.beatIdx = clamped;
+  extra.textShown = false;
+  extra.lineComplete = false;
+  renderBeat();
+  if (autoPlayNext) startPlayback(0);
+}
+
+/* =========================================================================
+   SHARE CARD CANVAS + CLASS PACKET + WORDBOOK + REPORT
+   ========================================================================= */
+function drawShareCard() {
+  const beat = getBeat();
+  const canvas = els.shareCanvas;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width;
+  const H = canvas.height;
+
+  // Dark soot background
+  const grad = ctx.createRadialGradient(W * 0.5, H * 0.34, 40, W * 0.5, H * 0.5, W * 0.85);
+  grad.addColorStop(0, "#241911");
+  grad.addColorStop(0.55, "#100b08");
+  grad.addColorStop(1, "#060403");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Brass double border
+  ctx.strokeStyle = "rgba(224, 167, 96, 0.45)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(32, 32, W - 64, H - 64);
+  ctx.strokeStyle = "rgba(224, 167, 96, 0.16)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(46, 46, W - 92, H - 92);
+
+  // Header metadata
+  ctx.fillStyle = "#e0a760";
+  ctx.font = "600 24px Inter, sans-serif";
+  ctx.fillText(`STORY ${state.tale?.number || "86"} · BEAT ${beat.n} · TREMEARNE 1913–1914 (${beat.sourcePage})`, 74, 108);
+
+  // Helper to wrap text cleanly
+  const wrapText = (text, x, y, maxW, lineH, font, color) => {
+    ctx.font = font;
+    ctx.fillStyle = color;
+    const words = text.split(" ");
+    let line = "";
+    let curY = y;
+    for (const w of words) {
+      const test = line ? `${line} ${w}` : w;
+      if (ctx.measureText(test).width > maxW && line) {
+        ctx.fillText(line, x, curY);
+        line = w;
+        curY += lineH;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line, x, curY);
+    return curY + lineH;
+  };
+
+  let nextY = wrapText(`“${beat.ha}”`, 74, 240, W - 148, 66, "700 46px 'Gentium Plus', Georgia, serif", "#f4ecde");
+  nextY += 34;
+  nextY = wrapText(beat.en, 74, nextY, W - 148, 42, "400 28px Inter, sans-serif", "#c7baa6");
+
+  // 1914 verbatim footnote
+  wrapText(`1914 Hausa: ${beat.colonial1913}`, 74, H - 220, W - 148, 32, "italic 22px 'Gentium Plus', serif", "rgba(224,167,96,0.78)");
+
+  // Required primary credit order
+  ctx.fillStyle = "#e0a760";
+  ctx.font = "600 22px Inter, sans-serif";
+  ctx.fillText("Hausa oral tradition · A. J. N. Tremearne (collector & translator), 1913–1914", 74, H - 98);
+  ctx.fillStyle = "#bdb19e";
+  ctx.font = "500 20px Inter, sans-serif";
+  ctx.fillText("Tatsuniya · Hausa Night Archive", 74, H - 66);
+}
+
+function syncSourceDialog() {
+  // port: the sheet is filled by source-sheet.js (READ-R7)
+  renderSourceSheet(document, state.tale, getBeat());
+}
+
+function syncPacketDialog() {
+  els.wordbookTotal.textContent = String(state.savedWords.length);
+  els.savedCountBadge.textContent = `(${state.savedWords.length})`;
+
+  els.wordbookList.innerHTML = "";
+  if (state.savedWords.length === 0) {
+    const li = document.createElement("li");
+    li.textContent = "Tap any dotted word in the Hausa subtitle and press Save Word to build your vocabulary sheet.";
+    els.wordbookList.appendChild(li);
+  } else {
+    state.savedWords.forEach((item) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<strong lang="ha">${item.term}</strong> — ${item.gloss}`;
+      els.wordbookList.appendChild(li);
+    });
+  }
+
+  els.packetTableBody.innerHTML = "";
+  state.tale.beats.forEach((b) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${b.n} (p. ${b.sourcePage})</td>
+      <td>${b.colonial1913}</td>
+      <td lang="ha">${b.ha}</td>
+      <td>${b.en}</td>
+    `;
+    els.packetTableBody.appendChild(tr);
+  });
+}
+
+function triggerDownload(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* =========================================================================
+   EVENT WIRING
+   ========================================================================= */
+function wireEvents() {
+  setupDialogFallbacks();
+
+  // Stage pointer/touch tracking for 2.5D parallax & lamp sweep
+  els.stageViewport.addEventListener("pointermove", (e) => handlePointerMove(e.clientX, e.clientY));
+  els.stageViewport.addEventListener("pointerdown", (e) => handlePointerMove(e.clientX, e.clientY));
+  // port: the first gesture unlocks sound (READ-R9.6); capture so it is seen before the control's own handler.
+  const onGesture = () => {
+    if (hasGesture) return;
+    hasGesture = true;
+    if (state.soundWanted) ambient.setEnabled(true);
+  };
+  track(document, "pointerdown", onGesture, true);
+  track(document, "keydown", onGesture, true);
+  track(document, "keydown", () => idle.touch(nowSec()), true);
+  track(document, "pointerdown", () => idle.touch(nowSec()), true);
+  els.btnLightLamp?.addEventListener("click", () => {
+    // Reduced Motion: the lamp never drifts or sweeps, so the reader lights it by hand (READ-R12.5, FRIGHT-R12.2).
+    idle.input(nowSec());
+    extra.lampLit = true;
+    setLamp(0.5, 0.45);
+    evaluateLampProximity();
+    refreshLightLamp();
+    emit({ type: "lamp", state: "lit" });
+  });
+  track(window, "orientationchange", () => positionHotspots());
+  // An OS Reduced Motion change mid-read takes the same path as the in-app switch (READ-R12.5, D16).
+  if (prefersReducedOS.addEventListener) {
+    const onMq = () => { applySettings({ reducedMotion: inAppReduced || prefersReducedOS.matches }, true); syncMotionLock(); };
+    prefersReducedOS.addEventListener("change", onMq);
+    tracked.push(() => prefersReducedOS.removeEventListener("change", onMq));
+  }
+  // port: recompute on scene change (the new plate has loaded) and on font load (pin widths change) (READ-R3.3).
+  els.stageArt.addEventListener("load", () => positionHotspots());
+  if (document.fonts) {
+    track(document.fonts, "loadingdone", () => positionHotspots());
+    document.fonts.ready?.then(() => { if (!disposed) positionHotspots(); });
+  }
+  track(window, "resize", () => {
+    shadows.resize();
+    positionHotspots();
+  });
+
+  // Player controls
+  els.btnPrev.addEventListener("click", () => goBeat(state.beatIdx - 1));
+  els.btnNext.addEventListener("click", () => goBeat(state.beatIdx + 1));
+  els.btnPlay.addEventListener("click", () => {
+    if (state.playing) stopPlayback(false);
+    else startPlayback(pausedOffset);
+  });
+
+  // Keyboard shortcuts matching surface spec
+  track(window, "keydown", (e) => {
+    if (e.target instanceof Element && e.target.closest("input, textarea, select, dialog[open]")) return;
+    if (e.key === " ") {
+      e.preventDefault();
+      els.btnPlay.click();
+    } else if (e.key === "ArrowLeft") {
+      goBeat(state.beatIdx - 1);
+    } else if (e.key === "ArrowRight") {
+      goBeat(state.beatIdx + 1);
+    } else if (e.key.toLowerCase() === "s") {
+      syncSourceDialog();
+      openDialog("source");
+    }
+  });
+
+  // Word popover actions: wired by note-popover.js (createNotePopover above).
+
+  // Dialog Openers
+  document.getElementById("btn-source").addEventListener("click", () => {
+    syncSourceDialog();
+    openDialog("source");
+  });
+  document.getElementById("btn-settings").addEventListener("click", () => {
+    openDialog("settings");
+  });
+
+  // While the More sheet is open the phone text block collapses so the sheet never covers a line (READ-R17.2).
+  track(els.morePopover, "toggle", (e) => {
+    root.dataset.sheetOpen = String(e.newState === "open");
+  });
+  // Without the Popover API (a Chrome 91-class browser) the sheet is a class toggle (READ-R14, BL2).
+  if (typeof HTMLElement.prototype.showPopover !== "function") {
+    root.dataset.noPopover = "true";
+    const setSheet = (open) => {
+      els.morePopover.classList.toggle(":popover-open", open);
+      root.dataset.sheetOpen = String(open);
+    };
+    const btnMore = document.getElementById("btn-more");
+    btnMore?.addEventListener("click", () => setSheet(!els.morePopover.classList.contains(":popover-open")));
+    track(document, "keydown", (e) => { if (e.key === "Escape") setSheet(false); });
+    els.morePopover.addEventListener("click", (e) => { if (e.target instanceof Element && e.target.closest("button")) setSheet(false); });
+    track(document, "pointerdown", (e) => {
+      if (!els.morePopover.classList.contains(":popover-open")) return;
+      const t = e.target;
+      if (t instanceof Element && (t.closest("#more-popover") || t.closest("#btn-more"))) return;
+      setSheet(false);
+    });
+  }
+  // The provenance line opens its full text; the mode chip opens Settings (READ-R19.3, SF1).
+  const provToggle = document.getElementById("prov-toggle");
+  // SF-1: --prov-h follows the open provenance line through resize, orientation and font load.
+  const syncProvHeight = () => {
+    if (root.dataset.provOpen === "true") root.style.setProperty("--prov-h", `${Math.max(44, els.storyKicker?.offsetHeight || 0)}px`);
+    else root.style.removeProperty("--prov-h");
+  };
+  track(window, "resize", syncProvHeight);
+  track(window, "orientationchange", syncProvHeight);
+  if (document.fonts) track(document.fonts, "loadingdone", syncProvHeight);
+  provToggle?.addEventListener("click", () => {
+    const open = root.dataset.provOpen !== "true";
+    root.dataset.provOpen = String(open);
+    provToggle.setAttribute("aria-expanded", String(open));
+    // The credit line stacks under the open provenance line, never on top of it (READ-R19.3, BL-A).
+    syncProvHeight();
+  });
+  els.modeChip?.addEventListener("click", () => openDialog("settings"));
+  // The phone More menu carries Source and Settings, and English is collapsed behind its own button (READ-R19.2).
+  document.getElementById("act-source")?.addEventListener("click", () => {
+    try { els.morePopover.hidePopover(); } catch (_) {}
+    syncSourceDialog();
+    openDialog("source");
+  });
+  document.getElementById("act-settings")?.addEventListener("click", () => {
+    try { els.morePopover.hidePopover(); } catch (_) {}
+    openDialog("settings");
+  });
+  const showEnBtn = document.getElementById("btn-show-english");
+  showEnBtn?.addEventListener("click", () => {
+    const open = root.dataset.enOpen !== "true";
+    setEnOpen(open);
+  });
+  function setEnOpen(open) {
+    root.dataset.enOpen = String(open);
+    store.set(KEY.en, open ? "1" : "0");
+    showEnBtn.setAttribute("aria-expanded", String(open));
+    showEnBtn.textContent = open ? "Hide English" : "Show English";
+  }
+  if (showEnBtn && store.get(KEY.en) === "1") setEnOpen(true);
+
+  document.getElementById("btn-ritual").addEventListener("click", () => {
+    // port: the hour comes from the injectable clock and the wording matches the gate (READ-R4.2, READ-R4.5).
+    const isDay = ritualForClock(clock) === "tsinke+call";
+    els.ritualClockLabel.textContent = isDay ? "Local Daytime Custom (~06:00–18:00)" : "Local Night Custom (18:00–06:00)";
+    els.ritualDesc.textContent = isDay ? `${TSINKE_NOTICE} ${GATE_CALL}` : GATE_CALL;
+    els.btnRitualConfirm.textContent = GATE_REPLY;
+    openDialog("ritual");
+  });
+  els.btnRitualConfirm.addEventListener("click", () => {
+    closeTopLayer(document.getElementById("ritual-dialog"));
+  });
+
+  // Overflow tools
+  document.getElementById("act-share").addEventListener("click", () => {
+    try { els.morePopover.hidePopover(); } catch (_) {}
+    drawShareCard();
+    openDialog("share");
+  });
+  document.getElementById("act-packet").addEventListener("click", () => {
+    try { els.morePopover.hidePopover(); } catch (_) {}
+    syncPacketDialog();
+    openDialog("packet");
+  });
+  document.getElementById("act-bookmark").addEventListener("click", () => {
+    const n = getBeat().n;
+    if (state.bookmarks.has(n)) state.bookmarks.delete(n);
+    else state.bookmarks.add(n);
+    try { localStorage.setItem("tatsuniya_motion_bookmarks", JSON.stringify([...state.bookmarks])); } catch { emit({ type: "error", code: "storage", message: "could not save the bookmark" }); }
+    els.bookmarkState.textContent = state.bookmarks.has(n) ? "Saved" : "";
+  });
+  document.getElementById("act-report").addEventListener("click", () => {
+    try { els.morePopover.hidePopover(); } catch (_) {}
+    els.reportContext.textContent = `Story ${state.tale?.number || "86"} · Beat ${getBeat().n} (${getBeat().sourcePage}) — feedback logs only beat metadata cleanly.`;
+    els.reportStatus.hidden = true;
+    openDialog("report");
+  });
+
+  // Exports inside Share & Packet dialogs
+  document.getElementById("btn-download-card").addEventListener("click", () => {
+    const url = els.shareCanvas.toDataURL("image/png");
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `tatsuniya-86-beat-${getBeat().n}.png`;
+    a.click();
+  });
+  document.getElementById("btn-download-md").addEventListener("click", () => {
+    const lines = [
+      "# Tatsuniya Classroom Packet — Story 86: How Auta Killed Dodo (Yadda Auta Ya Kashe Dodo)",
+      "Hausa oral tradition · A. J. N. Tremearne (collector & translator), 1913–1914 (1914 p. 151; 1913 pp. 408–410)\n",
+      "| Beat | 1914 Printed Hausa | Modern Kano Boko (Draft) | 1913 English |",
+      "|---|---|---|---|",
+      ...state.tale.beats.map((b) => `| ${b.n} (${b.sourcePage}) | ${b.colonial1913} | ${b.ha} | ${b.en} |`)
+    ];
+    triggerDownload("tatsuniya-86-auta-dodo-handout.md", lines.join("\n"), "text/markdown;charset=utf-8");
+  });
+  document.getElementById("btn-download-anki").addEventListener("click", () => {
+    const rows = [
+      ["Term", "Gloss", "Beat"],
+      ...state.savedWords.map((w) => [w.term, w.gloss, `86-${w.beat}`])
+    ];
+    const csv = "\ufeff" + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+    triggerDownload("tatsuniya-wordbook-anki.csv", csv, "text/csv;charset=utf-8");
+  });
+  document.getElementById("btn-print-packet").addEventListener("click", () => window.print());
+
+  els.reportForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    els.reportStatus.textContent = `Nothing is sent or stored yet. Note for Beat ${getBeat().n} (${els.reportKind.value}) was not saved.`;
+    els.reportStatus.hidden = false;
+    els.reportNotes.value = "";
+  });
+
+  // Settings controls
+  document.querySelectorAll("[data-set-fright]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.disabled) return;
+      setFrightLevel(btn.dataset.setFright, { explicit: true });
+    });
+  });
+  els.btnGoDarker?.addEventListener("click", () => setFrightLevel(goDarker(state.fright, limits(), taleLevelId()), { explicit: true }));
+  document.querySelectorAll("[data-set-density]").forEach((btn) => btn.addEventListener("click", () => chooseDensity(btn.dataset.setDensity)));
+  els.btnDensity?.addEventListener("click", () => chooseDensity(DENSITIES[(DENSITIES.indexOf(extra.density) + 1) % DENSITIES.length]));
+  const restoreLine = () => {
+    if (extra.textShown || extra.density === "reading") return;
+    extra.textShown = true;
+    syncReveal(heldElapsed());
+    emit({ type: "show-text", beat: getBeat().n });
+  };
+  els.btnShowText?.addEventListener("click", restoreLine);
+  // Immersive: a tap on the line, or keyboard focus reaching a hidden word, restores it too (READ-R11.1).
+  els.subBoko.addEventListener("click", () => { if (extra.density === "immersive") restoreLine(); });
+  els.subBoko.addEventListener("focusin", () => { if (extra.density === "immersive") restoreLine(); });
+  document.getElementById("act-density")?.addEventListener("click", () => chooseDensity(DENSITIES[(DENSITIES.indexOf(extra.density) + 1) % DENSITIES.length]));
+
+  // While the OS asks for reduced motion the "2.5D Theater" option is disabled, with a text reason (not colour alone).
+  const syncMotionLock = () => {
+    const locked = prefersReducedOS.matches;
+    const full = document.querySelector('[data-set-motion="full"]');
+    const reduce = document.querySelector('[data-set-motion="reduce"]');
+    if (full) { full.disabled = locked; full.setAttribute("aria-disabled", String(locked)); }
+    const why = document.getElementById("motion-reason");
+    if (why) {
+      why.hidden = !locked;
+      why.textContent = locked ? "Your device asks for reduced motion, so 2.5D Theater is off." : "";
+    }
+    // The active button always shows the effective state (SF-C).
+    full?.classList.toggle("is-active", !state.reducedMotion);
+    reduce?.classList.toggle("is-active", state.reducedMotion);
+  };
+  syncMotionLock();
+  document.querySelectorAll("[data-set-motion]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      // The OS Reduced Motion setting always wins; the in-app button can only add it (D16, interfaces section 3).
+      inAppReduced = btn.dataset.setMotion === "reduce";
+      state.reducedMotion = inAppReduced || prefersReducedOS.matches;
+      syncMotionLock();
+      root.dataset.reducedMotion = String(state.reducedMotion);
+      if (state.reducedMotion) {
+        root.style.setProperty("--px", "0px");
+        root.style.setProperty("--py", "0px");
+        setVoiceGlow(0);
+      }
+      syncMotionLock();
+      setFrightLevel(state.fright);
+      updateCameraForBeat(getBeat());
+      positionHotspots();
+      evaluateLampProximity();
+    });
+  });
+
+  document.querySelectorAll("[data-set-speed]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.speed = parseFloat(btn.dataset.setSpeed);
+      if (beatAudio) beatAudio.playbackRate = state.speed;
+      document.querySelectorAll("[data-set-speed]").forEach((b) => b.classList.toggle("is-active", b === btn));
+    });
+  });
+
+  document.getElementById("btn-loop-toggle").addEventListener("click", (e) => {
+    state.loopLine = !state.loopLine;
+    e.currentTarget.setAttribute("aria-pressed", String(state.loopLine));
+  });
+
+  document.getElementById("chk-en").addEventListener("change", (e) => {
+    state.showEn = e.target.checked;
+    renderBeat();
+  });
+  document.getElementById("chk-exam").addEventListener("change", (e) => {
+    state.examMode = e.target.checked;
+    renderBeat();
+  });
+  document.getElementById("chk-sound").addEventListener("change", (e) => {
+    state.soundWanted = e.target.checked;
+    if (hasGesture) ambient.setEnabled(state.soundWanted);
+  });
+
+  // Judge Tour drawer
+  els.btnJudgeTour.addEventListener("click", () => {
+    const opening = els.judgeDrawer.hidden;
+    els.judgeDrawer.hidden = !opening;
+    els.btnJudgeTour.setAttribute("aria-expanded", String(opening));
+  });
+  els.closeJudgeTour.addEventListener("click", () => {
+    els.judgeDrawer.hidden = true;
+    els.btnJudgeTour.setAttribute("aria-expanded", "false");
+  });
+  document.querySelectorAll("[data-jump-beat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.jumpFright) {
+        const frightTarget = document.querySelector(`[data-set-fright="${btn.dataset.jumpFright}"]`);
+        if (frightTarget && !frightTarget.disabled) setFrightLevel(btn.dataset.jumpFright); // a tour jump is not the reader's own choice
+      }
+      goBeat(Number(btn.dataset.jumpBeat));
+    });
+  });
+  document.getElementById("judge-open-tools").addEventListener("click", () => {
+    syncPacketDialog();
+    openDialog("packet");
+  });
+
+  // Seven Stones Climax Module (Beat 4 in Story 86: How Auta Killed Dodo)
+  if (els.btnThrowStone) {
+    els.btnThrowStone.addEventListener("click", () => {
+      const beat = getBeat();
+      if (!beat.monster) return;
+      state.stonesThrown = Math.min(7, state.stonesThrown + 1);
+      state.creepPx = Math.max(0, state.creepPx - 8);
+      root.style.setProperty("--threat-creep", `${state.creepPx}px`);
+      ambient.playCue("select");
+      renderStones(beat);
+      if (state.stonesThrown >= 7) {
+        root.style.setProperty("--dawn", "1");
+        els.stageCue.textContent = "Seven heated stones swallowed — Dodo falls and dawn breaks!";
+        els.stageCue.hidden = false;
+        emit({ type: "dawn" });
+        later(() => {
+          root.style.setProperty("--dawn", "0");
+          els.stageCue.hidden = true;
+          goBeat(Math.min(state.tale.beats.length - 1, state.beatIdx + 1));
+        }, 1400);
+      }
+    });
+  }
+  if (els.btnSkipStones) {
+    els.btnSkipStones.addEventListener("click", () => {
+      state.stonesSkipped = true;
+      renderStones(getBeat());
+      goBeat(Math.min(state.tale.beats.length - 1, state.beatIdx + 1));
+    });
+  }
+}
+
+/* =========================================================================
+   BOOTSTRAP
+   ========================================================================= */
+async function init() {
+  await null; // port: let the caller subscribe with on() before "ready" fires
+  if (disposed) return;
+  root.dataset.reducedMotion = String(state.reducedMotion);
+  els.savedCountBadge.textContent = `(${state.savedWords.length})`;
+
+  // port: the tale is handed in by mountStage; the engine never fetches it.
+  state.tale = tale;
+  if (settings.reducedMotion != null) state.reducedMotion = Boolean(settings.reducedMotion) || prefersReducedOS.matches;
+  root.dataset.reducedMotion = String(state.reducedMotion);
+  if (settings.speed != null) state.speed = settings.speed;
+  if (settings.loop != null) state.loopLine = Boolean(settings.loop);
+  if (settings.showEnglish != null) state.showEn = Boolean(settings.showEnglish);
+  if (settings.exam != null) state.examMode = Boolean(settings.exam);
+  state.soundWanted = Boolean(settings.sound);
+
+  // Apply the tale's declared fright level as the initial default lighting
+  // READ-R13 / D16: the explicit setting wins; else the first-ever open starts at the lower of Night and the
+  // tale's level, later opens use the tale's level capped by the reader's last choice and the global max.
+  if (settings.density != null && DENSITIES.includes(settings.density)) extra.densityChoice = settings.density;
+  const firstRunDone = settings.firstRunDone ?? store.get(KEY.firstRun) === "1";
+  const storedChoice = store.get(KEY.choice);
+  const lastChoice = ["gentle", "night", "fulldark", "nightmare"].includes(storedChoice) ? storedChoice : undefined;
+  setFrightLevel(settings.frightMode || startLevel(firstRunDone, state.tale?.fright?.level, lastChoice, limits(), state.reducedMotion));
+
+  wireEvents();
+  // Start on Beat 1 so Scene 1 transitions smoothly into Beat 2.
+  state.beatIdx = Math.max(0, Math.min(tale.beats.length - 1, settings.initial?.beatIdx ?? 0));
+  renderBeat();
+  applyDensity();
+  started = true;
+  if (settings.skipGate) store.set(KEY.firstRun, "1");
+  startLampMotion();
+  emit({ type: "ready" });
+}
+
+/* READ-R12.1, R12.3, R12.5: in Full Dark and above the lamp drifts on the first beat until the reader moves it,
+   then sweeps slowly after idleSweepSeconds without input. Never under reduced motion. */
+function startLampMotion() {
+  if (lampInterval) return;
+  idle.start(nowSec());
+  lampInterval = window.setInterval(() => {
+    if (disposed || state.reducedMotion) return;
+    if (levelRank(state.fright) < levelRank("fulldark")) return;
+    const t = nowSec();
+    // The automatic drift and sweep move the lamp but never fire a threat cue: only the reader's own light does (S2).
+    automaticLamp = true;
+    try {
+      if (idle.drifting(t) && state.beatIdx === 0) {
+        const p = firstBeatPath(t);
+        setLamp(p.x, p.y);
+      } else if (idle.sweeping(t)) {
+        const p = idleSweep(t);
+        setLamp(p.x, p.y);
+      }
+    } finally {
+      automaticLamp = false;
+    }
+  }, 80);
+}
+
+const ready = init().catch((err) => {
+  emit({ type: "error", code: "unknown", message: String(err?.message ?? err) });
+});
+
+let disposed = false;
+/* port: the settings seam (docs/interfaces.md section 3). Each key does what the matching settings control does. */
+function applySettings(patch = {}, fromOS = false) {
+  if (patch.topLevelEnabled != null) topLevelEnabled = Boolean(patch.topLevelEnabled);
+  if (patch.intensityCap != null) intensityCap = Number(patch.intensityCap);
+  if (patch.frightMode) setFrightLevel(patch.frightMode);
+  else if (patch.topLevelEnabled != null || patch.intensityCap != null) setFrightLevel(state.fright);
+  if (patch.reducedMotion != null) {
+    if (!fromOS) inAppReduced = Boolean(patch.reducedMotion);
+    state.reducedMotion = Boolean(patch.reducedMotion) || prefersReducedOS.matches;
+    root.dataset.reducedMotion = String(state.reducedMotion);
+    if (state.reducedMotion) setVoiceGlow(0);
+    setFrightLevel(state.fright);
+  }
+  if (patch.density != null && DENSITIES.includes(patch.density)) {
+    extra.densityChoice = patch.density;
+    extra.textShown = false;
+    applyDensity();
+  }
+  if (patch.speed != null) {
+    state.speed = patch.speed;
+    if (beatAudio) beatAudio.playbackRate = state.speed;
+  }
+  if (patch.loop != null) state.loopLine = Boolean(patch.loop);
+  if (patch.showEnglish != null) state.showEn = Boolean(patch.showEnglish);
+  if (patch.exam != null) state.examMode = Boolean(patch.exam);
+  if (patch.sound != null) {
+    state.soundWanted = Boolean(patch.sound);
+    if (hasGesture) ambient.setEnabled(state.soundWanted);
+  }
+  if (state.tale) {
+    renderBeat({ fromSettings: true });
+    evaluateLampProximity();
+  }
+}
+return {
+  ready,
+  goTo(i) { goBeat(i); },
+  play() { startPlayback(pausedOffset); },
+  pause() { stopPlayback(false); },
+  setSettings(patch) { applySettings(patch); },
+  /** The gate has been answered: only now does the first run count as done (READ-R13, S5). */
+  markFirstRunDone() { store.set(KEY.firstRun, "1"); },
+  dispose() {
+    if (disposed) return;
+    disposed = true;
+    stopPlayback(true);
+    if (state.creepTimer) clearInterval(state.creepTimer);
+    if (lampInterval) clearInterval(lampInterval);
+    lampInterval = 0;
+    if (playbackRaf) cancelAnimationFrame(playbackRaf);
+    if (wordClipEndTimer) clearTimeout(wordClipEndTimer);
+    shadows.destroy();
+    notePop.dispose();
+    ambient.destroy();
+    if (audioCtx) audioCtx.close().catch(() => {});
+    tracked.forEach((off) => off());
+    timers.forEach((t) => clearTimeout(t));
+    for (const p of ["--voice-glow", "--cam-x", "--cam-y", "--cam-zoom", "--dawn", "--lamp-x", "--lamp-y", "--lx", "--ly", "--px", "--py", "--threat-creep", "--creep"]) root.style.removeProperty(p);
+    delete root.dataset.fright;
+    delete root.dataset.density;
+    delete root.dataset.reducedMotion;
+    for (const k of LAYOUT_FLAGS) delete root.dataset[k];
+  },
+  getState: () => ({ beatIdx: state.beatIdx, playing: state.playing, fright: state.fright, reducedMotion: state.reducedMotion }),
+};
+}

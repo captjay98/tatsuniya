@@ -20,9 +20,11 @@ for (const token of tokens) {
 const contractPath = path.join(root, "contract", "stage-contract.json");
 const previous = fs.existsSync(contractPath) ? JSON.parse(fs.readFileSync(contractPath, "utf8")) : {};
 const amendments = previous.amendments ?? [];
-// Ids retired by an approved amendment stay in the list so history is visible, even after they leave the markup.
-const retired = amendments.filter((a) => a.approvedBy).flatMap((a) => a.retiredIds ?? []);
-const ids = [...new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]).concat(retired))].sort();
+// Ids retired or added by an approved amendment stay in the list across runs.
+const approvedAmendments = amendments.filter((a) => a.approvedBy);
+const retired = approvedAmendments.flatMap((a) => a.retiredIds ?? []);
+const added = approvedAmendments.flatMap((a) => a.addedIds ?? []);
+const ids = [...new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]).concat(retired, added))].sort();
 const contract = {
   version: 1,
   readerDir: dir,

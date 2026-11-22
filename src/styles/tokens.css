@@ -1,0 +1,35 @@
+/* Stage tokens, ported from the :root block of mocks/theater/motion-theater.css (READ-R1.1).
+   The six contract tokens (--soot, --lamp, --lx, --ly, --creep, --dawn) are declared once, here, on :root.
+   html[data-fright="nightmare"] reuses them and adds none. */
+:root {
+  color-scheme: dark;
+
+  --soot: #0b0907;
+  --soot-2: #15110d;
+  --ink-line: rgba(232, 196, 140, 0.16);
+  --lamp: #f2b35e;
+  --lamp-hot: #ffd28a;
+  --ochre: #c99a5b;
+  --bone: #efe4cf;
+  --bone-dim: #b7a888;
+  --danger: #b3382a;
+  --lamp-r: 34vmax;
+  --dark: 0.94;
+  --lx: 52%;
+  --ly: 44%;
+  --flame: 1;
+  --creep: 0;
+  --dawn: 0;
+}
+
+/* Reduced motion (media query and in-app switch): no smooth scrolling. The tokens are only ever written by the engine,
+   which does not animate --creep or the lamp under reduced motion (READ-R11 to READ-R18, later tasks). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}

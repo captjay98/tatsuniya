@@ -1,0 +1,469 @@
+/* Reader additions on top of the ported mock CSS (READ 5 to 7). Loaded after reader.css.
+   Declares no contract token. Every dvh use sits after a vh fallback (scripts/check-viewport-units.mjs).
+   Every new animation has a reduced-motion override. */
+
+:root {
+  --ambient-floor: 0.18; /* overwritten from config/reader.json by the engine */
+  --chrome-budget: 50vh;
+}
+
+/* ---------- Stage touch (READ-R12.4): a finger drag moves the lamp, the browser does not claim it ---------- */
+.stage-viewport {
+  touch-action: none;
+}
+
+/* ---------- Header: compact, labels kept (READ-R15) ---------- */
+.site-head {
+  min-height: 48px;
+}
+.brand-sub {
+  font-size: 12px;
+}
+.head-pill {
+  font-size: 12px;
+}
+
+/* ---------- Lamp hint and the reduced-motion lamp control ---------- */
+.drag-hint {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  margin: 0;
+  padding: 8px 16px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 167, 96, 0.55);
+  background: rgba(11, 9, 7, 0.9);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.light-lamp-btn {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 31;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: rgba(11, 9, 7, 0.92);
+  font-family: var(--sans);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ---------- Hotspot labels sit on a chip, lit or unlit (READ-R16.2) ---------- */
+.hotspot-pin {
+  background: rgba(11, 9, 7, 0.9);
+  color: var(--bone);
+}
+
+/* ---------- Density (READ-R11). Only in listening and immersive; reading, Gentle and reduced motion are plain. ---------- */
+.story-kicker,
+.mode-chip {
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+.draft-badge {
+  flex: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.mode-chip {
+  margin: 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 167, 96, 0.3);
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.density-btn {
+  min-block-size: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: rgba(22, 16, 12, 0.88);
+  font-family: var(--sans);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.caption-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: none;
+}
+.tool-btn {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: rgba(22, 16, 12, 0.88);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tool-btn-accent {
+  border-color: rgba(224, 167, 96, 0.58);
+  color: var(--accent);
+}
+.seg-reason {
+  margin: 8px 0 0;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--bone-dim);
+}
+.seg-btn:disabled {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+.seg-row .seg-btn {
+  min-block-size: 44px;
+}
+
+html[data-density="listening"] .sub-word[data-revealed="false"],
+html[data-density="immersive"] .sub-word[data-revealed="false"] {
+  opacity: 0.22;
+}
+html[data-density="immersive"] .sub-word[data-revealed="false"] {
+  opacity: 0;
+}
+html[data-density="listening"] .sub-word[data-revealed="true"],
+html[data-density="immersive"] .sub-word[data-revealed="true"] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-density="listening"] .sub-word,
+  html[data-density="immersive"] .sub-word {
+    transition: opacity 260ms ease;
+  }
+}
+
+/* ---------- Long beats: the text block sits below the header and scrolls inside (READ-R17.1) ---------- */
+.stage-hud {
+  max-height: calc(100vh - 56px);
+  max-height: calc(100dvh - 56px);
+}
+.sub-boko-wrap {
+  max-height: 45vh;
+  max-height: 45dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.caption-stack {
+  min-height: 0;
+}
+
+/* ---------- Overflow menu: placed by placeMenu() (READ-R17.2) ---------- */
+.more-popover {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.more-phone-only {
+  display: none;
+}
+
+/* ---------- The phone screen is not too full (READ-R19) ---------- */
+@media (max-width: 480px) {
+  .site-head {
+    min-height: 48px;
+    height: 48px;
+    padding: 2px 10px;
+  }
+  .brand {
+    flex-direction: row;
+    align-items: baseline;
+  }
+  .brand-sub {
+    display: none;
+  }
+  html[data-prov-open="true"] .brand-sub {
+    display: block;
+    position: fixed;
+    top: calc(48px + var(--prov-h, 44px));
+    left: 0;
+    right: 0;
+    z-index: 41;
+    padding: 8px 12px;
+    background: rgba(11, 9, 7, 0.97);
+    border-bottom: 1px solid var(--hair);
+    font-size: 12px;
+  }
+  #btn-judge-tour {
+    display: none;
+  }
+  .head-pill {
+    min-block-size: 44px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .head-pill .pill-ha {
+    display: inline;
+  }
+
+  .stage-hud {
+    padding: 0 8px max(6px, env(safe-area-inset-bottom));
+    gap: 6px;
+    background: linear-gradient(to top, rgba(8, 6, 5, 0.94) 0%, rgba(8, 6, 5, 0.7) 70%, transparent 100%);
+  }
+  .hud-meta {
+    height: 28px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    gap: 6px;
+  }
+  .story-kicker {
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .mode-chip,
+  .audio-badge {
+    flex: none;
+    font-size: 12px;
+    padding: 1px 7px;
+  }
+  /* BL-1: the voice label is an honesty label; it is never cut off. The provenance line gives way instead. */
+  .audio-badge {
+    flex: none;
+    white-space: nowrap;
+    padding: 1px 5px;
+  }
+  .mode-chip {
+    padding: 1px 5px;
+  }
+  .density-btn {
+    display: none;
+  }
+
+  /* The chrome budget: header 48 + meta 28 + player bar 56 + the caption stack stay within half the viewport. */
+  .caption-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: calc(50vh - 138px);
+    max-height: calc(50dvh - 138px);
+    margin-bottom: 0;
+  }
+  html[data-stones="true"] .caption-stack {
+    max-height: calc(50vh - 190px);
+    max-height: calc(50dvh - 190px);
+  }
+  .sub-boko-wrap {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+  .sub-boko {
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  .sub-en,
+  .hikima-card {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .hikima-card {
+    padding: 6px 10px;
+  }
+  .hikima-ha {
+    font-size: 14px;
+  }
+
+  /* English is collapsed behind "Show English": clipped, not removed, so assistive technology still reads it. */
+  html:not([data-en-open="true"]) .sub-en {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* While the More sheet is open the text block collapses the same way, so the sheet and the text never share the budget. */
+  html[data-sheet-open="true"] .sub-boko-wrap,
+  html[data-sheet-open="true"] .sub-en,
+  html[data-sheet-open="true"] .hikima-card {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .bottom-bar {
+    margin: 0 auto;
+    padding-top: 6px;
+    height: 56px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+  .steps-group {
+    flex: none;
+  }
+  .utility-group .bar-btn:not(.bar-btn-more) {
+    display: none;
+  }
+  .bar-btn-more {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+  .more-phone-only {
+    display: list-item;
+  }
+
+  .stones-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 4px;
+    min-height: 48px;
+    flex-wrap: nowrap;
+  }
+  .stones-bar .stones-label,
+  .stones-bar .pill-ha {
+    display: none;
+  }
+  .stones-actions {
+    display: flex;
+    gap: 6px;
+    flex: 1 1 auto;
+  }
+  .stone-throw-btn,
+  .stone-skip-btn {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding: 0 10px;
+    font-size: 12px;
+    flex: 1 1 auto;
+  }
+  .more-popover {
+    width: min(300px, calc(100vw - 16px));
+    /* READ-R19: with the sheet open, header 48 + meta 28 + bar 56 + sheet stay within half the viewport; the rest scrolls inside. */
+    box-sizing: border-box;
+    max-height: calc(50vh - 136px);
+    max-height: calc(50dvh - 136px);
+  }
+}
+
+/* ---------- Nightmare (tsoro) reuses the Full Dark tokens and adds none. ---------- */
+
+/* ---------- Reduced motion: no drift, no sweep, no pulse (READ-R12.5, READ-R11.7) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .drag-hint {
+    display: none;
+  }
+  .sub-word {
+    transition: none !important;
+  }
+}
+html[data-reduced-motion="true"] .drag-hint {
+  display: none;
+}
+html[data-reduced-motion="true"] .sub-word {
+  transition: none !important;
+}
+
+/* ---------- No Popover API: the sheet is a class toggle, display: none until opened (READ-R14, BL2) ---------- */
+html[data-no-popover="true"] .more-popover {
+  display: none;
+}
+html[data-no-popover="true"] .more-popover.\:popover-open {
+  display: block;
+  opacity: 1;
+}
+
+/* ---------- Phone provenance: one truncated line, a 44 px toggle over it; a tap opens the full line (READ-R19.3, BL1) ---------- */
+.prov-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 44px;
+}
+.prov-toggle {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+@media (max-width: 480px) {
+  .hud-meta {
+    overflow: visible;
+    align-items: center;
+  }
+  .prov-wrap {
+    height: 24px;
+  }
+  .story-kicker {
+    height: 24px;
+    line-height: 24px;
+    cursor: default;
+  }
+  .prov-toggle {
+    display: block;
+    inset: -10px 0;
+    width: auto;
+    min-height: 44px;
+  }
+  html[data-prov-open="true"] .story-kicker {
+    position: fixed;
+    top: 48px;
+    left: 0;
+    right: 0;
+    z-index: 41;
+    height: auto;
+    min-height: 44px;
+    line-height: 1.4;
+    padding: 8px 12px;
+    white-space: normal;
+    overflow: visible;
+    background: rgba(11, 9, 7, 0.97);
+    border-bottom: 1px solid var(--hair);
+    color: var(--ink);
+  }
+}
+
+/* BL-B: the mode chip is a 44 px target through a taller hit area, as the provenance toggle does (READ-R19.5). */
+.mode-chip {
+  position: relative;
+}
+.mode-chip::after {
+  content: "";
+  position: absolute;
+  inset: -17px 0 -10px;
+}
