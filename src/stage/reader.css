@@ -201,11 +201,12 @@ button {
   will-change: transform;
 }
 
-/* Base painting + subtle camera focus pan & zoom (compositor transform only) */
+/* Base painting + subtle camera focus pan & zoom (compositor transform only). --layer-depth comes from the scene's
+   layers[] (READ-R18.1); the fallback is the mock's depth. */
 .plane-bg {
   transform: translate3d(
-    calc(var(--cam-x) + var(--px) * 0.35),
-    calc(var(--cam-y) + var(--py) * 0.35),
+    calc(var(--cam-x) + var(--px) * var(--layer-depth, 0.35)),
+    calc(var(--cam-y) + var(--py) * var(--layer-depth, 0.35)),
     0
   ) scale(var(--cam-zoom));
   transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -214,8 +215,8 @@ button {
 .plane-mid {
   pointer-events: none;
   transform: translate3d(
-    calc(var(--cam-x) * 1.15 + var(--px) * 0.75),
-    calc(var(--cam-y) * 1.15 + var(--py) * 0.75),
+    calc(var(--cam-x) * 1.15 + var(--px) * var(--layer-depth, 0.75)),
+    calc(var(--cam-y) * 1.15 + var(--py) * var(--layer-depth, 0.75)),
     0
   ) scale(var(--cam-zoom));
   transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -225,11 +226,44 @@ button {
   pointer-events: none;
   z-index: 14;
   transform: translate3d(
-    calc(var(--px) * 1.25),
-    calc(var(--py) * 1.25),
+    calc(var(--px) * var(--layer-depth, 1.25)),
+    calc(var(--py) * var(--layer-depth, 1.25)),
     0
   ) scale(1.04);
   transition: transform 280ms ease-out;
+}
+
+/* Extra image layers from layers[] (READ 8.1): they fill their plane and take no input. */
+.layer-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* The creature atlas (READ 8.2, READ-R18.2): a full-plane wrapper masked by the lamp aperture, so the creature is
+   seen only where the lamp falls. The frames are stepped by JS (atlas.js); Reduced Motion, Gentle and
+   baby-witch-town hold the still frame there, so there is no CSS animation to override. */
+.atlas-creature {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at var(--lamp-x) var(--lamp-y), #000 0, #000 calc(var(--lamp-inner) * 0.6), transparent var(--lamp-inner));
+  mask-image: radial-gradient(circle at var(--lamp-x) var(--lamp-y), #000 0, #000 calc(var(--lamp-inner) * 0.6), transparent var(--lamp-inner));
+}
+.atlas-frame {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 8%;
+  block-size: 45%;
+  overflow: hidden;
+  transform: translateX(-50%);
+}
+.atlas-sheet {
+  display: block;
+  max-inline-size: none;
 }
 
 .hotspot-plane {

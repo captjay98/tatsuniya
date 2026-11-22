@@ -11,12 +11,16 @@ import { densityFor, revealedCount, DENSITIES } from "./density.js";
 import { createIdleTimer, firstBeatPath, idleSweep } from "./lamp-motion.js";
 import { startLevel, goDarker, LEVELS, normLevel, levelCeiling, levelCap, levelRank } from "./first-run.js";
 import { placeMenu } from "./place-menu.js";
+import { planeDepths, layersFrozen, parallaxOffset, mountLayerImages } from "./layers.js";
 import readerCfg from "../../config/reader.json";
 import frightCfg from "../../config/fright.json";
 
 export function startEngine({ tale, settings = {}, emit = () => {}, clock = () => new Date() }) {
 /* port: every window listener goes through track() so dispose can remove it. */
 const tracked = [];
+// READ 8.1: the scene whose layers[] are on the planes, and how to take its extra image layers off.
+let layerSceneId = null;
+let dropLayerImages = () => {};
 function track(target, type, fn, opts) {
   target.addEventListener(type, fn, opts);
   tracked.push(() => target.removeEventListener(type, fn, opts));
@@ -80,6 +84,8 @@ function getCam(beat) {
    STATE
    ========================================================================= */
 const root = document.documentElement;
+// READ-R16.1: the ambient floor is configured, not hard-coded; the CSS default is only the fallback.
+if (Number.isFinite(readerCfg.ambientFloor)) root.style.setProperty("--ambient-floor", String(readerCfg.ambientFloor));
 const prefersReducedOS = window.matchMedia("(prefers-reduced-motion: reduce)");
 let automaticLamp = false;
 // The reader's own Reduced Motion choice; OR-ed with the OS setting so the OS turning it off keeps it (D16, SF4).
@@ -490,6 +496,7 @@ function setFrightLevel(level, { explicit = false, why } = {}) {
   state.fright = lv;
   ambient.setReducedMotion(state.reducedMotion);
   root.dataset.fright = lv;
+  syncParallaxFreeze();
   if (explicit) store.set(KEY.choice, lv);
   refreshFrightUi();
   if (state.tale && els.subBoko) applyDensity();
@@ -604,6 +611,7 @@ function playWordClip(wordObj) {
 function updateCameraForBeat(beat) {
   const cam = getCam(beat);
   const scene = getScene(beat);
+  applySceneLayers(scene);
 
   if (els.stageArt.dataset.sceneId !== scene.id) {
     els.stageArt.classList.add("is-fading");
@@ -768,6 +776,46 @@ function handlePointerMove(clientX, clientY) {
   setLamp(nx, ny);
 }
 
+/* READ-R18.1 (READ 8.1): parallax layers[] from the tale pack. */
+function parallaxFrozen() {
+  return layersFrozen({ reducedMotion: state.reducedMotion, fright: state.fright, taleId: state.tale?.id ?? tale?.id });
+}
+function syncParallaxFreeze() {
+  if (!parallaxFrozen()) return;
+  root.style.setProperty("--px", "0px");
+  root.style.setProperty("--py", "0px");
+}
+function applySceneLayers(scene) {
+  if (layerSceneId === scene.id) return;
+  layerSceneId = scene.id;
+  const depths = planeDepths(scene.layers);
+  for (const [id, depth] of Object.entries(depths)) document.getElementById(id)?.style.setProperty("--layer-depth", String(depth));
+  dropLayerImages();
+  const dropImgs = mountLayerImages(scene, {
+    asset,
+    onError: (message) => emit({ type: "error", code: "image", message }),
+  });
+  // READ 8.2: the creature atlas, loaded lazily and only for a scene that has one (READ-R18.6).
+  let dropCreature = () => {};
+  dropLayerImages = () => { dropImgs(); dropCreature(); dropCreature = () => {}; };
+  if (!scene.atlas) return;
+  const forScene = scene.id;
+  import("./atlas.js").then(({ atlasValid, mountAtlasCreature }) => {
+    if (disposed || layerSceneId !== forScene) return;
+    if (!atlasValid(scene.atlas)) {
+      emit({ type: "error", code: "image", message: `scene ${forScene}: atlas is not 8 to 24 frames with a lamp-only reveal` });
+      return;
+    }
+    const plane = document.getElementById("plane-mid");
+    if (!plane) return;
+    dropCreature = mountAtlasCreature(plane, scene.atlas, {
+      asset,
+      frozen: parallaxFrozen,
+      onError: (message) => { dropCreature = () => {}; emit({ type: "error", code: "image", message }); },
+    });
+  }).catch(() => emit({ type: "error", code: "image", message: "the creature module failed to load" }));
+}
+
 /* Move the lamp to a point in plate fractions. Used by the pointer, the first-beat drift and the idle sweep. */
 function setLamp(nx, ny) {
   state.lampX = nx;
@@ -778,10 +826,10 @@ function setLamp(nx, ny) {
   root.style.setProperty("--lx", `${(nx * 100).toFixed(2)}%`);
   root.style.setProperty("--ly", `${(ny * 100).toFixed(2)}%`);
 
-  if (!state.reducedMotion) {
-    root.style.setProperty("--px", `${((0.5 - nx) * 18).toFixed(2)}px`);
-    root.style.setProperty("--py", `${((0.5 - ny) * 12).toFixed(2)}px`);
-  }
+  // READ-R18.1: the planes drift with the lamp, frozen under Reduced Motion, in Gentle and in a still tale.
+  const off = parallaxOffset(nx, ny, parallaxFrozen());
+  root.style.setProperty("--px", `${off.px === 0 ? "0" : off.px.toFixed(2)}px`);
+  root.style.setProperty("--py", `${off.py === 0 ? "0" : off.py.toFixed(2)}px`);
 
   shadows.setState({ lampNormX: nx, lampNormY: ny });
   ambient.setLampPosition(nx, ny);
@@ -1071,7 +1119,9 @@ function wireEvents() {
   els.stageViewport.addEventListener("pointermove", (e) => handlePointerMove(e.clientX, e.clientY));
   els.stageViewport.addEventListener("pointerdown", (e) => {
     // READ-R12.4: capture so a finger drag keeps moving the lamp and is not claimed as a scroll.
-    try { els.stageViewport.setPointerCapture(e.pointerId); } catch { /* a synthetic or ended pointer cannot be captured */ }
+    // SF-A: not on a control; a captured pointer would send the click to the stage instead of the button.
+    const onControl = e.target instanceof Element && e.target.closest("button, a, [role=button]");
+    if (!onControl) try { els.stageViewport.setPointerCapture(e.pointerId); } catch { /* a synthetic or ended pointer cannot be captured */ }
     dismissDragHint();
     handlePointerMove(e.clientX, e.clientY);
   });
@@ -1553,7 +1603,8 @@ return {
     if (audioCtx) audioCtx.close().catch(() => {});
     tracked.forEach((off) => off());
     timers.forEach((t) => clearTimeout(t));
-    for (const p of ["--voice-glow", "--cam-x", "--cam-y", "--cam-zoom", "--dawn", "--lamp-x", "--lamp-y", "--lx", "--ly", "--px", "--py", "--threat-creep", "--creep"]) root.style.removeProperty(p);
+    dropLayerImages();
+    for (const p of ["--voice-glow", "--cam-x", "--cam-y", "--cam-zoom", "--dawn", "--lamp-x", "--lamp-y", "--lx", "--ly", "--px", "--py", "--threat-creep", "--creep", "--ambient-floor"]) root.style.removeProperty(p);
     delete root.dataset.fright;
     delete root.dataset.density;
     delete root.dataset.reducedMotion;

@@ -3,7 +3,7 @@
    Every new animation has a reduced-motion override. */
 
 :root {
-  --ambient-floor: 0.18; /* overwritten from config/reader.json by the engine */
+  --ambient-floor: 0.18; /* fallback; the engine sets it from config/reader.json `ambientFloor` on mount */
   --chrome-budget: 50vh;
 }
 
