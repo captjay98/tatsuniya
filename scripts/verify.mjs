@@ -33,6 +33,10 @@ export const STEPS = [
   { name: "e2e", cmd: [bin("playwright"), "test"] },
   scriptStep("verify-tales", "scripts/verify-tales.mjs", "CORP 2.1"),
   scriptStep("bundle-budget", "scripts/bundle-budget.mjs", "READ 8.3"),
+  // DEPLOY 3.4: the owner adds the migration (.kiroignore denies *.sql to the engineer). SKIPPED, never a pass, until then.
+  fs.existsSync(path.join(root, "migrations/0001_waitlist_reports.sql"))
+    ? { name: "migration-0001", cmd: [bin("vitest"), "run", "tests/unit/NoPersonalDataTest.ts"] }
+    : { name: "migration-0001", notBuilt: "owner adds migrations/0001_waitlist_reports.sql from docs/owner-sql-0001-waitlist-reports.md" },
 ];
 
 export function runSteps(steps, { log = console.log, cwd = root } = {}) {
