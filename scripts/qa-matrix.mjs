@@ -18,9 +18,15 @@ const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const OUT = join(ROOT, "docs/evidence/qa");
 const req = createRequire((process.env.QA_PW_DIR || "/tmp/tatsu-qa-pw") + "/");
 let chromium;
-try { ({ chromium } = req("playwright-core")); } catch (e) {
-  console.error("playwright-core not found. Run: npm i --prefix /tmp/tatsu-qa-pw --save-exact playwright-core@1.65.0"); process.exit(2);
+try { ({ chromium } = req("playwright-core")); } catch {
+  try { ({ chromium } = createRequire(ROOT + "/")("playwright-core")); } catch {
+    console.error("playwright-core not found. Run: npm i --prefix /tmp/tatsu-qa-pw --save-exact playwright-core@1.65.0 (or npm ci in the repo)"); process.exit(2);
+  }
 }
+
+// Target: the static mocks (default) or the built reader (`--target reader`, READ 4.4): `vite preview` over dist/.
+const TARGET = process.argv.includes("--target") ? process.argv[process.argv.indexOf("--target") + 1] : "mocks";
+const READER = TARGET === "reader";
 
 const VIEWPORTS = [[360, 800], [390, 844], [1440, 900]];
 const FRIGHTS = ["gentle", "night", "full-dark"];
@@ -38,8 +44,20 @@ const server = createServer(async (rq, rs) => {
     rs.writeHead(200, { "content-type": MIME[extname(f)] || "application/octet-stream" }).end(b);
   } catch { rs.writeHead(404).end("nf"); }
 });
-await new Promise((r) => server.listen(0, "127.0.0.1", r));
-const ORIGIN = `http://127.0.0.1:${server.address().port}`;
+let ORIGIN, preview;
+if (READER) {
+  const { spawn } = await import("node:child_process");
+  const PORT = 5197;
+  ORIGIN = `http://127.0.0.1:${PORT}`;
+  preview = spawn("npx", ["vite", "preview", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
+  let up = false;
+  for (let i = 0; i < 60 && !up; i++) { await new Promise((r) => setTimeout(r, 500)); up = await fetch(ORIGIN + "/").then((r) => r.status < 500, () => false); }
+  if (!up) { preview.kill(); console.error("vite preview did not start (run `npm run build` first)"); process.exit(2); }
+} else {
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  ORIGIN = `http://127.0.0.1:${server.address().port}`;
+}
+const FILE_PREFIX = READER ? "reader-" : "";
 await mkdir(OUT, { recursive: true });
 
 const results = []; // { page, vp, fright, reduced, check, status, detail }
@@ -57,11 +75,22 @@ async function runCombo(pageName, url, [w, h], fright, reduced) {
   page.on("response", (r) => { if (r.status() >= 400 && r.url().startsWith(ORIGIN)) failed404.push(`${r.status()} ${r.url().replace(ORIGIN, "")}`); });
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
+  if (READER) {
+    await page.clock.setFixedTime(new Date(2026, 10, 22, 22, 0, 0));
+  }
   await page.goto(ORIGIN + url, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
+  const clickAttr = (a, v) => page.evaluate(([x, y]) => document.querySelector(`[${x}="${y}"]`)?.click(), [a, v]);
 
   // set fright + motion through the real UI
-  if (pageName === "theater") {
+  if (READER) {
+    await page.waitForSelector("#reader-root[data-status=ready]", { state: "attached", timeout: 30000 });
+    const gateShown = await page.locator("#threshold-gate").isVisible();
+    add(pageName, key, "#threshold-gate shown before the tale", gateShown ? "PASS" : "FAIL");
+    await page.click("#gate-skip");
+    await clickAttr("data-set-fright", fmtFright(fright));
+    await clickAttr("data-set-motion", reduced === "on" ? "reduce" : "full");
+  } else if (pageName === "theater") {
     await page.click("#btn-settings");
     await page.click(`[data-set-fright="${fmtFright(fright)}"]`);
     await page.click(`[data-set-motion="${reduced === "on" ? "reduce" : "full"}"]`);
@@ -84,7 +113,11 @@ async function runCombo(pageName, url, [w, h], fright, reduced) {
 
   // state attributes
   const attrs = await page.evaluate(() => ({ f: document.documentElement.dataset.fright, rm: document.documentElement.dataset.reducedMotion }));
-  if (pageName === "theater") add(pageName, key, "html[data-fright] matches", attrs.f === fmtFright(fright) ? "PASS" : "FAIL", `data-fright=${attrs.f}`);
+  if (pageName === "theater" || READER) {
+    // Reduced Motion forces Gentle (D16), so the reader's data-fright is gentle whenever reduced motion is on.
+    const want = READER && reduced === "on" ? "gentle" : fmtFright(fright);
+    add(pageName, key, "html[data-fright] matches", attrs.f === want ? "PASS" : "FAIL", `data-fright=${attrs.f}, expected ${want}`);
+  }
   add(pageName, key, "html[data-reduced-motion] matches", attrs.rm === String(reduced === "on") ? "PASS" : "FAIL", `data-reduced-motion=${attrs.rm}`);
 
   // hooked-letter fonts
@@ -102,7 +135,7 @@ async function runCombo(pageName, url, [w, h], fright, reduced) {
   const fontOk = fonts.loadedGentium > 0 && fonts.ok && fonts.wGentium !== fonts.wMono;
   add(pageName, key, "hooked-letter font (Gentium Plus) loads and renders", fontOk ? "PASS" : "FAIL", `loaded faces ${fonts.loadedGentium}, check ${fonts.ok}, width ${fonts.wGentium} vs mono ${fonts.wMono}`);
 
-  if (pageName === "theater") {
+  if (pageName === "theater" || READER) {
     // contract ids
     const miss = await page.evaluate((ids) => ids.filter((i) => !document.getElementById(i)), contract.ids);
     add(pageName, key, "contract ids present", miss.length ? "FAIL" : "PASS", miss.length ? `missing ${miss.length}: ${miss.slice(0, 8).join(",")}` : `${contract.ids.length} ids`);
@@ -130,8 +163,8 @@ async function runCombo(pageName, url, [w, h], fright, reduced) {
     }
     add(pageName, key, "hotspot clamp: rect.left >= 8 and right <= vw-8 (all beats)", pinsSeen === 0 ? "UNVERIFIED" : bad.length ? "FAIL" : "PASS", `${pinsSeen} pin measurements; ${bad.slice(0, 4).join("; ")}`);
     add(pageName, key, "hotspot pins >= 44 px tall", pinsSeen === 0 ? "UNVERIFIED" : tooSmall.length ? "FAIL" : "PASS", tooSmall.slice(0, 4).join("; "));
-    await page.click("#btn-settings"); // reopen, then back to beat 1 for the screenshot
-    await page.keyboard.press("Escape");
+    if (!READER) { await page.click("#btn-settings"); // reopen, then back to beat 1 for the screenshot
+    await page.keyboard.press("Escape"); }
 
     // reduced-motion fallback
     const mo = await page.evaluate(() => {
@@ -159,12 +192,12 @@ async function runCombo(pageName, url, [w, h], fright, reduced) {
   }
 
   // small screenshot (jpeg)
-  const shot = `${pageName}-${w}x${h}-${fright}-rm${reduced}.jpg`;
+  const shot = `${FILE_PREFIX}${pageName}-${w}x${h}-${fright}-rm${reduced}.jpg`;
   await page.screenshot({ path: join(OUT, shot), type: "jpeg", quality: 40, fullPage: false });
   await ctx.close();
 }
 
-for (const [pageName, url] of [["theater", "/theater/index.html"], ["compare", "/monster-compare/index.html"]]) {
+for (const [pageName, url] of READER ? [["reader", "/tales/auta-dodo/read"]] : [["theater", "/theater/index.html"], ["compare", "/monster-compare/index.html"]]) {
   for (const vp of VIEWPORTS) for (const f of FRIGHTS) for (const m of MOTIONS) {
     try { await runCombo(pageName, url, vp, f, m); }
     catch (e) { add(pageName, { vp: `${vp[0]}x${vp[1]}`, fright: f, reduced: m }, "combo ran", "FAIL", String(e.message).split("\n")[0]); }
@@ -172,14 +205,14 @@ for (const [pageName, url] of [["theater", "/theater/index.html"], ["compare", "
 }
 
 // static token check: each token declared once, on :root, in the theater CSS
-const css = await readFile(join(ROOT, "mocks/theater/motion-theater.css"), "utf8");
+const css = await readFile(join(ROOT, READER ? "src/styles/tokens.css" : "mocks/theater/motion-theater.css"), "utf8");
 for (const t of contract.tokens) {
   const n = (css.match(new RegExp(`^\\s*${t.replace(/[-]/g, "\\-")}\\s*:`, "gm")) || []).length;
-  add("theater", { vp: "static", fright: "-", reduced: "-" }, `token ${t} declared once`, n === 1 ? "PASS" : "FAIL", `${n} declarations`);
+  add(READER ? "reader" : "theater", { vp: "static", fright: "-", reduced: "-" }, `token ${t} declared once`, n === 1 ? "PASS" : "FAIL", `${n} declarations`);
 }
 
-await browser.close(); server.close();
-await writeFile(join(OUT, "results.json"), JSON.stringify({ playwrightCore: "1.65.0", chromium: "headless-shell 1254", generated: new Date().toISOString(), results }, null, 1));
+await browser.close(); server.close(); preview?.kill();
+await writeFile(join(OUT, READER ? "results-reader.json" : "results.json"), JSON.stringify({ target: TARGET, playwrightCore: "1.65.x", generated: new Date().toISOString(), results }, null, 1));
 
 const count = (s) => results.filter((r) => r.status === s).length;
 const combos = new Set(results.filter((r) => r.vp !== "static").map((r) => `${r.page}|${r.vp}|${r.fright}|${r.reduced}`)).size;

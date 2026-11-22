@@ -514,3 +514,21 @@ Added 20 Nov 2026 (`.kiro` trim): SI-61 (narration skills versus `scripts/narrat
 - **N-4** `playback.spec.ts` does not cover 0.75 and 1.15 speeds; `PlayerTest.ts` does.
 - **Save word** needs a quota and failure test when the library spec adds storage.
 - 3.4 to 3.7 tests were not mutation-tested; only 3.2 was.
+
+## reader-engine 4.1-4.4, 5.1 review follow-ups (22 Nov 2026, non-blocking)
+Review SF-1 and SF-2 were fixed (defects.md "Commit eligibility" corrected; `layout-a11y.spec.ts` now requires two distinct controls reached inside each dialog). Open, logged only:
+- **N-1** `qa-matrix.mjs` names reader screenshots `reader-reader-*.jpg`.
+- **N-2** `results-reader.json` records `playwrightCore: "1.65.x"`; read the installed version instead.
+- **N-3** `qa-matrix.mjs` stops `vite preview` only on a normal end; port 5197 is fixed. Add an `exit` handler.
+- **N-4** `revealedCount` (`src/stage/density.js:34`) assumes words sorted by start time; `verify-tales` should check it.
+- **N-5** The 4.3 gate test does not assert the gate's own focus ring.
+- **N-6** `qa-matrix` reader mode skips the hotspot reopen step.
+- **Evidence ignored by git:** `.gitignore:23` ignores `/docs/evidence/`; owner decides un-ignore or force-add for `docs/evidence/qa/`.
+- **Device:** 4.5 (Android dogfood) is not done; logged for S10.
+
+## TATSU-SI-70: reader-engine 4.1-4.4, 5.1 round 2 review, nits N-7 and N-8 (22 Nov 2026, engineer; non-blocking)
+
+Source: `.kiro/workflow-output/review-rules.md`, round 2 of `wf_0e1b3ae189a06da6` (verdict APPROVED). Logged only; no code changed for them.
+- **N-7** `tests/e2e/layout-a11y.spec.ts:110-111`: the outer `if (wasBody || afterBody)` is redundant. If the only `body` visit is on the 12th Tab, the test fails although the trap may be fine (a possible false red, not a false pass). Fix: drop the guard and assert only when a `body` visit was followed by at least one more Tab.
+- **N-8** `scripts/qa-matrix.mjs`, reader branch (`clickAttr`): fright and motion are set with a programmatic `element.click()`, so on phones the matrix never proves the buttons are reachable through the More menu, although its comment says "through the real UI". `layout-a11y.spec.ts` covers the real path. Fix: open Settings through `#btn-more` on phones, or change the comment.
+- **Status.** Open, S10 or later.

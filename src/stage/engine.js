@@ -391,7 +391,7 @@ function applyDensity() {
   const label = extra.density[0].toUpperCase() + extra.density.slice(1);
   if (els.btnDensity) {
     els.btnDensity.textContent = `Text: ${label}`;
-    els.btnDensity.setAttribute("aria-label", `Text density: ${extra.density}. Change`);
+    els.btnDensity.setAttribute("aria-label", `Text: ${label}. Change density`);
   }
   const st = document.getElementById("act-density-state");
   if (st) st.textContent = `(${label})`;
