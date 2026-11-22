@@ -81,6 +81,59 @@ describe("READ-R11.3 words appear with the voice and never leave the DOM", () =>
   }, 20_000);
 });
 
+describe("READ-R11.3 the reveal follows the narration clock, not the cadence clock", () => {
+  // The audio element's clock is driven by hand. A reveal that ignored the voice would follow the cadence timer (about 0 s here).
+  let audioTime = 0;
+  const saved: Record<string, PropertyDescriptor | undefined> = {};
+  beforeEach(() => {
+    audioTime = 0;
+    for (const k of ["currentTime", "paused"]) saved[k] = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, k);
+    Object.defineProperty(HTMLMediaElement.prototype, "currentTime", { configurable: true, get: () => audioTime, set: () => {} });
+    Object.defineProperty(HTMLMediaElement.prototype, "paused", { configurable: true, get: () => false });
+  });
+  afterEach(() => {
+    for (const k of ["currentTime", "paused"]) {
+      if (saved[k]) Object.defineProperty(HTMLMediaElement.prototype, k, saved[k]!);
+      else delete (HTMLMediaElement.prototype as unknown as Record<string, unknown>)[k];
+    }
+  });
+  const voiced = () => {
+    const tale = demoTale();
+    tale.beats[0].audio = "/audio/test-beat-1.opus";
+    return tale;
+  };
+  const frame = () => new Promise<void>((res) => setTimeout(res, 60));
+
+  it("after a tap, the words revealed are those the voice has reached", async () => {
+    const el = host();
+    const tale = voiced();
+    const h = mountStage(el, tale, { skipGate: true, frightMode: "night" });
+    await h.ready;
+    document.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    audioTime = tale.beats[0].words[3].t0 + 0.01;
+    await h.play();
+    await frame();
+    expect(revealed(el)).toBe(4);
+    audioTime = tale.beats[0].words[5].t0 + 0.01;
+    await frame();
+    expect(revealed(el)).toBe(6);
+    h.destroy();
+  });
+
+  it("before any tap the voice is not used: the cadence clock reveals, not the audio clock", async () => {
+    const el = host();
+    const tale = voiced();
+    const h = mountStage(el, tale, { skipGate: true, frightMode: "night" });
+    await h.ready;
+    audioTime = tale.beats[0].words[3].t0 + 0.01;
+    await h.play();
+    await frame();
+    // The cadence clock has run for about 60 ms of a multi-second beat: at most the first word.
+    expect(revealed(el)).toBeLessThanOrEqual(1);
+    h.destroy();
+  });
+});
+
 describe("READ-R11.5 the text is always one control away", () => {
   it("Show text restores the whole line in immersive density", async () => {
     const el = host();

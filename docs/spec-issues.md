@@ -532,3 +532,18 @@ Source: `.kiro/workflow-output/review-rules.md`, round 2 of `wf_0e1b3ae189a06da6
 - **N-7** `tests/e2e/layout-a11y.spec.ts:110-111`: the outer `if (wasBody || afterBody)` is redundant. If the only `body` visit is on the 12th Tab, the test fails although the trap may be fine (a possible false red, not a false pass). Fix: drop the guard and assert only when a `body` visit was followed by at least one more Tab.
 - **N-8** `scripts/qa-matrix.mjs`, reader branch (`clickAttr`): fright and motion are set with a programmatic `element.click()`, so on phones the matrix never proves the buttons are reachable through the More menu, although its comment says "through the real UI". `layout-a11y.spec.ts` covers the real path. Fix: open Settings through `#btn-more` on phones, or change the comment.
 - **Status.** Open, S10 or later.
+
+## TATSU-SI-71: reader-engine 5.2, 6.2, 6.5 (reader half), 7.1, 7.2 review follow-ups (22 Nov 2026, engineer; non-blocking)
+
+- **SF-1 fixed.** `tests/unit/ListenModeTest.ts` now saves and restores jsdom's `currentTime` and `paused` descriptors.
+- **N-2 fixed.** The pre-tap cadence test asserts at most 1 word revealed (was `< 4`, which 0 also passed).
+- **SF-2 open.** The hint string `(Ja fitila)` in `src/stage/stage.html` has no native-reviewer record. It is not called reviewed. Add it to the S10 Hausa review list (READ-R12.2).
+- **N-1 open.** A tap at any level dismisses the "Drag the lamp" hint, so a reader who taps at Night never sees it at Full Dark. Kept as the reading of READ-R12.2 ("until the first drag or tap"); owner may narrow it.
+- **N-3 open.** Reduced Motion forces Gentle (D16), so `touch-drag.spec.ts` does not separately prove the `state.reducedMotion` branch of `refreshDragHint`.
+- **6.5 (T-6.5).** Task text still names the shelf and landing badges; the owner deferred them to `library-offline-pwa` and `marketing-site` on 22 Nov. The reader half is tested (`FrightLabelsTest.ts` "Go darker" reaches Nightmare from Full Dark; `settings-nightmare.spec.ts` at 360x800 and 1440x900). I cannot edit `tasks.md`; the owner or auditor must amend 6.5 before it is ticked.
+- **SF-2 location.** The hint string is at `src/stage/stage.html:106`; still pending native review, not called reviewed.
+- **SF-A open (should-fix, unverified).** `src/stage/engine.js:1072-1076`: `pointerdown` on `.stage-viewport` calls `setPointerCapture` for every pointer and target. The viewport contains the hotspot pins and `#btn-light-lamp`, so a captured pointer may retarget `click` away from them. No e2e test makes a real click on either (`hotspots.spec.ts` measures only; `qa-matrix` uses `element.click()`). Fix: add an e2e test (360x800 touch and 1440x900 mouse) that real-clicks a `.hotspot-pin` and, under Reduced Motion, `#btn-light-lamp`. If either fails, skip capture when `e.target.closest("button, a, [role=button]")` is set (a blocker then). Add before the S2 visual gate.
+- **N-A open.** `tests/e2e/touch-drag.spec.ts:81-88`: the Reduced Motion no-hint test has no `watch` problems check and may pass on the level rule (Reduced Motion forces Gentle) rather than the `state.reducedMotion` rule. Assert `html[data-fright]` and add `watch`.
+- **N-B open.** `tests/e2e/touch-drag.spec.ts:62`: named "gone for good after the first drag" but dismisses with a tap. Rename, or dismiss with the CDP drag.
+- **N-C.** The ticks of 5.2, 6.2, 7.1 and 7.2 are owned by the task-auditor (audit of this batch re-verified them: 11 e2e and 20 vitest passed, post-task-verify green).
+- **Status.** Source: `.kiro/workflow-output/review-rules.md` (verdict APPROVED). Logged only.

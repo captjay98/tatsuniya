@@ -443,8 +443,22 @@ function refreshLightLamp() {
   if (els.btnLightLamp) els.btnLightLamp.hidden = !(state.reducedMotion && !extra.lampLit);
 }
 
+/* "Drag the lamp" (READ-R12.2): at a Full Dark or darker open, until the first drag or tap on the stage, never under Reduced Motion. */
+function refreshDragHint() {
+  const el = document.getElementById("drag-hint");
+  if (!el) return;
+  el.hidden = extra.hintDone || state.reducedMotion || levelRank(state.fright) < levelRank("fulldark");
+}
+function dismissDragHint() {
+  if (extra.hintDone) return;
+  extra.hintDone = true;
+  store.set(KEY.hint, "1");
+  refreshDragHint();
+}
+
 function refreshFrightUi() {
   refreshLightLamp();
+  refreshDragHint();
   const cap = effectiveCap();
   document.querySelectorAll("[data-set-fright]").forEach((b) => {
     const id = normLevel(b.dataset.setFright);
@@ -1055,7 +1069,17 @@ function wireEvents() {
 
   // Stage pointer/touch tracking for 2.5D parallax & lamp sweep
   els.stageViewport.addEventListener("pointermove", (e) => handlePointerMove(e.clientX, e.clientY));
-  els.stageViewport.addEventListener("pointerdown", (e) => handlePointerMove(e.clientX, e.clientY));
+  els.stageViewport.addEventListener("pointerdown", (e) => {
+    // READ-R12.4: capture so a finger drag keeps moving the lamp and is not claimed as a scroll.
+    try { els.stageViewport.setPointerCapture(e.pointerId); } catch { /* a synthetic or ended pointer cannot be captured */ }
+    dismissDragHint();
+    handlePointerMove(e.clientX, e.clientY);
+  });
+  const releaseCapture = (e) => {
+    try { if (els.stageViewport.hasPointerCapture(e.pointerId)) els.stageViewport.releasePointerCapture(e.pointerId); } catch { /* already released */ }
+  };
+  els.stageViewport.addEventListener("pointerup", releaseCapture);
+  els.stageViewport.addEventListener("pointercancel", releaseCapture);
   // port: the first gesture unlocks sound (READ-R9.6); capture so it is seen before the control's own handler.
   const onGesture = () => {
     if (hasGesture) return;
