@@ -506,3 +506,11 @@ Added 20 Nov 2026 (`.kiro` trim): SI-61 (narration skills versus `scripts/narrat
 - **Status.** Open for the owner on SF2, SF5 to SF8 and the SF1 residual.
 
 - **READ 7.5 round 5 (22 Nov 2026): `docs/interfaces.md:162` is weaker than the honesty rule.** The reader now shows "Modern Boko draft" unless `review.needsNativeReview === false` and `review.by` and `review.date` are set; `mountStage` already rejects a tale with no `review`. Owner to align the interfaces text. Also open: `config/reader.json` is not listed in `docs/interfaces.md` (TATSU-SI-66).
+
+## TATSU-SI-69: reader-engine 3.2 to 3.7 review, non-blocking items (22 Nov 2026, engineer)
+
+- **SF-1 `BeatAudio` vs `audio` type.** `src/stage/stage.js:38` types `audio` as `z.string().nullable()`; `docs/interfaces.md` section 1 has `BeatAudio | null`. No impact today (every tale has `audio: null`). Before any tale ships audio: accept `BeatAudio`, refine `src` to start with `audio/<tale.id>/`, test red first.
+- **N-3** `hotspots.spec.ts` uses a fixed `waitForTimeout(250)`; prefer `expect.poll` if it flakes.
+- **N-4** `playback.spec.ts` does not cover 0.75 and 1.15 speeds; `PlayerTest.ts` does.
+- **Save word** needs a quota and failure test when the library spec adds storage.
+- 3.4 to 3.7 tests were not mutation-tested; only 3.2 was.

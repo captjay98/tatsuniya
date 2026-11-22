@@ -48,7 +48,7 @@ for (const vp of VIEWPORTS) {
   });
 }
 
-test("pins are recomputed on resize and orientation change", async ({ page }) => {
+test("pins are recomputed on resize (orientation has its own test below)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await openReader(page);
   await page.evaluate(() => document.querySelector<HTMLButtonElement>('[data-set-fright="gentle"]')?.click());
@@ -56,8 +56,24 @@ test("pins are recomputed on resize and orientation change", async ({ page }) =>
   await page.setViewportSize({ width: 360, height: 800 });
   await expectPinsInside(page, 360);
   await page.setViewportSize({ width: 800, height: 360 });
-  await page.evaluate(() => window.dispatchEvent(new Event("orientationchange")));
   await expectPinsInside(page, 800);
+});
+
+// Mutation-proof (3.2 reviewer blocker): knock every pin out of bounds by hand, fire ONLY the one event under test
+// (no viewport change, so the resize listener cannot do the work), and require the pins to come back inside [8, W-8].
+async function displacePins(page: Page) {
+  await page.locator(".hotspot-pin").evaluateAll((pins) => pins.forEach((p) => { (p as HTMLElement).style.left = "-900px"; }));
+  expect((await pinBoxes(page)).every((b) => b.right < 8)).toBe(true);
+}
+
+test("orientationchange alone recomputes displaced pins", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await openReader(page);
+  await page.evaluate(() => document.querySelector<HTMLButtonElement>('[data-set-fright="gentle"]')?.click());
+  await expectPinsInside(page, 360);
+  await displacePins(page);
+  await page.evaluate(() => window.dispatchEvent(new Event("orientationchange")));
+  await expectPinsInside(page, 360);
 });
 
 // SF-7: the default Night level with full motion (no reduced-motion emulation, no Gentle switch), and a font-load recompute.
@@ -87,5 +103,9 @@ test("pins are recomputed when a font finishes loading", async ({ page }) => {
   await openReader(page);
   await page.evaluate(() => document.querySelector<HTMLButtonElement>('[data-set-fright="gentle"]')?.click());
   await page.evaluate(() => document.fonts.ready);
+  await expectPinsInside(page, 360);
+  // The dispatched `loadingdone` is synthetic: it proves the listener is wired, not that a real font swap moves the pins.
+  await displacePins(page);
+  await page.evaluate(() => document.fonts.dispatchEvent(new Event("loadingdone")));
   await expectPinsInside(page, 360);
 });
