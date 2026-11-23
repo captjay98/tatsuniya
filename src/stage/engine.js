@@ -10,7 +10,7 @@ import { renderSourceSheet } from "./source-sheet.js";
 import { densityFor, revealedCount, DENSITIES } from "./density.js";
 import { createIdleTimer, firstBeatPath, idleSweep } from "./lamp-motion.js";
 import { startLevel, goDarker, LEVELS, normLevel, levelCeiling, levelCap, levelRank } from "./first-run.js";
-import { frightLimitsFrom } from "./fright-config.js";
+import { frightLimitsFrom, levelUnavailable } from "./fright-config.js";
 import { placeMenu } from "./place-menu.js";
 import { planeDepths, layersFrozen, parallaxOffset, mountLayerImages } from "./layers.js";
 import { interactiveBeat, skipLabel, skipAriaLabel } from "./interactive.js";
@@ -20,7 +20,8 @@ import { hideSoundSwitchIfUnavailable } from "./audio-bed.js";
 import { createSoundFirst, headphonesPromptNeeded } from "./sound-first.js";
 import { effectsFor } from "./fright-policy.js";
 import { createLampDeath, lampLook, shouldKillLamp, wordDropFor } from "./lamp-death.js";
-import { mayPlay, record } from "./dread-budget.js";
+import { routePeaks } from "./peak-wiring.js";
+import { createHaptics } from "./haptics.js";
 import readerCfg from "../../config/reader.json";
 import frightCfg from "../../config/fright.json";
 import packCfg from "../../config/pack.json";
@@ -306,11 +307,13 @@ function setupDialogFallbacks() {
    ENGINES: SHADOW CANVAS + HAUNTED AMBIENT AUDIO + VOICE-REACTIVE FITILA
    ========================================================================= */
 const shadows = createShadowTheater(els.shadowCanvas);
-const ambient = createHauntedAudio();
+// SF-B: the ambient layer (crackle, drum, omens) borrows the sound bed's AudioContext and plays no wind of its own.
+const ambient = createHauntedAudio({ context: () => soundFirst.bed.context(), bed: false });
 const soundFirst = createSoundFirst({ store, cfg: frightCfg, voiceElement: () => beatAudio }); // FRIGHT-R10: panned cues, held silences, the synthesised bed
 
 let beatAudio = null;
 let audioCtx = null;
+let audioCtxOwned = true;
 let mediaSrc = null;
 let analyser = null;
 let analyserBins = null;
@@ -332,7 +335,8 @@ function ensureVoiceGraph(audioUrl) {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
-      audioCtx = new AC();
+      audioCtx = soundFirst.bed.context() ?? new AC(); // SF-B: share the bed's context when sound is on
+      audioCtxOwned = audioCtx !== soundFirst.bed.context();
       mediaSrc = audioCtx.createMediaElementSource(beatAudio);
       analyser = audioCtx.createAnalyser();
       analyser.fftSize = 256;
@@ -455,16 +459,24 @@ const taleLevelId = () => normLevel(state.tale?.fright?.level);
 /** The highest level this tale offers now: its own level, the global ceiling, Reduced Motion (FRIGHT-R9.3, D16). */
 const effectiveCap = () => (state.reducedMotion ? "gentle" : levelCap(taleLevelId(), limits()));
 
+/** FRIGHT-R9.6: "Nightmare is unavailable because ..." when the tale does not declare it or maxIntensity is below its threshold. */
+function nightmareWhy() {
+  const lim = limits();
+  const m = Number.isFinite(lim.intensityCap) ? Math.min(lim.maxIntensity, lim.intensityCap) : lim.maxIntensity;
+  const why = levelUnavailable("nightmare", taleLevelId(), { ...lim, maxIntensity: m });
+  return why ? ` Nightmare is unavailable because ${why}.` : "";
+}
+
 function frightReasonText() {
   if (state.reducedMotion) return "Reduced Motion keeps Gentle. Turn Reduced Motion off to choose a darker level.";
   const global = levelCeiling(limits());
   if (levelRank(global) < LEVELS.length - 1) {
     if (topLevelEnabled === false && levelRank(global) === LEVELS.length - 2) return "Nightmare is switched off on this device.";
-    return `Levels above ${LEVEL_LABEL[global]} are switched off on this device.`;
+    return `Levels above ${LEVEL_LABEL[global]} are switched off on this device.${nightmareWhy()}`;
   }
   const cap = effectiveCap();
   if (levelRank(cap) >= LEVELS.length - 1) return "";
-  return `This tale goes no darker than ${LEVEL_LABEL[cap]}.`;
+  return `This tale goes no darker than ${LEVEL_LABEL[cap]}.${nightmareWhy()}`;
 }
 
 function refreshLightLamp() {
@@ -518,6 +530,7 @@ function setFrightLevel(level, { explicit = false, why } = {}) {
   else if (levelRank(lv) > levelRank(effectiveCap())) { lv = effectiveCap(); reason = "intensity"; }
   state.fright = lv;
   if (lampDeath.isOut() && (lv === "gentle" || state.reducedMotion)) lampDeath.relight("level"); // FRIGHT-R5.1
+  if (lv === "gentle") { dropCreatureView(); clearCounterpart(); soundFirst.cancelPending(); } // SF-E (FRIGHT-R5.2): Gentle and Reduced Motion drop a drawn creature at once
   ambient.setReducedMotion(state.reducedMotion);
   creepLoop.resume(); // live toggle: starts again when Gentle or reduced motion turns off, stops itself when on
   root.dataset.fright = lv;
@@ -686,7 +699,82 @@ function updateCameraForBeat(beat) {
 const CREEP_PX = 26;
 let stonesBar = null;
 /* FRIGHT 2.7 (FRIGHT-R12.1, R12.2): the lamp goes out on a lamp event of score 4+, for at most lampOutMs. */
-let lampPlayed = []; // the lamp events met in this read-through (FRIGHT-R8.6: once each)
+/* FRIGHT 2.8 (FRIGHT-R8.6, R11.1, R1.4): every scare event goes through `routePeaks` (mayPlay, then the sound cue and the
+   lamp, creature and haptic effects, then the `dread` event). One played list for every kind; nothing plays outside it. */
+let played = [];
+let haptics = null;
+let hapticSwitch = false; // the reader's vibration switch; the haptics object is built on first use, once the tale is set
+const hapticsFor = () => {
+  if (!haptics) { haptics = createHaptics(typeof navigator === "undefined" ? {} : navigator, frightCfg, state.tale?.fright?.budget); haptics.setSwitch(hapticSwitch); }
+  return haptics;
+};
+const setHapticSwitch = (on) => { hapticSwitch = Boolean(on); haptics?.setSwitch(hapticSwitch); };
+let creatureView = null; // { canvas, stop }
+function dropCreatureView() {
+  creatureView?.stop();
+  creatureView = null;
+}
+let counterpartTimer = 0;
+function clearCounterpart() {
+  clearTimeout(counterpartTimer);
+  counterpartTimer = 0;
+  delete root.dataset.counterpart;
+}
+function showCounterpart(kind) {
+  clearCounterpart();
+  root.dataset.counterpart = kind;
+  counterpartTimer = later(clearCounterpart, 1800);
+}
+/* The 2.5D cutout creature (monster-25d.js, loaded on first use), drawn from the scene's own atlas, a few seconds, then removed. */
+function showCreature() {
+  const scene = getScene(getBeat());
+  if (!scene?.atlas || state.reducedMotion) return;
+  const forScene = scene.id;
+  import("./monster-25d.js").then(({ createMonster25D }) => {
+    if (disposed || getScene(getBeat()).id !== forScene) return;
+    const plane = document.getElementById("plane-mid");
+    if (!plane) return;
+    dropCreatureView();
+    const canvas = document.createElement("canvas");
+    canvas.className = "creature-25d";
+    canvas.setAttribute("aria-hidden", "true");
+    plane.appendChild(canvas);
+    const m = createMonster25D(canvas, { atlas: { ...scene.atlas, src: asset(scene.atlas.src) } });
+    if (!m) { canvas.remove(); return; }
+    let raf = 0;
+    const t0 = nowSec();
+    let last = t0;
+    const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; canvas.remove(); };
+    creatureView = { canvas, stop };
+    const frame = () => {
+      const t = nowSec();
+      m.render({ lx: state.lampX, ly: state.lampY, creep: state.creepPx / CREEP_PX, fright: state.fright, reducedMotion: state.reducedMotion }, t - last, t - t0);
+      last = t;
+      if (t - t0 > 4 || creatureView?.canvas !== canvas) { if (creatureView?.canvas === canvas) dropCreatureView(); else stop(); return; }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+  }).catch(() => emit({ type: "error", code: "image", message: "the creature module failed to load" }));
+}
+function runPeakEvents(fx) {
+  const budget = state.tale?.fright?.budget;
+  const beat = state.beatIdx + 1;
+  played = routePeaks({
+    events: (state.tale?.fright?.events ?? []).filter((e) => e.beat === beat),
+    budget, played, now: nowSec(), beatCount: state.tale?.beats?.length, cfg: frightCfg,
+    mode: fx.mode, reducedMotion: state.reducedMotion,
+    emit,
+    sinks: {
+      sound: (e) => {
+        const r = soundFirst.playPeak(e, { mode: fx.mode, reducedMotion: state.reducedMotion, soundOn: state.soundWanted && hasGesture });
+        if (!r.played && !r.deferred) showCounterpart(r.counterpart); // SF-D: no sound, so the counterpart carries the beat
+      },
+      lamp: (e) => { if (shouldKillLamp(e, fx.mode, state.reducedMotion)) lampDeath.kill(); },
+      creature: () => showCreature(),
+      haptic: (e) => { if (hapticsFor().fire(e, fx.mode, state.reducedMotion)) emit({ type: "haptic", pulses: 1 }); },
+    },
+  });
+}
 const lampDeath = createLampDeath({
   lampOutMs: frightCfg.lampOutMs,
   schedule: (fn, ms) => later(fn, ms),
@@ -697,17 +785,6 @@ const lampDeath = createLampDeath({
     emit({ type: "lamp", state: s });
   },
 });
-function runLampEvents(fx) {
-  const budget = state.tale?.fright?.budget;
-  for (const e of fx.events) {
-    if (!shouldKillLamp(e, fx.mode, state.reducedMotion)) continue;
-    const r = budget ? mayPlay(budget, lampPlayed, e, nowSec(), { beatCount: state.tale.beats.length, cfg: frightCfg }) : { play: false, reason: "no-budget" };
-    lampPlayed = record(lampPlayed, e, nowSec(), r);
-    if (!r.play) { emit({ type: "dread-dropped", beat: e.beat, reason: r.reason === "already-played" ? "revisit" : "budget" }); continue; }
-    emit({ type: "dread", beat: e.beat, kind: e.kind, score: e.score, peak: e.score >= budget.peakThreshold });
-    lampDeath.kill();
-  }
-}
 const creepLoop = createCreepLoop({
   raf: (fn) => requestAnimationFrame(fn),
   caf: (id) => cancelAnimationFrame(id),
@@ -1094,7 +1171,10 @@ function renderBeat({ fromSettings = false } = {}) {
     // FRIGHT-R10.3: a silence beat holds the bed and the cues quiet before the worst moment.
     const fx = effectsFor({ tale: state.tale, beatIdx: state.beatIdx, mode: state.fright, reducedMotion: state.reducedMotion, maxIntensity: intensityCap, cfg: frightCfg });
     if (fx.silenceMs > 0 && state.soundWanted && hasGesture) { soundFirst.hold(fx.silenceMs); ambient.hold(fx.silenceMs); }
-    runLampEvents(fx);
+    dropCreatureView(); // SF-E: a creature never outlives its beat
+    soundFirst.cancelPending(); // S-1: nor does a cue waiting for a silence
+    clearCounterpart();
+    runPeakEvents(fx);
     emit({ type: "beat", index: state.beatIdx, n: beat.n });
   }
 }
@@ -1260,7 +1340,7 @@ function wireEvents() {
     lampDeath.relight("input"); // FRIGHT-R12.2: any tap or key relights the lamp at once
     if (hasGesture) return;
     hasGesture = true;
-    if (state.soundWanted) { ambient.setEnabled(true); soundFirst.start(); }
+    if (state.soundWanted) { soundFirst.start(); ambient.setEnabled(true); } // the bed first: the ambient layer shares its context
   };
   track(document, "pointerdown", onGesture, true);
   track(document, "keydown", onGesture, true);
@@ -1558,15 +1638,17 @@ function wireEvents() {
     if (chkSound) chkSound.checked = on;
     if (remember) soundFirst.setSound(on);
     if (!hasGesture) return;
+    if (on) soundFirst.start();
     ambient.setEnabled(on);
-    if (on) soundFirst.start(); else soundFirst.stop();
+    if (!on) soundFirst.stop();
   };
   if (chkSound) chkSound.checked = state.soundWanted;
   chkSound.addEventListener("change", (e) => setSoundWanted(e.target.checked));
   if (chkVib && typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
     document.getElementById("lbl-vibration").hidden = false; // FRIGHT-R11.3: only where the device can vibrate
     chkVib.checked = soundFirst.prefs().vibration;
-    chkVib.addEventListener("change", (e) => soundFirst.setVibration(e.target.checked));
+    setHapticSwitch(chkVib.checked);
+    chkVib.addEventListener("change", (e) => { soundFirst.setVibration(e.target.checked); setHapticSwitch(e.target.checked); });
   }
   // FRIGHT-R10.1: "Best with headphones" before a night-or-above tale, until the reader answers it.
   const hp = document.getElementById("headphones-prompt");
@@ -1757,7 +1839,7 @@ function applySettings(patch = {}, fromOS = false) {
   if (patch.exam != null) state.examMode = Boolean(patch.exam);
   if (patch.sound != null) {
     state.soundWanted = Boolean(patch.sound);
-    if (hasGesture) { ambient.setEnabled(state.soundWanted); if (state.soundWanted) soundFirst.start(); else soundFirst.stop(); }
+    if (hasGesture) { if (state.soundWanted) soundFirst.start(); ambient.setEnabled(state.soundWanted); if (!state.soundWanted) soundFirst.stop(); }
   }
   if (state.tale) {
     renderBeat({ fromSettings: true });
@@ -1787,9 +1869,11 @@ return {
     ambient.destroy();
     soundFirst.destroy();
     lampDeath.destroy();
+    clearCounterpart();
+    dropCreatureView();
     delete root.dataset.lamp;
     root.style.removeProperty("--lamp-scale");
-    if (audioCtx) audioCtx.close().catch(() => {});
+    if (audioCtx && audioCtxOwned) audioCtx.close().catch(() => {});
     tracked.forEach((off) => off());
     timers.forEach((t) => clearTimeout(t));
     dropLayerImages();

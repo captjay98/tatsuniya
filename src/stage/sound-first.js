@@ -38,6 +38,7 @@ export function createSoundFirst({ AudioContextCtor, store, cfg = {}, voiceEleme
   let cues = null; // the cue bus, built on start()
   let held = false;
   let holdTimer = 0;
+  const pending = []; // peak cues waiting for a held silence to end
   let voiceMuted = false;
   let bedMuted = false;
   let level = 0.18;
@@ -129,6 +130,8 @@ export function createSoundFirst({ AudioContextCtor, store, cfg = {}, voiceEleme
       holdTimer = setTimeout(() => {
         held = false;
         if (cues && ctx()) cues.gain.setTargetAtTime(1, ctx().currentTime, 0.4);
+        const run = pending.splice(0);
+        for (const cue of run) cue();
       }, Math.max(0, Number(ms) || 0));
       return true;
     },
@@ -143,11 +146,13 @@ export function createSoundFirst({ AudioContextCtor, store, cfg = {}, voiceEleme
       const plan = peakPlan(event);
       const calm = reducedMotion || normLevel(mode) === "gentle";
       let played = false;
+      let deferred = false;
       if (soundOn && !calm) {
-        if (plan.sound === "breath") played = this.breath({ pan });
-        else played = this.footsteps({ pan, count: plan.sound === "footsteps" ? 3 : 1 });
+        const cue = () => (plan.sound === "breath" ? this.breath({ pan }) : this.footsteps({ pan, count: plan.sound === "footsteps" ? 3 : 1 }));
+        // SF-A: a cue asked for during a held silence waits for the silence to end, then sounds.
+        if (held) { pending.push(cue); deferred = true; } else played = cue();
       }
-      return { played, sound: plan.sound, counterpart: plan.counterpart };
+      return { played, deferred, sound: plan.sound, counterpart: plan.counterpart };
     },
     /** FRIGHT-R10.5: the narration voice and the bed are separate switches. */
     setVoiceMuted(v) {
@@ -165,9 +170,12 @@ export function createSoundFirst({ AudioContextCtor, store, cfg = {}, voiceEleme
     prefs: () => ({ sound: read(KEY.sound), vibration: read(KEY.vibration) }),
     setSound(v) { write(KEY.sound, Boolean(v)); },
     setVibration(v) { write(KEY.vibration, Boolean(v)); },
-    stop() { bed.stop(); },
+    stop() { pending.length = 0; bed.stop(); },
+    /** S-1: drop any peak cue still waiting for a held silence (beat change, Gentle, Reduced Motion, sound off). */
+    cancelPending() { pending.length = 0; },
     destroy() {
       clearTimeout(holdTimer);
+      pending.length = 0;
       cues = null;
       bed.destroy();
     },

@@ -470,6 +470,22 @@ html[data-fright="gentle"] .fitila-veil {
   .fitila-veil { --lamp-scale: 1; transition: none; }
 }
 
+/* FRIGHT-R10.4 (review SF-D): a peak that made no sound (sound off) shows its non-sound counterpart. "lamp" narrows the
+   lamp for a moment; "text" and "still" are carried by the line and the held plate, which need no extra style. Peaks are
+   never routed under Reduced Motion or Gentle, so no override is needed beyond the existing lamp-scale ones. */
+html[data-counterpart="lamp"]:not([data-reduced-motion="true"]):not([data-fright="gentle"]) .fitila-veil {
+  --lamp-scale: 0.7;
+}
+/* S-3: "text" holds the line as a pale, spaced beat; "still" darkens and holds the plate. Neither moves. */
+html[data-counterpart="text"]:not([data-reduced-motion="true"]):not([data-fright="gentle"]) .sub-boko,
+html[data-counterpart="text"]:not([data-reduced-motion="true"]):not([data-fright="gentle"]) .sub-en {
+  letter-spacing: 0.06em;
+  opacity: 0.72;
+}
+html[data-counterpart="still"]:not([data-reduced-motion="true"]):not([data-fright="gentle"]) .stage-art {
+  filter: brightness(0.55);
+}
+
 /* FRIGHT-R12.3: a receded word. It stays in the DOM and in the accessibility tree; "Show text" or a tap restores it. */
 .word-token[data-dropped="true"] {
   opacity: 0.12;
@@ -1706,4 +1722,14 @@ dialog[open]:where(:not([data-closing])) {
 
 html[data-reduced-motion="true"] .theater-shell {
   transition: none;
+}
+
+/* The 2.5D creature canvas (FRIGHT 2.8, monster-25d.js): drawn by JS for a few seconds after a `creature` event. It has
+   no CSS animation to override; Reduced Motion and Gentle never draw it (their events are refused). */
+.creature-25d {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
 }

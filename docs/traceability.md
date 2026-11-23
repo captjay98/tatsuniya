@@ -55,7 +55,7 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | FRIGHT-R6 | 5 | 5 | 3 | 1 | FRIGHT 3.2, FRIGHT 3.3 |
 | FRIGHT-R7 | 6 | 6 | 2 | 1 | FRIGHT 4.1 |
 | FRIGHT-R8 | 7 | 7 | 5 | 2 | FRIGHT 2.8, FRIGHT 3.4, FRIGHT 3.5 |
-| FRIGHT-R9 | 6 | 6 | 5 | 3 | FRIGHT 2.9, FRIGHT 3.5 |
+| FRIGHT-R9 | 6 | 6 | 5 | 4 | FRIGHT 3.5 |
 | FRIGHT-R10 | 6 | 6 | 1 | 1 |  |
 | FRIGHT-R11 | 4 | 4 | 2 | 1 | FRIGHT 2.8 |
 | FRIGHT-R12 | 5 | 5 | 2 | 2 |  |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 66 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 67 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

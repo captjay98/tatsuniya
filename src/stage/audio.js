@@ -6,7 +6,9 @@
    - Strictly opt-in courtyard microphone envelope listener (never auto-prompts)
 */
 
-function createHauntedAudio() {
+/** @param {{context?: () => AudioContext | null, bed?: boolean}} [o] `context` lends the sound bed's AudioContext and `bed: false` leaves the wind to that bed (review SF-B) */
+function createHauntedAudio({ context, bed = true } = {}) {
+  let ownsCtx = true;
   let ctx = null;
   let masterGain = null;
   let dryBus = null;
@@ -64,7 +66,9 @@ function createHauntedAudio() {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return false;
-      ctx = new AudioCtx();
+      const shared = context?.() ?? null;
+      ownsCtx = !shared;
+      ctx = shared || new AudioCtx();
 
       masterGain = ctx.createGain();
       masterGain.gain.value = 0.85;
@@ -93,7 +97,7 @@ function createHauntedAudio() {
       windFilter.Q.value = 0.85;
 
       windGain = ctx.createGain();
-      windGain.gain.value = 0.085;
+      windGain.gain.value = bed ? 0.085 : 0;
 
       panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
       windSrc.connect(windFilter);
@@ -214,15 +218,15 @@ function createHauntedAudio() {
     if (mode === "hollow") {
       wetBus.gain.setTargetAtTime(0.56, now, 0.25);
       windFilter.frequency.setTargetAtTime(165, now, 0.25);
-      windGain.gain.setTargetAtTime(0.055, now, 0.25);
+      if (bed) windGain.gain.setTargetAtTime(0.055, now, 0.25);
     } else if (mode === "storm") {
       wetBus.gain.setTargetAtTime(0.42, now, 0.25);
       windFilter.frequency.setTargetAtTime(430, now, 0.25);
-      windGain.gain.setTargetAtTime(0.115, now, 0.25);
+      if (bed) windGain.gain.setTargetAtTime(0.115, now, 0.25);
     } else {
       wetBus.gain.setTargetAtTime(0.14, now, 0.25);
       windFilter.frequency.setTargetAtTime(260, now, 0.25);
-      windGain.gain.setTargetAtTime(0.08, now, 0.25);
+      if (bed) windGain.gain.setTargetAtTime(0.08, now, 0.25);
     }
   }
 
@@ -466,8 +470,8 @@ function createHauntedAudio() {
       if (masterGain && ctx) {
         masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
       }
-      if (ctx) {
-        ctx.suspend().catch(() => {});
+      if (ctx && ownsCtx) {
+        ctx.suspend().catch(() => {}); // a borrowed context also carries the narration voice (FRIGHT-R10.5): never suspend it
       }
       return false;
     }
@@ -554,7 +558,7 @@ function createHauntedAudio() {
     if (drumTimer) clearTimeout(drumTimer);
     if (holdTimer) clearTimeout(holdTimer);
     if (ctx) {
-      ctx.close().catch(() => {});
+      if (ownsCtx) ctx.close().catch(() => {});
       ctx = null;
     }
   }

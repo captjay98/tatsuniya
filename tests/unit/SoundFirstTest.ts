@@ -176,3 +176,33 @@ describe("FRIGHT-R10.6 the sound and vibration switches persist", () => {
     vi.unstubAllGlobals();
   });
 });
+
+// Review SF-A (2.8): a peak that lands on a silence beat plays after the silence, not never (FRIGHT-R10.3).
+describe("a peak cue asked for during a held silence plays when the silence ends", () => {
+  it("is deferred while held, then sounds once, panned", () => {
+    vi.useFakeTimers();
+    const f = fakeCtx();
+    const sf = createSoundFirst({ AudioContextCtor: f.Ctx, store: memStore(), cfg: CFG });
+    sf.start();
+    sf.hold(900);
+    const r = sf.playPeak({ beat: 5, kind: "creature", score: 4 }, { mode: "fulldark", soundOn: true, pan: 0.4 });
+    expect(r.played).toBe(false);
+    expect(r.deferred).toBe(true);
+    expect(f.panners.length).toBe(0);
+    vi.advanceTimersByTime(901);
+    expect(f.panners.length).toBe(1);
+    expect(f.panners[0]?.pan.value).toBeCloseTo(0.4);
+  });
+  it("is not queued in Gentle, under Reduced Motion or with sound off", () => {
+    vi.useFakeTimers();
+    const f = fakeCtx();
+    const sf = createSoundFirst({ AudioContextCtor: f.Ctx, store: memStore(), cfg: CFG });
+    sf.start();
+    sf.hold(900);
+    for (const o of [{ mode: "gentle", soundOn: true }, { mode: "fulldark", soundOn: true, reducedMotion: true }, { mode: "fulldark", soundOn: false }]) {
+      expect(sf.playPeak({ beat: 5, kind: "creature", score: 4 }, o).deferred).toBeFalsy();
+    }
+    vi.advanceTimersByTime(901);
+    expect(f.panners.length).toBe(0);
+  });
+});
