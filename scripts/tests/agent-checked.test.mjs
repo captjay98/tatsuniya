@@ -24,7 +24,7 @@ const english = (c) => c.paragraphs.map((p) => p.en).join("\n");
 // Remove the three `todo` options below when the owner writes corpus/clean/auta-dodo.json (blocker auta-dodo-clean-file).
 const WAITING = { todo: "waiting for owner-written corpus/clean/auta-dodo.json, blocker auta-dodo-clean-file" };
 
-test("corpus/clean/auta-dodo.json exists, has 7 numbered paragraphs and every record says agent-checked", WAITING, () => {
+test("corpus/clean/auta-dodo.json exists, has 7 numbered paragraphs and every record says agent-checked", () => {
   const c = readClean();
   assert.equal(c.slug, "auta-dodo");
   assert.deepEqual(c.paragraphs.map((p) => p.n), [1, 2, 3, 4, 5, 6, 7]);
@@ -38,7 +38,7 @@ test("corpus/clean/auta-dodo.json exists, has 7 numbered paragraphs and every re
   }
 });
 
-test("the six certain Hausa fixes and the three likely English fixes are applied, nothing else; mai-kissa is left as OCR has it", WAITING, () => {
+test("the six certain Hausa fixes and the three likely English fixes are applied, nothing else; mai-kissa is left as OCR has it", () => {
   const c = readClean();
   const ha = hausa(c);
   for (const bad of ["ya 20,", "Nine ka", "a ida", "tafii", "gaDodo", ". .", "Aka tafii"]) assert.ok(!ha.includes(bad), `still has ${bad}`);
@@ -56,7 +56,7 @@ test("the six certain Hausa fixes and the three likely English fixes are applied
   assert.ok(c.paragraphs[5].colonial1913.startsWith("Sarikin gari da safi"));
 });
 
-test("the change list names all nine fixes and the open question; the paragraph 7 page is HA p. 152", WAITING, () => {
+test("the change list names all nine fixes and the open question; the paragraph 7 page is HA p. 152", () => {
   const c = readClean();
   assert.equal(c.changes.length, 9);
   assert.equal(c.changes.filter((x) => x.lang === "ha").length, 6);

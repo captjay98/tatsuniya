@@ -1,0 +1,99 @@
+{
+  "slug": "auta-dodo",
+  "status": "agent-checked",
+  "note": "Built from corpus/candidates/auta-dodo.md and corpus/proofread/auta-dodo.proposals.json. Agent-checked only; human proofreading and native Hausa review remain pending for S10.",
+  "paragraphs": [
+    {
+      "n": 1,
+      "page": "HA p. 151 · EN p. 408",
+      "colonial1913": "Wanni Dodo ya zo gari, yana kuka, yana chewa “A garin nan wane ni?” Duk gari sun boya. Sai dare ya yi kuma, su duk sun boya achikkin rafoniya.",
+      "en": "A certain Dodo came to the town, and began calling out “In this town who is able to fight with me ?” And the whole of the People hid, and at night they even lay in the grain-binns (1).",
+      "proofread": {
+        "by": "agent-checked (agent-vision)",
+        "date": "2026-11-23",
+        "against": "scan cu31924026919518 leaf 166 (HA p. 151) & cu31924026472278 leaf 455 (EN p. 408)"
+      }
+    },
+    {
+      "n": 2,
+      "page": "HA p. 151 · EN pp. 408-409",
+      "colonial1913": "Sai wanni yaro, wai shi Auta, ya ji labari, ya zo, ya kwanta a gidan wota tsofuwa. Dare ya yi, Dodo ya che “Wane kamana a gari nan?” Yaro ya che “Ni ne kamanka.” Kamacha ta che “Kai yaro, ka hauka ne? Shiga daki ka boya, ga Dodo ya zo.” Ya che mata “ Ki yi barchi abinki.” Ya tsinsti dutsi guda bakwai, ya sa wuta. Dodo na magana, yaro na amsa, har Dodo ya zo kussa ga kofan zaure.",
+      "en": "Now a certain boy called Auta [Little Mite] heard about this, and he came and stopped at the house of an Old Woman in the town. And when night came, and Dodo was calling out “Who is my equal in this town?” Auta said “I am.” But the Old Woman said “Are you mad, Boy? Come into the house quickly, Dodo is coming.” But Auta said “You go to sleep in peace.” Then he picked up seven stones, and put them in the fire, and Dodo was calling out, and Auta answering back, until at last Dodo came up close to the door !",
+      "proofread": {
+        "by": "agent-checked (agent-vision)",
+        "date": "2026-11-23",
+        "against": "scan cu31924026919518 leaf 166 (HA p. 151) & cu31924026472278 leaves 455-456 (EN pp. 408-409)"
+      }
+    },
+    {
+      "n": 3,
+      "page": "HA p. 151 · EN p. 409",
+      "colonial1913": "Dodo ya che “ Wane ni?” Yaro ya che “Ga ni.” Dodo ya sunkwiya, zaya shiga zaure kaman yaro. Yaro ya dauke dutsi daya ya jefa mashi a baki. Dodo ya hadiye, ya koma awoje ya tsaya.",
+      "en": "Then Dodo said “Where is he who is equal to me?” And Auta replied “See me.” Then Dodo stooped down, so that he might enter the porch to seize Auta, but Auta took one of the stones and threw it into his mouth, and when Dodo had swallowed it, he went outside again and stood up.",
+      "proofread": {
+        "by": "agent-checked (agent-vision)",
+        "date": "2026-11-23",
+        "against": "scan cu31924026919518 leaf 166 (HA p. 151) & cu31924026472278 leaf 456 (EN p. 409)"
+      }
+    },
+    {
+      "n": 4,
+      "page": "HA p. 151 · EN p. 409",
+      "colonial1913": "Ya che “Wane ni?” Yaro ya che “Ni ne ka.” Dodo ya sake shiga zaure, yaro ya dauke wanni dutsi kuma, ya jefa, Dodo ya hadiye, ya koma woje. Dodo ya sake zuwa, yaro ya sake jefawa, har dutsi bakwai sun kare. Dodo ya koma woje, ya zamma har gari ya waye, ya mutu.",
+      "en": "Then again Dodo said “Who is equal to me?” And Auta replied “I am equal to you.” So Dodo again tried to enter the porch, but Auta took another stone, and threw it, and Dodo swallowed it, and went outside again. And Dodo kept on coming, and Auta kept on throwing stones until the seven were finished. Then Dodo went outside again, and stayed until the dawn, when he died. [But Auta went out during the night and cut off Dodo's tail, and hid it in the house.]",
+      "proofread": {
+        "by": "agent-checked (agent-vision)",
+        "date": "2026-11-23",
+        "against": "scan cu31924026919518 leaf 166 (HA p. 151) & cu31924026472278 leaf 456 (EN p. 409)"
+      }
+    },
+    {
+      "n": 5,
+      "page": "HA p. 151 · EN p. 409",
+      "colonial1913": "Mata suka fitta da safi zasu rafi, suka taffi, suka ga Dodo ya mutu. Suka sa hanu suka yi kururuwa “U, U, U.” Yaro ya tashi da da dare ya yanke wuchiyar Dodo, ya zo ya boye ta a gida.",
+      "en": "Now in the morning, the Women came out of their houses to go to the stream, but, as they were going, they saw Dodo lying where he had died. Then they put their hands to their mouths and gave the alarm, calling out “U, U, U.”",
+      "proofread": {
+        "by": "agent-checked (agent-vision)",
+        "date": "2026-11-23",
+        "against": "scan cu31924026919518 leaf 166 (HA p. 151) & cu31924026472278 leaf 456 (EN p. 409)"
+      }
+    },
+    {
+      "n": 6,
+      "page": "HA p. 151 · EN pp. 409-410",
+      "colonial1913": "Sarikin gari da safi ya sa masu-ganga su yi kiddi gari duk su taru. Ya che da masu-yakinshi “ Ku taffi wurin Dodo, ku duba ko shina da rai, wanda ya kissa shi, em ba shi bawa goma.” Kowanni ya zo dokinsa da ya ga Dodo sai ya koma aguje. Sai sarikin karma, mai-takobi, ya zo, ya duba, ya ga Dodo ba rai, sai ya taffi ya che da mutanen gari “ Ku zo, ga shi ya mutu.” Sa’anan suka tashi duk da dokinsu, suka taffi wurin Dodo.",
+      "en": "Then the King told the Drummers to beat the assembly, and said to his Soldiers “Go to where Dodo is, and see if he be alive or not, to him who has killed him I will give ten Slaves.” But as each one came near, his Horse saw Dodo, and at once bolted, until at last the Sa(r)rikin Karma (2), the Swordsman, came, and when he had examined Dodo, he saw that he was lifeless, so he went and said to the Townsmen “Come, look, he is dead.” So then they all arose, and their Horses also, and went to where Dodo was.",
+      "proofread": {
+        "by": "agent-checked (agent-vision)",
+        "date": "2026-11-23",
+        "against": "scan cu31924026919518 leaf 166 (HA p. 151) & cu31924026472278 leaves 456-457 (EN pp. 409-410)"
+      }
+    },
+    {
+      "n": 7,
+      "page": "HA p. 152 · EN p. 410",
+      "colonial1913": "Sa’anan sariki ya nema achikkin gari duk, ba ya samu maikissa ba. Sa’anan wanni ya che “Ina ji wanni yaro shina amsa ma Dodo magana a gidan kamacha.” Ya che “To, ka taffi gidan, ka duba, idan yaro na nan, azo da shi.” Aka taffi, akazo da yaron. Sa’anan yaro ya zo da wuchiar Dodo. Ya mika ma sariki. Sariki ya kama bawa goma ya ba shi, ya kawo yarshi ya ba shi, ya nema gida ya ba shi. Wannan ya kare.",
+      "en": "Then the King sought all over the city, but could not find his Slayer, until one Man said “I heard a certain Boy answering Dodo back from the Old Woman's house.” So the King said “Is that so? Go to the house, and see, and if the Boy is there bring him.” So they went and brought Auta, and he brought Dodo's tail, and showed it to the King. Then the King chose ten Slaves and gave them to him, he brought his Daughter and married her to him, and he chose a house and gave it to him. That is all.",
+      "proofread": {
+        "by": "agent-checked (agent-vision)",
+        "date": "2026-11-23",
+        "against": "scan cu31924026919518 leaf 167 (HA p. 152) & cu31924026472278 leaf 457 (EN p. 410)"
+      }
+    }
+  ],
+  "changes": [
+    { "lang": "ha", "page": "HA p. 151, line 4", "from": "ya 20", "to": "ya zo", "confidence": "certain" },
+    { "lang": "ha", "page": "HA p. 151, line 15", "from": "Nine ka", "to": "Ni ne ka", "confidence": "certain" },
+    { "lang": "ha", "page": "HA p. 151, lines 22-23", "from": "a ida. .", "to": "a gida.", "confidence": "certain" },
+    { "lang": "ha", "page": "HA p. 151, line 25", "from": "Ku tafii", "to": "Ku taffi", "confidence": "certain" },
+    { "lang": "ha", "page": "HA p. 151, lines 29-30", "from": "ya gaDodo", "to": "ya ga Dodo", "confidence": "certain" },
+    { "lang": "ha", "page": "HA p. 152, line 4", "from": "Aka tafii", "to": "Aka taffi", "confidence": "certain" },
+    { "lang": "en", "page": "EN p. 408", "from": "grain-binns (i)", "to": "grain-binns (1)", "confidence": "likely" },
+    { "lang": "en", "page": "EN p. 409", "from": "Sa{r)rikiii Karma", "to": "Sa(r)rikin Karma", "confidence": "likely" },
+    { "lang": "en", "page": "EN pp. 409-410", "from": "life- 4IO HAUSA SUPERSTITIONS less", "to": "lifeless", "confidence": "likely" }
+  ],
+  "openQuestions": [
+    "HA 7, p. 152, lines 1-2 breaks 'mai- | kissa' (OCR has 'maikissa'). Hausa reader to decide between 'maikissa' and 'mai-kissa'."
+  ],
+  "editorialNotes": []
+}
