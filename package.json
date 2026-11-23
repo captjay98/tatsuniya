@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "build": "vite build && node scripts/stamp-sw.mjs",
     "preview": "vite preview",
     "check-pins": "node scripts/check-pins.mjs",
     "typecheck": "tsc --noEmit",

@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import "../../styles/fonts.css";
 import "../../styles/tokens.css";
 import "../../styles/shelf.css";
-import { FILTERS, badgeFor, comingEntries, continueCandidate, freeCount, groupByTier, launchCount, type ShelfFilter } from "../../lib/library";
-import { FRIGHT_LABEL, SHELF_ENTRIES, SOURCE_LABEL, type ShelfCard } from "../../lib/shelf-data";
-import { browserStorage, type Settings } from "../../lib/storage";
+import { FILTERS, badgeFor, bannerCandidate, comingEntries, freeCount, groupByTier, launchCount, type ShelfFilter } from "../../lib/library";
+import { FRIGHT_LABEL, SHELF_ENTRIES, creditLine, type ShelfCard } from "../../lib/shelf-data";
+import { browserStorage, type Progress, type Settings } from "../../lib/storage";
 import { clearMyData, browserHandles } from "../../lib/clear-data";
 
 // The Edition Shelf (docs/ui/screens.md S1, LIB 2.1 and 2.2 and 2.3). Prerendered: every card is in the server HTML, so a
@@ -24,7 +24,7 @@ function Card({ e }: { e: ShelfCard }) {
     <li className={`shelf-card${badge.readable ? "" : " is-coming"}`} data-tale={e.slug}>
       <h3>{badge.readable ? <a href={`/tales/${e.slug}`}>{e.title.en}</a> : e.title.en}</h3>
       {e.title.ha !== "" && <p className="shelf-ha" lang="ha">{e.title.ha}</p>}
-      <p className="shelf-source">{SOURCE_LABEL[e.source.collection]}, story {e.source.story} · {e.minutes} min</p>
+      <p className="shelf-source">{creditLine(e)} · {e.minutes} min</p>
       <ul className="shelf-badges">
         <li className="shelf-badge" data-fright-badge>{FRIGHT_LABEL[e.frightLevel]}</li>
         <li className={`shelf-badge${badge.status.startsWith("Coming") ? " is-coming" : ""}`} data-status-badge>{badge.status}</li>
@@ -39,7 +39,7 @@ function Card({ e }: { e: ShelfCard }) {
 function Shelf() {
   const [filter, setFilter] = useState<ShelfFilter>("All");
   const [family, setFamily] = useState(false);
-  const [cont, setCont] = useState<{ slug: string; beatIdx: number } | null>(null);
+  const [prog, setProg] = useState<Progress | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const [cleared, setCleared] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -56,8 +56,7 @@ function Shelf() {
     });
     void s.get("progress").then((r) => {
       if (!live || !r.ok) return;
-      const c = continueCandidate(r.value, READABLE);
-      if (c) setCont({ slug: c.slug, beatIdx: c.beatIdx });
+      setProg(r.value);
     });
     return () => { live = false; };
   }, []);
@@ -71,12 +70,14 @@ function Shelf() {
   const groups = groupByTier(SHELF_ENTRIES, family, filter).filter((g) => g.entries.length > 0);
   const coming = filter === "All" ? comingEntries(SHELF_ENTRIES).filter((e) => !family || e.frightLevel !== "full-dark") : [];
   const none = groups.length === 0 && coming.length === 0;
+  // The banner follows Family Mode (LIB-R1.4): a full-dark tale is never offered while it is on.
+  const cont = prog ? bannerCandidate(prog, SHELF_ENTRIES, READABLE, family) : null;
   const contTale = cont ? SHELF_ENTRIES.find((e) => e.slug === cont.slug) : undefined;
 
   const doClear = async () => {
     const r = await clearMyData({ storage: browserStorage(), ...browserHandles() });
     setConfirmClear(false);
-    setCont(null);
+    setProg(null);
     setFilter("All");
     setFamily(false);
     setCleared(r.ok ? "Your data on this device is cleared." : "Some data could not be cleared. Try again, or clear this site's data in your browser.");

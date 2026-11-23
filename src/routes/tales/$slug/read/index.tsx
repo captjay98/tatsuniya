@@ -55,6 +55,11 @@ function Reader() {
         const save = (patch: ProgressPatch) => { void recordProgress(storage, slug, { ...patch, ...(beatCount ? { beatCount } : {}) }, new Date()).catch(() => undefined); };
         h.on("beat", (e) => save({ beatIdx: Number(e.index) || 0 }));
         h.on("level", (e) => save({ frightMode: String(e.to) }));
+        // SF-6: the level the tale opened at (the tale's own, or Night on a first run) is stored once on ready, not only on a change.
+        h.on("ready", () => {
+          const lv = document.documentElement.dataset.fright;
+          if (lv) save({ frightMode: lv });
+        });
         h.on("stone", (e) => save({ stonesThrown: Number(e.thrown) }));
         h.on("ended", () => save({ completed: true }));
         setStatus("ready");

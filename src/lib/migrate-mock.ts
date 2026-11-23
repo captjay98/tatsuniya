@@ -52,29 +52,32 @@ export async function migrateMock(o: MigrateOptions): Promise<Result<{ words: nu
       newBms.push({ key: `${taleId}#${n}`, taleId, beat: n, ha: t?.ha ?? "", en: t?.en ?? "", sourcePage: t?.sourcePage ?? "" });
     }
 
+    // Each merge is one `update`, so it runs inside the storage lock and cannot overwrite a word saved in between (SF-5).
     let addedWords = 0, addedBms = 0;
     if (newWords.length > 0) {
-      const cur = await o.storage.get("savedWords");
-      if (!cur.ok) return cur;
-      const seen = new Set(cur.value.map((x) => `${x.taleId}\u0000${x.w}\u0000${x.beat}`));
-      const merged = [...cur.value];
-      for (const x of newWords) {
-        const k = `${x.taleId}\u0000${x.w}\u0000${x.beat}`;
-        if (!seen.has(k)) { seen.add(k); merged.push(x); addedWords++; }
-      }
-      const put = await o.storage.put("savedWords", merged);
-      if (!put.ok) return put;
+      const r = await o.storage.update("savedWords", (cur) => {
+        const seen = new Set(cur.map((x) => `${x.taleId}\u0000${x.w}\u0000${x.beat}`));
+        const merged = [...cur];
+        addedWords = 0;
+        for (const x of newWords) {
+          const k = `${x.taleId}\u0000${x.w}\u0000${x.beat}`;
+          if (!seen.has(k)) { seen.add(k); merged.push(x); addedWords++; }
+        }
+        return addedWords > 0 ? merged : null;
+      });
+      if (!r.ok) return r;
     }
     if (newBms.length > 0) {
-      const cur = await o.storage.get("bookmarks");
-      if (!cur.ok) return cur;
-      const seen = new Set(cur.value.map((x) => x.key));
-      const merged = [...cur.value];
-      for (const x of newBms) {
-        if (!seen.has(x.key)) { seen.add(x.key); merged.push(x); addedBms++; }
-      }
-      const put = await o.storage.put("bookmarks", merged);
-      if (!put.ok) return put;
+      const r = await o.storage.update("bookmarks", (cur) => {
+        const seen = new Set(cur.map((x) => x.key));
+        const merged = [...cur];
+        addedBms = 0;
+        for (const x of newBms) {
+          if (!seen.has(x.key)) { seen.add(x.key); merged.push(x); addedBms++; }
+        }
+        return addedBms > 0 ? merged : null;
+      });
+      if (!r.ok) return r;
     }
 
     // Only after the v2 writes succeeded.

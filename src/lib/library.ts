@@ -92,3 +92,15 @@ export function continueCandidate(progress: Progress, knownSlugs?: Iterable<stri
   }
   return best ? { slug: best.slug, beatIdx: best.rec.beatIdx, frightMode: best.rec.frightMode } : null;
 }
+
+/**
+ * The Continue banner's tale: `continueCandidate` limited to readable tales the shelf is showing. With Family Mode on, a
+ * full-dark tale is never offered (LIB-R1.4), even when it is the most recent one.
+ */
+export function bannerCandidate(progress: Progress, entries: readonly ShelfEntry[], readableSlugs: Iterable<string>, familyMode: boolean): ContinueCandidate | null {
+  const readable = new Set(readableSlugs);
+  const allowed = entries
+    .filter((e) => readable.has(e.slug) && e.launch === "locked" && (!familyMode || e.frightLevel === "gentle" || e.frightLevel === "night"))
+    .map((e) => e.slug);
+  return continueCandidate(progress, allowed);
+}

@@ -54,7 +54,48 @@ export const SHELF_ENTRIES: ShelfCard[] = [
 ];
 
 export const FRIGHT_LABEL: Record<ShelfCard["frightLevel"], string> = { gentle: "Gentle", night: "Night", "full-dark": "Full Dark" };
+// Credit lines, verbatim from .kiro/steering/orthography-and-provenance.md (review SF-3). The teller is named (cultural-respect rule).
+// The steering wording "(author)" is kept; see docs/spec-issues.md for the teller/author question.
 export const SOURCE_LABEL: Record<ShelfCard["source"]["collection"], string> = {
-  "tremearne-1913-1914": "Tremearne, Hausa Superstitions and Customs (1913)",
-  "rattray-1913": "Rattray, Hausa Folk-Lore (1913)",
+  "tremearne-1913-1914": "Hausa oral tradition · A. J. N. Tremearne (collector & translator), 1913–1914",
+  "rattray-1913": "Malam Shaihu (author), R. S. Rattray (translator), 1913",
 };
+// The printed book, shown after the credit: the Tremearne English is in Hausa Superstitions and Customs (1913), the Hausa text in Hausa Folk-Tales (1914).
+export const SOURCE_BOOK: Record<ShelfCard["source"]["collection"], string> = {
+  "tremearne-1913-1914": "Hausa Superstitions and Customs (1913) and Hausa Folk-Tales (1914)",
+  "rattray-1913": "Hausa Folk-Lore (1913)",
+};
+
+/** The credit, book and story number for a card: `<credit> · <book>, story <n>`. */
+export const creditLine = (e: Pick<ShelfCard, "source">): string => `${SOURCE_LABEL[e.source.collection]} · ${SOURCE_BOOK[e.source.collection]}, story ${e.source.story}`;
+
+export interface Landing {
+  slug: string;
+  title: string;
+  credit: string;
+  status: string;
+  frightLabel: string;
+  minutes: number;
+  contentNotes: string[];
+  /** Null unless the tale has a reader. */
+  readHref: string | null;
+  shelfHref: "/shelf";
+}
+
+/** What a tale's landing page shows (SF-1): never blank, and a Read link only where a reader exists. */
+export function landingFor(slug: string): Landing | null {
+  const e = SHELF_ENTRIES.find((x) => x.slug === slug);
+  if (!e) return null;
+  const readable = e.launch === "locked" && e.provenanceLabel !== "Coming";
+  return {
+    slug: e.slug,
+    title: e.title.en,
+    credit: creditLine(e),
+    status: e.launch === "locked" ? e.provenanceLabel : "Coming",
+    frightLabel: FRIGHT_LABEL[e.frightLevel],
+    minutes: e.minutes,
+    contentNotes: e.contentNotes,
+    readHref: readable ? `/tales/${e.slug}/read` : null,
+    shelfHref: "/shelf",
+  };
+}

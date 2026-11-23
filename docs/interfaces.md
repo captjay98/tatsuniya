@@ -473,12 +473,14 @@ Owner: `library-offline-pwa`. Status: `new`. Pinned by `LIB 3.2`, `IFACE 6.1`.
 <!-- iface:service-worker -->
 ```
 File: public/sw.js, scope "/", served with Service-Worker-Allowed: / and Cache-Control: no-cache
-Caches:   tatsuniya-shell-v<N>          shell, deleted on activate when N is old
+Caches:   tatsuniya-shell-v<N>          shell, deleted on activate when N is old. N is a 12 hex content hash of every built
+                                        file except sw.js, stamped by scripts/stamp-sw.mjs (npm run build), "dev" in the template
           tatsuniya-tale-<slug>-v2      one per tale, never deleted by activate
 Shell list (precached on install): prerendered routes (/, /shelf, /tales, /tales/<slug>, /how-its-made, /pricing, /faq, /press, /sources, /judges, the 404 page),
           the client-only reader route shell, public/fonts/*.woff2, public/data/tales/index.json, public/data/packs.json,
-          public/offline.html, manifest, icons
-Fetch:    GET shell and pack URLs -> cache first, then network; GET other same-origin -> network, cache fallback;
+          public/offline.html, manifest, icons, and the hashed /assets/*.js and *.css the build lists in BUILD_ASSETS
+Fetch:    GET shell and pack URLs -> cache first (Vary ignored), then network; GET other same-origin -> network, cache fallback
+          (a URL with a query string is never stored; a failed cache write never fails the response);
           POST (server functions) -> never intercepted; cross-origin -> never intercepted (there should be none)
 Messages (page -> worker): { type: "skip-waiting" }
 Failure:  uncached navigation offline -> /offline.html with a link to /

@@ -52,3 +52,70 @@ describe("SHELF_ENTRIES", () => {
     expect(SHELF_ENTRIES.filter((e) => e.title.ha !== "")).toEqual([]);
   });
 });
+
+// Review SF-3 (23 Nov 2026): the teller and the right book are named, from the credit lines in orthography-and-provenance.
+import { creditLine, landingFor, SOURCE_BOOK, SOURCE_LABEL } from "../../src/lib/shelf-data";
+
+describe("credit lines (SF-3)", () => {
+  it("names Malam Shaihu on every Rattray tale and Hausa Folk-Tales (1914) on every Tremearne tale", () => {
+    for (const e of SHELF_ENTRIES) {
+      const line = creditLine(e);
+      if (e.source.collection === "rattray-1913") {
+        expect(line, e.slug).toContain("Malam Shaihu");
+        expect(line, e.slug).toContain("Rattray");
+        expect(line, e.slug).toContain("1913");
+      } else {
+        expect(line, e.slug).toContain("Tremearne");
+        expect(line, e.slug).toContain("Hausa Folk-Tales");
+        expect(line, e.slug).toContain("1914");
+      }
+      expect(line, e.slug).toContain(String(e.source.story));
+    }
+  });
+
+  it("agrees with the collection and story number in candidates.json", () => {
+    for (const e of SHELF_ENTRIES) {
+      const c = JSON.parse(fs.readFileSync("corpus/candidates.json", "utf8")).find((x: { id: string }) => x.id === e.slug) as { source: string };
+      expect(c.source.startsWith(e.source.collection === "rattray-1913" ? "Rattray" : "Tremearne"), e.slug).toBe(true);
+      expect(new RegExp(`(story|no\\.) ${e.source.story}\\b`).test(c.source), e.slug).toBe(true);
+    }
+  });
+
+  it("keeps SOURCE_LABEL naming the teller too", () => {
+    expect(SOURCE_LABEL["rattray-1913"]).toContain("Malam Shaihu");
+    expect(SOURCE_BOOK["tremearne-1913-1914"]).toContain("Hausa Folk-Tales");
+  });
+
+  it("SF-3: SOURCE_LABEL is the steering credit line, verbatim", () => {
+    const steering = fs.readFileSync(".kiro/steering/orthography-and-provenance.md", "utf8");
+    expect(steering).toContain(`\`${SOURCE_LABEL["rattray-1913"]}\``);
+    expect(steering).toContain(`\`${SOURCE_LABEL["tremearne-1913-1914"]}\``);
+    expect(SOURCE_LABEL["rattray-1913"]).toBe("Malam Shaihu (author), R. S. Rattray (translator), 1913");
+  });
+});
+
+// Review SF-1: the tale landing page is not blank.
+describe("landingFor (SF-1)", () => {
+  it("gives a launch tale a title, credit, status and notes, and a Read link only where there is a reader", () => {
+    const a = landingFor("auta-dodo");
+    expect(a?.title).toBe("How Auta Killed Dodo");
+    expect(a?.status).toBe("Modern Boko draft");
+    expect(a?.readHref).toBe("/tales/auta-dodo/read");
+    expect(a?.shelfHref).toBe("/shelf");
+    expect(a?.credit).toContain("Tremearne");
+    expect(a?.contentNotes).toContain("killing");
+  });
+
+  it("gives a Coming tale no Read link", () => {
+    for (const s of ["water-of-ladi", "goat-hyena"]) {
+      const l = landingFor(s);
+      expect(l?.readHref, s).toBeNull();
+      expect(l?.status, s).toMatch(/^Coming/);
+      expect(l?.shelfHref, s).toBe("/shelf");
+    }
+  });
+
+  it("returns null for an unknown slug", () => {
+    expect(landingFor("nope")).toBeNull();
+  });
+});

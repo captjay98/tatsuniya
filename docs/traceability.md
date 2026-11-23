@@ -21,9 +21,9 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | CORP-R4 | 5 | 5 | 5 | 2 | CORP 4.5, CORP 4.6, CORP 4.8 |
 | CORP-R5 | 6 | 6 | 7 | 3 | CORP 4.6, CORP 4.9, CORP 4.11, CORP 4.12 |
 | CORP-R6 | 4 | 4 | 2 | 1 | CORP 4.8 |
-| CORP-R7 | 9 | 9 | 6 | 2 | CORP 1.7, CORP 2.2, CORP 3.4, CORP 5.3 |
-| CORP-R8 | 5 | 5 | 1 | 0 | CORP 5.1 |
-| CORP-R9 | 5 | 5 | 4 | 0 | CORP 5.2, CORP 5.3, CORP 5.4, CORP 5.5 |
+| CORP-R7 | 9 | 9 | 6 | 3 | CORP 1.7, CORP 2.2, CORP 3.4 |
+| CORP-R8 | 5 | 5 | 1 | 1 |  |
+| CORP-R9 | 5 | 5 | 4 | 3 | CORP 5.5 |
 | CORP-R10 | 8 | 8 | 6 | 0 | CORP 6.1, CORP 6.2, CORP 6.3, CORP 6.4, CORP 7.5, CORP 9.7 |
 | CORP-R11 | 7 | 7 | 5 | 0 | CORP 7.1, CORP 7.2, CORP 7.3, CORP 7.4, CORP 7.5 |
 | CORP-R12 | 6 | 6 | 11 | 0 | CORP 9.0, CORP 9.1, CORP 9.2, CORP 9.3, CORP 9.4, CORP 9.5, CORP 9.6, CORP 9.7, CORP 9.8, CORP 9.9, CORP 9.10 |
@@ -63,7 +63,7 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | LIB-R2 | 5 | 5 | 3 | 3 |  |
 | LIB-R3 | 5 | 5 | 2 | 2 |  |
 | LIB-R4 | 4 | 4 | 3 | 3 |  |
-| LIB-R5 | 6 | 6 | 2 | 0 | LIB 3.1, LIB 3.2 |
+| LIB-R5 | 6 | 6 | 2 | 2 |  |
 | LIB-R6 | 7 | 7 | 4 | 0 | LIB 4.1, LIB 4.2, LIB 4.3, LIB 4.5 |
 | LIB-R7 | 3 | 3 | 1 | 0 | LIB 4.4 |
 | LIB-R8 | 6 | 6 | 3 | 0 | LIB 4.1, LIB 4.5, LIB 4.6 |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 100 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 106 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

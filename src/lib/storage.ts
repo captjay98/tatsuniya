@@ -260,25 +260,49 @@ export function localKV(ls: Pick<globalThis.Storage, "getItem" | "setItem" | "re
 const DB_NAME = "tatsuniya";
 const DB_STORE = "kv";
 
-/** A KV over IndexedDB (one object store, one JSON string per key). Not covered by a Node test: Node has no IndexedDB. */
+/** A KV over IndexedDB (one object store, one JSON string per key). Tested in Node with fake-indexeddb (IdbStorageTest). */
 export function idbKV(factory: IDBFactory): KV {
   let opened: Promise<IDBDatabase> | undefined;
-  const open = (): Promise<IDBDatabase> => (opened ??= new Promise((resolve, reject) => {
+  const open = (): Promise<IDBDatabase> => {
+    if (opened) return opened;
+    const p: Promise<IDBDatabase> = new Promise((resolve, reject) => {
     const req = factory.open(DB_NAME, 1);
     req.onupgradeneeded = () => { req.result.createObjectStore(DB_STORE); };
-    req.onsuccess = () => resolve(req.result);
+    req.onsuccess = () => {
+      const db = req.result;
+      // The browser may close the connection (another tab upgrades the database, storage is cleared): drop the cached
+      // handle so the next call opens a fresh one instead of failing and leaving writes only in localStorage (SF-4).
+      db.addEventListener("versionchange", () => { db.close(); if (opened === p) opened = undefined; });
+      db.addEventListener("close", () => { if (opened === p) opened = undefined; });
+      resolve(db);
+    };
     req.onerror = () => { opened = undefined; reject(req.error ?? new Error("indexedDB open failed")); };
     req.onblocked = () => { opened = undefined; reject(new Error("indexedDB blocked")); };
-  }));
-  const run = async <T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> => {
+    });
+    opened = p;
+    return p;
+  };
+  const attempt = async <T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> => {
     const db = await open();
     return new Promise<T>((resolve, reject) => {
-      const tx = db.transaction(DB_STORE, mode);
-      const req = f(tx.objectStore(DB_STORE));
-      tx.oncomplete = () => resolve(req.result);
-      tx.onerror = () => reject(tx.error ?? new Error("indexedDB transaction failed"));
-      tx.onabort = () => reject(tx.error ?? new Error("indexedDB transaction aborted"));
+      try {
+        const tx = db.transaction(DB_STORE, mode);
+        const req = f(tx.objectStore(DB_STORE));
+        tx.oncomplete = () => resolve(req.result);
+        tx.onerror = () => reject(tx.error ?? new Error("indexedDB transaction failed"));
+        tx.onabort = () => reject(tx.error ?? new Error("indexedDB transaction aborted"));
+      } catch (e) { reject(e); }
     });
+  };
+  const run = async <T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> => {
+    try { return await attempt(mode, f); } catch (e) {
+      // A closed connection throws InvalidStateError (or "database connection is closing") before the transaction exists:
+      // reopen once and retry. Any other error is real and goes up.
+      const name = (e as { name?: string } | null)?.name;
+      if (name !== "InvalidStateError") throw e;
+      opened = undefined;
+      return attempt(mode, f);
+    }
   };
   return {
     async get(key) { const v = await run("readonly", (s) => s.get(key)); return typeof v === "string" ? v : undefined; },

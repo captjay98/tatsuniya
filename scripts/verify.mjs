@@ -19,6 +19,8 @@ export const STEPS = [
   { name: "check-pins", cmd: [node, "scripts/check-pins.mjs"] },
   // READ 8.6: bundle-budget measures dist/, and bundle-budget.test.mjs measures the real build, so build first.
   { name: "build", cmd: [bin("vite"), "build"] },
+  // LIB 3.2 review B-1: the built worker gets a content-hash cache name and the list of hashed assets.
+  { name: "stamp-sw", cmd: [node, "scripts/stamp-sw.mjs"] },
   { name: "script-tests", cmd: [node, "--test", ...fs.readdirSync(path.join(root, "scripts/tests")).filter((f) => f.endsWith(".test.mjs")).map((f) => `scripts/tests/${f}`)] },
   // The remaining TATSU-R5.1 commands.
   { name: "check-tale-sync", cmd: [node, "scripts/check-tale-sync.mjs"] },
@@ -31,6 +33,8 @@ export const STEPS = [
     ? { name: "unit-tests", cmd: [bin("vitest"), "run"] }
     : { name: "unit-tests", notBuilt: "no tests/unit or tests/property yet" },
   { name: "e2e", cmd: [bin("playwright"), "test"] },
+  // LIB 3.2 review SF-5: the production path (vite preview of the stamped build), after the build above.
+  { name: "e2e-preview", cmd: [bin("playwright"), "test", "-c", "playwright.preview.config.ts"] },
   scriptStep("verify-tales", "scripts/verify-tales.mjs", "CORP 2.1"),
   // CORP 4.7 (CORP-R6.1): human narration needs docs/narration/<slug>.md; passes while no tale has human audio.
   { name: "narration-rights", cmd: [node, "scripts/check-narration-rights.mjs", "--all"] },
