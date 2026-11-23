@@ -1,0 +1,74 @@
+#!/usr/bin/env node
+// DEPLOY 5.2 (DEPLOY-R8.1, DEPLOY-R8.4, DEPLOY-P14). Usage: bin/deploy --yes-owner-approved [--dry-run]
+// Exit 0 done, 1 a step failed, 2 usage or no approval flag (nothing is changed).
+// Only the owner runs this, after the go-ahead, in a shell where Cloudflare credentials are already set.
+// It never runs `wrangler login`. --dry-run prints the plan and runs nothing.
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+
+const FLAG = "--yes-owner-approved";
+const args = process.argv.slice(2);
+const approved = args.includes(FLAG);
+const dry = args.includes("--dry-run");
+const unknown = args.filter((a) => a !== FLAG && a !== "--dry-run");
+
+if (!approved || unknown.length) {
+  if (unknown.length) console.error(`unknown argument: ${unknown.join(" ")}`);
+  console.error(`bin/deploy needs the owner's go-ahead: run  bin/deploy ${FLAG}  (add --dry-run to print the plan only).`);
+  console.error("Nothing was changed and nothing was deployed.");
+  process.exit(2);
+}
+
+const url = process.env.DEPLOY_URL ?? "";
+const steps = [
+  { say: "npm run verify", cmd: ["npm", "run", "verify"] },
+  { say: "npx wrangler d1 migrations apply DB --remote", cmd: ["npx", "wrangler", "d1", "migrations", "apply", "DB", "--remote"] },
+  { say: "npx wrangler deploy", cmd: ["npx", "wrangler", "deploy"] },
+];
+
+if (!dry) {
+  const cfgPath = process.env.DEPLOY_WRANGLER_CONFIG ?? "wrangler.jsonc";
+  let cfg = "";
+  try { cfg = readFileSync(cfgPath, "utf8"); } catch { /* reported below */ }
+  const bad = [];
+  if (!url) bad.push("DEPLOY_URL is not set: the smoke check (DEPLOY-R8.2) needs the public URL to test");
+  if (!cfg || /database_id"?\s*:\s*"<[^"]*>"/.test(cfg)) bad.push(`database_id in ${cfgPath} is still a placeholder: create the D1 database first (wrangler d1 create tatsuniya)`);
+  if (bad.length) {
+    for (const b of bad) console.error(b);
+    console.error("Nothing was changed and nothing was deployed.");
+    process.exit(2);
+  }
+}
+const smokeSay = "node scripts/smoke-url.mjs $DEPLOY_URL   (DEPLOY_URL is required for a real run)";
+
+console.log("Deploy plan (Cloudflare Workers with static assets, D1 bound as DB):");
+steps.forEach((s, i) => console.log(`  ${i + 1}. ${s.say}`));
+console.log(`  ${steps.length + 1}. ${smokeSay}`);
+console.log(`  ${steps.length + 2}. add a dated entry to docs/deploy-log.md: URL, target, limits, smoke output`);
+console.log("Rollback: if the smoke check fails, run  npx wrangler rollback  (previous version), re-run the smoke check,");
+console.log("  and note the rollback in docs/deploy-log.md. Steps are in docs/deploy-runbook.md.");
+console.log("Credentials: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID come from the environment; this script never logs in.");
+
+if (dry) {
+  console.log("Dry run: nothing was executed.");
+  process.exit(0);
+}
+
+for (const s of steps) {
+  console.log(`\n$ ${s.say}`);
+  const r = spawnSync(s.cmd[0], s.cmd.slice(1), { stdio: "inherit" });
+  if (r.status !== 0) {
+    console.error(`step failed: ${s.say}. Nothing after it ran. If a deploy had already gone out, see rollback above.`);
+    process.exit(1);
+  }
+}
+if (url) {
+  console.log(`\n$ node scripts/smoke-url.mjs ${url}`);
+  const r = spawnSync(process.execPath, ["scripts/smoke-url.mjs", url], { stdio: "inherit" });
+  if (r.status !== 0) {
+    console.error("smoke check failed: roll back with  npx wrangler rollback  and record it in docs/deploy-log.md.");
+    process.exit(1);
+  }
+} else {
+  console.log("\nDEPLOY_URL not set: run  node scripts/smoke-url.mjs <url>  now, then write docs/deploy-log.md.");
+}
