@@ -100,5 +100,47 @@ export function verifyTale(tale, ctx) {
   beats.forEach((b, i) => {
     if (typeof b?.ha === "string" && b.ha.includes("...")) add("nfc", `beats.${i}.ha`, `ha contains "..." (an ellipsis cut)`);
   });
+
+  // 6. baby-witch-town staging (FRIGHT-R6.1, R6.2, R6.4): the acts are told, never pictured, at every level.
+  if (slug === "baby-witch-town") for (const x of checkBabyWitchStaging(tale, ctx.root)) add("staging", x.path, x.message);
   return out;
+}
+
+// The three acts that are told through darkness, sound and narration only (steering fright-and-safety, FRIGHT-R6.1).
+const STAGING_DENY = [/\bthroats?\b/i, /\bcut(?:s|ting)?\b/i, /\beyes?\s+in\s+(?:the\s+)?milk\b/i, /\bboil(?:ed|ing|s)?\b/i];
+
+/**
+ * Everything that describes or names something drawn: scene label and alt, layer ids and sources, the sprite atlas,
+ * clip files, hotspot ids, labels and notes, and word notes. The beats' own words (the telling) are not checked.
+ * @returns {{ path: string, message: string }[]}
+ */
+export function checkBabyWitchStaging(tale, root) {
+  const found = [];
+  const look = (p, v) => {
+    if (typeof v !== "string") return;
+    for (const re of STAGING_DENY) {
+      const m = re.exec(v);
+      if (m) { found.push({ path: p, message: `names "${m[0]}" (${JSON.stringify(v)}); the staging rule keeps the throat-cutting, the eyes in the milk and the boiled daughter out of every plate, clip, sprite, hotspot and note` }); break; }
+    }
+  };
+  for (const [key, s] of Object.entries(tale?.scenes ?? {})) {
+    const p = `scenes.${key}`;
+    for (const k of ["id", "label", "alt", "src", "brief"]) look(`${p}.${k}`, s?.[k]);
+    (s?.layers ?? []).forEach((l, i) => { look(`${p}.layers.${i}.id`, l?.id); look(`${p}.layers.${i}.src`, l?.src); });
+    look(`${p}.atlas.src`, s?.atlas?.src);
+    (s?.clips ?? []).forEach((c, i) => { look(`${p}.clips.${i}.src`, c?.src); look(`${p}.clips.${i}.poster`, c?.poster); });
+    (s?.effects ?? []).forEach((e, i) => look(`${p}.effects.${i}.ref`, e?.ref));
+  }
+  (tale?.beats ?? []).forEach((b, i) => {
+    (b?.hotspots ?? []).forEach((h, j) => {
+      const p = `beats.${i}.hotspots.${j}`;
+      look(`${p}.id`, h?.id); look(`${p}.label.ha`, h?.label?.ha); look(`${p}.label.en`, h?.label?.en); look(`${p}.note`, h?.note);
+    });
+    (b?.notes ?? []).forEach((n, j) => { for (const k of ["w", "pos", "gloss", "diff1913"]) look(`beats.${i}.notes.${j}.${k}`, n?.[k]); });
+  });
+  const brief = `art/briefs/${tale?.slug}.md`;
+  let ok = false;
+  try { ok = fs.statSync(path.join(root, brief)).size > 0; } catch { /* missing */ }
+  if (!ok) found.push({ path: brief, message: `the art brief ${brief} is missing or empty (FRIGHT-R6.4)` });
+  return found;
 }

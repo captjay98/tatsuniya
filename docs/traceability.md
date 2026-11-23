@@ -51,18 +51,18 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | FRIGHT-R2 | 4 | 4 | 2 | 2 |  |
 | FRIGHT-R3 | 7 | 7 | 2 | 2 |  |
 | FRIGHT-R4 | 4 | 4 | 2 | 2 |  |
-| FRIGHT-R5 | 7 | 7 | 3 | 2 | FRIGHT 3.1 |
+| FRIGHT-R5 | 7 | 7 | 3 | 3 |  |
 | FRIGHT-R6 | 5 | 5 | 3 | 1 | FRIGHT 3.2, FRIGHT 3.3 |
 | FRIGHT-R7 | 6 | 6 | 2 | 1 | FRIGHT 4.1 |
-| FRIGHT-R8 | 7 | 7 | 5 | 3 | FRIGHT 3.4, FRIGHT 3.5 |
+| FRIGHT-R8 | 7 | 7 | 5 | 4 | FRIGHT 3.5 |
 | FRIGHT-R9 | 6 | 6 | 5 | 4 | FRIGHT 3.5 |
 | FRIGHT-R10 | 6 | 6 | 1 | 1 |  |
 | FRIGHT-R11 | 4 | 4 | 2 | 2 |  |
 | FRIGHT-R12 | 5 | 5 | 2 | 2 |  |
-| LIB-R1 | 7 | 7 | 3 | 0 | LIB 1.3, LIB 2.1, LIB 2.7 |
-| LIB-R2 | 5 | 5 | 3 | 0 | LIB 1.1, LIB 1.3, LIB 2.2 |
-| LIB-R3 | 5 | 5 | 2 | 0 | LIB 1.4, LIB 1.5 |
-| LIB-R4 | 4 | 4 | 3 | 0 | LIB 1.1, LIB 1.2, LIB 2.3 |
+| LIB-R1 | 7 | 7 | 3 | 1 | LIB 2.1, LIB 2.7 |
+| LIB-R2 | 5 | 5 | 3 | 2 | LIB 2.2 |
+| LIB-R3 | 5 | 5 | 2 | 2 |  |
+| LIB-R4 | 4 | 4 | 3 | 2 | LIB 2.3 |
 | LIB-R5 | 6 | 6 | 2 | 0 | LIB 3.1, LIB 3.2 |
 | LIB-R6 | 7 | 7 | 4 | 0 | LIB 4.1, LIB 4.2, LIB 4.3, LIB 4.5 |
 | LIB-R7 | 3 | 3 | 1 | 0 | LIB 4.4 |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 88 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 95 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

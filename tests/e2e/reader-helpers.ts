@@ -20,7 +20,7 @@ export function watch(page: Page, baseURL: string | undefined) {
 }
 
 /** Open the auta-dodo reader at a fixed local hour; optionally answer the gate by skipping it. */
-export async function openReader(page: Page, { hour = 22, pass = true }: { hour?: number; pass?: boolean } = {}) {
+export async function openReader(page: Page, { hour = 22, pass = true, notice = true }: { hour?: number; pass?: boolean; notice?: boolean } = {}) {
   await page.clock.setFixedTime(new Date(2026, 10, 22, hour, 0, 0));
   await page.goto("/tales/auta-dodo/read");
   await expect(page.locator("#reader-root[data-status=ready]")).toBeAttached({ timeout: 30_000 });
@@ -28,6 +28,8 @@ export async function openReader(page: Page, { hour = 22, pass = true }: { hour?
   if (pass) {
     await page.locator("#gate-skip").click();
     await expect(page.locator("#threshold-gate")).toBeHidden();
+    // FRIGHT-R6.3: a full-dark tale shows its content notice once after the gate. Most specs are about something else, so tap it away.
+    if (notice && (await page.locator("#content-notice").isVisible())) await page.locator("#btn-content-notice-ok").click();
   }
 }
 

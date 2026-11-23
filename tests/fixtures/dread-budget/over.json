@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2, "id": "dread-fixture", "slug": "dread-fixture", "number": 1, "shortId": "1", "roman": "I", "night": 1,
+  "status": "retelling-draft", "title": { "ha": "Gwaji", "en": "Dread budget fixture (over)" },
+  "source": {
+    "collection": "tremearne-1913-1914", "work": "w", "author": "a", "collectorTranslator": "c", "year": 1913, "hausaYear": 1914, "story": 1,
+    "pages": "EN p. 1 · HA p. 1", "hasAjami": false,
+    "scans": { "primary": "https://archive.org/details/x", "hausa": "https://archive.org/details/y" }, "editorialNotes": []
+  },
+  "narrator": { "name": "n", "dialect": "Kano", "year": 1914 },
+  "review": { "status": "retelling-draft", "by": null, "date": null, "haSha256": "e60b504ca917a1c31a6ead3c7c6b3b14dd5bbfcbaeae95a0a16b96f4dc2f2600", "needsNativeReview": true, "linguistToneReviewed": false, "note": "Test fixture. Not a folk-tale: the lines are test text." },
+  "contentNotes": [],
+  "fright": {
+    "level": "full-dark",
+    "dread": [0.1, 0.2, 0.4, 0.6, 0.5, 0.3, 0.6, 0.1],
+    "silenceBefore": [5],
+    "interactive": null,
+    "events": [
+      { "beat": 1, "kind": "text", "score": 5 },
+      { "beat": 3, "kind": "sound", "score": 2 },
+      { "beat": 4, "kind": "creature", "score": 4 },
+      { "beat": 5, "kind": "sound", "score": 5 },
+      { "beat": 7, "kind": "clip", "score": 4 },
+      { "beat": 8, "kind": "lamp", "score": 5 }
+    ],
+    "budget": { "peakThreshold": 4, "maxPeaks": 2, "maxTotalScore": 12, "minRecoverySeconds": 8, "maxVibrationPulses": 2 }
+  },
+  "scenes": { "s1": { "id": "s1", "label": "Room", "src": "art/dread-fixture/s1.avif", "artSize": { "w": 1376, "h": 768 }, "reason": "location", "brief": "art/briefs/dread-fixture.md", "aiAssisted": true, "layers": [], "alt": "A dark room." } },
+  "beats": [
+    {"n":1,"sceneId":"s1","artFocus":[0.5,0.5],"artZoom":1,"monster":false,"isChant":false,"isHikima":false,"ha":"Dare ya yi.","colonial1913":"Dare ya yi.","en":"Test line 1.","sourcePage":"HA p. 1 · EN p. 1","sourceSpread":{"ajamiImg":"scans/x/a.webp","textImg":"scans/x/b.webp","leftCaption":"L","rightCaption":"R","ajamiBox":{"left":0,"top":0,"width":100,"height":100},"textBox":{"left":0,"top":0,"width":100,"height":100}},"audio":null,"words":[{"w":"Dare","t0":0,"t1":0.3},{"w":"ya","t0":0.4,"t1":0.7},{"w":"yi.","t0":0.8,"t1":1.1}],"notes":[],"hotspots":[]},
+    {"n":2,"sceneId":"s1","artFocus":[0.5,0.5],"artZoom":1,"monster":false,"isChant":false,"isHikima":false,"ha":"Wuta ta mutu.","colonial1913":"Wuta ta mutu.","en":"Test line 2.","sourcePage":"HA p. 1 · EN p. 1","sourceSpread":{"ajamiImg":"scans/x/a.webp","textImg":"scans/x/b.webp","leftCaption":"L","rightCaption":"R","ajamiBox":{"left":0,"top":0,"width":100,"height":100},"textBox":{"left":0,"top":0,"width":100,"height":100}},"audio":null,"words":[{"w":"Wuta","t0":0,"t1":0.3},{"w":"ta","t0":0.4,"t1":0.7},{"w":"mutu.","t0":0.8,"t1":1.1}],"notes":[],"hotspots":[]},
+    {"n":3,"sceneId":"s1","artFocus":[0.5,0.5],"artZoom":1,"monster":false,"isChant":false,"isHikima":false,"ha":"Wani abu ya motsa.","colonial1913":"Wani abu ya motsa.","en":"Test line 3.","sourcePage":"HA p. 1 · EN p. 1","sourceSpread":{"ajamiImg":"scans/x/a.webp","textImg":"scans/x/b.webp","leftCaption":"L","rightCaption":"R","ajamiBox":{"left":0,"top":0,"width":100,"height":100},"textBox":{"left":0,"top":0,"width":100,"height":100}},"audio":null,"words":[{"w":"Wani","t0":0,"t1":0.3},{"w":"abu","t0":0.4,"t1":0.7},{"w":"ya","t0":0.8,"t1":1.1},{"w":"motsa.","t0":1.2,"t1":1.5}],"notes":[],"hotspots":[]},
+    {"n":4,"sceneId":"s1","artFocus":[0.5,0.5],"artZoom":1,"monster":false,"isChant":false,"isHikima":false,"ha":"Ya ji takun ƙafa.","colonial1913":"Ya ji takun ƙafa.","en":"Test line 4.","sourcePage":"HA p. 1 · EN p. 1","sourceSpread":{"ajamiImg":"scans/x/a.webp","textImg":"scans/x/b.webp","leftCaption":"L","rightCaption":"R","ajamiBox":{"left":0,"top":0,"width":100,"height":100},"textBox":{"left":0,"top":0,"width":100,"height":100}},"audio":null,"words":[{"w":"Ya","t0":0,"t1":0.3},{"w":"ji","t0":0.4,"t1":0.7},{"w":"takun","t0":0.8,"t1":1.1},{"w":"ƙafa.","t0":1.2,"t1":1.5}],"notes":[],"hotspots":[]},
+    {"n":5,"sceneId":"s1","artFocus":[0.5,0.5],"artZoom":1,"monster":false,"isChant":false,"isHikima":false,"ha":"Sai shiru ya yi.","colonial1913":"Sai shiru ya yi.","en":"Test line 5.","sourcePage":"HA p. 1 · EN p. 1","sourceSpread":{"ajamiImg":"scans/x/a.webp","textImg":"scans/x/b.webp","leftCaption":"L","rightCaption":"R","ajamiBox":{"left":0,"top":0,"width":100,"height":100},"textBox":{"left":0,"top":0,"width":100,"height":100}},"audio":null,"words":[{"w":"Sai","t0":0,"t1":0.3},{"w":"shiru","t0":0.4,"t1":0.7},{"w":"ya","t0":0.8,"t1":1.1},{"w":"yi.","t0":1.2,"t1":1.5}],"notes":[],"hotspots":[]},
+    {"n":6,"sceneId":"s1","artFocus":[0.5,0.5],"artZoom":1,"monster":false,"isChant":false,"isHikima":false,"ha":"Ya kunna fitila.","colonial1913":"Ya kunna fitila.","en":"Test line 6.","sourcePage":"HA p. 1 · EN p. 1","sourceSpread":{"ajamiImg":"scans/x/a.webp","textImg":"scans/x/b.webp","leftCaption":"L","rightCaption":"R","ajamiBox":{"left":0,"top":0,"width":100,"height":100},"textBox":{"left":0,"top":0,"width":100,"height":100}},"audio":null,"words":[{"w":"Ya","t0":0,"t1":0.3},{"w":"kunna","t0":0.4,"t1":0.7},{"w":"fitila.","t0":0.8,"t1":1.1}],"notes":[],"hotspots":[]},
+    {"n":7,"sceneId":"s1","artFocus":[0.5,0.5],"artZoom":1,"monster":false,"isChant":false,"isHikima":false,"ha":"Abin ya matso.","colonial1913":"Abin ya matso.","en":"Test line 7.","sourcePage":"HA p. 1 · EN p. 1","sourceSpread":{"ajamiImg":"scans/x/a.webp","textImg":"scans/x/b.webp","leftCaption":"L","rightCaption":"R","ajamiBox":{"left":0,"top":0,"width":100,"height":100},"textBox":{"left":0,"top":0,"width":100,"height":100}},"audio":null,"words":[{"w":"Abin","t0":0,"t1":0.3},{"w":"ya","t0":0.4,"t1":0.7},{"w":"matso.","t0":0.8,"t1":1.1}],"notes":[],"hotspots":[]},
+    {"n":8,"sceneId":"s1","artFocus":[0.5,0.5],"artZoom":1,"monster":false,"isChant":false,"isHikima":true,"ha":"Gari ya waye.","colonial1913":"Gari ya waye.","en":"Test line 8.","sourcePage":"HA p. 1 · EN p. 1","sourceSpread":{"ajamiImg":"scans/x/a.webp","textImg":"scans/x/b.webp","leftCaption":"L","rightCaption":"R","ajamiBox":{"left":0,"top":0,"width":100,"height":100},"textBox":{"left":0,"top":0,"width":100,"height":100}},"audio":null,"words":[{"w":"Gari","t0":0,"t1":0.3},{"w":"ya","t0":0.4,"t1":0.7},{"w":"waye.","t0":0.8,"t1":1.1}],"notes":[],"hotspots":[]}
+  ],
+  "hikima": { "ha": "Gari ya waye.", "en": "Test line 8.", "provenance": "test fixture" },
+  "prompts": []
+}

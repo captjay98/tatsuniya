@@ -16,6 +16,7 @@
   "creepLitBackoff": 4,
   "quietStartShare": 0.2,
   "recoveryBeats": 2,
+  "fastReadingWps": 4,
   "heartbeat": { "minBpm": 50, "maxBpm": 140 },
   "topLevelEnabled": true
 }

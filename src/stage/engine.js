@@ -11,6 +11,8 @@ import { densityFor, revealedCount, DENSITIES } from "./density.js";
 import { createIdleTimer, firstBeatPath, idleSweep } from "./lamp-motion.js";
 import { startLevel, goDarker, LEVELS, normLevel, levelCeiling, levelCap, levelRank } from "./first-run.js";
 import { frightLimitsFrom, levelUnavailable } from "./fright-config.js";
+import { familyCap } from "../lib/family-mode.js";
+import { createContentNotice } from "./content-notice.js";
 import { placeMenu } from "./place-menu.js";
 import { planeDepths, layersFrozen, parallaxOffset, mountLayerImages } from "./layers.js";
 import { interactiveBeat, skipLabel, skipAriaLabel } from "./interactive.js";
@@ -41,6 +43,7 @@ const timers = new Set();
    setting only records the wish; the first pointerdown or keydown on the page lets audio start. */
 let hasGesture = false;
 let showHeadphonesPrompt = () => {}; // set by wireEvents once the DOM is wired (FRIGHT-R10.1)
+let contentNoticeHandle = null; // the FRIGHT-R6.3 notice, disposed with the engine
 /* Blocked or corrupt localStorage never stops the reader (S10): reads fall back, writes are ignored. */
 function readJson(key, fallback) {
   try {
@@ -452,7 +455,9 @@ function chooseDensity(d) {
 /* The fright level (READ-R13, FRIGHT-R9): one place sets it, clamps it and refreshes the chip, the segmented
    control, the reason line and "Go darker". Reduced Motion forces Gentle (D16). */
 let topLevelEnabled = frightLimits.topLevelEnabled && settings.topLevelEnabled !== false; // the reader can only lower (FRIGHT-R9.4)
-let intensityCap = settings.intensityCap;
+let readerCap = settings.intensityCap; // the reader's own cap; Family Mode lowers the cap in use to 0 and gives it back when off
+let familyMode = Boolean(settings.familyMode); // FRIGHT-R5.5: Gentle only
+let intensityCap = familyCap(familyMode, readerCap);
 let started = false;
 const limits = () => ({ ...frightLimits, topLevelEnabled, intensityCap });
 const taleLevelId = () => normLevel(state.tale?.fright?.level);
@@ -469,6 +474,7 @@ function nightmareWhy() {
 
 function frightReasonText() {
   if (state.reducedMotion) return "Reduced Motion keeps Gentle. Turn Reduced Motion off to choose a darker level.";
+  if (familyMode) return "Family Mode keeps Gentle. Turn Family Mode off to choose a darker level.";
   const global = levelCeiling(limits());
   if (levelRank(global) < LEVELS.length - 1) {
     if (topLevelEnabled === false && levelRank(global) === LEVELS.length - 2) return "Nightmare is switched off on this device.";
@@ -1664,6 +1670,8 @@ function wireEvents() {
   }
   // FRIGHT-R10.1: "Best with headphones" before a night-or-above tale, until the reader answers it.
   const hp = document.getElementById("headphones-prompt");
+  const contentNotice = createContentNotice({ before: hp, tale: state.tale ?? tale, store });
+  contentNoticeHandle = contentNotice;
   const closeHp = () => { if (hp) hp.hidden = true; };
   document.getElementById("btn-headphones-on")?.addEventListener("click", () => { setSoundWanted(true); closeHp(); });
   document.getElementById("btn-headphones-skip")?.addEventListener("click", closeHp);
@@ -1671,6 +1679,9 @@ function wireEvents() {
     if (!hp || disposed || state.soundWanted || !soundFirst.available() || !headphonesPromptNeeded(state.fright)) return;
     hp.hidden = false;
   };
+  // FRIGHT-R6.3: the content notice comes first, once per full-dark or nightmare tale; the headphones prompt follows its tap.
+  const afterGate = showHeadphonesPrompt;
+  showHeadphonesPrompt = () => { if (!contentNotice.show(afterGate)) afterGate(); };
 
   // Judge Tour drawer
   els.btnJudgeTour.addEventListener("click", () => {
@@ -1827,9 +1838,11 @@ let disposed = false;
 /* port: the settings seam (docs/interfaces.md section 3). Each key does what the matching settings control does. */
 function applySettings(patch = {}, fromOS = false) {
   if (patch.topLevelEnabled != null) topLevelEnabled = frightLimits.topLevelEnabled && Boolean(patch.topLevelEnabled);
-  if (patch.intensityCap != null) intensityCap = Number(patch.intensityCap);
+  if (patch.intensityCap != null) readerCap = Number(patch.intensityCap);
+  if (patch.familyMode != null) familyMode = Boolean(patch.familyMode);
+  intensityCap = familyCap(familyMode, readerCap);
   if (patch.frightMode) setFrightLevel(patch.frightMode);
-  else if (patch.topLevelEnabled != null || patch.intensityCap != null) setFrightLevel(state.fright);
+  else if (patch.topLevelEnabled != null || patch.intensityCap != null || patch.familyMode != null) setFrightLevel(state.fright);
   if (patch.reducedMotion != null) {
     if (!fromOS) inAppReduced = Boolean(patch.reducedMotion);
     state.reducedMotion = Boolean(patch.reducedMotion) || prefersReducedOS.matches;
@@ -1878,6 +1891,7 @@ return {
     if (wordClipEndTimer) clearTimeout(wordClipEndTimer);
     shadows.destroy();
     notePop.dispose();
+    contentNoticeHandle?.dispose();
     ambient.destroy();
     soundFirst.destroy();
     lampDeath.destroy();

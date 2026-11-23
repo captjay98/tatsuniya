@@ -45,11 +45,29 @@ export function checkBudget(tale, cfg = {}) {
 
   const share = cfg.quietStartShare ?? 0.2;
   const rec = cfg.recoveryBeats ?? 2;
+  // F1: reading time is counted at a fast reader's pace (the cautious side), from the words of each beat's `ha`.
+  const wps = Number.isFinite(cfg.fastReadingWps) && cfg.fastReadingWps > 0 ? cfg.fastReadingWps : 4;
+  const beats = tale?.beats ?? [];
+  const wordsOf = (b) => (typeof b?.ha === "string" ? b.ha.split(/\s+/).filter(Boolean).length : Array.isArray(b?.words) ? b.words.length : 0);
+  const secondsBetween = (from, to) => {
+    let w = 0;
+    for (let i = from; i <= to; i++) w += wordsOf(beats[i - 1]);
+    return w / wps;
+  };
   for (const p of peaks) {
     if ((p.beat - 1) / n < share) errors.push(`quiet start: peak on beat ${p.beat} is in the first ${Math.round(share * 100)} percent`);
+    // F10: the end of the tale is not recovery, so a peak needs `rec` beats after it.
     if (p.beat === n) errors.push(`quiet close: peak on the last beat ${p.beat}`);
+    else if (n - p.beat < rec) errors.push(`quiet close: peak on beat ${p.beat} leaves fewer than ${rec} beats of recovery`);
     const loud = good.filter((e) => e.beat > p.beat && e.beat <= p.beat + rec && e.score >= 2);
     if (loud.length) errors.push(`recovery: beat(s) ${[...new Set(loud.map((e) => e.beat))].join(", ")} carry an event scoring 2 or more within ${rec} beats after the peak on beat ${p.beat}`);
+    // Beats with no text at all (a bare structural test tale) have no reading time to measure; a real tale always has `ha`.
+    if (p.beat < n && beats.some((b) => wordsOf(b) > 0)) {
+      const next = good.filter((e) => e.beat > p.beat && e.score >= 2).sort((a, b) => a.beat - b.beat)[0];
+      const secs = secondsBetween(p.beat + 1, next ? next.beat - 1 : n);
+      if (secs < budget.minRecoverySeconds)
+        errors.push(`recovery: about ${secs.toFixed(1)} s of reading after the peak on beat ${p.beat}, below minRecoverySeconds ${budget.minRecoverySeconds}`);
+    }
   }
   return { ok: errors.length === 0, errors };
 }

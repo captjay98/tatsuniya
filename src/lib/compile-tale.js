@@ -4,11 +4,14 @@
 // change list's listed word re-spellings applied. Nothing is written, reworded or filled in.
 import { haHash, tokenise } from "./tale-core.js";
 import { levelReplacesAge } from "./cleanup.js";
+import { checkBudget } from "../stage/dread-budget.js";
 
 const SENTENCE_BREAK = /(?<=[.?!][\u201D"\u2019]?) (?=[\u201C"\u2018A-Z\u0181\u018A\u0198\u01B3])/u;
 const MAX_SENTENCES = 3;
 
 /** @param {string} s @returns {string[]} lossless: pieces joined with one space give back `s` */
+// D19 monster tales: 3 peaks and a total of 18. Keyed on the slug because `baby-witch-town` is a `why-story` by kind.
+const MONSTER_TALES = new Set(["auta-dodo", "baby-witch-town", "dodo-magic-door", "cheated-death"]);
 export const sentences = (s) => s.split(SENTENCE_BREAK);
 
 /**
@@ -254,14 +257,17 @@ export function compileTale({ candidate, launchEntry, transcript, changes, frigh
       dread: beats.map(() => 0),
       silenceBefore: [],
       interactive: null,
-      events: [],
-      // D19 starting values (1 peak, total 8), never above the site ceilings; the fright-director tunes them per tale.
+      // The fright-director's events and budget enter through the launch entry (`fright: { events, budget }`).
+      events: Array.isArray(launchEntry.fright?.events) ? launchEntry.fright.events : [],
+      // D19 starting values, never above the site ceilings; a launch entry may override any key. The four monster tales
+      // get 3 peaks and a total of 18; every other tale 1 and 8. Keyed on the slug, not `kind` (baby-witch-town is a why-story).
       budget: {
         peakThreshold: ceil.peakThreshold,
-        maxPeaks: Math.min(1, ceil.maxPeaks),
-        maxTotalScore: Math.min(8, ceil.maxTotalScore),
+        maxPeaks: Math.min(MONSTER_TALES.has(slug) ? 3 : 1, ceil.maxPeaks),
+        maxTotalScore: Math.min(MONSTER_TALES.has(slug) ? 18 : 8, ceil.maxTotalScore),
         minRecoverySeconds: ceil.minRecoverySeconds,
         maxVibrationPulses: ceil.maxVibrationPulses,
+        ...(launchEntry.fright?.budget ?? {}),
       },
     },
     scenes: {
@@ -274,6 +280,9 @@ export function compileTale({ candidate, launchEntry, transcript, changes, frigh
     hikima: { ha: last.ha, en: last.en, provenance: `${pagesText} (the closing beat of the telling, copied, not written)` },
     prompts: [],
   };
+  // FRIGHT-R8.5: a tale over its own budget, or looser than the site ceilings, does not compile.
+  const verdict = checkBudget(tale, fright);
+  if (!verdict.ok) throw new Error(`dread budget: ${verdict.errors.join("; ")}`);
   return { tale, placeholders: PLACEHOLDERS };
 }
 

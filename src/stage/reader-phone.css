@@ -80,6 +80,27 @@
 .headphones-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .headphones-actions button { min-block-size: 44px; min-inline-size: 44px; }
 
+/* FRIGHT-R6.3: the one-tap content notice, before the headphones prompt. Static, one 44 px button. */
+.content-notice {
+  position: absolute;
+  inset-inline: 12px;
+  top: 112px;
+  z-index: 41;
+  margin-inline: auto;
+  max-inline-size: 340px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(224, 167, 96, 0.55);
+  background: rgba(11, 9, 7, 0.96);
+  color: var(--ink);
+  font-family: var(--sans);
+  text-align: center;
+}
+.content-notice[hidden] { display: none; }
+.content-notice-title { margin: 0 0 6px; font-size: 14px; }
+.content-notice-text { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+.content-notice button { min-block-size: 44px; min-inline-size: 44px; }
+
 /* ---------- Hotspot labels sit on a chip, lit or unlit (READ-R16.2) ---------- */
 .hotspot-pin {
   background: rgba(11, 9, 7, 0.9);
