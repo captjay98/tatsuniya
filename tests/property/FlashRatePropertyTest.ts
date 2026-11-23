@@ -62,7 +62,7 @@ describe("a single flash lasts at most 150 ms (FRIGHT-R5.3)", () => {
 
 describe("clips that flash", () => {
   const CFG = { clipMaxBytes: 1000000, clipMaxSeconds: 6 };
-  const CLIP = { src: "./art/c.webm", poster: "./art/c.webp", bytes: 1000, durationSec: 3, loop: true, maskedByLamp: true, beat: 2, flashes: true };
+  const CLIP = { src: "./art/c.webm", poster: "./art/c.webp", bytes: 1000, durationSec: 3, loop: true, maskedByLamp: true, beat: 2, flashes: true, flashMs: 100 };
   it("are accepted only with a declared rate strictly under 3 per second", () => {
     fc.assert(fc.property(fc.double({ min: -10, max: 30, noNaN: true }), (rate) => {
       return clipValid({ ...CLIP, flashRatePerSec: rate }, CFG) === (rate >= 0 && rate < 3) && flashRateSafe(rate) === (rate >= 0 && rate < 3);

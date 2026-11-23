@@ -3,7 +3,7 @@
 // its beat (no request before), muted, looping on its own clock (narration speed and the Loop line never touch it)
 // and composited through the lamp mask (`.clip-layer` in reader.css). In "poster" mode (Reduced Motion, Gentle,
 // baby-witch-town) only the poster image is shown and no video element exists. Limits come from config/pack.json.
-import { flashRateSafe } from "./flash.js";
+import { flashRateSafe, flashDurationOk } from "./flash.js";
 
 const SAME_ORIGIN = /^(?:\.\/|\/)(?!\/)[\w./-]+$/;
 
@@ -22,7 +22,8 @@ export function clipValid(clip, cfg) {
     Number.isFinite(c.durationSec) && c.durationSec > 0 && c.durationSec <= cfg.clipMaxSeconds &&
     c.loop === true && c.maskedByLamp === true &&
     Number.isInteger(c.beat) && c.beat >= 1 &&
-    (c.flashes !== true || flashRateSafe(c.flashRatePerSec))
+    (c.flashes !== true || (flashRateSafe(c.flashRatePerSec) && c.flashMs !== undefined)) && // FRIGHT-R5.3: a flashing clip must declare flashMs
+    (c.flashMs === undefined || flashDurationOk(c.flashMs)) // FRIGHT-R5.3: a single flash is at most 150 ms
   );
 }
 
@@ -32,6 +33,8 @@ export function clipProblem(clip, cfg) {
   if (Number.isInteger(c.bytes) && c.bytes > cfg.clipMaxBytes) return `clip ${c.src} is ${c.bytes} bytes, over clipMaxBytes ${cfg.clipMaxBytes}`;
   if (Number.isFinite(c.durationSec) && c.durationSec > cfg.clipMaxSeconds) return `clip ${c.src} is ${c.durationSec} s, over clipMaxSeconds ${cfg.clipMaxSeconds}`;
   if (c.flashes === true && !flashRateSafe(c.flashRatePerSec)) return `clip ${c.src} flashes at ${c.flashRatePerSec ?? "an undeclared rate"} per second; the limit is under 3`;
+  if (c.flashes === true && c.flashMs === undefined) return `clip ${c.src} flashes but does not declare flashMs; the limit is 150 ms`;
+  if (c.flashMs !== undefined && !flashDurationOk(c.flashMs)) return `clip ${c.src} declares a ${c.flashMs} ms flash; the limit is 150 ms`;
   return `clip ${c.src ?? "(no src)"} is not a same-origin looping, lamp-masked WebM with a poster`;
 }
 

@@ -450,11 +450,36 @@ html[data-fright="gentle"] .dodo-eye {
   background: radial-gradient(
     circle at var(--lamp-x) var(--lamp-y),
     rgba(255, 198, 108, calc(0.08 + var(--voice-glow) * 0.07)) 0%,
-    rgba(16, 11, 7, 0.14) var(--lamp-inner),
-    rgba(8, 6, 5, min(var(--veil-edge), calc(1 - var(--ambient-floor, 0.18)))) var(--lamp-mid),
-    rgba(5, 3, 2, calc(1 - var(--ambient-floor, 0.18))) var(--lamp-outer)
+    rgba(16, 11, 7, 0.14) calc(var(--lamp-inner) * var(--lamp-scale, 1)),
+    rgba(8, 6, 5, min(var(--veil-edge), calc(1 - var(--ambient-floor, 0.18)))) calc(var(--lamp-mid) * var(--lamp-scale, 1)),
+    rgba(5, 3, 2, calc(1 - var(--ambient-floor, 0.18))) calc(var(--lamp-outer) * var(--lamp-scale, 1))
   );
   transition: background 180ms ease-out;
+}
+
+/* FRIGHT-R12.2: the lamp is out. The veil is uniform at the ambient floor, so the plate is never fully black.
+   FRIGHT-R12.1, R5.1: Reduced Motion and Gentle keep the full aperture and never show the lamp out. */
+html[data-lamp="out"] .fitila-veil {
+  background: rgba(5, 3, 2, calc(1 - var(--ambient-floor, 0.18)));
+}
+html[data-reduced-motion="true"] .fitila-veil,
+html[data-fright="gentle"] .fitila-veil {
+  --lamp-scale: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fitila-veil { --lamp-scale: 1; transition: none; }
+}
+
+/* FRIGHT-R12.3: a receded word. It stays in the DOM and in the accessibility tree; "Show text" or a tap restores it. */
+.word-token[data-dropped="true"] {
+  opacity: 0.12;
+}
+html[data-reduced-motion="true"] .word-token[data-dropped="true"],
+html[data-fright="gentle"] .word-token[data-dropped="true"] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .word-token[data-dropped="true"] { opacity: 1; }
 }
 
 html[data-fright="gentle"] {

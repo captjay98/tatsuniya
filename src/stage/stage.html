@@ -107,6 +107,14 @@
       </p>
       <!-- Reduced motion: the lamp does not drift or sweep, so the reader lights it by hand (READ-R12.5, FRIGHT-R12.2). -->
       <button type="button" id="btn-light-lamp" class="light-lamp-btn" hidden>Light the lamp <span class="pill-ha">(kunna fitila)</span></button>
+      <!-- FRIGHT-R10.1: night and above start silent; this asks first. Nothing sounds until "Sound on". -->
+      <div id="headphones-prompt" class="headphones-prompt" role="group" aria-labelledby="headphones-title" hidden>
+        <p id="headphones-title" class="headphones-title">Best with headphones</p>
+        <div class="headphones-actions">
+          <button type="button" id="btn-headphones-on" class="primary-btn">Sound on</button>
+          <button type="button" id="btn-headphones-skip" class="ghost-btn">Without sound</button>
+        </div>
+      </div>
     </div>
 
     <!-- OPTIONAL FLOATING 90-SECOND JUDGE GUIDE (non-blocking) -->
@@ -342,6 +350,7 @@
           <label for="chk-en"><input id="chk-en" type="checkbox" checked /> English translation</label>
           <label for="chk-exam"><input id="chk-exam" type="checkbox" /> Exam / Recitation Mode</label>
           <label for="chk-sound"><input id="chk-sound" type="checkbox" /> Ambient night breeze &amp; drum</label>
+          <label for="chk-vibration" id="lbl-vibration" hidden><input id="chk-vibration" type="checkbox" /> Vibration on the worst moments</label>
         </div>
       </fieldset>
     </div>

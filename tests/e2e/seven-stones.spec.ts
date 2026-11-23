@@ -5,7 +5,9 @@ import { test, expect, type Page } from "@playwright/test";
 import { openReader, watch } from "./reader-helpers";
 
 const VIEWPORTS = [{ width: 360, height: 800 }, { width: 1440, height: 900 }];
-const STONES_KEY = "tatsuniya_stones_auta-dodo";
+// SF-A: the count lives in tatsuniya.progress.v2 (docs/interfaces.md §8), not in a private key.
+const PROGRESS_KEY = "tatsuniya.progress.v2";
+const LEGACY_KEY = "tatsuniya_stones_auta-dodo";
 
 async function toStonesBeat(page: Page) {
   for (let i = 0; i < 6 && !(await page.locator("#stones-bar").isVisible()); i++) {
@@ -43,9 +45,9 @@ test("a throw with the lamp away from Dodo counts nothing and tells the reader w
   expect(problems).toEqual([]);
 });
 
-test("a stored count resumes, and the keyboard reaches both buttons", async ({ page, baseURL }) => {
+test("a stored count resumes from tatsuniya.progress.v2, and the keyboard reaches both buttons", async ({ page, baseURL }) => {
   const problems = watch(page, baseURL);
-  await page.addInitScript(([k]) => localStorage.setItem(k as string, "3"), [STONES_KEY]);
+  await page.addInitScript((k) => localStorage.setItem(k, JSON.stringify({ lastTaleId: "auta-dodo", tales: { "auta-dodo": { beatIdx: 3, frightMode: "night", stonesThrown: 3, completed: false, updatedAt: "2026-11-23T13:00:00.000Z" } } })), PROGRESS_KEY);
   await openReader(page);
   await toStonesBeat(page);
   await expect(page.locator("#stones-count")).toHaveText("3 of 7");
@@ -57,12 +59,13 @@ test("a stored count resumes, and the keyboard reaches both buttons", async ({ p
   expect(problems).toEqual([]);
 });
 
-test("Skip to story always works, writes 7 and moves on", async ({ page, baseURL }) => {
+test("Skip to story always works, records 7 in tatsuniya.progress.v2 and moves on; no private stones key", async ({ page, baseURL }) => {
   const problems = watch(page, baseURL);
   await openReader(page);
   await toStonesBeat(page);
   await page.locator("#btn-skip-stones").click();
   await expect(page.locator("#stones-bar")).toBeHidden();
-  expect(await page.evaluate((k) => localStorage.getItem(k), STONES_KEY)).toBe("7");
+  expect(await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "{}").tales?.["auta-dodo"]?.stonesThrown, PROGRESS_KEY)).toBe(7);
+  expect(await page.evaluate((k) => localStorage.getItem(k), LEGACY_KEY)).toBeNull();
   expect(problems).toEqual([]);
 });

@@ -10,6 +10,20 @@ import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 export const READER_LIMIT = 200 * 1024; // fixed (TATSU-SI-9), not a config value
+/** FRIGHT-R6.5, FRIGHT-P15: the 2.5D cutout renderer (Canvas 2D, no WebGL) is at most 5 KB gzipped. */
+export const CREATURE_LIMIT = 5 * 1024;
+
+/** @param {string} file the renderer source @returns {{gzip: number, webgl: boolean, ok: boolean, problems: string[]}} */
+export function measureCreature(file) {
+  if (!fs.existsSync(file)) return { gzip: 0, webgl: false, ok: false, problems: [`${file}: not found`] };
+  const body = fs.readFileSync(file);
+  const gzip = zlib.gzipSync(body).length;
+  const webgl = /webgl|getImageData/i.test(body.toString("utf8"));
+  const problems = [];
+  if (gzip > CREATURE_LIMIT) problems.push(`creature renderer is ${gzip} bytes gzipped, over the ${CREATURE_LIMIT}-byte limit`);
+  if (webgl) problems.push("creature renderer mentions WebGL or getImageData; it must be Canvas 2D only");
+  return { gzip, webgl, ok: problems.length === 0, problems };
+}
 
 const STATIC_RE = /(?:\bfrom\s*|\bimport\s*)["'`]\.\/([\w.-]+\.js)["'`]/g;
 const DYNAMIC_RE = /\bimport\s*\(\s*["'`]\.\/([\w.-]+\.js)["'`]\s*\)/g;
@@ -64,6 +78,12 @@ function main(argv) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   let dist = path.join(root, "dist");
   for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--creature") {
+      const c = measureCreature(path.join(root, "src/stage/monster-25d.js"));
+      console.log(`creature renderer ${c.gzip} bytes gzipped (limit ${CREATURE_LIMIT}), WebGL: ${c.webgl ? "PRESENT" : "absent"}`);
+      for (const p of c.problems) console.log(`FAIL ${p}`);
+      return c.ok ? 0 : 1;
+    }
     if (argv[i] === "--dist" && argv[i + 1]) dist = path.resolve(argv[++i]);
     else { console.error("usage: node scripts/bundle-budget.mjs [--dist <dir>]"); return 2; }
   }

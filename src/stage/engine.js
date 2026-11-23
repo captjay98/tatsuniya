@@ -16,8 +16,11 @@ import { planeDepths, layersFrozen, parallaxOffset, mountLayerImages } from "./l
 import { interactiveBeat, skipLabel, skipAriaLabel } from "./interactive.js";
 import { createCreepLoop } from "./creep-loop.js";
 import { createStonesBar } from "./stones-bar.js";
-import { createAudioBed, hideSoundSwitchIfUnavailable } from "./audio-bed.js";
+import { hideSoundSwitchIfUnavailable } from "./audio-bed.js";
+import { createSoundFirst, headphonesPromptNeeded } from "./sound-first.js";
 import { effectsFor } from "./fright-policy.js";
+import { createLampDeath, lampLook, shouldKillLamp, wordDropFor } from "./lamp-death.js";
+import { mayPlay, record } from "./dread-budget.js";
 import readerCfg from "../../config/reader.json";
 import frightCfg from "../../config/fright.json";
 import packCfg from "../../config/pack.json";
@@ -36,6 +39,7 @@ const timers = new Set();
 /* port: no sound before the reader's first gesture (READ-R9.6, READ-P17). A programmatic play() or a sound: true
    setting only records the wish; the first pointerdown or keydown on the page lets audio start. */
 let hasGesture = false;
+let showHeadphonesPrompt = () => {}; // set by wireEvents once the DOM is wired (FRIGHT-R10.1)
 /* Blocked or corrupt localStorage never stops the reader (S10): reads fall back, writes are ignored. */
 function readJson(key, fallback) {
   try {
@@ -303,6 +307,7 @@ function setupDialogFallbacks() {
    ========================================================================= */
 const shadows = createShadowTheater(els.shadowCanvas);
 const ambient = createHauntedAudio();
+const soundFirst = createSoundFirst({ store, cfg: frightCfg, voiceElement: () => beatAudio }); // FRIGHT-R10: panned cues, held silences, the synthesised bed
 
 let beatAudio = null;
 let audioCtx = null;
@@ -321,6 +326,7 @@ function ensureVoiceGraph(audioUrl) {
     beatAudio.dataset.src = audioUrl;
     beatAudio.preload = "auto";
     beatAudio.crossOrigin = "anonymous";
+    beatAudio.muted = !soundFirst.voiceAudible();
   }
   if (!analyser) {
     try {
@@ -379,8 +385,22 @@ function syncReveal(elapsed) {
     const v = String(i < n);
     if (t.dataset.revealed !== v) t.dataset.revealed = v;
   });
+  // FRIGHT-R12.3, R12.4: as the threat nears, up to maxDroppedWords words recede (still in the DOM and the
+  // accessibility tree); never in Gentle, under Reduced Motion, or once the reader has asked for the text.
+  const drop = new Set(wordDropFor({
+    words: Array.from(tokens, (t) => t.textContent ?? ""),
+    dread: Number(state.tale?.fright?.dread?.[state.beatIdx] ?? 0),
+    mode: state.fright,
+    reducedMotion: state.reducedMotion,
+    shown: extra.textShown,
+    cfg: frightCfg,
+  }));
+  tokens.forEach((t, i) => {
+    if (drop.has(i)) { if (t.dataset.dropped !== "true") t.dataset.dropped = "true"; }
+    else if (t.dataset.dropped) delete t.dataset.dropped;
+  });
   const showText = els.btnShowText;
-  if (showText) showText.hidden = extra.density === "reading" || n >= tokens.length;
+  if (showText) showText.hidden = (extra.density === "reading" || n >= tokens.length) && drop.size === 0;
 }
 
 /* Where the voice is in the beat: live while playing, held while paused mid-beat, none before play (S4). */
@@ -448,7 +468,8 @@ function frightReasonText() {
 }
 
 function refreshLightLamp() {
-  if (els.btnLightLamp) els.btnLightLamp.hidden = !(state.reducedMotion && !extra.lampLit);
+  // Shown while the lamp is out (FRIGHT-R12.2) and, under Reduced Motion, until the reader lights it (READ-R12.5).
+  if (els.btnLightLamp) els.btnLightLamp.hidden = !((state.reducedMotion && !extra.lampLit) || lampDeath.isOut());
 }
 
 /* "Drag the lamp" (READ-R12.2): at a Full Dark or darker open, until the first drag or tap on the stage, never under Reduced Motion. */
@@ -496,6 +517,7 @@ function setFrightLevel(level, { explicit = false, why } = {}) {
   if (state.reducedMotion) { if (lv !== "gentle") reason = "intensity"; lv = "gentle"; }
   else if (levelRank(lv) > levelRank(effectiveCap())) { lv = effectiveCap(); reason = "intensity"; }
   state.fright = lv;
+  if (lampDeath.isOut() && (lv === "gentle" || state.reducedMotion)) lampDeath.relight("level"); // FRIGHT-R5.1
   ambient.setReducedMotion(state.reducedMotion);
   creepLoop.resume(); // live toggle: starts again when Gentle or reduced motion turns off, stops itself when on
   root.dataset.fright = lv;
@@ -657,11 +679,35 @@ function updateCameraForBeat(beat) {
     motion: state.reducedMotion ? "still" : "drift"
   });
   ambient.setTension(cam.dread);
+  soundFirst.setDread(cam.dread);
 }
 
 /* FRIGHT 2.1: one rAF loop writes --creep (0..1); --threat-creep (px) follows it for the existing silhouette rule. */
 const CREEP_PX = 26;
 let stonesBar = null;
+/* FRIGHT 2.7 (FRIGHT-R12.1, R12.2): the lamp goes out on a lamp event of score 4+, for at most lampOutMs. */
+let lampPlayed = []; // the lamp events met in this read-through (FRIGHT-R8.6: once each)
+const lampDeath = createLampDeath({
+  lampOutMs: frightCfg.lampOutMs,
+  schedule: (fn, ms) => later(fn, ms),
+  cancel: (id) => clearTimeout(id),
+  onChange: (s) => {
+    root.dataset.lamp = s;
+    refreshLightLamp();
+    emit({ type: "lamp", state: s });
+  },
+});
+function runLampEvents(fx) {
+  const budget = state.tale?.fright?.budget;
+  for (const e of fx.events) {
+    if (!shouldKillLamp(e, fx.mode, state.reducedMotion)) continue;
+    const r = budget ? mayPlay(budget, lampPlayed, e, nowSec(), { beatCount: state.tale.beats.length, cfg: frightCfg }) : { play: false, reason: "no-budget" };
+    lampPlayed = record(lampPlayed, e, nowSec(), r);
+    if (!r.play) { emit({ type: "dread-dropped", beat: e.beat, reason: r.reason === "already-played" ? "revisit" : "budget" }); continue; }
+    emit({ type: "dread", beat: e.beat, kind: e.kind, score: e.score, peak: e.score >= budget.peakThreshold });
+    lampDeath.kill();
+  }
+}
 const creepLoop = createCreepLoop({
   raf: (fn) => requestAnimationFrame(fn),
   caf: (id) => cancelAnimationFrame(id),
@@ -1044,7 +1090,13 @@ function renderBeat({ fromSettings = false } = {}) {
   renderStones(beat);
   renderSteps();
   syncReveal(heldElapsed());
-  if (!fromSettings) emit({ type: "beat", index: state.beatIdx, n: beat.n });
+  if (!fromSettings) {
+    // FRIGHT-R10.3: a silence beat holds the bed and the cues quiet before the worst moment.
+    const fx = effectsFor({ tale: state.tale, beatIdx: state.beatIdx, mode: state.fright, reducedMotion: state.reducedMotion, maxIntensity: intensityCap, cfg: frightCfg });
+    if (fx.silenceMs > 0 && state.soundWanted && hasGesture) { soundFirst.hold(fx.silenceMs); ambient.hold(fx.silenceMs); }
+    runLampEvents(fx);
+    emit({ type: "beat", index: state.beatIdx, n: beat.n });
+  }
 }
 
 /* The credit comes from the tale's own source block, never a fixed name (READ-R9.3). */
@@ -1205,15 +1257,17 @@ function wireEvents() {
   els.stageViewport.addEventListener("pointercancel", releaseCapture);
   // port: the first gesture unlocks sound (READ-R9.6); capture so it is seen before the control's own handler.
   const onGesture = () => {
+    lampDeath.relight("input"); // FRIGHT-R12.2: any tap or key relights the lamp at once
     if (hasGesture) return;
     hasGesture = true;
-    if (state.soundWanted) ambient.setEnabled(true);
+    if (state.soundWanted) { ambient.setEnabled(true); soundFirst.start(); }
   };
   track(document, "pointerdown", onGesture, true);
   track(document, "keydown", onGesture, true);
   track(document, "keydown", () => idle.touch(nowSec()), true);
   track(document, "pointerdown", () => idle.touch(nowSec()), true);
   els.btnLightLamp?.addEventListener("click", () => {
+    if (lampDeath.isOut() || !state.reducedMotion) { lampDeath.relight("input"); refreshLightLamp(); return; } // FRIGHT-R12.2
     // Reduced Motion: the lamp never drifts or sweeps, so the reader lights it by hand (READ-R12.5, FRIGHT-R12.2).
     idle.input(nowSec());
     extra.lampLit = true;
@@ -1423,15 +1477,18 @@ function wireEvents() {
   els.btnGoDarker?.addEventListener("click", () => setFrightLevel(goDarker(state.fright, limits(), taleLevelId()), { explicit: true }));
   document.querySelectorAll("[data-set-density]").forEach((btn) => btn.addEventListener("click", () => chooseDensity(btn.dataset.setDensity)));
   els.btnDensity?.addEventListener("click", () => chooseDensity(DENSITIES[(DENSITIES.indexOf(extra.density) + 1) % DENSITIES.length]));
+  const anyDropped = () => Boolean(els.subBoko.querySelector('.word-token[data-dropped="true"]'));
   const restoreLine = () => {
-    if (extra.textShown || extra.density === "reading") return;
+    if (extra.textShown) return;
+    if (extra.density === "reading" && !anyDropped()) return;
     extra.textShown = true;
     syncReveal(heldElapsed());
     emit({ type: "show-text", beat: getBeat().n });
   };
   els.btnShowText?.addEventListener("click", restoreLine);
-  // Immersive: a tap on the line, or keyboard focus reaching a hidden word, restores it too (READ-R11.1).
-  els.subBoko.addEventListener("click", () => { if (extra.density === "immersive") restoreLine(); });
+  // Immersive: a tap on the line, or keyboard focus reaching a hidden word, restores it too (READ-R11.1); a receded
+  // word is restored by a tap in any density (FRIGHT-R12.3).
+  els.subBoko.addEventListener("click", () => { if (extra.density === "immersive" || anyDropped()) restoreLine(); });
   els.subBoko.addEventListener("focusin", () => { if (extra.density === "immersive") restoreLine(); });
   document.getElementById("act-density")?.addEventListener("click", () => chooseDensity(DENSITIES[(DENSITIES.indexOf(extra.density) + 1) % DENSITIES.length]));
 
@@ -1492,11 +1549,34 @@ function wireEvents() {
     state.examMode = e.target.checked;
     renderBeat();
   });
-  hideSoundSwitchIfUnavailable(document.getElementById("chk-sound"), createAudioBed()); // FRIGHT-R4.3: a probe, never started
-  document.getElementById("chk-sound").addEventListener("change", (e) => {
-    state.soundWanted = e.target.checked;
-    if (hasGesture) ambient.setEnabled(state.soundWanted);
-  });
+  hideSoundSwitchIfUnavailable(document.getElementById("chk-sound"), soundFirst.bed); // FRIGHT-R4.3
+  // FRIGHT-R10.6: the sound and vibration switches are remembered; nothing starts before a gesture.
+  const chkSound = document.getElementById("chk-sound");
+  const chkVib = document.getElementById("chk-vibration");
+  const setSoundWanted = (on, { remember = true } = {}) => {
+    state.soundWanted = on;
+    if (chkSound) chkSound.checked = on;
+    if (remember) soundFirst.setSound(on);
+    if (!hasGesture) return;
+    ambient.setEnabled(on);
+    if (on) soundFirst.start(); else soundFirst.stop();
+  };
+  if (chkSound) chkSound.checked = state.soundWanted;
+  chkSound.addEventListener("change", (e) => setSoundWanted(e.target.checked));
+  if (chkVib && typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+    document.getElementById("lbl-vibration").hidden = false; // FRIGHT-R11.3: only where the device can vibrate
+    chkVib.checked = soundFirst.prefs().vibration;
+    chkVib.addEventListener("change", (e) => soundFirst.setVibration(e.target.checked));
+  }
+  // FRIGHT-R10.1: "Best with headphones" before a night-or-above tale, until the reader answers it.
+  const hp = document.getElementById("headphones-prompt");
+  const closeHp = () => { if (hp) hp.hidden = true; };
+  document.getElementById("btn-headphones-on")?.addEventListener("click", () => { setSoundWanted(true); closeHp(); });
+  document.getElementById("btn-headphones-skip")?.addEventListener("click", closeHp);
+  showHeadphonesPrompt = () => {
+    if (!hp || disposed || state.soundWanted || !soundFirst.available() || !headphonesPromptNeeded(state.fright)) return;
+    hp.hidden = false;
+  };
 
   // Judge Tour drawer
   els.btnJudgeTour.addEventListener("click", () => {
@@ -1524,12 +1604,14 @@ function wireEvents() {
 
   // Seven Stones Climax Module (FRIGHT-R3): the bar module owns the dots, count, hint and the resume count.
   if (els.btnThrowStone && els.btnSkipStones && els.stonesDots) {
-    const stonesKey = `tatsuniya_stones_${state.tale?.id ?? "tale"}`;
-    const saved = Number(settings.initial?.stonesThrown ?? store.get(stonesKey));
+    // FRIGHT-R3.7, docs/interfaces.md §4 and §8: the count resumes from the host's progress record
+    // (settings.initial.stonesThrown) and every change is a `stone` event; the engine keeps no private key.
+    // A stored 7 is a finished read-through, so a new one starts at 0.
+    const saved = Number(settings.initial?.stonesThrown);
     stonesBar = createStonesBar({
       els: { bar: els.stonesBar, dots: els.stonesDots, count: document.getElementById("stones-count"), throwBtn: els.btnThrowStone, skipBtn: els.btnSkipStones },
-      initial: Number.isFinite(saved) ? saved : 0,
-      onChange: (n) => { state.stonesThrown = n; store.set(stonesKey, String(n)); },
+      initial: Number.isInteger(saved) && saved > 0 && saved < 7 ? saved : 0,
+      onChange: (n) => { state.stonesThrown = n; emit({ type: "stone", thrown: n }); },
       onCue: (cue) => {
         if (cue === "sizzle") { creepLoop.add(-8 / CREEP_PX); ambient.playCue("select"); }
       },
@@ -1567,6 +1649,7 @@ async function init() {
   await null; // port: let the caller subscribe with on() before "ready" fires
   if (disposed) return;
   root.dataset.reducedMotion = String(state.reducedMotion);
+  root.dataset.lamp = "lit";
   els.savedCountBadge.textContent = `(${state.savedWords.length})`;
 
   // port: the tale is handed in by mountStage; the engine never fetches it.
@@ -1577,7 +1660,7 @@ async function init() {
   if (settings.loop != null) state.loopLine = Boolean(settings.loop);
   if (settings.showEnglish != null) state.showEn = Boolean(settings.showEnglish);
   if (settings.exam != null) state.examMode = Boolean(settings.exam);
-  state.soundWanted = Boolean(settings.sound);
+  state.soundWanted = settings.sound != null ? Boolean(settings.sound) : soundFirst.prefs().sound;
 
   // Apply the tale's declared fright level as the initial default lighting
   // READ-R13 / D16: the explicit setting wins; else the first-ever open starts at the lower of Night and the
@@ -1595,8 +1678,24 @@ async function init() {
   applyDensity();
   started = true;
   if (settings.skipGate) store.set(KEY.firstRun, "1");
+  if (settings.skipGate) showHeadphonesPrompt();
   startLampMotion();
   emit({ type: "ready" });
+}
+
+/* FRIGHT-R12.1: the lamp's aperture scale, written as --lamp-scale (1 under Reduced Motion, in Gentle and at Night). */
+let lampScale = "1";
+function writeLampLook(t) {
+  const reduced = state.reducedMotion;
+  const look = lampLook({
+    mode: state.fright,
+    reducedMotion: reduced,
+    creep: Number(root.style.getPropertyValue("--creep")) || 0,
+    dread: Number(state.tale?.fright?.dread?.[state.beatIdx] ?? 0),
+    t,
+  });
+  const v = reduced ? "1" : look.scale.toFixed(3);
+  if (v !== lampScale) { lampScale = v; root.style.setProperty("--lamp-scale", v); }
 }
 
 /* READ-R12.1, R12.3, R12.5: in Full Dark and above the lamp drifts on the first beat until the reader moves it,
@@ -1605,7 +1704,9 @@ function startLampMotion() {
   if (lampInterval) return;
   idle.start(nowSec());
   lampInterval = window.setInterval(() => {
-    if (disposed || state.reducedMotion) return;
+    if (disposed) return;
+    writeLampLook(nowSec()); // FRIGHT-R12.1: flicker and shrink; plain light under Reduced Motion and below Full Dark
+    if (state.reducedMotion) return;
     if (levelRank(state.fright) < levelRank("fulldark")) return;
     const t = nowSec();
     // The automatic drift and sweep move the lamp but never fire a threat cue: only the reader's own light does (S2).
@@ -1656,7 +1757,7 @@ function applySettings(patch = {}, fromOS = false) {
   if (patch.exam != null) state.examMode = Boolean(patch.exam);
   if (patch.sound != null) {
     state.soundWanted = Boolean(patch.sound);
-    if (hasGesture) ambient.setEnabled(state.soundWanted);
+    if (hasGesture) { ambient.setEnabled(state.soundWanted); if (state.soundWanted) soundFirst.start(); else soundFirst.stop(); }
   }
   if (state.tale) {
     renderBeat({ fromSettings: true });
@@ -1670,7 +1771,7 @@ return {
   pause() { stopPlayback(false); },
   setSettings(patch) { applySettings(patch); },
   /** The gate has been answered: only now does the first run count as done (READ-R13, S5). */
-  markFirstRunDone() { store.set(KEY.firstRun, "1"); },
+  markFirstRunDone() { store.set(KEY.firstRun, "1"); showHeadphonesPrompt(); },
   dispose() {
     if (disposed) return;
     disposed = true;
@@ -1684,6 +1785,10 @@ return {
     shadows.destroy();
     notePop.dispose();
     ambient.destroy();
+    soundFirst.destroy();
+    lampDeath.destroy();
+    delete root.dataset.lamp;
+    root.style.removeProperty("--lamp-scale");
     if (audioCtx) audioCtx.close().catch(() => {});
     tracked.forEach((off) => off());
     timers.forEach((t) => clearTimeout(t));

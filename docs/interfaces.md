@@ -112,7 +112,7 @@ Layer { role: "bg" | "mid" | "mid-threat" | "fg", src?: string, id?: string, dep
 Atlas { src: string, frames: integer, cols: integer, frameW: integer, frameH: integer, fps: number, stillFrame: integer, revealInLampOnly: true }
                                                 // frames in 8..24; stillFrame is the one shown under Reduced Motion
 Effect { kind: "fog" | "flicker" | "embers" | "soot", ref: string, params?: { [k: string]: number } }   // ref names a known lazy module
-Clip { src: string, poster: string, bytes: integer, durationSec: number, loop: true, maskedByLamp: true, beat: integer, flashes?: boolean, flashRatePerSec?: number }
+Clip { src: string, poster: string, bytes: integer, durationSec: number, loop: true, maskedByLamp: true, beat: integer, flashes?: boolean, flashRatePerSec?: number, flashMs?: number }   // flashMs: one flash, at most 150 ms (FRIGHT-R5.3)
                                                 // WebM (AV1 or VP9), no audio track, durationSec <= config.clipMaxSeconds, bytes <= config.clipMaxBytes
 
 Beat {

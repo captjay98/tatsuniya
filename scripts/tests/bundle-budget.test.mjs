@@ -10,7 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { measure, READER_LIMIT } from "../bundle-budget.mjs";
+import { measure, measureCreature, CREATURE_LIMIT, READER_LIMIT } from "../bundle-budget.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const script = path.join(root, "scripts/bundle-budget.mjs");
@@ -97,4 +97,36 @@ test("the built reader is at most 200 KB gzipped and the atlas, effects and clip
   const lazy = r.lazy.map((l) => l.file);
   for (const name of ["atlas", "effects", "clips"]) assert.ok(lazy.some((f) => f.startsWith(`${name}-`)), `${name} is a lazy chunk: ${lazy.join(", ")}`);
   for (const name of ["atlas", "effects", "clips"]) assert.ok(!r.reader.files.some((f) => f.startsWith(`${name}-`)), `${name} is not in the reader bundle`);
+});
+
+// FRIGHT 2.5 (FRIGHT-R6.5, FRIGHT-P15): the 2.5D cutout renderer is at most 5 KB gzipped and creates no WebGL context.
+test("measureCreature reports the gzipped size and the absence of WebGL, and fails over 5 KB or on a WebGL mention", () => {
+  assert.equal(CREATURE_LIMIT, 5 * 1024);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cr-"));
+  const ok = path.join(dir, "ok.js");
+  fs.writeFileSync(ok, "export const a = 1;");
+  const r = measureCreature(ok);
+  assert.ok(r.gzip > 0 && r.gzip <= CREATURE_LIMIT);
+  assert.equal(r.webgl, false);
+  assert.equal(r.ok, true);
+
+  const big = path.join(dir, "big.js");
+  fs.writeFileSync(big, noise(20000));
+  assert.equal(measureCreature(big).ok, false);
+
+  const gl = path.join(dir, "gl.js");
+  fs.writeFileSync(gl, 'canvas.getContext("webgl2");');
+  const g = measureCreature(gl);
+  assert.equal(g.webgl, true);
+  assert.equal(g.ok, false);
+  assert.equal(measureCreature(path.join(dir, "missing.js")).ok, false);
+});
+
+test("the real renderer source is within its 5 KB and has no WebGL", () => {
+  const r = measureCreature(path.join(root, "src/stage/monster-25d.js"));
+  assert.equal(r.webgl, false);
+  assert.ok(r.gzip > 0 && r.gzip <= CREATURE_LIMIT, `monster-25d.js is ${r.gzip} bytes gzipped`);
+  const cli = run(["--creature"]);
+  assert.equal(cli.status, 0, cli.stdout + cli.stderr);
+  assert.match(cli.stdout, /creature renderer \d+ bytes gzipped \(limit 5120\), WebGL: absent/);
 });

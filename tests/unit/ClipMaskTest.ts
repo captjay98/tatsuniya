@@ -63,8 +63,8 @@ describe("clips.js (pure)", () => {
   });
 
   it("refuses a clip that flashes at 3 per second or more, or flashes without a declared rate", () => {
-    expect(clipValid({ ...CLIP, flashes: true, flashRatePerSec: 2 }, CFG)).toBe(true);
-    expect(clipValid({ ...CLIP, flashes: true, flashRatePerSec: 3 }, CFG)).toBe(false);
+    expect(clipValid({ ...CLIP, flashes: true, flashMs: 100, flashRatePerSec: 2 }, CFG)).toBe(true);
+    expect(clipValid({ ...CLIP, flashes: true, flashMs: 100, flashRatePerSec: 3 }, CFG)).toBe(false);
     expect(clipValid({ ...CLIP, flashes: true }, CFG)).toBe(false);
   });
 

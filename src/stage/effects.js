@@ -3,7 +3,7 @@
 // One canvas per scene. WebGL draws the effects in one fragment shader; where WebGL is missing or the shader fails,
 // the Canvas 2D fallback draws the same four effects. Still (Reduced Motion, Gentle, baby-witch-town): one still
 // frame, no animation frames, the flicker held at full brightness. Flicker goes through flash.js (under 3 per second).
-import { flickerLevel } from "./flash.js";
+import { flickerLevel, flashDurationOk } from "./flash.js";
 
 export const EFFECT_KINDS = Object.freeze(["fog", "flicker", "embers", "soot"]);
 /** `ref` names a known lazy module; today every kind is drawn by this module, so the ref is the kind (TATSU-SI-73). */
@@ -16,6 +16,7 @@ export function effectValid(e) {
   if (!EFFECT_KINDS.includes(kind) || KNOWN_REF[kind] !== ref) return false;
   if (params == null) return true;
   if (typeof params !== "object") return false;
+  if (params.flashMs !== undefined && !flashDurationOk(params.flashMs)) return false; // FRIGHT-R5.3: at most 150 ms
   return Object.values(params).every((v) => Number.isFinite(v));
 }
 

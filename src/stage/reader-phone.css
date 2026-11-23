@@ -59,6 +59,27 @@
   white-space: nowrap;
 }
 
+/* FRIGHT-R10.1: the headphones prompt. Static (no animation), two 44 px buttons, never blocks the story. */
+.headphones-prompt {
+  position: absolute;
+  inset-inline: 12px;
+  top: 112px;
+  z-index: 40;
+  margin-inline: auto;
+  max-inline-size: 340px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(224, 167, 96, 0.55);
+  background: rgba(11, 9, 7, 0.94);
+  color: var(--ink);
+  font-family: var(--sans);
+  text-align: center;
+}
+.headphones-prompt[hidden] { display: none; }
+.headphones-title { margin: 0 0 8px; font-size: 14px; }
+.headphones-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.headphones-actions button { min-block-size: 44px; min-inline-size: 44px; }
+
 /* ---------- Hotspot labels sit on a chip, lit or unlit (READ-R16.2) ---------- */
 .hotspot-pin {
   background: rgba(11, 9, 7, 0.9);

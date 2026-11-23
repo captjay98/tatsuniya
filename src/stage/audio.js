@@ -552,6 +552,7 @@ function createHauntedAudio() {
     stopMic();
     if (crackleTimer) clearTimeout(crackleTimer);
     if (drumTimer) clearTimeout(drumTimer);
+    if (holdTimer) clearTimeout(holdTimer);
     if (ctx) {
       ctx.close().catch(() => {});
       ctx = null;
@@ -563,8 +564,21 @@ function createHauntedAudio() {
     return toggle();
   }
 
+  /** FRIGHT-R10.3: a held silence. The master gain ramps to near zero for `ms`, then returns if still enabled. */
+  let holdTimer = 0;
+  function hold(ms) {
+    if (!enabled || !ctx || !masterGain) return;
+    masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => {
+      holdTimer = 0;
+      if (enabled && ctx && masterGain) masterGain.gain.setTargetAtTime(0.85, ctx.currentTime, 0.08);
+    }, Math.max(0, Number(ms) || 0));
+  }
+
   return {
     toggle,
+    hold,
     setEnabled,
     toggleMic,
     stopMic,

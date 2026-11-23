@@ -79,6 +79,8 @@ export function createAudioBed({ AudioContextCtor = typeof window === "undefined
       silenceTimer = setTimeout(() => { silent = false; ramp(level, 0.4); }, Math.max(0, Number(ms) || 0));
     },
     isSilent: () => silent,
+    /** The live AudioContext once started (cues share it), else null. */
+    context: () => ctx,
     stop() {
       clearTimeout(silenceTimer);
       silent = false;
