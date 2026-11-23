@@ -11,7 +11,7 @@ const MAX_SENTENCES = 3;
 
 /** @param {string} s @returns {string[]} lossless: pieces joined with one space give back `s` */
 // D19 monster tales: 3 peaks and a total of 18. Keyed on the slug because `baby-witch-town` is a `why-story` by kind.
-const MONSTER_TALES = new Set(["auta-dodo", "baby-witch-town", "dodo-magic-door", "cheated-death"]);
+export const MONSTER_TALES = new Set(["auta-dodo", "baby-witch-town", "dodo-magic-door", "cheated-death"]);
 export const sentences = (s) => s.split(SENTENCE_BREAK);
 
 /**

@@ -6,6 +6,8 @@ import { validateTale } from "../../src/lib/tale-schema.js";
 import { checkNumbering, checkWordParity, checkNfc } from "../../src/lib/tale-checks.js";
 import { haHash } from "../../src/lib/tale-core.js";
 import { checkBudget } from "../../src/stage/dread-budget.js";
+import { checkScenes } from "./scene-rules.mjs";
+import { checkPackBudget, listPackFiles } from "./pack-budget.mjs";
 
 const pad2 = (n) => String(n).padStart(2, "0");
 const beatOf = (p) => {
@@ -100,6 +102,21 @@ export function verifyTale(tale, ctx) {
   beats.forEach((b, i) => {
     if (typeof b?.ha === "string" && b.ha.includes("...")) add("nfc", `beats.${i}.ha`, `ha contains "..." (an ellipsis cut)`);
   });
+
+  // 5b. scene rule (CORP-R8) and pack budget (CORP-R9.2, R7.9). The mock instance predates both (no reason, own art paths).
+  if (!ctx.mock) {
+    let paragraphCount;
+    try {
+      const tr = JSON.parse(fs.readFileSync(path.join(ctx.root, "corpus/clean", `${slug}.json`), "utf8"));
+      if (Array.isArray(tr?.paragraphs)) paragraphCount = tr.paragraphs.length;
+    } catch { /* no clean transcript here: the scene-per-paragraph check is skipped */ }
+    const scenes = checkScenes(tale, { paragraphCount });
+    for (const x of scenes.faults) add("scene", x.path, x.message);
+    if (Array.isArray(ctx.warnings)) for (const x of scenes.warnings) ctx.warnings.push({ file: ctx.file, path: x.path, message: x.message });
+    if (ctx.pack) {
+      for (const x of checkPackBudget(listPackFiles(tale, ctx.root).files, ctx.pack)) add("pack", x.key, x.message);
+    }
+  }
 
   // 6. baby-witch-town staging (FRIGHT-R6.1, R6.2, R6.4): the acts are told, never pictured, at every level.
   if (slug === "baby-witch-town") for (const x of checkBabyWitchStaging(tale, ctx.root)) add("staging", x.path, x.message);

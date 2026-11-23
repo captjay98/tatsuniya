@@ -130,3 +130,80 @@ test("the real renderer source is within its 5 KB and has no WebGL", () => {
   assert.equal(cli.status, 0, cli.stdout + cli.stderr);
   assert.match(cli.stdout, /creature renderer \d+ bytes gzipped \(limit 5120\), WebGL: absent/);
 });
+
+// CORP 5.4 (CORP-R9.1, R9.5; property CORP-P16): the pack, plate, clip, scan and beat-audio limits come from
+// config/pack.json; lazy shader, atlas and clip modules are their own entries beside the 200 KB reader bundle.
+import { measurePacks } from "../bundle-budget.mjs";
+
+const PACK_CFG = { maxBytes: 1200, plateTargetBytes: 300, clipMaxBytes: 400, clipsPerTaleMax: 2, clipBytesPerTaleMax: 600, scanMaxBytes: 200, audioBeatMaxBytes: 100 };
+const pf = (url, bytes, kind, lazy = false) => ({ url, bytes, kind, lazy });
+
+function fakeRoot(cfg, packs) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bb-root-"));
+  fs.mkdirSync(path.join(dir, "config"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "config/pack.json"), JSON.stringify(cfg));
+  if (packs) {
+    fs.mkdirSync(path.join(dir, "public/data"), { recursive: true });
+    fs.writeFileSync(path.join(dir, "public/data/packs.json"), JSON.stringify({ packs }));
+  }
+  return dir;
+}
+const okDist = () => fakeDist({ "index-AAA.js": `const r=()=>import("./read-CCC.js");`, "read-CCC.js": "export const a=1;" });
+
+test("measurePacks applies every configured limit, naming the file, its size and the limit", () => {
+  const packs = { t: { bytes: 0, files: [pf("/data/tales/t.json", 100, "json"), pf("/art/t/s1.avif", 301, "plate"), pf("/scans/t/a.webp", 201, "scan"), pf("/audio/t/01.opus", 101, "audio")] } };
+  const r = measurePacks(packs, PACK_CFG);
+  assert.equal(r.ok, false);
+  const text = r.problems.join("\n");
+  assert.match(text, /\/art\/t\/s1\.avif.*301.*300/);
+  assert.match(text, /\/scans\/t\/a\.webp.*201.*200/);
+  assert.match(text, /\/audio\/t\/01\.opus.*101.*100/);
+});
+
+test("measurePacks: a pack inside the limits is ok, and raising or lowering the config changes the verdict", () => {
+  const packs = { t: { bytes: 0, files: [pf("/art/t/s1.avif", 300, "plate")] } };
+  assert.equal(measurePacks(packs, PACK_CFG).ok, true);
+  assert.equal(measurePacks(packs, { ...PACK_CFG, plateTargetBytes: 299 }).ok, false);
+  assert.equal(measurePacks(packs, { ...PACK_CFG, maxBytes: 299, clipBytesPerTaleMax: 100 }).ok, false);
+});
+
+test("measurePacks lists lazy sprite, shader and clip files as their own entries with their kind and bytes", () => {
+  const packs = { t: { bytes: 0, files: [pf("/art/t/s1.avif", 10, "plate"), pf("/art/t/a.webp", 20, "sprite", true), pf("/fx/fog.js", 30, "shader", true), pf("/art/t/c.webm", 40, "clip", true)] } };
+  const r = measurePacks(packs, PACK_CFG);
+  assert.deepEqual(r.lazy.map((l) => [l.slug, l.kind, l.bytes]).sort(), [["t", "clip", 40], ["t", "shader", 30], ["t", "sprite", 20]]);
+});
+
+test("CLI: reads config/pack.json and public/data/packs.json under --root; over the plate target exits 1, a changed config passes with no code change", () => {
+  const packs = { t: { bytes: 0, files: [pf("/art/t/s1.avif", 500, "plate")] } };
+  const rootDir = fakeRoot(PACK_CFG, packs);
+  const bad = run(["--dist", okDist(), "--root", rootDir]);
+  assert.equal(bad.status, 1, bad.stdout + bad.stderr);
+  assert.match(bad.stdout, /\/art\/t\/s1\.avif.*500.*300/);
+  fs.writeFileSync(path.join(rootDir, "config/pack.json"), JSON.stringify({ ...PACK_CFG, plateTargetBytes: 500 }));
+  const ok = run(["--dist", okDist(), "--root", rootDir]);
+  assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+});
+
+test("CLI: lazy modules of the build and lazy pack files are printed as their own entries, not added to the reader", () => {
+  const dist = fakeDist({ "index-AAA.js": `const r=()=>import("./read-CCC.js");`, "read-CCC.js": `const a=()=>import("./atlas-EEE.js");const f=()=>import("./effects-FFF.js");const c=()=>import("./clips-GGG.js");`, "atlas-EEE.js": "export const a=1;", "effects-FFF.js": "export const f=1;", "clips-GGG.js": "export const c=1;" });
+  const rootDir = fakeRoot(PACK_CFG, { t: { bytes: 0, files: [pf("/art/t/a.webp", 20, "sprite", true)] } });
+  const r = run(["--dist", dist, "--root", rootDir]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /lazy atlas-EEE\.js \d+ bytes gzipped.*atlas/);
+  assert.match(r.stdout, /lazy effects-FFF\.js \d+ bytes gzipped.*shader/);
+  assert.match(r.stdout, /lazy clips-GGG\.js \d+ bytes gzipped.*clip/);
+  assert.match(r.stdout, /pack t lazy sprite \/art\/t\/a\.webp 20 bytes/);
+  assert.match(r.stdout, /reader JS \d+ bytes gzipped \(limit 204800\)/);
+});
+
+test("CLI: with no packs.json the pack check says so and does not fail", () => {
+  const r = run(["--dist", okDist(), "--root", fakeRoot(PACK_CFG, null)]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /no public\/data\/packs\.json/);
+});
+
+test("CLI: a bad config/pack.json exits 2 naming the key", () => {
+  const r = run(["--dist", okDist(), "--root", fakeRoot({ ...PACK_CFG, scanMaxBytes: -1 }, null)]);
+  assert.equal(r.status, 2);
+  assert.match(r.stdout + r.stderr, /scanMaxBytes/);
+});

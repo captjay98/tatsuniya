@@ -12,6 +12,8 @@ import { fileURLToPath } from "node:url";
 import { compileTale, parseBoko } from "../src/lib/compile-tale.js";
 import { buildIndex } from "../src/lib/build-catalogue.js";
 import { readCatalogue } from "./lib/catalogue.mjs";
+import { loadPackConfig } from "./lib/pack-config.mjs";
+import { checkPackBudget, listPackFiles } from "./lib/pack-budget.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const usage = (msg) => { process.stderr.write(`compile-tales: ${msg}\nUsage: node scripts/compile-tales.mjs --tale <slug> [--check] [--root <dir>]\n`); process.exit(2); };
@@ -112,6 +114,12 @@ try {
 }
 const rel = `public/data/tales/${slug}.json`;
 const text = `${JSON.stringify(result.tale, null, 2)}\n`;
+
+// CORP 5.3 (CORP-R9.2): the pack must be inside config/pack.json before anything is written.
+let packCfg;
+try { packCfg = loadPackConfig(root); } catch (e) { fail(e instanceof Error ? e.message : String(e)); }
+const packFaults = checkPackBudget(listPackFiles(result.tale, root, { jsonBytes: Buffer.byteLength(text) }).files, packCfg);
+if (packFaults.length) fail(`${slug}: pack over budget:\n${packFaults.map((x) => `  ${x.message}`).join("\n")}`);
 
 if (check) {
   let have = null;
