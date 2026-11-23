@@ -32,6 +32,8 @@ export const STEPS = [
     : { name: "unit-tests", notBuilt: "no tests/unit or tests/property yet" },
   { name: "e2e", cmd: [bin("playwright"), "test"] },
   scriptStep("verify-tales", "scripts/verify-tales.mjs", "CORP 2.1"),
+  // CORP 4.7 (CORP-R6.1): human narration needs docs/narration/<slug>.md; passes while no tale has human audio.
+  { name: "narration-rights", cmd: [node, "scripts/check-narration-rights.mjs", "--all"] },
   scriptStep("bundle-budget", "scripts/bundle-budget.mjs", "READ 8.3"),
   // DEPLOY 3.4: the owner adds the migration (.kiroignore denies *.sql to the engineer). SKIPPED, never a pass, until then.
   fs.existsSync(path.join(root, "migrations/0001_waitlist_reports.sql"))
