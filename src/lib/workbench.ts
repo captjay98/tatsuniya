@@ -41,24 +41,26 @@ export function toggleBookmark(bookmarks: readonly Bookmark[], input: BookmarkIn
   return { bookmarks: [...bookmarks, p.data], on: true };
 }
 
-/** Read, add, write. Returns the new count and badge text. Never throws. */
+/** Read, add, write, as one locked step so overlapping saves cannot lose a word (S-C). Never throws. */
 export async function saveWord(storage: Storage2, word: SavedWord): Promise<Result<{ added: boolean; count: number; label: string }>> {
-  const cur = await storage.get("savedWords");
-  if (!cur.ok) return cur;
-  const r = addWord(cur.value, word);
-  if (r.added) {
-    const put = await storage.put("savedWords", r.words);
-    if (!put.ok) return put;
-  }
-  return { ok: true, value: { added: r.added, count: r.words.length, label: savedCountLabel(r.words) } };
+  let added = false;
+  const r = await storage.update("savedWords", (cur) => {
+    const next = addWord(cur, word);
+    added = next.added;
+    return next.added ? next.words : null;
+  });
+  if (!r.ok) return r;
+  return { ok: true, value: { added, count: r.value.length, label: savedCountLabel(r.value) } };
 }
 
-/** Read, toggle, write. Never throws. */
+/** Read, toggle, write, as one locked step. Never throws. */
 export async function bookmarkBeat(storage: Storage2, input: BookmarkInput): Promise<Result<{ on: boolean }>> {
-  const cur = await storage.get("bookmarks");
-  if (!cur.ok) return cur;
-  const r = toggleBookmark(cur.value, input);
-  const put = await storage.put("bookmarks", r.bookmarks);
-  if (!put.ok) return put;
-  return { ok: true, value: { on: r.on } };
+  let on = false;
+  const r = await storage.update("bookmarks", (cur) => {
+    const next = toggleBookmark(cur, input);
+    on = next.on;
+    return next.bookmarks;
+  });
+  if (!r.ok) return r;
+  return { ok: true, value: { on } };
 }

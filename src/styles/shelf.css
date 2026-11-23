@@ -1,0 +1,44 @@
+/* Edition Shelf (docs/ui/screens.md S1). Uses the stage tokens of tokens.css. Controls are at least 44x44, text at least 12 px. */
+.shelf { background: var(--soot); color: var(--bone); min-height: 100vh; font-family: "Gentium Plus", Georgia, serif; }
+.shelf * { box-sizing: border-box; }
+.shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--ink-line); }
+.shelf-brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; color: var(--lamp-hot); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.shelf-pill { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid var(--ochre); border-radius: 22px; color: var(--bone); text-decoration: none; font-size: 0.9375rem; }
+.shelf main { max-width: 960px; margin: 0 auto; padding: 16px; }
+.shelf h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; margin: 8px 0 4px; font-weight: 600; }
+.shelf-lede { color: var(--bone-dim); margin: 0 0 16px; font-size: 1rem; }
+.shelf-count { color: var(--bone-dim); font-size: 0.9375rem; margin: 0 0 16px; }
+
+.shelf-continue { border: 1px solid var(--lamp); background: var(--soot-2); border-radius: 8px; padding: 12px 16px; margin: 0 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.shelf-continue p { margin: 0; font-size: 1rem; }
+.shelf-continue strong { color: var(--lamp-hot); }
+
+.shelf-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }
+.shelf-filter, .shelf-switch, .shelf-read { min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--ochre); background: transparent; color: var(--bone); font: inherit; font-size: 0.9375rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.shelf-filter[aria-pressed="true"], .shelf-switch[aria-checked="true"] { background: var(--lamp); color: var(--soot); border-color: var(--lamp); }
+.shelf-switch { gap: 8px; margin-left: auto; }
+.shelf-filter:focus-visible, .shelf-switch:focus-visible, .shelf-read:focus-visible, .shelf a:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
+
+.shelf-tier h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.375rem; margin: 20px 0 8px; color: var(--ochre); font-weight: 600; }
+.shelf-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .shelf-list { grid-template-columns: 1fr 1fr; } }
+.shelf-card { border: 1px solid var(--ink-line); border-radius: 8px; background: var(--soot-2); padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; height: 100%; }
+.shelf-card h3 { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.shelf-card h3 a { color: var(--bone); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.shelf-card h3 a:hover { color: var(--lamp-hot); }
+.shelf-ha { margin: 0; font-style: italic; color: var(--lamp-hot); font-size: 1rem; }
+.shelf-source { margin: 0; color: var(--bone-dim); font-size: 0.875rem; }
+.shelf-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.shelf-badge { border: 1px solid var(--ink-line); border-radius: 4px; padding: 2px 8px; font-size: 0.8125rem; color: var(--bone); }
+.shelf-badge.is-free { border-color: var(--lamp); color: var(--lamp-hot); }
+.shelf-badge.is-coming { border-style: dashed; color: var(--bone-dim); }
+.shelf-card .shelf-read { align-self: flex-start; margin-top: auto; }
+.shelf-card.is-coming { opacity: 0.92; }
+.shelf-empty { border: 1px dashed var(--ochre); border-radius: 8px; padding: 16px; color: var(--bone-dim); }
+.shelf-note { color: var(--bone-dim); font-size: 0.875rem; margin-top: 24px; }
+.shelf-clear { margin-top: 16px; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--danger); background: transparent; color: var(--bone); font: inherit; font-size: 0.9375rem; cursor: pointer; }
+.shelf-clear:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
+.shelf-status { color: var(--bone-dim); font-size: 0.9375rem; margin: 8px 0 0; }
+
+/* No card entrance animation and no banner slide exist; the rule below keeps it that way if one is added. */
+@media (prefers-reduced-motion: reduce) { .shelf *, .shelf *::before, .shelf *::after { animation: none !important; transition: none !important; } }

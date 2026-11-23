@@ -1,0 +1,60 @@
+// The shelf's list until `compile-tales` writes public/data/tales/index.json (docs/interfaces.md 1.2). LIB 2.1.
+// Every value below comes from corpus/candidates.json (title, night, minutes, flags, launch) or from the D22 pins in
+// scripts/lib/catalogue.mjs (order, free tier); tests/unit/ShelfDataTest.ts fails if they drift apart.
+// Nothing here is a claim the build cannot back: only `auta-dodo` has a reader (a Modern Boko draft, text only);
+// every other tale is "Coming". The Hausa title is empty for every tale: the only one on disk (public/demo/auta-dodo.json) is an
+// unreviewed Modern Boko draft, and the label guard (MKT 1.3) allows lang="ha" text only as a signed or catalogue line it is given.
+// Fright levels are placeholders pending corpus/launch.json (docs/spec-issues.md, 23 Nov 2026).
+import type { ShelfEntry } from "./library";
+
+export interface ShelfCard extends ShelfEntry {
+  title: { ha: string; en: string };
+  source: { collection: "tremearne-1913-1914" | "rattray-1913"; story: number };
+  minutes: number;
+  contentNotes: string[];
+}
+
+type Seed = Pick<ShelfCard, "slug" | "night" | "frightLevel" | "minutes" | "contentNotes"> & { en: string; ha?: string; collection: ShelfCard["source"]["collection"]; story: number };
+
+const LAUNCH: Seed[] = [
+  { slug: "auta-dodo", en: "How Auta Killed Dodo", collection: "tremearne-1913-1914", story: 86, night: 3, frightLevel: "full-dark", minutes: 10, contentNotes: ["killing", "eating people", "slavery", "beating", "marriage/wives", "death"] },
+  { slug: "gizo-greedy-birds", en: "The Greedy Spider and the Birds", collection: "tremearne-1913-1914", story: 36, night: 1, frightLevel: "gentle", minutes: 3, contentNotes: [] },
+  { slug: "lion-leopard", en: "The Lion and the Leopard", collection: "rattray-1913", story: 22, night: 1, frightLevel: "gentle", minutes: 2, contentNotes: ["killing"] },
+  { slug: "dodo-magic-door", en: "Dodo, the Robber and the Magic Door", collection: "tremearne-1913-1914", story: 14, night: 3, frightLevel: "full-dark", minutes: 6, contentNotes: ["killing", "eating people", "marriage/wives"] },
+  { slug: "water-of-ladi", en: "The Water of Ladi", collection: "rattray-1913", story: 23, night: 3, frightLevel: "night", minutes: 7, contentNotes: ["eating people", "death"] },
+  { slug: "cheated-death", en: "The Boy Who Cheated Death", collection: "tremearne-1913-1914", story: 96, night: 3, frightLevel: "full-dark", minutes: 14, contentNotes: ["killing", "eating people", "slavery", "marriage/wives", "death"] },
+  { slug: "baby-witch-town", en: "The Baby Who Outwitted the Witch and Built the First Walled Town", collection: "rattray-1913", story: 8, night: 3, frightLevel: "full-dark", minutes: 17, contentNotes: ["killing", "beating", "death"] },
+];
+const STRETCH: Seed[] = [
+  { slug: "goat-hyena", en: "The Goat Frightens the Hyena", collection: "tremearne-1913-1914", story: 23, night: 2, frightLevel: "night", minutes: 4, contentNotes: ["killing"] },
+  { slug: "gizo-hyena-cubs", en: "How the Spider Ate the Hyena-Cubs' Food", collection: "tremearne-1913-1914", story: 18, night: 2, frightLevel: "gentle", minutes: 4, contentNotes: [] },
+  { slug: "gizo-lion", en: "The Spider and the Lion", collection: "rattray-1913", story: 27, night: 2, frightLevel: "night", minutes: 9, contentNotes: ["killing", "beating", "death"] },
+];
+const FREE = new Set(["auta-dodo", "gizo-greedy-birds", "lion-leopard"]);
+
+const card = (s: Seed, i: number, launch: "locked" | "stretch"): ShelfCard => ({
+  slug: s.slug,
+  night: s.night,
+  frightLevel: s.frightLevel,
+  launch,
+  order: i + 1,
+  free: launch === "locked" && FREE.has(s.slug),
+  audioBadge: "Text preview",
+  provenanceLabel: s.slug === "auta-dodo" ? "Modern Boko draft" : "Coming",
+  packBytes: 0,
+  title: { ha: s.ha ?? "", en: s.en },
+  source: { collection: s.collection, story: s.story },
+  minutes: s.minutes,
+  contentNotes: s.contentNotes,
+});
+
+export const SHELF_ENTRIES: ShelfCard[] = [
+  ...LAUNCH.map((s, i) => card(s, i, "locked")),
+  ...STRETCH.map((s, i) => card(s, LAUNCH.length + i, "stretch")),
+];
+
+export const FRIGHT_LABEL: Record<ShelfCard["frightLevel"], string> = { gentle: "Gentle", night: "Night", "full-dark": "Full Dark" };
+export const SOURCE_LABEL: Record<ShelfCard["source"]["collection"], string> = {
+  "tremearne-1913-1914": "Tremearne, Hausa Superstitions and Customs (1913)",
+  "rattray-1913": "Rattray, Hausa Folk-Lore (1913)",
+};

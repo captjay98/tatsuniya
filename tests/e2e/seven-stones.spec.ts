@@ -65,7 +65,22 @@ test("Skip to story always works, records 7 in tatsuniya.progress.v2 and moves o
   await toStonesBeat(page);
   await page.locator("#btn-skip-stones").click();
   await expect(page.locator("#stones-bar")).toBeHidden();
-  expect(await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "{}").tales?.["auta-dodo"]?.stonesThrown, PROGRESS_KEY)).toBe(7);
+  // Section 8: IndexedDB first, localStorage as the fallback. Read the stored record the way the app does.
+  const readStored = () => page.evaluate(async (k) => {
+    const fromIdb = await new Promise<string | undefined>((resolve) => {
+      const open = indexedDB.open("tatsuniya", 1);
+      open.onerror = () => resolve(undefined);
+      open.onupgradeneeded = () => { open.result.createObjectStore("kv"); };
+      open.onsuccess = () => {
+        const db = open.result;
+        const req = db.transaction("kv", "readonly").objectStore("kv").get(k);
+        req.onsuccess = () => { db.close(); resolve(typeof req.result === "string" ? req.result : undefined); };
+        req.onerror = () => { db.close(); resolve(undefined); };
+      };
+    });
+    return JSON.parse(fromIdb ?? localStorage.getItem(k) ?? "{}").tales?.["auta-dodo"]?.stonesThrown;
+  }, PROGRESS_KEY);
+  await expect.poll(readStored).toBe(7); // the write is asynchronous
   expect(await page.evaluate((k) => localStorage.getItem(k), LEGACY_KEY)).toBeNull();
   expect(problems).toEqual([]);
 });

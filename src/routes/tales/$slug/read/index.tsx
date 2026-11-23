@@ -5,7 +5,8 @@ import "../../../../styles/tokens.css";
 import "../../../../stage/reader.css";
 import "../../../../stage/reader-phone.css";
 import { mountStage } from "../../../../stage/stage.js";
-import { readTaleProgress, writeTaleProgress, safeLocalStorage } from "../../../../stage/progress-store.js";
+import { browserStorage } from "../../../../lib/storage";
+import { recordProgress, resumePoint, type ProgressPatch } from "../../../../lib/progress";
 
 // Client-only reader island (READ-R1.5, READ-R8.1). React renders one empty host element and never renders, diffs
 // or re-renders anything inside it: mountStage inserts the ported stage markup once and returns destroy().
@@ -38,17 +39,24 @@ function Reader() {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       })
-      .then((tale) => {
+      .then(async (tale) => {
         if (cancelled || !host.current) return;
-        // FRIGHT-R3.7: the Seven Stones count resumes from tatsuniya.progress.v2 (docs/interfaces.md §8).
-        const saved = readTaleProgress(safeLocalStorage(window), slug);
-        const h = mountStage(host.current, tale, saved?.stonesThrown != null ? { initial: { stonesThrown: saved.stonesThrown } } : {}) as Handle;
+        // LIB-R2.1, FRIGHT-R3.7: the beat and the Seven Stones count resume from tatsuniya.progress.v2 (docs/interfaces.md §8),
+        // read through storage.ts (IndexedDB, then localStorage). A failed read means a fresh start; reading goes on.
+        const storage = browserStorage();
+        const saved = await resumePoint(storage, slug).catch(() => null);
+        if (cancelled || !host.current) return;
+        const initial: { beatIdx?: number; stonesThrown?: number } = {};
+        if (saved && saved.beatIdx > 0) initial.beatIdx = saved.beatIdx;
+        if (saved?.stonesThrown != null) initial.stonesThrown = saved.stonesThrown;
+        const h = mountStage(host.current, tale, Object.keys(initial).length ? { initial } : {}) as Handle;
         handle = h;
-        let beatIdx = 0;
-        let frightMode: string | undefined;
-        h.on("beat", (e) => { beatIdx = Number(e.index) || 0; });
-        h.on("level", (e) => { frightMode = String(e.to); });
-        h.on("stone", (e) => writeTaleProgress(safeLocalStorage(window), slug, { stonesThrown: Number(e.thrown), beatIdx, frightMode }, new Date()));
+        const beatCount = Array.isArray(tale?.beats) ? tale.beats.length : undefined;
+        const save = (patch: ProgressPatch) => { void recordProgress(storage, slug, { ...patch, ...(beatCount ? { beatCount } : {}) }, new Date()).catch(() => undefined); };
+        h.on("beat", (e) => save({ beatIdx: Number(e.index) || 0 }));
+        h.on("level", (e) => save({ frightMode: String(e.to) }));
+        h.on("stone", (e) => save({ stonesThrown: Number(e.thrown) }));
+        h.on("ended", () => save({ completed: true }));
         setStatus("ready");
       })
       .catch(() => {

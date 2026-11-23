@@ -1,10 +1,146 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import "../../styles/fonts.css";
+import "../../styles/tokens.css";
+import "../../styles/shelf.css";
+import { FILTERS, badgeFor, comingEntries, continueCandidate, freeCount, groupByTier, launchCount, type ShelfFilter } from "../../lib/library";
+import { FRIGHT_LABEL, SHELF_ENTRIES, SOURCE_LABEL, type ShelfCard } from "../../lib/shelf-data";
+import { browserStorage, type Settings } from "../../lib/storage";
+import { clearMyData, browserHandles } from "../../lib/clear-data";
 
+// The Edition Shelf (docs/ui/screens.md S1, LIB 2.1 and 2.2 and 2.3). Prerendered: every card is in the server HTML, so a
+// reader with JavaScript off sees the list. The filter, Family Mode and the Continue banner come from local stores after mount.
 export const Route = createFileRoute("/shelf/")({
-  component: Placeholder,
+  component: Shelf,
+  head: () => ({ meta: [{ title: "Tatsuniya: the shelf" }] }),
 });
 
-// Placeholder shell route (DEPLOY 2.1): the Edition Shelf arrives with the LIB spec.
-function Placeholder() {
-  return <main />;
+const READABLE = SHELF_ENTRIES.filter((e) => e.launch === "locked" && e.provenanceLabel !== "Coming").map((e) => e.slug);
+
+function Card({ e }: { e: ShelfCard }) {
+  const badge = badgeFor(e);
+  const canRead = badge.readable && e.provenanceLabel !== "Coming";
+  return (
+    <li className={`shelf-card${badge.readable ? "" : " is-coming"}`} data-tale={e.slug}>
+      <h3>{badge.readable ? <a href={`/tales/${e.slug}`}>{e.title.en}</a> : e.title.en}</h3>
+      {e.title.ha !== "" && <p className="shelf-ha" lang="ha">{e.title.ha}</p>}
+      <p className="shelf-source">{SOURCE_LABEL[e.source.collection]}, story {e.source.story} · {e.minutes} min</p>
+      <ul className="shelf-badges">
+        <li className="shelf-badge" data-fright-badge>{FRIGHT_LABEL[e.frightLevel]}</li>
+        <li className={`shelf-badge${badge.status.startsWith("Coming") ? " is-coming" : ""}`} data-status-badge>{badge.status}</li>
+        {badge.readable && <li className="shelf-badge" data-audio-badge>{badge.audio}</li>}
+        {badge.free && <li className="shelf-badge is-free" data-free-marker>Free</li>}
+      </ul>
+      {canRead && <a className="shelf-read" href={`/tales/${e.slug}/read`}>Read</a>}
+    </li>
+  );
+}
+
+function Shelf() {
+  const [filter, setFilter] = useState<ShelfFilter>("All");
+  const [family, setFamily] = useState(false);
+  const [cont, setCont] = useState<{ slug: string; beatIdx: number } | null>(null);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [cleared, setCleared] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+
+  // Preferences and progress come from the stores after mount. Storage failing means defaults and no banner.
+  useEffect(() => {
+    let live = true;
+    setReady(true); // hydrated: the controls now work (tests and assistive tech can rely on this marker)
+    const s = browserStorage();
+    void s.get("settings").then((r) => {
+      if (!live || !r.ok) return;
+      if (r.value.filter && (FILTERS as readonly string[]).includes(r.value.filter)) setFilter(r.value.filter);
+      if (typeof r.value.familyMode === "boolean") setFamily(r.value.familyMode);
+    });
+    void s.get("progress").then((r) => {
+      if (!live || !r.ok) return;
+      const c = continueCandidate(r.value, READABLE);
+      if (c) setCont({ slug: c.slug, beatIdx: c.beatIdx });
+    });
+    return () => { live = false; };
+  }, []);
+
+  const save = (patch: Partial<Settings>) => {
+    void browserStorage().update("settings", (cur) => ({ ...cur, ...patch }));
+  };
+  const pickFilter = (f: ShelfFilter) => { setFilter(f); save({ filter: f }); };
+  const toggleFamily = () => { const next = !family; setFamily(next); save({ familyMode: next }); };
+
+  const groups = groupByTier(SHELF_ENTRIES, family, filter).filter((g) => g.entries.length > 0);
+  const coming = filter === "All" ? comingEntries(SHELF_ENTRIES).filter((e) => !family || e.frightLevel !== "full-dark") : [];
+  const none = groups.length === 0 && coming.length === 0;
+  const contTale = cont ? SHELF_ENTRIES.find((e) => e.slug === cont.slug) : undefined;
+
+  const doClear = async () => {
+    const r = await clearMyData({ storage: browserStorage(), ...browserHandles() });
+    setConfirmClear(false);
+    setCont(null);
+    setFilter("All");
+    setFamily(false);
+    setCleared(r.ok ? "Your data on this device is cleared." : "Some data could not be cleared. Try again, or clear this site's data in your browser.");
+  };
+
+  return (
+    <div className="shelf" data-ready={ready ? "true" : undefined}>
+      <header className="shelf-head">
+        <a className="shelf-brand" href="/">Tatsuniya</a>
+        <a className="shelf-pill" href="/judges">90s Tour</a>
+      </header>
+      <main>
+        <h1>Tonight's tales</h1>
+        <p className="shelf-lede">Hausa night tales from 1913 and 1914, with the printed page beside the text.</p>
+        <p className="shelf-count">
+          {launchCount(SHELF_ENTRIES) === 7 ? "Seven tales, with more to come" : `${launchCount(SHELF_ENTRIES)} tales, with more to come`}
+          {" · "}
+          <span data-free-count>Free: {freeCount(SHELF_ENTRIES)} of {launchCount(SHELF_ENTRIES)} tales</span>
+        </p>
+
+        {cont && contTale && (
+          <section className="shelf-continue" data-continue aria-label="Continue tonight">
+            <p><strong>Continue tonight:</strong> {contTale.title.en}, beat {cont.beatIdx + 1}</p>
+            <a className="shelf-read" href={`/tales/${cont.slug}/read`}>Continue</a>
+          </section>
+        )}
+
+        <div className="shelf-controls">
+          {FILTERS.map((f) => (
+            <button key={f} type="button" className="shelf-filter" data-filter={f} aria-pressed={filter === f} onClick={() => pickFilter(f)}>{f}</button>
+          ))}
+          <button type="button" role="switch" className="shelf-switch" aria-checked={family} onClick={toggleFamily}>Family Mode</button>
+        </div>
+
+        {groups.map((g) => (
+          <section className="shelf-tier" key={g.night} aria-label={g.label}>
+            <h2>{g.label}</h2>
+            <ul className="shelf-list">{g.entries.map((e) => <Card key={e.slug} e={e} />)}</ul>
+          </section>
+        ))}
+
+        {coming.length > 0 && (
+          <section className="shelf-tier" aria-label="Coming">
+            <h2>Coming</h2>
+            <ul className="shelf-list">{coming.map((e) => <Card key={e.slug} e={e} />)}</ul>
+          </section>
+        )}
+
+        {none && <p className="shelf-empty" role="status">No tales match; turn off Family Mode.</p>}
+
+        <p className="shelf-note">Tales are listed as they are built. A tale marked Coming has no reader yet.</p>
+
+        <div>
+          {!confirmClear && <button type="button" className="shelf-clear" data-clear-data onClick={() => { setCleared(null); setConfirmClear(true); }}>Clear my data</button>}
+          {confirmClear && (
+            <div role="alertdialog" aria-label="Clear my data" data-clear-confirm>
+              <p>This removes your progress, saved words, bookmarks, settings and downloaded tales from this device.</p>
+              <button type="button" className="shelf-clear" data-clear-yes onClick={() => void doClear()}>Clear now</button>{" "}
+              <button type="button" className="shelf-filter" onClick={() => setConfirmClear(false)}>Keep my data</button>
+            </div>
+          )}
+          {cleared && <p className="shelf-status" role="status" data-clear-status>{cleared}</p>}
+        </div>
+      </main>
+    </div>
+  );
 }

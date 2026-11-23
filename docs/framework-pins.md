@@ -73,6 +73,8 @@ Dev-dependency added 2026-11-22 for the reader-engine DOM tests (READ 3.1 to 4.1
 
 Dev-dependency added 2026-11-22 for the reader-engine accessibility checks (READ 4.3, 5.3, 7.3: "with axe"): @axe-core/playwright 4.14.0 (`npm view @axe-core/playwright version` on 2026-11-22), pinned exactly in `devDependencies`. Used only by `tests/e2e/*.spec.ts`; never shipped to the browser.
 
+Dev-dependency added 2026-11-23 for the library storage tests (LIB 1.1 follow-up S-A): fake-indexeddb 6.2.8 (`npm view fake-indexeddb version` on 2026-11-23), pinned exactly in `devDependencies`, installed with `--ignore-scripts`. Used only by `tests/unit/IdbStorageTest.ts` to run `idbKV` in Node; never shipped to the browser.
+
 ## Tool pins (MCP, from the same registry check)
 
 | Package | `.kiro/settings/mcp.json` today | registry 2026-11-17 |
