@@ -16,12 +16,12 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | TATSU-R6 | 6 | 6 | 6 | 0 | TATSU 1.5, TATSU 3.1, TATSU 3.3, TATSU 3.4, TATSU 3.5, FRIGHT 3.2 |
 | TATSU-R7 | 6 | 6 | 9 | 0 | TATSU 5.1, TATSU 5.2, TATSU 5.3, TATSU 5.4, TATSU 5.5, TATSU 5.6, TATSU 5.8, TATSU 5.9, TATSU 5.7 |
 | CORP-R1 | 7 | 7 | 5 | 0 | CORP 3.3, CORP 3.4, CORP 9.1, CORP 9.7, CORP 9.11 |
-| CORP-R2 | 7 | 7 | 4 | 0 | CORP 1.1, CORP 3.1, CORP 3.2, CORP 3.4 |
-| CORP-R3 | 8 | 8 | 11 | 0 | CORP 1.1, CORP 1.2, CORP 1.3, CORP 1.4, CORP 1.5, CORP 1.6, CORP 1.7, CORP 3.2, CORP 4.10, CORP 6.1, CORP 6.4 |
+| CORP-R2 | 7 | 7 | 4 | 3 | CORP 3.4 |
+| CORP-R3 | 8 | 8 | 11 | 6 | CORP 1.6, CORP 1.7, CORP 4.10, CORP 6.1, CORP 6.4 |
 | CORP-R4 | 5 | 5 | 5 | 0 | CORP 4.1, CORP 4.2, CORP 4.5, CORP 4.6, CORP 4.8 |
 | CORP-R5 | 6 | 6 | 7 | 0 | CORP 4.2, CORP 4.3, CORP 4.4, CORP 4.6, CORP 4.9, CORP 4.11, CORP 4.12 |
 | CORP-R6 | 4 | 4 | 2 | 0 | CORP 4.7, CORP 4.8 |
-| CORP-R7 | 9 | 9 | 6 | 0 | CORP 1.7, CORP 2.1, CORP 2.2, CORP 2.3, CORP 3.4, CORP 5.3 |
+| CORP-R7 | 9 | 9 | 6 | 2 | CORP 1.7, CORP 2.2, CORP 3.4, CORP 5.3 |
 | CORP-R8 | 5 | 5 | 1 | 0 | CORP 5.1 |
 | CORP-R9 | 5 | 5 | 4 | 0 | CORP 5.2, CORP 5.3, CORP 5.4, CORP 5.5 |
 | CORP-R10 | 8 | 8 | 6 | 0 | CORP 6.1, CORP 6.2, CORP 6.3, CORP 6.4, CORP 7.5, CORP 9.7 |
@@ -78,7 +78,7 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | JUDGE-R2 | 6 | 6 | 2 | 0 | JUDGE 2.2, JUDGE 2.3 |
 | JUDGE-R3 | 6 | 6 | 2 | 0 | JUDGE 2.4, JUDGE 2.5 |
 | JUDGE-R4 | 6 | 6 | 4 | 0 | JUDGE 3.1, JUDGE 3.2, JUDGE 3.3, JUDGE 3.4 |
-| MKT-R1 | 6 | 6 | 2 | 0 | MKT 1.1, MKT 1.3 |
+| MKT-R1 | 6 | 6 | 2 | 2 |  |
 | MKT-R2 | 7 | 7 | 6 | 0 | MKT 4.1, MKT 4.2, MKT 4.3, MKT 4.4, MKT 4.5, MKT 6.1 |
 | MKT-R3 | 8 | 8 | 5 | 0 | MKT 5.1, MKT 5.2, MKT 5.3, MKT 5.4, MKT 5.5 |
 | MKT-R4 | 4 | 4 | 2 | 0 | MKT 6.1, MKT 6.2 |
@@ -91,7 +91,7 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | MKT-R11 | 4 | 4 | 2 | 0 | MKT 6.9, MKT 8.2 |
 | MKT-R12 | 5 | 5 | 3 | 0 | MKT 7.1, MKT 7.2, MKT 7.3 |
 | MKT-R13 | 6 | 6 | 5 | 0 | MKT 7.4, MKT 7.5, MKT 7.6, MKT 7.7, MKT 8.4 |
-| MKT-R14 | 4 | 4 | 3 | 0 | MKT 1.2, MKT 7.8, MKT 7.9 |
+| MKT-R14 | 4 | 4 | 3 | 1 | MKT 7.8, MKT 7.9 |
 | MKT-R15 | 6 | 6 | 6 | 0 | MKT 3.1, MKT 7.3, MKT 8.1, MKT 8.2, MKT 8.3, MKT 8.4 |
 | MKT-R16 | 5 | 5 | 3 | 0 | MKT 2.1, MKT 2.2, MKT 5.2 |
 | MKT-R17 | 4 | 4 | 4 | 0 | MKT 4.4, MKT 4.5, MKT 5.4, MKT 6.3 |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 67 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 79 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

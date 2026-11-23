@@ -1,0 +1,25 @@
+// MKT 1.1 (MKT-R1.4, R1.5). The closed list of honest labels. Shared by marketing components, the label guard
+// (label-guard.ts) and scripts/copy-lint.mjs. A label not in this list is refused by the lint.
+// Keep this file erasable TypeScript only: scripts/copy-lint.mjs imports it with Node's type stripping.
+
+export const LABEL_KINDS = {
+  // Painted plates, wherever a plate appears (cards, Open Graph images, the trailer).
+  plate: ["AI-assisted art"],
+  // A voice is human narration, a synthetic voice named by its provider, or absent ("Text preview").
+  voice: ["Human narration", "synthetic voice (Spitch)", "synthetic voice (Gemini)", "Text preview"],
+  // The Modern Boko respelling and the checks on it. "Agent-checked" is never "reviewed".
+  text: ["Modern Boko draft", "Full main telling", "Agent-checked"],
+  // Shelf and card status (docs/ui/screens.md S2).
+  status: ["Complete", "Coming", "Coming · Text Preview", "Ready"],
+} as const;
+
+export type LabelKind = keyof typeof LABEL_KINDS;
+
+export const LABELS: readonly string[] = Object.values(LABEL_KINDS).flat();
+
+export const isLabel = (s: string): boolean => LABELS.includes(s);
+
+export const labelKind = (s: string): LabelKind | null => {
+  for (const k of Object.keys(LABEL_KINDS) as LabelKind[]) if ((LABEL_KINDS[k] as readonly string[]).includes(s)) return k;
+  return null;
+};

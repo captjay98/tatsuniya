@@ -401,6 +401,27 @@ Path                     File                                   Render        Of
 Offline fallback         public/offline.html                    static        shell cache    LIB
 ```
 
+The marketing routes (decision D18 MKT-OP1; `marketing-site` task 1.2, pinned by `tests/unit/MarketingRoutesPinTest.ts`). Same files as the table above, plus the routes the marketing spec adds. Status `built` means the file must exist; `task N.M` names the `marketing-site` task that creates it, and the file must not exist yet (the test flips the row to `built` the day the file lands). The 404 route is the splat route `src/routes/$.tsx` (marketing-site design.md, route table; review S-1 of 23 Nov 2026, recorded in `docs/spec-issues.md`, owner may choose the root layout's not-found component instead).
+
+<!-- iface:marketing-routes -->
+```
+Path             File                                   Render        Offline        Status
+/                src/routes/index.tsx                   prerendered   shell cache    built
+/shelf           src/routes/shelf/index.tsx             prerendered   shell cache    built
+/tales           src/routes/tales/index.tsx             prerendered   shell cache    built
+/tales/:slug     src/routes/tales/$slug/index.tsx       prerendered   shell cache    built
+/how-its-made    src/routes/how-its-made/index.tsx      prerendered   shell cache    task 6.4
+/pricing         src/routes/pricing/index.tsx           prerendered   shell cache    built
+/faq             src/routes/faq/index.tsx               prerendered   shell cache    task 6.6
+/press           src/routes/press/index.tsx             prerendered   shell cache    task 6.7
+/sources         src/routes/sources/index.tsx           prerendered   shell cache    built
+/judges          src/routes/judges/index.tsx            prerendered   shell cache    built
+404              src/routes/$.tsx                       prerendered   shell cache    task 6.9
+/offline.html    public/offline.html                    static        shell cache    built
+```
+
+PWA manifest: `start_url` is `/shelf` (D18 MKT-OP1), never `/`. `/tales` redirects to `/shelf`. `/judges` is `noindex` and unlinked. Directory routes only.
+
 Behaviour: an unknown slug returns the 404 route (prerendered). The reader route offline without a ready pack shows "Not downloaded" (LIB-R7.2). The server never renders inside `#stage-viewport` (READ-R1.5). Flat dot-named route files are forbidden.
 
 ### 6.2 Server functions
@@ -454,7 +475,7 @@ Owner: `library-offline-pwa`. Status: `new`. Pinned by `LIB 3.2`, `IFACE 6.1`.
 File: public/sw.js, scope "/", served with Service-Worker-Allowed: / and Cache-Control: no-cache
 Caches:   tatsuniya-shell-v<N>          shell, deleted on activate when N is old
           tatsuniya-tale-<slug>-v2      one per tale, never deleted by activate
-Shell list (precached on install): prerendered routes (/, /tales, /tales/<slug>, /judges, /sources, /pricing),
+Shell list (precached on install): prerendered routes (/, /shelf, /tales, /tales/<slug>, /how-its-made, /pricing, /faq, /press, /sources, /judges, the 404 page),
           the client-only reader route shell, public/fonts/*.woff2, public/data/tales/index.json, public/data/packs.json,
           public/offline.html, manifest, icons
 Fetch:    GET shell and pack URLs -> cache first, then network; GET other same-origin -> network, cache fallback;
