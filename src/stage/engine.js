@@ -702,6 +702,7 @@ let stonesBar = null;
 /* FRIGHT 2.8 (FRIGHT-R8.6, R11.1, R1.4): every scare event goes through `routePeaks` (mayPlay, then the sound cue and the
    lamp, creature and haptic effects, then the `dread` event). One played list for every kind; nothing plays outside it. */
 let played = [];
+const OMEN_SCORE = 2; // the "Cold air stirs" danger omen: below the peak threshold, so it never takes a peak slot
 let haptics = null;
 let hapticSwitch = false; // the reader's vibration switch; the haptics object is built on first use, once the tale is set
 const hapticsFor = () => {
@@ -899,12 +900,23 @@ function evaluateLampProximity() {
     creepLoop.add(-1);
     if (isDark() && !automaticLamp && state.coldCueShownForBeat !== beat.n) {
       state.coldCueShownForBeat = beat.n;
-      els.stageCue.textContent = "Cold air stirs — your lamp catches Dodo watching.";
-      els.stageCue.hidden = false;
-      ambient.playOmen("danger");
-      later(() => {
-        if (getBeat().n === beat.n) els.stageCue.hidden = true;
-      }, 3200);
+      /* FRIGHT 2.8 (B-3): the omen is a score-2 sound event. It goes through the same gate as every scare, so it counts
+         against the dread budget, a refusal is reported as `dread-dropped`, and a refused omen shows no cue and makes no sound. */
+      let omenPlayed = false;
+      played = routePeaks({
+        events: [{ beat: beat.n, kind: "sound", score: OMEN_SCORE }],
+        budget: state.tale?.fright?.budget, played, now: nowSec(), beatCount: state.tale?.beats?.length, cfg: frightCfg,
+        mode: state.fright, reducedMotion: state.reducedMotion, emit,
+        sinks: { sound: () => { omenPlayed = true; } },
+      });
+      if (omenPlayed) {
+        els.stageCue.textContent = "Cold air stirs — your lamp catches Dodo watching.";
+        els.stageCue.hidden = false;
+        ambient.playOmen("danger");
+        later(() => {
+          if (getBeat().n === beat.n) els.stageCue.hidden = true;
+        }, 3200);
+      }
     }
   }
 }
