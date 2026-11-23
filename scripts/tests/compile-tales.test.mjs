@@ -153,3 +153,84 @@ test("usage errors exit 2: no --tale yet, an unknown flag, a missing root", () =
   assert.equal(run(makeRoot(), "--tale", "test-tale", "--nope").status, 2);
   assert.equal(run(path.join(os.tmpdir(), "no-such-root-compile-tales"), "--tale", "test-tale").status, 2);
 });
+
+// CORP 3.3 (CORP-R1.1 to R1.7, P1, P2): --index builds public/data/tales/index.json from the compiled tales.
+import { LAUNCH_ORDER, STRETCH_ORDER, FREE_TIER } from "../lib/catalogue.mjs";
+
+function indexRoot({ built = LAUNCH_ORDER, dropLockedFromLaunch = null } = {}) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "compile-index-"));
+  cleanup.push(root);
+  fs.mkdirSync(path.join(root, "corpus"), { recursive: true });
+  fs.mkdirSync(path.join(root, "public/data/tales"), { recursive: true });
+  const cands = JSON.parse(fs.readFileSync(path.join(repo, "corpus/candidates.json"), "utf8"));
+  fs.writeFileSync(path.join(root, "corpus/candidates.json"), JSON.stringify(cands, null, 2));
+  const tales = Object.fromEntries([...LAUNCH_ORDER, ...STRETCH_ORDER].map((id) => [id, { frightLevel: "night", title: { ha: `Ha ${id}` } }]));
+  const launch = { reviewOrder: [...LAUNCH_ORDER], stretchOrder: [...STRETCH_ORDER], free: [...FREE_TIER], tales };
+  if (dropLockedFromLaunch) launch.reviewOrder = launch.reviewOrder.filter((x) => x !== dropLockedFromLaunch);
+  fs.writeFileSync(path.join(root, "corpus/launch.json"), JSON.stringify(launch, null, 2));
+  for (const id of built) {
+    const c = cands.find((x) => x.id === id);
+    const story = Number(/(?:story|no\.) (\d+)/.exec(c.source)?.[1]);
+    const tale = {
+      id, slug: id, number: story, roman: "X", night: c.night, title: { ha: `Ha ${id}`, en: c.title },
+      source: { collection: /^Rattray/.test(c.source) ? "rattray-1913" : "tremearne-1913-1914", story },
+      status: "retelling-draft", review: { status: "retelling-draft", by: null, date: null, needsNativeReview: true },
+      contentNotes: c.flags, fright: { level: "night" }, beats: [{ n: 1, audio: null }],
+    };
+    fs.writeFileSync(path.join(root, `public/data/tales/${id}.json`), JSON.stringify(tale));
+  }
+  return root;
+}
+const indexOf = (root) => path.join(root, "public/data/tales/index.json");
+
+test("--index writes the seven locked tales in build order, then the three stretch tales as Coming", () => {
+  const root = indexRoot();
+  const r = run(root, "--index", "--release");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const idx = JSON.parse(fs.readFileSync(indexOf(root), "utf8"));
+  assert.deepEqual(idx.tales.map((t) => t.id), [...LAUNCH_ORDER, ...STRETCH_ORDER]);
+  assert.deepEqual(idx.tales.filter((t) => t.free).map((t) => t.id), FREE_TIER);
+  assert.ok(idx.tales.slice(7).every((t) => t.launch === "stretch" && t.packBytes === 0 && t.provenanceLabel === "Coming"));
+  assert.ok(idx.tales.slice(0, 7).every((t) => t.packBytes > 0 && t.provenanceLabel === "Modern Boko draft"));
+});
+
+test("--index is byte-identical on a second run, and --check fails once the file drifts", () => {
+  const root = indexRoot();
+  assert.equal(run(root, "--index", "--release").status, 0);
+  const first = fs.readFileSync(indexOf(root), "utf8");
+  assert.equal(run(root, "--index", "--release").status, 0);
+  assert.equal(fs.readFileSync(indexOf(root), "utf8"), first);
+  assert.equal(run(root, "--index", "--release", "--check").status, 0);
+  fs.writeFileSync(indexOf(root), first.replace('"order": 1', '"order": 9'));
+  assert.equal(run(root, "--index", "--release", "--check").status, 1);
+});
+
+test("--index --release fails when a locked tale has no compiled file; without --release it is left out and named", () => {
+  const root = indexRoot({ built: LAUNCH_ORDER.filter((x) => x !== "baby-witch-town") });
+  const rel = run(root, "--index", "--release");
+  assert.equal(rel.status, 1);
+  assert.match(rel.stdout + rel.stderr, /baby-witch-town/);
+  const work = run(root, "--index");
+  assert.equal(work.status, 0, work.stdout + work.stderr);
+  assert.match(work.stdout, /baby-witch-town/);
+  assert.ok(!JSON.parse(fs.readFileSync(indexOf(root), "utf8")).tales.some((t) => t.id === "baby-witch-town"));
+});
+
+test("--index fails (exit 1) when launch.json does not match candidates.json, and when candidates.json drifts from D22", () => {
+  const bad = run(indexRoot({ dropLockedFromLaunch: "lion-leopard" }), "--index");
+  assert.equal(bad.status, 1);
+  assert.match(bad.stdout + bad.stderr, /reviewOrder|locked/);
+  const root = indexRoot();
+  const cands = JSON.parse(fs.readFileSync(path.join(root, "corpus/candidates.json"), "utf8"));
+  cands.find((c) => c.id === "jerboa-lion").launch = "locked";
+  fs.writeFileSync(path.join(root, "corpus/candidates.json"), JSON.stringify(cands));
+  const eight = run(root, "--index");
+  assert.equal(eight.status, 1);
+  assert.match(eight.stdout + eight.stderr, /8/);
+});
+
+test("--index and --tale together, or --release without --index, are usage errors (exit 2)", () => {
+  const root = indexRoot();
+  assert.equal(run(root, "--index", "--tale", "auta-dodo").status, 2);
+  assert.equal(run(root, "--release").status, 2);
+});

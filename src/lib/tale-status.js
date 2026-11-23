@@ -1,0 +1,57 @@
+// Honest status labels derived from tale data only (CORP 4.1, 4.2). Plain JS, no Node imports, so the app and scripts share it.
+// Requirements CORP-R4.1, CORP-R4.2, CORP-R4.3, CORP-R5.6. Properties CORP-P9, CORP-P11.
+
+export const DRAFT_LABEL = "Modern Boko draft";
+export const BADGE_HUMAN = "Human narration";
+export const BADGE_SYNTHETIC = "Text + synthetic audio (Spitch)";
+export const BADGE_PREVIEW = "Text preview";
+
+const named = (s) => typeof s === "string" && s.trim() !== "";
+const dated = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+/**
+ * The provenance kicker. "Modern Boko draft" unless a named, dated human review exists and the tale no longer
+ * needs native review. An agent check never lifts it. Fails closed on a missing or odd review block.
+ * @param {{ review?: { status?: string, by?: string|null, date?: string|null, needsNativeReview?: boolean } } | null | undefined} tale
+ * @returns {string}
+ */
+export function provenanceLabel(tale) {
+  const r = tale?.review;
+  if (!r || r.needsNativeReview !== false) return DRAFT_LABEL;
+  if (!named(r.by) || !dated(r.date)) return DRAFT_LABEL;
+  if (/^\s*agent/i.test(r.by)) return DRAFT_LABEL; // an agent check is never a human review
+  if (r.status === "complete") return "Complete";
+  if (r.status === "reviewed") return "Modern Boko";
+  return DRAFT_LABEL;
+}
+
+const isSynthetic = (k) => k === "spitch" || k === "synthetic";
+
+/**
+ * The audio badge, from the beats only. Mixed or missing audio is a text preview, never a human badge.
+ * @param {{ beats?: { audio?: { kind?: string } | null }[] } | null | undefined} tale
+ * @returns {"Human narration" | "Text + synthetic audio (Spitch)" | "Text preview"}
+ */
+export function audioBadge(tale) {
+  const beats = tale?.beats;
+  if (!Array.isArray(beats) || beats.length === 0) return BADGE_PREVIEW;
+  const kinds = beats.map((b) => (b && typeof b.audio === "object" && b.audio !== null ? b.audio.kind : undefined));
+  if (kinds.every((k) => k === "human")) return BADGE_HUMAN;
+  if (kinds.every(isSynthetic)) return BADGE_SYNTHETIC;
+  return BADGE_PREVIEW;
+}
+
+const TAIL = 0.35;
+const NO_WORDS_SECONDS = 4.5;
+
+/**
+ * Data for the silent text-cadence preview of a beat: the beat's own word timings, no audio source, and the
+ * duration the player runs (last word end plus a tail). It is the no-audio path; it never points at a clip.
+ * @param {{ words?: { w: string, t0: number, t1: number }[] } | null | undefined} beat
+ * @returns {{ silent: true, src: null, words: { w: string, t0: number, t1: number }[], durationSec: number }}
+ */
+export function cadencePreview(beat) {
+  const words = Array.isArray(beat?.words) ? beat.words.map((x) => ({ w: x.w, t0: x.t0, t1: x.t1 })) : [];
+  const last = words[words.length - 1];
+  return { silent: true, src: null, words, durationSec: (last ? last.t1 : NO_WORDS_SECONDS) + TAIL };
+}

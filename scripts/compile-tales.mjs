@@ -4,11 +4,14 @@
 // Reads corpus/candidates.json, corpus/launch.json, corpus/clean/<slug>.json (proofread transcript),
 // corpus/clean/<slug>.boko.md (the change list) and config/fright.json; writes public/data/tales/<slug>.json.
 // --check compiles in memory and fails if the file differs. Exit 0 ok, 1 a check failed or an input is missing, 2 usage error.
-// The all-tales build and index.json are CORP 3.3; until then --tale is required.
+// --index [--release] [--check] builds public/data/tales/index.json from the compiled tales (CORP 3.3); --release fails
+// when a locked tale has no compiled file. Compiling every tale in one run is not built: pass --tale per tale.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compileTale, parseBoko } from "../src/lib/compile-tale.js";
+import { buildIndex } from "../src/lib/build-catalogue.js";
+import { readCatalogue } from "./lib/catalogue.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const usage = (msg) => { process.stderr.write(`compile-tales: ${msg}\nUsage: node scripts/compile-tales.mjs --tale <slug> [--check] [--root <dir>]\n`); process.exit(2); };
@@ -17,15 +20,21 @@ const fail = (msg) => { process.stderr.write(`compile-tales: ${msg}\n`); process
 let root = path.resolve(here, "..");
 let slug = null;
 let check = false;
+let indexMode = false;
+let release = false;
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a === "--check") check = true;
+  else if (a === "--index") indexMode = true;
+  else if (a === "--release") release = true;
   else if (a === "--tale") { slug = argv[++i] ?? null; if (!slug || slug.startsWith("--")) usage("--tale needs a slug"); }
   else if (a === "--root") { const v = argv[++i]; if (!v) usage("--root needs a directory"); root = path.resolve(v); }
   else usage(`unknown argument ${a}`);
 }
-if (!slug) usage("compiling every tale is not built yet (CORP 3.3); pass --tale <slug>");
+if (indexMode && slug) usage("--index and --tale cannot be combined");
+if (release && !indexMode) usage("--release applies to --index only");
+if (!slug && !indexMode) usage("pass --tale <slug> to compile one tale, or --index to build public/data/tales/index.json");
 if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) usage(`root ${root} is not a directory`);
 
 const readText = (rel) => {
@@ -35,6 +44,54 @@ const readJson = (rel) => {
   const text = readText(rel);
   try { return JSON.parse(text); } catch (e) { return fail(`${rel} is not valid JSON: ${e instanceof Error ? e.message : e}`); }
 };
+
+if (indexMode) buildCatalogueIndex();
+
+function dirBytes(rel) {
+  let total = 0;
+  const walk = (d) => {
+    let names = [];
+    try { names = fs.readdirSync(d, { withFileTypes: true }); } catch { return; }
+    for (const e of names) e.isDirectory() ? walk(path.join(d, e.name)) : (total += fs.statSync(path.join(d, e.name)).size);
+  };
+  walk(path.join(root, rel));
+  return total;
+}
+
+// CORP 3.3: index.json from candidates.json, launch.json and the compiled tales. Compiles nothing.
+// packBytes is the tale JSON plus public/audio/<slug>/ only, until the pack builder (interfaces 7.2) exists.
+function buildCatalogueIndex() {
+  const candidates = readJson("corpus/candidates.json");
+  try { readCatalogue(root); } catch (e) {
+    const n = (k) => candidates.filter((c) => c.launch === k).length;
+    fail(`${e instanceof Error ? e.message : String(e)} (counts: locked ${n("locked")}, stretch ${n("stretch")})`);
+  }
+  const launch = readJson("corpus/launch.json");
+  const tales = {};
+  const packBytes = {};
+  for (const id of [...(launch.reviewOrder ?? []), ...(launch.stretchOrder ?? [])]) {
+    const rel = `public/data/tales/${id}.json`;
+    if (!fs.existsSync(path.join(root, rel))) continue;
+    tales[id] = readJson(rel);
+    packBytes[id] = fs.statSync(path.join(root, rel)).size + dirBytes(`public/audio/${id}`);
+  }
+  let built;
+  try { built = buildIndex({ candidates, launch, tales, packBytes, release }); } catch (e) { fail(e instanceof Error ? e.message : String(e)); }
+  const rel = "public/data/tales/index.json";
+  const text = `${JSON.stringify(built.index, null, 2)}\n`;
+  if (check) {
+    let have = null;
+    try { have = fs.readFileSync(path.join(root, rel), "utf8"); } catch { /* absent */ }
+    if (have !== text) fail(`${rel} ${have === null ? "does not exist and" : ""} differs from a fresh build`);
+    process.stdout.write(`compile-tales: ${rel} matches a fresh build\n`);
+    process.exit(0);
+  }
+  fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+  fs.writeFileSync(path.join(root, rel), text);
+  process.stdout.write(`compile-tales: ${built.index.tales.length} entries -> ${rel}\n`);
+  if (built.missing.length) process.stdout.write(`compile-tales: not in this index (no compiled file yet; --release would fail): ${built.missing.join(", ")}\n`);
+  process.exit(0);
+}
 
 const candidates = readJson("corpus/candidates.json");
 const candidate = candidates.find((c) => c.id === slug);

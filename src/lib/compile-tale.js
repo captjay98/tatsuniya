@@ -246,7 +246,7 @@ export function compileTale({ candidate, launchEntry, transcript, changes, frigh
       haSha256: haHash(beats),
       needsNativeReview: true,
       linguistToneReviewed: false,
-      note: `Print transcript records: ${by.join(", ")}. Modern Boko is a draft awaiting a native Hausa reviewer.`,
+      note: `Print transcript records: ${by.join(", ")}.${by.some((b) => /^agent/i.test(b)) ? " Agent-checked against the scan, not human-proofread." : ""} Modern Boko is a draft awaiting a native Hausa reviewer.`,
     },
     contentNotes,
     fright: {
