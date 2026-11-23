@@ -3,7 +3,8 @@
 export const LEVELS = ["gentle", "night", "fulldark", "nightmare"];
 
 /** @param {string} l */
-export const normLevel = (l) => (l === "full-dark" ? "fulldark" : LEVELS.includes(l) ? l : "night");
+// An unknown or missing level fails closed to gentle, never to a scarier level (review carry-over, FRIGHT-R1.3).
+export const normLevel = (l) => (l === "full-dark" ? "fulldark" : LEVELS.includes(l) ? l : "gentle");
 const rank = (l) => LEVELS.indexOf(normLevel(l));
 const lower = (a, b) => (rank(a) <= rank(b) ? normLevel(a) : normLevel(b));
 

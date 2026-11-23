@@ -45,7 +45,7 @@ const Tale = z.object({
   title: z.object({ ha: z.string(), en: z.string() }),
   source: z.object({}).passthrough(),
   review: z.object({ needsNativeReview: z.boolean() }).passthrough(),
-  fright: z.object({ level: z.string() }).passthrough(),
+  fright: z.object({ level: z.enum(["gentle", "night", "full-dark", "nightmare"]) }).passthrough(),
   scenes: z.record(z.string(), z.object({ src: z.string() }).passthrough()),
   beats: z.array(Beat).min(1),
 });

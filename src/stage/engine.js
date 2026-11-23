@@ -10,6 +10,7 @@ import { renderSourceSheet } from "./source-sheet.js";
 import { densityFor, revealedCount, DENSITIES } from "./density.js";
 import { createIdleTimer, firstBeatPath, idleSweep } from "./lamp-motion.js";
 import { startLevel, goDarker, LEVELS, normLevel, levelCeiling, levelCap, levelRank } from "./first-run.js";
+import { frightLimitsFrom } from "./fright-config.js";
 import { placeMenu } from "./place-menu.js";
 import { planeDepths, layersFrozen, parallaxOffset, mountLayerImages } from "./layers.js";
 import { interactiveBeat, skipLabel, skipAriaLabel } from "./interactive.js";
@@ -127,12 +128,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage may be blocked; the reader still works */ } },
 };
 const KEY = { firstRun: "tatsuniya_first_run_done", choice: "tatsuniya_fright_choice", density: "tatsuniya_density", en: "tatsuniya_en_open", hint: "tatsuniya_drag_hint_done" };
-const frightLimits = {
-  maxIntensity: frightCfg.maxIntensity,
-  levelThresholds: frightCfg.levelThresholds,
-  topLevelEnabled: frightCfg.topLevelEnabled,
-  firstRunLevel: frightCfg.firstRunLevel,
-};
+const frightLimits = frightLimitsFrom(frightCfg); // fail-closed load: a missing key never opens a darker level
 const LEVEL_LABEL = { gentle: "Gentle (sauƙi)", night: "Night (dare)", fulldark: "Full Dark (duhu)", nightmare: "Nightmare (tsoro)" };
 const extra = {
   densityChoice: DENSITIES.includes(store.get(KEY.density)) ? store.get(KEY.density) : undefined,
@@ -427,7 +423,7 @@ function chooseDensity(d) {
 
 /* The fright level (READ-R13, FRIGHT-R9): one place sets it, clamps it and refreshes the chip, the segmented
    control, the reason line and "Go darker". Reduced Motion forces Gentle (D16). */
-let topLevelEnabled = settings.topLevelEnabled ?? frightLimits.topLevelEnabled;
+let topLevelEnabled = frightLimits.topLevelEnabled && settings.topLevelEnabled !== false; // the reader can only lower (FRIGHT-R9.4)
 let intensityCap = settings.intensityCap;
 let started = false;
 const limits = () => ({ ...frightLimits, topLevelEnabled, intensityCap });
@@ -1612,7 +1608,7 @@ const ready = init().catch((err) => {
 let disposed = false;
 /* port: the settings seam (docs/interfaces.md section 3). Each key does what the matching settings control does. */
 function applySettings(patch = {}, fromOS = false) {
-  if (patch.topLevelEnabled != null) topLevelEnabled = Boolean(patch.topLevelEnabled);
+  if (patch.topLevelEnabled != null) topLevelEnabled = frightLimits.topLevelEnabled && Boolean(patch.topLevelEnabled);
   if (patch.intensityCap != null) intensityCap = Number(patch.intensityCap);
   if (patch.frightMode) setFrightLevel(patch.frightMode);
   else if (patch.topLevelEnabled != null || patch.intensityCap != null) setFrightLevel(state.fright);

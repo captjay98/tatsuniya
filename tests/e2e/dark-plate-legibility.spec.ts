@@ -31,7 +31,7 @@ async function serveLevel(page: Page, level: string) {
   await page.route("**/demo/auta-dodo.json", async (route) => {
     const res = await route.fetch();
     const tale = await res.json();
-    tale.fright.level = level;
+    tale.fright.level = level === "fulldark" ? "full-dark" : level; // tale JSON uses "full-dark" (interfaces 1.4); data-fright uses "fulldark"
     await route.fulfill({ response: res, json: tale });
   });
 }
