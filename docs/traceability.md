@@ -47,15 +47,15 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | READ-R17 | 3 | 3 | 1 | 1 |  |
 | READ-R18 | 8 | 8 | 6 | 6 |  |
 | READ-R19 | 5 | 5 | 2 | 1 | READ 7.6 |
-| FRIGHT-R1 | 4 | 4 | 2 | 0 | FRIGHT 1.1, FRIGHT 2.8 |
-| FRIGHT-R2 | 4 | 4 | 2 | 0 | FRIGHT 1.2, FRIGHT 2.1 |
-| FRIGHT-R3 | 7 | 7 | 2 | 0 | FRIGHT 1.3, FRIGHT 2.2 |
-| FRIGHT-R4 | 4 | 4 | 2 | 0 | FRIGHT 1.4, FRIGHT 2.3 |
+| FRIGHT-R1 | 4 | 4 | 2 | 1 | FRIGHT 2.8 |
+| FRIGHT-R2 | 4 | 4 | 2 | 1 | FRIGHT 2.1 |
+| FRIGHT-R3 | 7 | 7 | 2 | 1 | FRIGHT 2.2 |
+| FRIGHT-R4 | 4 | 4 | 2 | 1 | FRIGHT 2.3 |
 | FRIGHT-R5 | 7 | 7 | 3 | 0 | FRIGHT 2.1, FRIGHT 2.4, FRIGHT 3.1 |
 | FRIGHT-R6 | 5 | 5 | 3 | 0 | FRIGHT 2.5, FRIGHT 3.2, FRIGHT 3.3 |
 | FRIGHT-R7 | 6 | 6 | 2 | 1 | FRIGHT 4.1 |
-| FRIGHT-R8 | 7 | 7 | 5 | 0 | FRIGHT 1.5, FRIGHT 1.6, FRIGHT 2.8, FRIGHT 3.4, FRIGHT 3.5 |
-| FRIGHT-R9 | 6 | 6 | 5 | 0 | READ 6.5, FRIGHT 1.1, FRIGHT 1.6, FRIGHT 2.9, FRIGHT 3.5 |
+| FRIGHT-R8 | 7 | 7 | 5 | 1 | FRIGHT 1.6, FRIGHT 2.8, FRIGHT 3.4, FRIGHT 3.5 |
+| FRIGHT-R9 | 6 | 6 | 5 | 1 | READ 6.5, FRIGHT 1.6, FRIGHT 2.9, FRIGHT 3.5 |
 | FRIGHT-R10 | 6 | 6 | 1 | 0 | FRIGHT 2.6 |
 | FRIGHT-R11 | 4 | 4 | 2 | 0 | FRIGHT 1.7, FRIGHT 2.8 |
 | FRIGHT-R12 | 5 | 5 | 2 | 0 | FRIGHT 1.8, FRIGHT 2.7 |
@@ -98,10 +98,10 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | DEPLOY-R1 | 3 | 3 | 3 | 0 | DEPLOY 5.1, DEPLOY 5.2, DEPLOY 5.3 |
 | DEPLOY-R2 | 4 | 4 | 3 | 3 |  |
 | DEPLOY-R3 | 6 | 6 | 3 | 3 |  |
-| DEPLOY-R4 | 5 | 5 | 1 | 0 | DEPLOY 4.3 |
+| DEPLOY-R4 | 5 | 5 | 1 | 1 |  |
 | DEPLOY-R5 | 4 | 4 | 1 | 1 |  |
 | DEPLOY-R6 | 4 | 4 | 2 | 2 |  |
-| DEPLOY-R7 | 7 | 7 | 3 | 2 | DEPLOY 3.4 |
+| DEPLOY-R7 | 7 | 7 | 3 | 3 |  |
 | DEPLOY-R8 | 5 | 5 | 3 | 0 | DEPLOY 5.2, DEPLOY 5.3, DEPLOY 5.4 |
 | DEPLOY-R9 | 4 | 4 | 2 | 2 |  |
 | DEPLOY-R10 | 5 | 5 | 2 | 1 | DEPLOY 5.5 |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 48 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 55 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

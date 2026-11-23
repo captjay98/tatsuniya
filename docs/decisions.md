@@ -37,6 +37,7 @@ Owner decisions recorded 17 Nov 2026 from the owner's chat messages (verbatim re
 | D31 | 22 Nov 2026 | Owner approves `deploy 1.2` `package.json` scaffold + Nov 22 exact pins, `.kiro/agents/` updates (`c458e3a`/S1–S10), `TATSU-SI-4` contract ids (`#threshold-gate`, `#player-bar`), and remaining `S2–S9` defaults so autopilot runs continuously to `S10` |
 | D29 | 21 Nov 2026 | Primary plate renderer: Direct Gemini Image API (`models/gemini-nano-banana-2.1` via `GEMINI_API_KEY` and `scripts/render-plate.mjs` + `magick` cutout matte extraction), keeping `agy` (`gemini-4-hydrogen-high`) as offline/no-key fallback |
 | D33 | 22 Nov 2026 | Reader fonts (`READ-R2.1`, `TATSU-SI-65`): self-host the mock's five faces (`Gentium Plus` 400/400i/700, `Cormorant Garamond` 500/500i — ten `latin`/`latin-ext` `.woff2` files); do not add unused 600/700i faces |
+| D34 | 22 Nov 2026 | Split `READ 6.5` (`TATSU-SI-67`): `reader-engine 6.5` covers the reader UI and mode chip; shelf and landing Nightmare badges belong to `library-offline-pwa` and `marketing-site` |
 
 D15 to D19 were **decided by the assistant under the owner's delegation: "you can decide all of these open decisions"** (owner message, 18 Nov 2026). Each can be changed by the owner; a change is a new dated entry here, not an edit of these. D20 (the `auta-dodo` citation, TATSU-SI-51, and the provenance checker) is decided below on the same basis.
 
@@ -451,3 +452,9 @@ These are Gemini Voice Design voices created in the owner's project. They supers
 **Decision (`READ-R2.1`, `READ 2.3`, `TATSU-SI-65`, 22 Nov 2026).**
 - `READ-R2.1` and `READ 2.3` are amended to self-host the mock's actual **five font faces** (`10` `.woff2` files across `latin` and `latin-ext` in `public/fonts/` and `src/styles/fonts.css`): **Gentium Plus** `400`, `400 italic`, `700` and **Cormorant Garamond** `500`, `500 italic`.
 - The CSS in `src/stage/reader.css` (ported from `mocks/theater/motion-theater.css`) uses weights `400` and `500`; the four extra weights (`Gentium Plus 700 italic`, `Cormorant Garamond 600, 600 italic, 700`) never shipped in the mock and are not added. All eight hooked Hausa glyphs (`ɓɗƙƴƁƊƘƳ`) remain verified offline by `scripts/tests/font-glyphs.test.mjs` and `tests/e2e/fonts-offline.spec.ts`.
+
+## D34. Split READ 6.5 shelf and landing Nightmare badges into LIB and MKT (22 Nov 2026, owner approved)
+
+**Decision (`READ 6.5`, `TATSU-SI-67`, 22 Nov 2026).**
+- `reader-engine 6.5` covers the reader UI (the segmented control `data-set-fright="nightmare"` labelled "Nightmare (tsoro)", mode chip, "Go darker" reaching Nightmare from Full Dark, disabled reasons, and 360 px 44 px targets).
+- The shelf and landing Nightmare badges are deferred to `library-offline-pwa` (`LIB 2.1`) and `marketing-site` (`MKT`) where those routes live.

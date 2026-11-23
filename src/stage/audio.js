@@ -580,4 +580,17 @@ function createHauntedAudio() {
   };
 }
 
-export { createHauntedAudio };
+/**
+ * Heartbeat tempo for a dread value in [0, 1] (FRIGHT-R4.1): minBpm at 0 up to maxBpm at 1 (50 to 140 in config/fright.json).
+ * Pure; the drum scheduler above still uses its mock tempo until the sound-bed tasks wire this in.
+ * @param {number} dread
+ * @param {{heartbeat?: {minBpm?: number, maxBpm?: number}}} cfg
+ */
+function heartbeatBpm(dread, cfg = {}) {
+  const lo = cfg.heartbeat?.minBpm ?? 50;
+  const hi = cfg.heartbeat?.maxBpm ?? 140;
+  const d = Number.isFinite(dread) ? Math.min(1, Math.max(0, dread)) : 0;
+  return lo + d * (hi - lo);
+}
+
+export { createHauntedAudio, heartbeatBpm };
