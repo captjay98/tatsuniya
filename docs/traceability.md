@@ -15,11 +15,11 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | TATSU-R5 | 4 | 4 | 4 | 0 | TATSU 1.1, TATSU 2.1, TATSU 2.2, TATSU 2.3 |
 | TATSU-R6 | 6 | 6 | 6 | 0 | TATSU 1.5, TATSU 3.1, TATSU 3.3, TATSU 3.4, TATSU 3.5, FRIGHT 3.2 |
 | TATSU-R7 | 6 | 6 | 9 | 0 | TATSU 5.1, TATSU 5.2, TATSU 5.3, TATSU 5.4, TATSU 5.5, TATSU 5.6, TATSU 5.8, TATSU 5.9, TATSU 5.7 |
-| CORP-R1 | 7 | 7 | 5 | 0 | CORP 3.3, CORP 3.4, CORP 9.1, CORP 9.7, CORP 9.11 |
+| CORP-R1 | 7 | 7 | 5 | 1 | CORP 3.4, CORP 9.1, CORP 9.7, CORP 9.11 |
 | CORP-R2 | 7 | 7 | 4 | 3 | CORP 3.4 |
 | CORP-R3 | 8 | 8 | 11 | 6 | CORP 1.6, CORP 1.7, CORP 4.10, CORP 6.1, CORP 6.4 |
-| CORP-R4 | 5 | 5 | 5 | 0 | CORP 4.1, CORP 4.2, CORP 4.5, CORP 4.6, CORP 4.8 |
-| CORP-R5 | 6 | 6 | 7 | 0 | CORP 4.2, CORP 4.3, CORP 4.4, CORP 4.6, CORP 4.9, CORP 4.11, CORP 4.12 |
+| CORP-R4 | 5 | 5 | 5 | 2 | CORP 4.5, CORP 4.6, CORP 4.8 |
+| CORP-R5 | 6 | 6 | 7 | 2 | CORP 4.4, CORP 4.6, CORP 4.9, CORP 4.11, CORP 4.12 |
 | CORP-R6 | 4 | 4 | 2 | 0 | CORP 4.7, CORP 4.8 |
 | CORP-R7 | 9 | 9 | 6 | 2 | CORP 1.7, CORP 2.2, CORP 3.4, CORP 5.3 |
 | CORP-R8 | 5 | 5 | 1 | 0 | CORP 5.1 |
@@ -47,17 +47,17 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | READ-R17 | 3 | 3 | 1 | 1 |  |
 | READ-R18 | 8 | 8 | 6 | 6 |  |
 | READ-R19 | 5 | 5 | 2 | 1 | READ 7.6 |
-| FRIGHT-R1 | 4 | 4 | 2 | 1 | FRIGHT 2.8 |
+| FRIGHT-R1 | 4 | 4 | 2 | 2 |  |
 | FRIGHT-R2 | 4 | 4 | 2 | 2 |  |
 | FRIGHT-R3 | 7 | 7 | 2 | 2 |  |
 | FRIGHT-R4 | 4 | 4 | 2 | 2 |  |
 | FRIGHT-R5 | 7 | 7 | 3 | 2 | FRIGHT 3.1 |
 | FRIGHT-R6 | 5 | 5 | 3 | 1 | FRIGHT 3.2, FRIGHT 3.3 |
 | FRIGHT-R7 | 6 | 6 | 2 | 1 | FRIGHT 4.1 |
-| FRIGHT-R8 | 7 | 7 | 5 | 2 | FRIGHT 2.8, FRIGHT 3.4, FRIGHT 3.5 |
+| FRIGHT-R8 | 7 | 7 | 5 | 3 | FRIGHT 3.4, FRIGHT 3.5 |
 | FRIGHT-R9 | 6 | 6 | 5 | 4 | FRIGHT 3.5 |
 | FRIGHT-R10 | 6 | 6 | 1 | 1 |  |
-| FRIGHT-R11 | 4 | 4 | 2 | 1 | FRIGHT 2.8 |
+| FRIGHT-R11 | 4 | 4 | 2 | 2 |  |
 | FRIGHT-R12 | 5 | 5 | 2 | 2 |  |
 | LIB-R1 | 7 | 7 | 3 | 0 | LIB 1.3, LIB 2.1, LIB 2.7 |
 | LIB-R2 | 5 | 5 | 3 | 0 | LIB 1.1, LIB 1.3, LIB 2.2 |
@@ -93,16 +93,16 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | MKT-R13 | 6 | 6 | 5 | 0 | MKT 7.4, MKT 7.5, MKT 7.6, MKT 7.7, MKT 8.4 |
 | MKT-R14 | 4 | 4 | 3 | 1 | MKT 7.8, MKT 7.9 |
 | MKT-R15 | 6 | 6 | 6 | 0 | MKT 3.1, MKT 7.3, MKT 8.1, MKT 8.2, MKT 8.3, MKT 8.4 |
-| MKT-R16 | 5 | 5 | 3 | 0 | MKT 2.1, MKT 2.2, MKT 5.2 |
+| MKT-R16 | 5 | 5 | 3 | 2 | MKT 5.2 |
 | MKT-R17 | 4 | 4 | 4 | 0 | MKT 4.4, MKT 4.5, MKT 5.4, MKT 6.3 |
-| DEPLOY-R1 | 3 | 3 | 3 | 0 | DEPLOY 5.1, DEPLOY 5.2, DEPLOY 5.3 |
+| DEPLOY-R1 | 3 | 3 | 3 | 2 | DEPLOY 5.3 |
 | DEPLOY-R2 | 4 | 4 | 3 | 3 |  |
 | DEPLOY-R3 | 6 | 6 | 3 | 3 |  |
 | DEPLOY-R4 | 5 | 5 | 1 | 1 |  |
 | DEPLOY-R5 | 4 | 4 | 1 | 1 |  |
 | DEPLOY-R6 | 4 | 4 | 2 | 2 |  |
 | DEPLOY-R7 | 7 | 7 | 3 | 3 |  |
-| DEPLOY-R8 | 5 | 5 | 3 | 0 | DEPLOY 5.2, DEPLOY 5.3, DEPLOY 5.4 |
+| DEPLOY-R8 | 5 | 5 | 3 | 1 | DEPLOY 5.3, DEPLOY 5.4 |
 | DEPLOY-R9 | 4 | 4 | 2 | 2 |  |
 | DEPLOY-R10 | 5 | 5 | 2 | 1 | DEPLOY 5.5 |
 | IFACE-R1 | 5 | 5 | 2 | 0 | IFACE 1.1, IFACE 1.2 |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 79 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 88 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|
