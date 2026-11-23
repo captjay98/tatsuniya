@@ -4,7 +4,7 @@
 // against series whose flash count is known, so a counter that always says 0 cannot pass.
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
-import { flickerLevel, countFlashes, flashRateSafe, MAX_FLASHES_PER_SEC, MAX_FLICKER_HZ, FLASH_DELTA } from "../../src/stage/flash.js";
+import { flickerLevel, countFlashes, flashRateSafe, clampFlashMs, flashDurationOk, MAX_FLASH_MS, MAX_FLASHES_PER_SEC, MAX_FLICKER_HZ, FLASH_DELTA } from "../../src/stage/flash.js";
 import { clipValid } from "../../src/stage/clips.js";
 
 const STEP = 1 / 240; // finer than any display refresh, so no swing is missed between samples
@@ -46,6 +46,17 @@ describe("the effects flicker", () => {
       const v = flickerLevel(t, (p && typeof p === "object" ? p : {}) as { rate?: number; depth?: number });
       return v >= 0 && v <= 1;
     }));
+  });
+});
+
+describe("a single flash lasts at most 150 ms (FRIGHT-R5.3)", () => {
+  it("clampFlashMs never returns more than MAX_FLASH_MS, and flashDurationOk agrees", () => {
+    fc.assert(fc.property(fc.double({ min: -100, max: 100000, noNaN: true }), (ms) => {
+      const c = clampFlashMs(ms);
+      return c >= 0 && c <= MAX_FLASH_MS && flashDurationOk(ms) === (ms >= 0 && ms <= MAX_FLASH_MS);
+    }));
+    expect(MAX_FLASH_MS).toBe(150);
+    expect(clampFlashMs(Number.NaN)).toBe(0);
   });
 });
 

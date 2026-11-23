@@ -14,6 +14,10 @@ import { frightLimitsFrom } from "./fright-config.js";
 import { placeMenu } from "./place-menu.js";
 import { planeDepths, layersFrozen, parallaxOffset, mountLayerImages } from "./layers.js";
 import { interactiveBeat, skipLabel, skipAriaLabel } from "./interactive.js";
+import { createCreepLoop } from "./creep-loop.js";
+import { createStonesBar } from "./stones-bar.js";
+import { createAudioBed, hideSoundSwitchIfUnavailable } from "./audio-bed.js";
+import { effectsFor } from "./fright-policy.js";
 import readerCfg from "../../config/reader.json";
 import frightCfg from "../../config/fright.json";
 import packCfg from "../../config/pack.json";
@@ -114,7 +118,7 @@ const state = {
   bookmarks: new Set(readJson("tatsuniya_motion_bookmarks", [])),
   activeNote: null,
   activeWordTiming: null,
-  creepTimer: null,
+  creepActive: false,
   creepPx: 0,
   dodoLit: false,
   coldCueShownForBeat: -1,
@@ -493,6 +497,7 @@ function setFrightLevel(level, { explicit = false, why } = {}) {
   else if (levelRank(lv) > levelRank(effectiveCap())) { lv = effectiveCap(); reason = "intensity"; }
   state.fright = lv;
   ambient.setReducedMotion(state.reducedMotion);
+  creepLoop.resume(); // live toggle: starts again when Gentle or reduced motion turns off, stops itself when on
   root.dataset.fright = lv;
   syncParallaxFreeze();
   if (explicit) store.set(KEY.choice, lv);
@@ -654,18 +659,33 @@ function updateCameraForBeat(beat) {
   ambient.setTension(cam.dread);
 }
 
-function startOrStopCreep(active) {
-  if (state.creepTimer) clearInterval(state.creepTimer);
-  state.creepTimer = null;
-  state.creepPx = 0;
-  root.style.setProperty("--threat-creep", "0px");
-  if (!active || state.reducedMotion || state.fright === "gentle") return;
-
-  state.creepTimer = setInterval(() => {
-    if (state.dodoLit || state.reducedMotion) return;
-    state.creepPx = Math.min(26, state.creepPx + 1.5);
+/* FRIGHT 2.1: one rAF loop writes --creep (0..1); --threat-creep (px) follows it for the existing silhouette rule. */
+const CREEP_PX = 26;
+let stonesBar = null;
+const creepLoop = createCreepLoop({
+  raf: (fn) => requestAnimationFrame(fn),
+  caf: (id) => cancelAnimationFrame(id),
+  write: (v) => {
+    root.style.setProperty("--creep", v);
+    state.creepPx = Number(v) * CREEP_PX;
     root.style.setProperty("--threat-creep", `${state.creepPx}px`);
-  }, 600);
+  },
+  inputs: () => ({
+    // FRIGHT-R2.1: creep only at Full Dark or Nightmare on a beat with dread >= creepDread (effectsFor decides).
+    rate: state.creepActive
+      ? effectsFor({ tale: state.tale, beatIdx: state.beatIdx, mode: state.fright, reducedMotion: state.reducedMotion, maxIntensity: intensityCap, cfg: frightCfg }).creepRate
+      : 0,
+    lit: state.dodoLit,
+    reducedMotion: state.reducedMotion,
+    hidden: document.hidden === true,
+  }),
+  cfg: frightCfg,
+});
+
+function startOrStopCreep(active) {
+  state.creepActive = Boolean(active);
+  creepLoop.stop();
+  if (active) creepLoop.start();
 }
 
 function positionHotspots() {
@@ -749,11 +769,11 @@ function evaluateLampProximity() {
   });
 
   state.dodoLit = threatWasLit;
+  stonesBar?.setLamp(threatWasLit);
   els.dodoThreatPlane.dataset.lit = String(threatWasLit);
 
   if (beat.monster && threatWasLit) {
-    state.creepPx = 0;
-    root.style.setProperty("--threat-creep", "0px");
+    creepLoop.add(-1);
     if (isDark() && !automaticLamp && state.coldCueShownForBeat !== beat.n) {
       state.coldCueShownForBeat = beat.n;
       els.stageCue.textContent = "Cold air stirs — your lamp catches Dodo watching.";
@@ -975,12 +995,7 @@ function renderStones(beat) {
     els.btnSkipStones.hidden = false;
   }
 
-  els.stonesDots.innerHTML = "";
-  for (let i = 0; i < 7; i++) {
-    const dot = document.createElement("span");
-    dot.className = `stone-dot${i < state.stonesThrown ? " is-used" : ""}`;
-    els.stonesDots.appendChild(dot);
-  }
+  stonesBar?.render();
 }
 
 function renderBeat({ fromSettings = false } = {}) {
@@ -1171,6 +1186,7 @@ function triggerDownload(filename, content, mimeType) {
    ========================================================================= */
 function wireEvents() {
   setupDialogFallbacks();
+  track(document, "visibilitychange", () => creepLoop.resume()); // a tab that comes back restarts the loop from 0
 
   // Stage pointer/touch tracking for 2.5D parallax & lamp sweep
   els.stageViewport.addEventListener("pointermove", (e) => handlePointerMove(e.clientX, e.clientY));
@@ -1476,6 +1492,7 @@ function wireEvents() {
     state.examMode = e.target.checked;
     renderBeat();
   });
+  hideSoundSwitchIfUnavailable(document.getElementById("chk-sound"), createAudioBed()); // FRIGHT-R4.3: a probe, never started
   document.getElementById("chk-sound").addEventListener("change", (e) => {
     state.soundWanted = e.target.checked;
     if (hasGesture) ambient.setEnabled(state.soundWanted);
@@ -1505,17 +1522,23 @@ function wireEvents() {
     openDialog("packet");
   });
 
-  // Seven Stones Climax Module (Beat 4 in Story 86: How Auta Killed Dodo)
-  if (els.btnThrowStone) {
-    els.btnThrowStone.addEventListener("click", () => {
-      const beat = getBeat();
-      if (state.beatIdx !== interactiveBeat(state.tale) || state.stonesSkipped) return;
-      state.stonesThrown = Math.min(7, state.stonesThrown + 1);
-      state.creepPx = Math.max(0, state.creepPx - 8);
-      root.style.setProperty("--threat-creep", `${state.creepPx}px`);
-      ambient.playCue("select");
-      renderStones(beat);
-      if (state.stonesThrown >= 7) {
+  // Seven Stones Climax Module (FRIGHT-R3): the bar module owns the dots, count, hint and the resume count.
+  if (els.btnThrowStone && els.btnSkipStones && els.stonesDots) {
+    const stonesKey = `tatsuniya_stones_${state.tale?.id ?? "tale"}`;
+    const saved = Number(settings.initial?.stonesThrown ?? store.get(stonesKey));
+    stonesBar = createStonesBar({
+      els: { bar: els.stonesBar, dots: els.stonesDots, count: document.getElementById("stones-count"), throwBtn: els.btnThrowStone, skipBtn: els.btnSkipStones },
+      initial: Number.isFinite(saved) ? saved : 0,
+      onChange: (n) => { state.stonesThrown = n; store.set(stonesKey, String(n)); },
+      onCue: (cue) => {
+        if (cue === "sizzle") { creepLoop.add(-8 / CREEP_PX); ambient.playCue("select"); }
+      },
+      onHint: (show) => {
+        if (!els.stageCue) return;
+        if (show) { els.stageCue.textContent = "Hold the lamp over Dodo, then throw."; els.stageCue.hidden = false; }
+        else els.stageCue.hidden = true;
+      },
+      onDone: () => {
         root.style.setProperty("--dawn", "1");
         els.stageCue.textContent = "Seven heated stones swallowed — Dodo falls and dawn breaks!";
         els.stageCue.hidden = false;
@@ -1523,16 +1546,16 @@ function wireEvents() {
         later(() => {
           root.style.setProperty("--dawn", "0");
           els.stageCue.hidden = true;
+          state.stonesSkipped = true; // the dawn has happened: the bar does not come back on a return to this beat
           goBeat(Math.min(state.tale.beats.length - 1, state.beatIdx + 1));
         }, 1400);
-      }
-    });
-  }
-  if (els.btnSkipStones) {
-    els.btnSkipStones.addEventListener("click", () => {
-      state.stonesSkipped = true;
-      renderStones(getBeat());
-      goBeat(Math.min(state.tale.beats.length - 1, state.beatIdx + 1));
+      },
+      onSkip: () => {
+        state.stonesSkipped = true;
+        els.stageCue.hidden = true;
+        renderStones(getBeat());
+        goBeat(Math.min(state.tale.beats.length - 1, state.beatIdx + 1));
+      },
     });
   }
 }
@@ -1652,7 +1675,8 @@ return {
     if (disposed) return;
     disposed = true;
     stopPlayback(true);
-    if (state.creepTimer) clearInterval(state.creepTimer);
+    creepLoop.destroy();
+    stonesBar?.destroy();
     if (lampInterval) clearInterval(lampInterval);
     lampInterval = 0;
     if (playbackRaf) cancelAnimationFrame(playbackRaf);

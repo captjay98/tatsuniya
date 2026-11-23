@@ -866,6 +866,13 @@ html[data-fright="nightmare"] .hotspot-pin.is-monster[data-lit="true"] {
   color: var(--ochre);
 }
 
+.stones-count {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ochre);
+  min-inline-size: 4.2em;
+}
+
 .stones-dots {
   display: flex;
   align-items: center;

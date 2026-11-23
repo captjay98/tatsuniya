@@ -4,6 +4,12 @@
 
 export const MAX_FLASHES_PER_SEC = 3; // exclusive: a rate must be strictly below this
 export const FLASH_DELTA = 0.1;
+/** A single flash lasts at most 150 ms (FRIGHT-R5.3, WCAG 2.3.1). Not configurable upward. */
+export const MAX_FLASH_MS = 150;
+/** The longest a flash effect may be asked to last; NaN and negatives become 0. */
+export const clampFlashMs = (ms) => (Number.isFinite(ms) ? Math.min(MAX_FLASH_MS, Math.max(0, ms)) : 0);
+/** @returns {boolean} true when a declared single-flash duration is within the limit. */
+export const flashDurationOk = (ms) => Number.isFinite(ms) && ms >= 0 && ms <= MAX_FLASH_MS;
 /** The fastest flicker cycle we allow: one cycle is one flash, so 1.5 Hz keeps a 2x margin under 3 per second. */
 export const MAX_FLICKER_HZ = 1.5;
 
