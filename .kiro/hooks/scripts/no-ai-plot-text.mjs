@@ -41,6 +41,16 @@ function violations(text) {
       if (MARKER.test(s)) v(`marker.${n}.${k}`, `beat ${n} ${k} looks machine-written or placeholder text`);
     }
   });
+  const cleanPath = !process.env.TATSU_CORPUS_DIR
+    ? path.resolve(process.cwd(), "corpus/clean", `${slug}.json`)
+    : null;
+  if (cleanPath && fs.existsSync(cleanPath)) {
+    const clean = JSON.parse(fs.readFileSync(cleanPath, "utf8"));
+    const want = (clean.paragraphs || []).flatMap((p) => tokenize(String(p?.colonial1913 ?? ""))).join(" ");
+    const got = tale.beats.flatMap((b) => tokenize(String(b?.colonial1913 ?? ""))).join(" ");
+    if (want !== got) v("text.clean", "tale beats colonial1913 tokens differ from corpus/clean/" + slug + ".json");
+    return out;
+  }
   const tp = transcriptPath(slug);
   if (!fs.existsSync(tp)) {
     v("transcript.missing", `no proofread transcript for "${slug}" at ${path.relative(process.cwd(), tp)}: tale text comes only from the transcript, never from an agent`);

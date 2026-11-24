@@ -20,8 +20,9 @@ function violations(text, target) {
   const v = (id, msg) => out.push({ id, msg });
   if (/(?:^|\/)package\.json$/.test(target)) {
     // Only runtime dependencies count against the reader bundle; devDependencies are build-time.
-    const deps = text.match(/"dependencies"\s*:\s*\{([^}]*)\}/s)?.[1] ?? "";
-    for (const m of deps.matchAll(new RegExp(`"(${HEAVY_RE})"\\s*:`, "g"))) v(`dep:${m[1]}`, `adds the heavy runtime dependency "${m[1]}": the reader JS budget is 200 KB gzipped`);
+    for (const b of text.matchAll(/"dependencies"\s*:\s*\{([^}]*)\}/gs)) {
+      for (const m of b[1].matchAll(new RegExp(`"(${HEAVY_RE})"\\s*:`, "g"))) v(`dep:${m[1]}`, `adds the heavy runtime dependency "${m[1]}": the reader JS budget is 200 KB gzipped`);
+    }
     return out;
   }
   for (const m of text.matchAll(new RegExp(`(?:from\\s+|import\\s*\\(?\\s*|require\\s*\\(\\s*)["'](${HEAVY_RE})(?:/[^"']*)?["']`, "g"))) v(`import:${m[1]}`, `imports "${m[1]}": too heavy for the reader's 200 KB gzipped budget`);

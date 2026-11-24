@@ -4,26 +4,26 @@ Implements `requirements.md` (MKT-R1 to MKT-R17) per `design.md` (properties MKT
 
 ## 1. Foundations (config, copy lint, labels, routes)
 
-- [ ] 1.1 Test then implement `config/marketing.json` and `config/trailer.json` with their Zod schemas, the closed label list `labels.ts`, and `scripts/copy-lint.mjs` over `src/content/marketing/*.ts` (banned phrases, "AI-improved plot" claims, unsourced numbers, labels outside the list).
+- [x] 1.1 Test then implement `config/marketing.json` and `config/trailer.json` with their Zod schemas, the closed label list `labels.ts`, and `scripts/copy-lint.mjs` over `src/content/marketing/*.ts` (banned phrases, "AI-improved plot" claims, unsourced numbers, labels outside the list).
   - _Requirements: MKT-R1.1, MKT-R1.2, MKT-R1.3, MKT-R1.4_
   - _Properties: MKT-P1_
   - _Test: `scripts/tests/copy-lint.test.mjs`, `tests/unit/MarketingConfigSchemaTest.ts`_
-- [ ] 1.2 Pin the marketing routes decided by D18 (MKT-OP1 yes: home at `/`, the shelf at `/shelf`, `/tales`, `/tales/:slug`, `/how-its-made`, `/pricing`, `/faq`, `/press`, `/sources`, `/judges`, the 404 route, `/offline.html`) in `docs/interfaces.md` section 6 and the offline shell cache list, with a route-table test that fails on a missing or flat dot-named route file and on a PWA `start_url` other than `/shelf`.
+- [x] 1.2 Pin the marketing routes decided by D18 (MKT-OP1 yes: home at `/`, the shelf at `/shelf`, `/tales`, `/tales/:slug`, `/how-its-made`, `/pricing`, `/faq`, `/press`, `/sources`, `/judges`, the 404 route, `/offline.html`) in `docs/interfaces.md` section 6 and the offline shell cache list, with a route-table test that fails on a missing or flat dot-named route file and on a PWA `start_url` other than `/shelf`.
   - _Requirements: MKT-R14.4_
   - _Properties: MKT-P32_
   - _Test: `tests/unit/MarketingRoutesPinTest.ts`_
-- [ ] 1.3 Test then implement the label guard: every plate, voice and Modern Boko line rendered by a marketing component carries its honest label from `labels.ts`, and the Hausa guard permits only catalogue lines, the opening ritual or signed text.
+- [x] 1.3 Test then implement the label guard: every plate, voice and Modern Boko line rendered by a marketing component carries its honest label from `labels.ts`, and the Hausa guard permits only catalogue lines, the opening ritual or signed text.
   - _Requirements: MKT-R1.5, MKT-R1.6_
   - _Properties: MKT-P2, MKT-P3_
   - _Test: `tests/unit/MarketingLabelsTest.ts`, `tests/e2e/marketing-labels.spec.ts`_
 
 ## 2. Design exploration and the adapted skill (D9)
 
-- [ ] 2.1 Run the design-exploration step: when the Figma or Stitch MCP is connected, produce two or three frames each of the home hero, the tiers and the pricing page under `docs/ui/marketing/exploration/`, and write the choice and reasons in `docs/ui/marketing/direction.md`; when no design MCP is connected, write "not run" with the reason and continue from the mocks. The file also carries the visibility caveat: the global skill `design-taste-frontend` (a skill under `~/.kiro/skills` or another global location) and the design MCPs are not visible to Kiro or to a judge reading the repository; only the repo skill and the recorded outputs are claimed.
+- [x] 2.1 Run the design-exploration step: when the Figma or Stitch MCP is connected, produce two or three frames each of the home hero, the tiers and the pricing page under `docs/ui/marketing/exploration/`, and write the choice and reasons in `docs/ui/marketing/direction.md`; when no design MCP is connected, write "not run" with the reason and continue from the mocks. The file also carries the visibility caveat: the global skill `design-taste-frontend` (a skill under `~/.kiro/skills` or another global location) and the design MCPs are not visible to Kiro or to a judge reading the repository; only the repo skill and the recorded outputs are claimed.
   - _Requirements: MKT-R16.1, MKT-R16.2, MKT-R16.4_
   - _Properties: MKT-P37_
   - _Test: `scripts/tests/marketing-direction.test.mjs` (the file exists, says "ran" with at least one frame file or "not run" with a reason, and contains the caveat)_
-- [ ] 2.2 Check the adapted repo skill `.kiro/skills/marketing-design-taste/SKILL.md` (frontmatter, the rules of MKT-R16.3, the caveat, no stock photography), reconcile it with `design-quality.md` and `art-direction.md` after the exploration, and mirror it into the power when the owner next reinstalls it (`powers/tatsuniya`).
+- [x] 2.2 Check the adapted repo skill `.kiro/skills/marketing-design-taste/SKILL.md` (frontmatter, the rules of MKT-R16.3, the caveat, no stock photography), reconcile it with `design-quality.md` and `art-direction.md` after the exploration, and mirror it into the power when the owner next reinstalls it (`powers/tatsuniya`).
   - _Requirements: MKT-R16.3, MKT-R16.5_
   - _Properties: MKT-P37, MKT-P11_
   - _Test: `scripts/tests/marketing-skill.test.mjs`_

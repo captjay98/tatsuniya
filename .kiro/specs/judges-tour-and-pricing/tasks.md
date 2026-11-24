@@ -4,26 +4,26 @@ Implements `requirements.md` (JUDGE-R1 to JUDGE-R3) per `design.md` (properties 
 
 ## 1. Facts and tour data
 
-- [ ] 1.1 Test then implement `scripts/judge-facts.mjs` and `public/data/judge-facts.json`, with "not run" for any missing source.
+- [x] 1.1 Test then implement `scripts/judge-facts.mjs` and `public/data/judge-facts.json`, with "not run" for any missing source.
   - _Requirements: JUDGE-R1.3, JUDGE-R1.4_
   - _Properties: JUDGE-P3_
   - _Test: `scripts/tests/judge-facts.test.mjs`_
-- [ ] 1.2 Test then implement `TOUR_STEPS` and `applyStep`.
+- [x] 1.2 Test then implement `TOUR_STEPS` and `applyStep`.
   - _Requirements: JUDGE-R1.1_
   - _Properties: JUDGE-P1_
   - _Test: `tests/unit/TourStepsTest.ts`_
-- [ ] 1.3 Add the honest-count end of the tour (D22): the last step links to the shelf and says "Seven tales, with more to come"; a test that the tour copy never says "ten tales" and names the three free tales. Red first.
+- [x] 1.3 Add the honest-count end of the tour (D22): the last step links to the shelf and says "Seven tales, with more to come"; a test that the tour copy never says "ten tales" and names the three free tales. Red first.
   - _Requirements: JUDGE-R1.7_
   - _Properties: JUDGE-P1_
   - _Test: `tests/unit/TourStepsTest.ts` (end-step copy) and `scripts/tests/no-ten-tales.test.mjs`_
 
 ## 2. Screens
 
-- [ ] 2.1 Build `/judges` and `#judge-drawer` with skip, escape, focus return, 44 px steps and the local flag.
+- [x] 2.1 Build `/judges` and `#judge-drawer` with skip, escape, focus return, 44 px steps and the local flag.
   - _Requirements: JUDGE-R1.2, JUDGE-R1.5, JUDGE-R1.6_
   - _Properties: JUDGE-P2, JUDGE-P4_
   - _Test: `tests/e2e/judges-tour.spec.ts` (360x800 and 1440x900)_
-- [ ] 2.2 Build `/sources` with credits, licence, per-tale scan links, audio line and privacy facts, prerendered.
+- [x] 2.2 Build `/sources` with credits, licence, per-tale scan links, audio line and privacy facts, prerendered.
   - _Requirements: JUDGE-R2.1, JUDGE-R2.2, JUDGE-R2.3, JUDGE-R2.4, JUDGE-R2.5_
   - _Properties: JUDGE-P5, JUDGE-P6_
   - _Test: `tests/unit/SourcesPageTest.ts`_
@@ -31,7 +31,7 @@ Implements `requirements.md` (JUDGE-R1 to JUDGE-R3) per `design.md` (properties 
   - _Requirements: JUDGE-R2.6_
   - _Properties: JUDGE-P7_
   - _Test: `tests/e2e/sources-offline.spec.ts`_
-- [ ] 2.4 Build `/pricing` with the free tier, the two forms and the shared Zod schema.
+- [x] 2.4 Build `/pricing` with the free tier, the two forms and the shared Zod schema.
   - _Requirements: JUDGE-R3.1, JUDGE-R3.2, JUDGE-R3.3_
   - _Properties: JUDGE-P8, JUDGE-P9_
   - _Test: `tests/property/WaitlistSchemaPropertyTest.ts`, `tests/unit/PricingPageTest.ts`_

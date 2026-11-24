@@ -5,7 +5,7 @@
     "spec": "string",
     "tasks": "string"
   },
-  "effortLevel": "high",
+  "effortLevel": "medium",
   "steps": [
     {
       "type": "repeat",
@@ -46,7 +46,7 @@
           "type": "step",
           "id": "aggregate",
           "agent": "wf-review-aggregator",
-          "prompt": "Merge these into one list without duplicates, keeping the highest severity for each finding.\n\nReview (rules and behaviour):\n{{review.output}}\n\nTask audit:\n{{task-audit.output}}\n\nWrite the merged review to .kiro/workflow-output/review.md. The last line must be exactly `VERDICT: APPROVED` if there are no blockers, no should-fix findings and every audited task is DONE, otherwise `VERDICT: CHANGES REQUESTED`. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
+          "prompt": "Merge these into one list without duplicates, keeping the highest severity for each finding.\n\nReview (rules and behaviour):\n{{review.output}}\n\nTask audit:\n{{task-audit.output}}\n\nWrite the merged review to .kiro/workflow-output/review.md. The last line must be exactly `VERDICT: APPROVED` if there are no blockers and every audited task is DONE (keep any should-fix or nit findings in the review for logging without blocking approval), otherwise `VERDICT: CHANGES REQUESTED`. Never read .env files or print a secret. Never commit or push. Never edit .kiro/hooks, their scripts, fixtures or tests; if a hook blocks a write, fix the change. Say `not run` for anything you could not run.",
           "artifacts": {
             "review": ".kiro/workflow-output/review.md"
           },

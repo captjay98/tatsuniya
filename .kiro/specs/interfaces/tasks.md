@@ -6,23 +6,23 @@ Implements `requirements.md` (IFACE-R1 to IFACE-R12) per `design.md` (properties
 
 ## 1. The parser and the gate
 
-- [ ] 1.1 Test then implement `scripts/lib/interfaces-doc.mjs` and `scripts/verify-interfaces.mjs`: parse blocks, fail on a duplicate or missing block or a block cited by a task but absent, exit 1 listing every problem.
+- [x] 1.1 Test then implement `scripts/lib/interfaces-doc.mjs` and `scripts/verify-interfaces.mjs`: parse blocks, fail on a duplicate or missing block or a block cited by a task but absent, exit 1 listing every problem.
   - _Requirements: IFACE-R1.1, IFACE-R1.2_
   - _Properties: IFACE-P1_
   - _Test: `scripts/tests/interfaces-doc.test.mjs`_
-- [ ] 1.2 Test that every section has an owner and a status, names an existing task, carries no secret-like string and that every Assumption has a spec-issues entry.
+- [x] 1.2 Test that every section has an owner and a status, names an existing task, carries no secret-like string and that every Assumption has a spec-issues entry.
   - _Requirements: IFACE-R1.3, IFACE-R1.4, IFACE-R1.5, IFACE-R11.3_
   - _Properties: IFACE-P2, IFACE-P3, IFACE-P4_
   - _Test: `scripts/tests/interfaces-hygiene.test.mjs`_
 
 ## 2. Tale data pins
 
-- [ ] 2.1 Add the pin for `iface:tale-v2`: block key and enum sets equal the schema validator; the mock tale validates; one-key mutations are rejected.
+- [x] 2.1 Add the pin for `iface:tale-v2`: block key and enum sets equal the schema validator; the mock tale validates; one-key mutations are rejected.
   - _Requirements: IFACE-R2.1, IFACE-R2.4_
   - _Properties: IFACE-P5_
   - _Depends: CORP 1.2_
   - _Test: `tests/unit/TaleBlockPinTest.ts`_
-- [ ] 2.2 Add the pins for `iface:tale-index`, `iface:candidates` and `iface:clean-transcript`.
+- [x] 2.2 Add the pins for `iface:tale-index`, `iface:candidates` and `iface:clean-transcript`.
   - _Requirements: IFACE-R2.2, IFACE-R2.3_
   - _Properties: IFACE-P6_
   - _Depends: CORP 3.3_

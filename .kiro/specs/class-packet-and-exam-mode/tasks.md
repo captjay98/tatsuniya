@@ -4,15 +4,15 @@ Implements `requirements.md` (PACK-R1 to PACK-R5) per `design.md` (properties PA
 
 ## 1. Packet and print
 
-- [ ] 1.1 Test then implement `buildPacket` and the `prompts` field in the schema.
+- [x] 1.1 Test then implement `buildPacket` and the `prompts` field in the schema.
   - _Requirements: PACK-R1.1, PACK-R1.2, PACK-R1.3, PACK-R1.5_
   - _Properties: PACK-P1, PACK-P2, PACK-P4_
   - _Test: `tests/property/PacketPropertyTest.ts`_
-- [ ] 1.2 Test then implement `packetToMarkdown` and the `.md` download.
+- [x] 1.2 Test then implement `packetToMarkdown` and the `.md` download.
   - _Requirements: PACK-R1.4_
   - _Properties: PACK-P3_
   - _Test: `tests/property/PacketMarkdownPropertyTest.ts`_
-- [ ] 1.3 Add `src/styles/print.css` and the print-emulation test on A4 and Letter.
+- [x] 1.3 Add `src/styles/print.css` and the print-emulation test on A4 and Letter.
   - _Requirements: PACK-R2.1, PACK-R2.2, PACK-R2.3_
   - _Properties: PACK-P5_
   - _Test: `tests/e2e/print.spec.ts`_
