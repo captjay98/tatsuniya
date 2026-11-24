@@ -1,0 +1,146 @@
+/* Print view of the class packet. PACK 1.3. Requirements PACK-R2.1 to PACK-R2.3. Property PACK-P5.
+   Black on white, no stage, no player bar, no control; rows stay whole, the header repeats, the margin is 18 mm
+   (the floor is 15 mm) on A4 and Letter. Declares no token and no animation, so it needs no motion override. */
+@page {
+  margin: 18mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: economy;
+    print-color-adjust: economy;
+  }
+
+  /* The stage, the player bar, the header and every control are not printed. */
+  .site-head,
+  .theater-shell,
+  #theater-shell,
+  #stage,
+  #player-bar,
+  #threshold-gate,
+  .packet-actions,
+  .icon-close,
+  .sheet-head button,
+  audio,
+  video,
+  canvas,
+  button,
+  nav,
+  [popover] {
+    display: none !important;
+  }
+
+  .packet-dialog,
+  .packet-body,
+  .packet-table-wrap,
+  .packet-print {
+    position: static !important;
+    display: block;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: #fff !important;
+    color: #000 !important;
+    filter: none;
+  }
+
+  /* The real dialog also carries .sheet-dialog (soot background, bone text); force black on white over it. */
+  #packet-dialog,
+  #packet-dialog.sheet-dialog,
+  #packet-dialog .packet-print,
+  #packet-dialog .packet-print * {
+    background-color: #fff !important;
+    color: #000 !important;
+  }
+
+  .packet-print,
+  .packet-print * {
+    /* Gentium Plus carries the hooked letters (ɓ ɗ ƙ ƴ). 11 pt is about 14.7 px, above the 12 px floor. */
+    font-family: "Gentium Plus", "Gentium Book Plus", Georgia, serif;
+    text-shadow: none;
+    animation: none;
+    transition: none;
+  }
+
+  .packet-print {
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  .packet-print h1 {
+    font-size: 16pt;
+    margin: 0 0 4pt;
+  }
+
+  .packet-print h2 {
+    font-size: 13pt;
+    margin: 14pt 0 4pt;
+    break-after: avoid;
+  }
+
+  .packet-label {
+    font-weight: 700;
+    margin: 0 0 6pt;
+  }
+
+  .packet-credit,
+  .packet-note {
+    font-size: 10.5pt;
+    margin: 0 0 3pt;
+  }
+
+  .packet-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 8pt 0;
+    background: #fff;
+  }
+
+  .packet-table caption {
+    text-align: left;
+    font-weight: 700;
+    margin-bottom: 3pt;
+    color: #000;
+    break-after: avoid;
+  }
+
+  .packet-table thead {
+    display: table-header-group;
+  }
+
+  .packet-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .packet-table th,
+  .packet-table td {
+    border: 0.75pt solid #333;
+    padding: 3pt 4pt;
+    vertical-align: top;
+    text-align: left;
+    color: #000;
+    background: transparent;
+    font-size: 11pt;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .packet-table th {
+    font-weight: 700;
+  }
+
+  .packet-table th:first-child,
+  .packet-table td:first-child {
+    width: 9%;
+  }
+}

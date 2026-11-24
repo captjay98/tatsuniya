@@ -165,7 +165,8 @@ const taleSchema = (mock) =>
       scenes: z.record(str, scene(mock)),
       beats: z.array(beat).min(1),
       hikima: z.strictObject({ ha: str, en: str, provenance: str }),
-      prompts: mock ? z.array(str).optional() : z.array(str),
+      // 0 or 3 comprehension prompts, written by a person, never generated (PACK-R1.3, TATSU-SI-26).
+      prompts: mock ? z.array(str).optional() : z.array(str.trim().min(1)).refine((a) => a.length === 0 || a.length === 3, "prompts must be 0 or 3"),
     })
     .superRefine((t, ctx) => {
       const bad = (path, message) => ctx.addIssue({ code: "custom", path, message });
