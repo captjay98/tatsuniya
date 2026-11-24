@@ -3,6 +3,8 @@ import "../../../styles/fonts.css";
 import "../../../styles/tokens.css";
 import "../../../styles/shelf.css";
 import { landingFor } from "../../../lib/shelf-data";
+import { SettingsSheet } from "../../../lib/ui/SettingsSheet";
+import { PackControls } from "../../../lib/ui/PackControls";
 
 // Tale landing page (docs/interfaces.md 6.1: title, source, content notes, fright level). Prerendered per slug.
 // A Read link appears only for a tale that has a reader; every page links back to the shelf. LIB review SF-1.
@@ -38,7 +40,8 @@ function Landing() {
       </ul>
       {t.contentNotes.length > 0 && <p data-content-notes>Content notes: {t.contentNotes.join(", ")}.</p>}
       {t.readHref ? <a className="shelf-read" href={t.readHref}>Read</a> : <p>This tale is not built yet.</p>}
-      <p><a className="shelf-read" href={t.shelfHref}>Back to the shelf</a></p>
+      {t.readHref && <PackControls slug={t.slug} />}
+      <div className="shelf-head-actions"><a className="shelf-read" href={t.shelfHref}>Back to the shelf</a> <SettingsSheet taleLevel={t.frightLevel} /></div>
     </main>
   );
 }

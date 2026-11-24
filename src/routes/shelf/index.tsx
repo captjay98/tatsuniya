@@ -7,6 +7,8 @@ import { FILTERS, badgeFor, bannerCandidate, comingEntries, freeCount, groupByTi
 import { FRIGHT_LABEL, SHELF_ENTRIES, creditLine, type ShelfCard } from "../../lib/shelf-data";
 import { browserStorage, type Progress, type Settings } from "../../lib/storage";
 import { clearMyData, browserHandles } from "../../lib/clear-data";
+import { SettingsSheet } from "../../lib/ui/SettingsSheet";
+import { PackControls } from "../../lib/ui/PackControls";
 
 // The Edition Shelf (docs/ui/screens.md S1, LIB 2.1 and 2.2 and 2.3). Prerendered: every card is in the server HTML, so a
 // reader with JavaScript off sees the list. The filter, Family Mode and the Continue banner come from local stores after mount.
@@ -31,6 +33,7 @@ function Card({ e }: { e: ShelfCard }) {
         {badge.readable && <li className="shelf-badge" data-audio-badge>{badge.audio}</li>}
         {badge.free && <li className="shelf-badge is-free" data-free-marker>Free</li>}
       </ul>
+      {canRead && <PackControls slug={e.slug} />}
       {canRead && <a className="shelf-read" href={`/tales/${e.slug}/read`}>Read</a>}
     </li>
   );
@@ -87,7 +90,10 @@ function Shelf() {
     <div className="shelf" data-ready={ready ? "true" : undefined}>
       <header className="shelf-head">
         <a className="shelf-brand" href="/">Tatsuniya</a>
-        <a className="shelf-pill" href="/judges">90s Tour</a>
+        <div className="shelf-head-actions">
+          <SettingsSheet />
+          <a className="shelf-pill" href="/judges">90s Tour</a>
+        </div>
       </header>
       <main>
         <h1>Tonight's tales</h1>

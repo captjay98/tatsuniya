@@ -7,6 +7,7 @@ import "../../../../stage/reader-phone.css";
 import { mountStage } from "../../../../stage/stage.js";
 import { browserStorage } from "../../../../lib/storage";
 import { recordProgress, resumePoint, type ProgressPatch } from "../../../../lib/progress";
+import { readerSettings } from "../../../../lib/reader-settings";
 
 // Client-only reader island (READ-R1.5, READ-R8.1). React renders one empty host element and never renders, diffs
 // or re-renders anything inside it: mountStage inserts the ported stage markup once and returns destroy().
@@ -45,11 +46,14 @@ function Reader() {
         // read through storage.ts (IndexedDB, then localStorage). A failed read means a fresh start; reading goes on.
         const storage = browserStorage();
         const saved = await resumePoint(storage, slug).catch(() => null);
+        // B-1: the choices made in the settings sheet (shelf, landing) reach the stage. A failed read passes nothing.
+        const stored = await storage.get("settings").catch(() => null);
+        const chosen = stored && stored.ok ? readerSettings(stored.value) : {};
         if (cancelled || !host.current) return;
         const initial: { beatIdx?: number; stonesThrown?: number } = {};
         if (saved && saved.beatIdx > 0) initial.beatIdx = saved.beatIdx;
         if (saved?.stonesThrown != null) initial.stonesThrown = saved.stonesThrown;
-        const h = mountStage(host.current, tale, Object.keys(initial).length ? { initial } : {}) as Handle;
+        const h = mountStage(host.current, tale, { ...chosen, ...(Object.keys(initial).length ? { initial } : {}) }) as Handle;
         handle = h;
         const beatCount = Array.isArray(tale?.beats) ? tale.beats.length : undefined;
         const save = (patch: ProgressPatch) => { void recordProgress(storage, slug, { ...patch, ...(beatCount ? { beatCount } : {}) }, new Date()).catch(() => undefined); };

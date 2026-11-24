@@ -75,6 +75,7 @@ export interface Landing {
   credit: string;
   status: string;
   frightLabel: string;
+  frightLevel: ShelfCard["frightLevel"];
   minutes: number;
   contentNotes: string[];
   /** Null unless the tale has a reader. */
@@ -93,6 +94,7 @@ export function landingFor(slug: string): Landing | null {
     credit: creditLine(e),
     status: e.launch === "locked" ? e.provenanceLabel : "Coming",
     frightLabel: FRIGHT_LABEL[e.frightLevel],
+    frightLevel: e.frightLevel,
     minutes: e.minutes,
     contentNotes: e.contentNotes,
     readHref: readable ? `/tales/${e.slug}/read` : null,
