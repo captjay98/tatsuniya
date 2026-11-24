@@ -7,7 +7,7 @@ for (const vp of [{ width: 360, height: 800 }, { width: 1440, height: 900 }]) {
     const problems = watch(page, baseURL);
     await page.setViewportSize(vp);
     await openReader(page);
-    const tale = await (await page.request.get("/demo/auta-dodo.json")).json();
+    const tale = await (await page.request.get("/data/tales/auta-dodo.json")).json();
     const words = tale.beats[0].ha.split(/\s+/).filter(Boolean);
 
     await setDensity(page, "listening");

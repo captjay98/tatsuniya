@@ -4,10 +4,13 @@ import "../../../../styles/fonts.css";
 import "../../../../styles/tokens.css";
 import "../../../../stage/reader.css";
 import "../../../../stage/reader-phone.css";
+// Class packet print styles (review S1): #packet-dialog lives in this route's stage markup.
+import "../../../../styles/print.css";
 import { mountStage } from "../../../../stage/stage.js";
 import { browserStorage } from "../../../../lib/storage";
 import { recordProgress, resumePoint, type ProgressPatch } from "../../../../lib/progress";
 import { readerSettings } from "../../../../lib/reader-settings";
+import { landingFor } from "../../../../lib/shelf-data";
 
 // Client-only reader island (READ-R1.5, READ-R8.1). React renders one empty host element and never renders, diffs
 // or re-renders anything inside it: mountStage inserts the ported stage markup once and returns destroy().
@@ -16,9 +19,11 @@ export const Route = createFileRoute("/tales/$slug/read/")({
   component: Reader,
 });
 
-// The demo tale the mock ships (mocks/theater/data/tales/86-auta-da-dodo.json, copied unchanged to public/demo/).
-// It is a "Modern Boko draft": needsNativeReview is true and no beat has audio. Other tales arrive with the CORP spec.
-const DEMO: Record<string, string> = { "auta-dodo": "/demo/auta-dodo.json" };
+// The compiled tale (public/data/tales/<slug>.json, written by scripts/compile-tales.mjs). A tale that has not been
+// compiled has no file there and the reader says it is not ready. auta-dodo is a "Modern Boko draft": needsNativeReview
+// is true and no beat has audio. (V-1: the reader used to load the 6-beat mock demo, public/demo/.)
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const taleUrl = (slug: string): string | null => (SLUG.test(slug) && landingFor(slug)?.readHref ? `/data/tales/${slug}.json` : null);
 
 type Handle = { destroy(): void; on(type: string, fn: (e: Record<string, unknown>) => void): () => void };
 
@@ -28,7 +33,7 @@ function Reader() {
   const [status, setStatus] = useState<"loading" | "ready" | "missing" | "error">("loading");
 
   useEffect(() => {
-    const url = DEMO[slug];
+    const url = taleUrl(slug);
     if (!url) {
       setStatus("missing");
       return;
@@ -37,11 +42,12 @@ function Reader() {
     let cancelled = false;
     fetch(url)
       .then((r) => {
+        if (r.status === 404) { if (!cancelled) setStatus("missing"); return null; }
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       })
       .then(async (tale) => {
-        if (cancelled || !host.current) return;
+        if (!tale || cancelled || !host.current) return;
         // LIB-R2.1, FRIGHT-R3.7: the beat and the Seven Stones count resume from tatsuniya.progress.v2 (docs/interfaces.md §8),
         // read through storage.ts (IndexedDB, then localStorage). A failed read means a fresh start; reading goes on.
         const storage = browserStorage();

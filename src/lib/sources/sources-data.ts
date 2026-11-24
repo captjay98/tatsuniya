@@ -48,7 +48,7 @@ export interface SourceRow {
   status: string;
 }
 
-function scansFor(e: ShelfCard): ScanLink[] {
+export function scansFor(e: ShelfCard): ScanLink[] {
   if (e.source.collection === "tremearne-1913-1914") {
     return [{ label: "Scan on the Internet Archive", href: `https://archive.org/details/${ARCHIVE.tremearne}` }];
   }

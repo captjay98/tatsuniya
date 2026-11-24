@@ -1,7 +1,7 @@
 // reader-s2 visual review findings F1, F2, F4, F5, F6, F7, F8 (docs/evidence/visual/ui-reader-s2-verdict.md).
 // Each test measures the thing the reviewer saw in the screenshots.
 import { test, expect, type Page } from "@playwright/test";
-import { openReader, setFright, contrast } from "./reader-helpers";
+import { openReader, setFright, contrast, useDemoFixture } from "./reader-helpers";
 
 const PHONES = [
   { width: 360, height: 800 },
@@ -161,6 +161,7 @@ test.describe("1440x900", () => {
 test.describe("F7: hotspot labels in Full Dark", () => {
   test.use({ viewport: { width: 360, height: 800 }, hasTouch: true });
   test("every visible label is fully opaque, 12 px or more, and meets 4.5:1 on its chip", async ({ page }) => {
+    await useDemoFixture(page); // the compiled auta-dodo has no pins yet (reader-helpers, V-1)
     await openReader(page);
     await setFright(page, "fulldark");
     await nextBeats(page, 1);

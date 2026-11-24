@@ -7,7 +7,7 @@ import { openReader, watch } from "./reader-helpers";
 const root = (page: Page, prop: string) => page.evaluate((p) => document.documentElement.style.getPropertyValue(p) || getComputedStyle(document.documentElement).getPropertyValue(p), prop);
 
 async function toThreatBeat(page: Page) {
-  for (let i = 0; i < 6 && !(await page.locator("#stones-bar").isVisible()); i++) {
+  for (let i = 0; i < 16 && !(await page.locator("#stones-bar").isVisible()); i++) {
     await page.locator("#btn-next").click();
     await page.waitForTimeout(150);
   }

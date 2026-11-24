@@ -23,8 +23,13 @@ test("sound off: the cadence reveals words mid-beat, every word by the end, and 
   expect(mid).toBeGreaterThan(0); // some are revealed
   expect(mid).toBeLessThan(total); // but not all: the reveal follows the cadence
 
-  await page.locator("#btn-play").click(); // pause mid-beat: spoken words stay
-  expect(await revealedCount(page)).toBe(mid);
+  await page.locator("#btn-play").click(); // pause mid-beat: spoken words stay, and no more are revealed
+  // The clock still runs in real time between the count above and the click, so a word may land in between; the pause
+  // is proved by the count holding still afterwards (fixed 24 Nov 2026: it raced on the compiled tale's shorter words).
+  const paused = await revealedCount(page);
+  expect(paused).toBeGreaterThanOrEqual(mid);
+  await page.clock.runFor(1500);
+  expect(await revealedCount(page)).toBe(paused);
   await page.locator("#btn-play").click(); // resume
   await page.clock.runFor(60_000); // far beyond the beat: it ends (or moves on)
   const beatNow = await page.evaluate(() => document.querySelector("#beat-counter")?.textContent);

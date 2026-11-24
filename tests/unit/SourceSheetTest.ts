@@ -13,6 +13,19 @@ const $ = (id: string) => document.getElementById(id) as HTMLElement;
 beforeEach(() => { document.body.innerHTML = markup; });
 afterEach(() => { document.body.innerHTML = ""; });
 
+describe("R-4 the mark shows only a measured box", () => {
+  const box = { left: 10, top: 10, width: 80, height: 20 };
+  it("a placeholder box (no boxMeasured: true) gives no mark", () => {
+    expect(markBox({ ajamiBox: box, textBox: box })).toEqual({ ajami: null, text: null });
+    renderSourceSheet(document, tale, { ...tale.beats[0], sourceSpread: { ...tale.beats[0].sourceSpread, ajamiBox: box, textBox: box } });
+    expect($("src-ajami-box").hidden).toBe(true);
+    expect($("src-text-box").hidden).toBe(true);
+  });
+  it("a measured box gives a mark", () => {
+    expect(markBox({ ajamiBox: box, textBox: box, boxMeasured: true }).ajami).not.toBeNull();
+  });
+});
+
 describe("READ-R7.1 the spread label", () => {
   it("Tremearne: 1914 Hausa p. <n> | 1913 English pp. <a>-<b>", () => {
     expect(spreadLabel(tale, tale.beats[0])).toBe("1914 Hausa p. 151 | 1913 English pp. 408–410");

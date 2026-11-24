@@ -1,7 +1,7 @@
 // SF-A (TATSU-SI-71): the stage captures the pointer on pointerdown (READ-R12.4). A real click on a hotspot pin or on
 // "Light the lamp" must still reach that control. Real pointer input only (mouse and touch), no synthetic .click().
 import { test, expect, type Page } from "@playwright/test";
-import { openReader, watch } from "./reader-helpers";
+import { openReader, watch, useDemoFixture } from "./reader-helpers";
 
 async function centre(page: Page, selector: string) {
   const b = await page.locator(selector).first().boundingBox();
@@ -23,6 +23,7 @@ const popoverOpen = (page: Page) => page.locator("#note-popover").evaluate((e) =
 test("mouse at 1440x900: a click reaches a hotspot pin", async ({ page, baseURL }) => {
   const problems = watch(page, baseURL);
   await page.setViewportSize({ width: 1440, height: 900 });
+  await useDemoFixture(page); // the compiled auta-dodo has no pins yet (reader-helpers, V-1)
   await openReader(page);
   await reachPin(page);
   expect(await page.locator(".hotspot-pin:visible").count(), "a beat with a pin").toBeGreaterThan(0);
@@ -36,6 +37,7 @@ test("touch at 360x800: a tap reaches a hotspot pin", async ({ browser, baseURL 
   const ctx = await browser.newContext({ baseURL, viewport: { width: 360, height: 800 }, hasTouch: true });
   const page = await ctx.newPage();
   const problems = watch(page, baseURL);
+  await useDemoFixture(page); // the compiled auta-dodo has no pins yet (reader-helpers, V-1)
   await openReader(page);
   await reachPin(page);
   expect(await page.locator(".hotspot-pin:visible").count(), "a beat with a pin").toBeGreaterThan(0);

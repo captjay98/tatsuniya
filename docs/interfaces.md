@@ -256,11 +256,13 @@ config/fright.json {                               // read by the compiler and t
   idleSweepSeconds: 4, lampOutMs: 2500, maxDroppedWords: 3, ambientFloor: 0.18,
   topLevelEnabled: true         // false hides Nightmare everywhere (D15)
 }
-config/voices.json {                               // read by the narration driver; the one place that maps voices to roles and tales (D17)
-  voices: { male: "aliyu", female: "amina" },      // narrator-male, narrator-female. PROVISIONAL (D17, 18 Nov 2026): Spitch has no gender field, so the pair is an assumption to confirm by ear against docs/narration/voice-samples/{aliyu,hasan,amina,hana,zainab}.opus; the owner swaps the pair by changing these two ids
+config/voices.json {                               // read by scripts/narrate.mjs; the one place that maps providers, voices, roles and tales (D17, D26, D30, D32; TATSU-SI-61)
+  providers: ["gemini", "spitch", "fake"],         // order = fallback order; the first is the default provider (D26). --provider overrides. fake is for tests only
+  gemini: { model: "gemini-3.8-flash-tts", voices: { male: "voice_qeanv3czt2hb", female: "voice_zv4j2l3z45uf", dodo: "voice_bm03xb340plq" }, style: string, usdPerSecond: 0.000225 }   // ids are the three D30 Voice Design ids; usdPerSecond is a secondary-source estimate (25 tokens/s at $9.00 per 1M audio tokens), unverified
+  spitch: { voices: { male: "aliyu", female: "amina" }, usdPerSecond: 0.0014 },   // fallback (D17 pair, provisional)
   default: "male",
-  tales: { [slug]: { voice: "female" | "male", characters?: { [name]: "female" | "male" } } },
-  encode: { format: "ogg_opus", channels: 1, sampleRateHz: 24000, bitrateKbps: 28 }   // D17 shipping target; the API's default output is about 90 kbps
+  tales: { [slug]: { voice: "female" | "male", characters?: { [name]: "dodo" | "female" | "male" } } },   // characters: per-character voices need multiSpeakerVoiceConfig (Gemini only); narrate.mjs does not yet send them
+  encode: { format: "ogg_opus", channels: 1, sampleRateHz: 24000, bitrateKbps: 28 }   // D17 shipping target
 }
 Default tales map (D17, order per D22): alternation by build order, odd-numbered tales male, even-numbered female.
   male:   1 auta-dodo, 3 lion-leopard, 5 water-of-ladi, 7 baby-witch-town, 9 gizo-hyena-cubs
@@ -587,7 +589,10 @@ Pluggable adapter configured by config/voices.json (default provider: "gemini", 
   1) Default — Gemini 3.8 Flash TTS (docs/narration/gemini-tts-spec.md, verified 19 Nov 2026):
      base      https://generativelanguage.googleapis.com/v1beta
      speech    POST /models/gemini-3.8-flash-tts:generateContent (or batchGenerateContent for catalog runs)
-     auth      GEMINI_API_KEY from the environment only
+     auth      GEMINI_API_KEY from the environment only, sent in the x-goog-api-key header (never in the URL, never in an error)
+     code      createGeminiAdapter / geminiFromEnv in src/lib/speech-adapter.js (returns WAV; scripts/narrate.mjs encodes to opus with ffmpeg); align is a 501 SpeechError (no word timings)
+     cli       node scripts/narrate.mjs --tale <slug> [--provider gemini|spitch|fake]; default gemini; --probe checks the active provider's key (exit 2 when missing); --max-usd cap applies to every live provider
+     manifest  provider "gemini", model, voice, style; files <nn>.synthetic.opus; cache key = sha256(provider, model, text, voice, style, speed, format)
      voices    Voice Design IDs locked on project:
                  primary narrator (male):   voice_qeanv3czt2hb
                  option 2 (female/elder):   voice_zv4j2l3z45uf

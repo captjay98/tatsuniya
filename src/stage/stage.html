@@ -98,6 +98,9 @@
       <!-- Crop-locked hotspots. Same box as the viewport, placed after the veil so a label outside the lamp is not dimmed by it (R3-F3, 4.5:1). -->
       <div id="hotspot-plane" class="hotspot-plane"></div>
 
+      <!-- H-1: every painted plate is labelled AI-assisted (docs/interfaces.md, honesty rules). Static, never hidden. -->
+      <p id="plate-label" class="plate-label">AI-assisted art</p>
+
       <!-- Ambient Night / Cold Cue Accessibility Notice -->
       <p id="stage-cue" class="stage-cue" aria-live="polite" hidden></p>
 
@@ -176,6 +179,7 @@
         <div id="caption-tools" class="caption-tools">
           <button type="button" id="btn-show-text" class="tool-btn" hidden>Show text</button>
           <button type="button" id="btn-show-english" class="tool-btn" aria-expanded="false" aria-controls="sub-en">Show English</button>
+          <a id="btn-back-shelf" class="tool-btn tool-btn-accent" href="/shelf" hidden>Back to shelf</a>
           <button type="button" id="btn-go-darker" class="tool-btn tool-btn-accent" hidden>Go darker</button>
         </div>
       </section>
@@ -351,6 +355,7 @@
           <label for="chk-exam"><input id="chk-exam" type="checkbox" /> Exam / Recitation Mode</label>
           <label for="chk-sound"><input id="chk-sound" type="checkbox" /> Ambient night breeze &amp; drum</label>
           <label for="chk-vibration" id="lbl-vibration" hidden><input id="chk-vibration" type="checkbox" /> Vibration on the worst moments</label>
+          <p class="check-note">Sound stays off until you tap it on.</p>
         </div>
       </fieldset>
     </div>

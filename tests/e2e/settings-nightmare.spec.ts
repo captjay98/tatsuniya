@@ -8,7 +8,7 @@ const VIEWPORTS = [{ width: 360, height: 800 }, { width: 1440, height: 900 }];
 
 /** Serve the demo tale with fright.level changed (a test copy; the shipped file is untouched). */
 async function serveLevel(page: Page, level: string) {
-  await page.route("**/demo/auta-dodo.json", async (route) => {
+  await page.route("**/data/tales/auta-dodo.json", async (route) => {
     const res = await route.fetch();
     const tale = await res.json();
     tale.fright.level = level;

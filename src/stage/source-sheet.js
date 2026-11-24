@@ -5,9 +5,11 @@ const css = (b) => (b ? { top: `${b.top}%`, left: `${b.left}%`, width: `${b.widt
 /**
  * Style for the <mark> over the current beat's box on each leaf, from the beat's sourceSpread percentages.
  * A leaf with no box gets null (no mark), never a default box.
- * @param {{ajamiBox?: object, textBox?: object} | undefined} spread
+ * @param {{ajamiBox?: object, textBox?: object, boxMeasured?: boolean} | undefined} spread
  */
 export function markBox(spread) {
+  // R-4: a box that was never measured on the scan would mark the wrong passage, so no mark at all.
+  if (spread?.boxMeasured !== true) return { ajami: null, text: null };
   return { ajami: css(spread?.ajamiBox), text: css(spread?.textBox) };
 }
 

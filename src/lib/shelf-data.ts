@@ -54,6 +54,12 @@ export const SHELF_ENTRIES: ShelfCard[] = [
 ];
 
 export const FRIGHT_LABEL: Record<ShelfCard["frightLevel"], string> = { gentle: "Gentle", night: "Night", "full-dark": "Full Dark" };
+/** One line on what each level means to the reader (screens.md S2). Descriptive, not an age bracket. */
+export const FRIGHT_MEANING: Record<ShelfCard["frightLevel"], string> = {
+  gentle: "Wide lamp, no timers and no sudden sounds.",
+  night: "The lamp narrows and sound builds, with no peak scares.",
+  "full-dark": "The lamp closes in as the tale darkens; sound and shadow carry the fear.",
+};
 // Credit lines, verbatim from .kiro/steering/orthography-and-provenance.md (review SF-3). The teller is named (cultural-respect rule).
 // The steering wording "(author)" is kept; see docs/spec-issues.md for the teller/author question.
 export const SOURCE_LABEL: Record<ShelfCard["source"]["collection"], string> = {
@@ -76,6 +82,12 @@ export interface Landing {
   status: string;
   frightLabel: string;
   frightLevel: ShelfCard["frightLevel"];
+  /** One line saying what the level does to the reader (screens.md S2). */
+  frightMeaning: string;
+  /** Text-only until a tale has audio: the shelf's own badge. */
+  audioBadge: string;
+  /** True for a full-dark tale: the "told in the dark" notice shows before Read. */
+  toldInDark: boolean;
   minutes: number;
   contentNotes: string[];
   /** Null unless the tale has a reader. */
@@ -95,6 +107,9 @@ export function landingFor(slug: string): Landing | null {
     status: e.launch === "locked" ? e.provenanceLabel : "Coming",
     frightLabel: FRIGHT_LABEL[e.frightLevel],
     frightLevel: e.frightLevel,
+    frightMeaning: FRIGHT_MEANING[e.frightLevel],
+    audioBadge: e.audioBadge,
+    toldInDark: e.frightLevel === "full-dark",
     minutes: e.minutes,
     contentNotes: e.contentNotes,
     readHref: readable ? `/tales/${e.slug}/read` : null,

@@ -2,7 +2,7 @@
 // sit on a chip that meets AA contrast. Axe plus a luminance sample: the far corner from the lamp, veil on against veil off.
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { openReader, watch, setFright, contrast } from "./reader-helpers";
+import { openReader, watch, setFright, contrast, useDemoFixture } from "./reader-helpers";
 
 const parse = (c: string) => (c.match(/[\d.]+/g) ?? []).map(Number);
 
@@ -28,7 +28,7 @@ test.use({ viewport: { width: 360, height: 800 }, hasTouch: true });
 
 /** Serve the demo tale with fright.level changed (a test copy, as settings-nightmare.spec.ts; the shipped file is untouched). */
 async function serveLevel(page: Page, level: string) {
-  await page.route("**/demo/auta-dodo.json", async (route) => {
+  await page.route("**/data/tales/auta-dodo.json", async (route) => {
     const res = await route.fetch();
     const tale = await res.json();
     tale.fright.level = level === "fulldark" ? "full-dark" : level; // tale JSON uses "full-dark" (interfaces 1.4); data-fright uses "fulldark"
@@ -76,6 +76,7 @@ for (const level of ["fulldark", "nightmare"]) {
 
 test("hotspot labels meet AA contrast on their chip, lit or unlit, and are at least 12 px", async ({ page, baseURL }) => {
   const problems = watch(page, baseURL);
+  await useDemoFixture(page); // the compiled auta-dodo has no pins yet (reader-helpers, V-1)
   await openReader(page);
   await setFright(page, "fulldark");
   for (let i = 0; i < 12 && (await page.locator(".hotspot-pin:visible").count()) === 0; i++) {

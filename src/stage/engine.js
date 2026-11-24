@@ -1,6 +1,8 @@
 /* Ported from mocks/theater/motion-theater.js (D8: port, never regenerate). The body is unchanged except where a comment
    says "port:". It runs once per mount inside startEngine() and returns a dispose function (READ-R8.3). */
 import { createShadowTheater } from "./shadows.js";
+import { setHidden } from "./set-hidden.js";
+import { asset as assetPath } from "./asset-path.js";
 import { createHauntedAudio } from "./audio.js";
 import { coverCrop, plateToView, clampPin } from "./geometry.js";
 import { ritualForClock, GATE_CALL, GATE_REPLY, TSINKE_NOTICE } from "./gate.js";
@@ -65,8 +67,8 @@ function openDialog(name) {
   d.showModal();
   emit({ type: "open", dialog: name });
 }
-/* port: the mock's tale data uses page-relative paths ("./art/..."); the app serves them from the origin root. */
-const asset = (p) => (typeof p === "string" ? p.replace(/^\.\//, "/") : p);
+/* port: the tale data uses page-relative paths ("./art/..." in the mock, "art/..." compiled); the app serves them from the origin root. */
+const asset = assetPath;
 /* =========================================================================
    DATA HELPERS: v2 Schema (scenes[beat.sceneId], artFocus, artZoom, fright.dread)
    - Reads directly from state.tale (86-auta-da-dodo.json, schemaVersion: 2)
@@ -657,7 +659,9 @@ function updateCameraForBeat(beat) {
   const scene = getScene(beat);
   applySceneLayers(scene);
   syncClip(beat, scene);
-
+  // H-1: the painted plate is labelled AI-assisted; only a scene that says it is not (aiAssisted: false) drops the label.
+  const plateLabel = document.getElementById("plate-label");
+  if (plateLabel) plateLabel.hidden = scene.aiAssisted === false;
   if (els.stageArt.dataset.sceneId !== scene.id) {
     els.stageArt.classList.add("is-fading");
     const nextSrc = asset(scene.src);
@@ -682,7 +686,9 @@ function updateCameraForBeat(beat) {
   root.style.setProperty("--cam-zoom", String(zoom));
 
   // Courtyard spider silhouette shows cleanly only in Scene 1
-  els.svgCourtyardMid.hidden = scene.id !== "courtyard";
+  setHidden(els.svgCourtyardMid, (beat.sceneId ?? scene.id) !== "courtyard"); // an SVG has no .hidden property (R-2)
+  // R-7: on the dawn plate the dark lifts, whether the stones were thrown or skipped.
+  root.toggleAttribute("data-dawn-scene", (beat.sceneId ?? scene.id) === "dawn");
 
   // Independent Dodo Threat Silhouette Layer active on Beast/Monster Beat 4
   const isThreat = Boolean(beat.monster);
@@ -1184,6 +1190,9 @@ function renderBeat({ fromSettings = false } = {}) {
   renderHotspots(beat);
   renderStones(beat);
   renderSteps();
+  // R-6: the last beat ends the telling and offers the way out. No text is added to the tale.
+  const backShelf = document.getElementById("btn-back-shelf");
+  if (backShelf) backShelf.hidden = state.beatIdx !== state.tale.beats.length - 1;
   syncReveal(heldElapsed());
   if (!fromSettings) {
     // FRIGHT-R10.3: a silence beat holds the bed and the cues quiet before the worst moment.
@@ -1670,7 +1679,9 @@ function wireEvents() {
   }
   // FRIGHT-R10.1: "Best with headphones" before a night-or-above tale, until the reader answers it.
   const hp = document.getElementById("headphones-prompt");
-  const contentNotice = createContentNotice({ before: hp, tale: state.tale ?? tale, store });
+  // R-1: the notice goes in the HUD (before the stones bar), not in #stage-viewport: the viewport's `perspective` makes a
+  // stacking context, so a notice there sat under the HUD on a phone and its button took no taps.
+  const contentNotice = createContentNotice({ before: document.getElementById("stones-bar"), tale: state.tale ?? tale, store });
   contentNoticeHandle = contentNotice;
   const closeHp = () => { if (hp) hp.hidden = true; };
   document.getElementById("btn-headphones-on")?.addEventListener("click", () => { setSoundWanted(true); closeHp(); });
@@ -1908,6 +1919,7 @@ return {
     clipKey = "";
     for (const p of ["--voice-glow", "--cam-x", "--cam-y", "--cam-zoom", "--dawn", "--lamp-x", "--lamp-y", "--lx", "--ly", "--px", "--py", "--threat-creep", "--creep", "--ambient-floor"]) root.style.removeProperty(p);
     delete root.dataset.fright;
+    root.removeAttribute("data-dawn-scene");
     delete root.dataset.density;
     delete root.dataset.reducedMotion;
     for (const k of LAYOUT_FLAGS) delete root.dataset[k];

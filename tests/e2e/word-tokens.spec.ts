@@ -7,7 +7,7 @@ test("tokens mirror ha, are keyboard reachable, and the current one moves withou
   const problems = watch(page, baseURL);
   await page.setViewportSize({ width: 360, height: 800 });
   await openReader(page);
-  const tale = await (await page.request.get("/demo/auta-dodo.json")).json();
+  const tale = await (await page.request.get("/data/tales/auta-dodo.json")).json();
   const texts = await page.locator("#sub-boko button.word-token").allTextContents();
   expect(texts.map((t) => t.trim())).toEqual(tale.beats[0].ha.split(/\s+/));
 

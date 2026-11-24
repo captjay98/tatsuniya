@@ -90,3 +90,19 @@ export function contrast(a: number[], b: number[]) {
   const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x) as [number, number];
   return (hi + 0.05) / (lo + 0.05);
 }
+
+// ---- V-1 (visual review auta-dodo-reader, 24 Nov 2026) ----
+// The reader now loads the compiled tale, /data/tales/auta-dodo.json (16 beats, no hotspots yet, Seven Stones on beat 8).
+// Specs that test engine mechanics written against the mock's 6-beat demo (pins on beats 1-2, Seven Stones on step 4,
+// a hikima beat) serve that demo file as a named test fixture. The shipped files are untouched.
+export const COMPILED_TALE = "**/data/tales/auta-dodo.json";
+export const DEMO_FIXTURE_PATH = "/demo/auta-dodo.json";
+
+/** Fetch the mock demo tale in place of the compiled one (for a route handler that edits the JSON). */
+export const fetchDemo = (route: import("@playwright/test").Route) =>
+  route.fetch({ url: new URL(DEMO_FIXTURE_PATH, route.request().url()).href });
+
+/** Serve the mock's 6-beat demo tale at the compiled tale's URL. Register before openReader. */
+export async function useDemoFixture(page: Page) {
+  await page.route(COMPILED_TALE, async (route) => route.fulfill({ response: await fetchDemo(route) }));
+}

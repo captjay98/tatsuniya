@@ -2,7 +2,8 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import "../../../styles/fonts.css";
 import "../../../styles/tokens.css";
 import "../../../styles/shelf.css";
-import { landingFor } from "../../../lib/shelf-data";
+import { landingFor, SHELF_ENTRIES } from "../../../lib/shelf-data";
+import { scansFor, SOURCE_ROWS } from "../../../lib/sources/sources-data";
 import { SettingsSheet } from "../../../lib/ui/SettingsSheet";
 import { PackControls } from "../../../lib/ui/PackControls";
 
@@ -29,19 +30,43 @@ function NotFound() {
 function Landing() {
   const { slug } = Route.useParams();
   const t = landingFor(slug);
-  if (!t) return <NotFound />;
+  const entry = SHELF_ENTRIES.find((x) => x.slug === slug);
+  if (!t || !entry) return <NotFound />;
+  const scans = scansFor(entry);
+  const pages = SOURCE_ROWS.find((r) => r.slug === slug)?.pages ?? null;
   return (
-    <main className="shelf landing" data-landing={t.slug}>
-      <h1>{t.title}</h1>
-      <p className="shelf-source">{t.credit} · {t.minutes} min</p>
-      <ul className="shelf-badges">
-        <li className="shelf-badge" data-fright-badge>{t.frightLabel}</li>
-        <li className={`shelf-badge${t.readHref ? "" : " is-coming"}`} data-status-badge>{t.status}</li>
-      </ul>
-      {t.contentNotes.length > 0 && <p data-content-notes>Content notes: {t.contentNotes.join(", ")}.</p>}
-      {t.readHref ? <a className="shelf-read" href={t.readHref}>Read</a> : <p>This tale is not built yet.</p>}
-      {t.readHref && <PackControls slug={t.slug} />}
-      <div className="shelf-head-actions"><a className="shelf-read" href={t.shelfHref}>Back to the shelf</a> <SettingsSheet taleLevel={t.frightLevel} /></div>
-    </main>
+    <div className="shelf" data-landing={t.slug}>
+      <header className="shelf-head">
+        <a className="shelf-brand" href="/">Tatsuniya</a>
+        <div className="shelf-head-actions">
+          <a className="shelf-pill" href={t.shelfHref}>Shelf</a>
+          <SettingsSheet taleLevel={t.frightLevel} />
+        </div>
+      </header>
+      <main>
+        <h1>{t.title}</h1>
+        <p className="shelf-source">{t.credit} · {t.minutes} min</p>
+        {pages && <p className="shelf-source" data-source-pages>Source pages (agent-checked): {pages}</p>}
+        <ul className="shelf-badges">
+          <li className="shelf-badge" data-fright-badge>{t.frightLabel}</li>
+          <li className={`shelf-badge${t.readHref ? "" : " is-coming"}`} data-status-badge>{t.status}</li>
+          <li className="shelf-badge" data-audio-badge>{t.audioBadge}</li>
+        </ul>
+        <p className="shelf-lede" data-fright-meaning>{t.frightLabel}: {t.frightMeaning}</p>
+        {t.toldInDark && (
+          <section className="shelf-dark-notice" data-dark-notice aria-label="Told in the dark">
+            <h2>This tale is told in the dark</h2>
+            <p data-content-notes>{t.contentNotes.length > 0 ? `Content notes: ${t.contentNotes.join(", ")}.` : "No content notes are recorded for this tale."} Gentle is one tap away in Settings.</p>
+          </section>
+        )}
+        {!t.toldInDark && t.contentNotes.length > 0 && <p data-content-notes>Content notes: {t.contentNotes.join(", ")}.</p>}
+        {t.readHref ? <a className="shelf-read is-primary" href={t.readHref}>Read</a> : <p>This tale is not built yet.</p>}
+        {t.readHref && <PackControls slug={t.slug} />}
+        <p className="shelf-note">
+          {scans.map((s) => (<span key={s.href}><a href={s.href} rel="noopener noreferrer">{s.label}</a>{" "}</span>))}
+        </p>
+        <a className="shelf-read" href={t.shelfHref}>Back to the shelf</a>
+      </main>
+    </div>
   );
 }

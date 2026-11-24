@@ -14,7 +14,7 @@ describe("READ-P13 markBox", () => {
   it("returns the sourceSpread percentages of each leaf unchanged, as CSS strings", () => {
     fc.assert(
       fc.property(arbBox, arbBox, (ajamiBox, textBox) => {
-        const r = markBox({ ajamiBox, textBox });
+        const r = markBox({ ajamiBox, textBox, boxMeasured: true });
         for (const [leaf, b] of [
           [r.ajami, ajamiBox],
           [r.text, textBox],
@@ -28,7 +28,7 @@ describe("READ-P13 markBox", () => {
   it("a leaf with no box gets no mark (null), not a default box", () => {
     expect(markBox({})).toEqual({ ajami: null, text: null });
     expect(markBox(undefined)).toEqual({ ajami: null, text: null });
-    expect(markBox({ textBox: { left: 1, top: 2, width: 3, height: 4 } }).ajami).toBeNull();
+    expect(markBox({ textBox: { left: 1, top: 2, width: 3, height: 4 }, boxMeasured: true }).ajami).toBeNull();
   });
 });
 

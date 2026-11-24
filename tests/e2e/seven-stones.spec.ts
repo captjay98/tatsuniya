@@ -1,5 +1,5 @@
 // FRIGHT 2.2. Property FRIGHT-P8. Requirements FRIGHT-R3.1, FRIGHT-R3.5, FRIGHT-R3.6, FRIGHT-R3.7.
-// The Seven Stones bar on beat 4 of auta-dodo: dots, "n of 7" text, 44 px targets, a hint instead of a count when the
+// The Seven Stones bar on the Seven Stones beat of auta-dodo (beat 8 of 16 in the compiled tale): dots, "n of 7" text, 44 px targets, a hint instead of a count when the
 // lamp is not over Dodo, a resumed count, and a Skip to story that always works.
 import { test, expect, type Page } from "@playwright/test";
 import { openReader, watch } from "./reader-helpers";
@@ -10,7 +10,7 @@ const PROGRESS_KEY = "tatsuniya.progress.v2";
 const LEGACY_KEY = "tatsuniya_stones_auta-dodo";
 
 async function toStonesBeat(page: Page) {
-  for (let i = 0; i < 6 && !(await page.locator("#stones-bar").isVisible()); i++) {
+  for (let i = 0; i < 16 && !(await page.locator("#stones-bar").isVisible()); i++) {
     await page.locator("#btn-next").click();
     await page.waitForTimeout(150);
   }

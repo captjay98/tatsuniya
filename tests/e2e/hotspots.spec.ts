@@ -1,7 +1,10 @@
 // READ 3.2 (READ-R3.2 to READ-R3.4, READ-P4, READ-P6): pins stay inside [8, W-8], are at least 44 px tall and are
 // recomputed on resize, orientation and scene change; player-bar controls are at least 44x44 and the bar does not overflow.
 import { test, expect, type Page } from "@playwright/test";
-import { VIEWPORTS, openReader, watch } from "./reader-helpers";
+import { VIEWPORTS, openReader, watch, useDemoFixture } from "./reader-helpers";
+
+// The compiled auta-dodo has no hotspots yet; the pins are tested on the mock demo fixture (reader-helpers, V-1).
+test.beforeEach(async ({ page }) => { await useDemoFixture(page); });
 
 async function pinBoxes(page: Page) {
   return page.locator(".hotspot-pin").evaluateAll((pins) =>

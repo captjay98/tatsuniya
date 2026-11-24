@@ -3,7 +3,7 @@
 import { test, expect } from "@playwright/test";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { VIEWPORTS, openReader, watch } from "./reader-helpers";
+import { VIEWPORTS, openReader, watch, useDemoFixture } from "./reader-helpers";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const mockUrl = pathToFileURL(path.resolve(here, "../../mocks/theater/index.html")).href;
@@ -18,6 +18,7 @@ test("every mock id exists in the reader and the first beat matches the mock", a
   await mock.close();
 
   const problems = watch(page, baseURL);
+  await useDemoFixture(page); // "matches the mock": the same 6-beat demo data the mock renders (reader-helpers, V-1)
   await openReader(page);
   const ids = new Set(await page.evaluate(() => [...document.querySelectorAll("[id]")].map((e) => e.id)));
   expect(mockIds.filter((id) => !ids.has(id))).toEqual([]);

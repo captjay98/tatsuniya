@@ -30,7 +30,7 @@ function Card({ e }: { e: ShelfCard }) {
       <ul className="shelf-badges">
         <li className="shelf-badge" data-fright-badge>{FRIGHT_LABEL[e.frightLevel]}</li>
         <li className={`shelf-badge${badge.status.startsWith("Coming") ? " is-coming" : ""}`} data-status-badge>{badge.status}</li>
-        {badge.readable && <li className="shelf-badge" data-audio-badge>{badge.audio}</li>}
+        {canRead && <li className="shelf-badge" data-audio-badge>{badge.audio}</li>}
         {badge.free && <li className="shelf-badge is-free" data-free-marker>Free</li>}
       </ul>
       {canRead && <PackControls slug={e.slug} />}

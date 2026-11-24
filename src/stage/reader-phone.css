@@ -80,26 +80,39 @@
 .headphones-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .headphones-actions button { min-block-size: 44px; min-inline-size: 44px; }
 
-/* FRIGHT-R6.3: the one-tap content notice, before the headphones prompt. Static, one 44 px button. */
+/* FRIGHT-R6.3: the one-tap content notice, before the headphones prompt. Static, one 44 px button.
+   READ-R19.1 (V-2, V-3): compact, so the plate keeps most of the phone height. Text and button sit on one row, the card
+   hugs the top edge, and on wide screens it moves to the top-right corner clear of the kicker and the first Hausa line. */
 .content-notice {
   position: absolute;
-  inset-inline: 12px;
-  top: 112px;
+  inset-inline: 8px;
+  top: 56px; /* R-1: below the 48px header, never over "Tatsuniya" or the lamp hint */
   z-index: 41;
   margin-inline: auto;
   max-inline-size: 340px;
-  padding: 12px 14px;
-  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 12px;
   border: 1px solid rgba(224, 167, 96, 0.55);
   background: rgba(11, 9, 7, 0.96);
   color: var(--ink);
   font-family: var(--sans);
-  text-align: center;
+  text-align: start;
 }
 .content-notice[hidden] { display: none; }
-.content-notice-title { margin: 0 0 6px; font-size: 14px; }
-.content-notice-text { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
-.content-notice button { min-block-size: 44px; min-inline-size: 44px; }
+.content-notice-title { margin: 0; font-size: 12px; font-weight: 600; flex: none; }
+.content-notice-text { margin: 0; font-size: 12px; line-height: 1.3; flex: 1 1 auto; min-inline-size: 0; }
+.content-notice button { flex: none; min-block-size: 44px; min-inline-size: 44px; font-size: 12px; padding: 0 10px; }
+.content-notice { flex-wrap: wrap; }
+/* R-1: the lamp hint waits until the notice is closed, so the two never overlap. */
+:has(> .content-notice:not([hidden])) > .drag-hint { visibility: hidden; }
+html:has(#content-notice:not([hidden])) .drag-hint { visibility: hidden; }
+.content-notice-title { flex: 1 0 100%; }
+@media (min-width: 900px) {
+  .content-notice { inset-inline-start: auto; inset-inline-end: 16px; top: 72px; margin-inline: 0; max-inline-size: 300px; }
+}
 
 /* ---------- Hotspot labels sit on a chip, lit or unlit (READ-R16.2) ---------- */
 .hotspot-pin {
@@ -322,11 +335,15 @@ html[data-density="immersive"] .sub-word[data-revealed="true"] {
     font-size: 19px;
     line-height: 1.3;
   }
-  .sub-en,
-  .hikima-card {
+  .sub-en {
     flex: 0 1 auto;
     min-height: 0;
     overflow-y: auto;
+  }
+  /* V-8: the moral is never clipped mid-line; the Hausa caption above it scrolls instead. */
+  .hikima-card {
+    flex: 0 0 auto;
+    overflow: visible;
   }
   .hikima-card {
     padding: 6px 10px;
@@ -614,4 +631,76 @@ html[data-no-popover="true"] .more-popover.\:popover-open {
 .bottom-bar .bar-btn {
   position: relative;
   z-index: 1;
+}
+
+/* V-5b (visual review auta-dodo-reader): the level labels carry Hausa hooked letters (sauƙi). The sans stack has no
+   self-hosted face, so a system font may drop or blur the ƙ. The labels use the self-hosted Gentium Plus (its latin-ext
+   faces cover the eight hooked letters, scripts/tests/font-glyphs.test.mjs). */
+.mode-chip,
+#settings-dialog [data-set-fright] {
+  font-family: "Gentium Plus", Georgia, serif;
+}
+
+/* ---------- H-1: the AI-assisted art label on every plate. Static: nothing to override under Reduced Motion. ---------- */
+.plate-label {
+  position: absolute;
+  top: 60px;
+  inset-inline-start: 8px;
+  z-index: 31;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 167, 96, 0.4);
+  background: rgba(11, 9, 7, 0.82);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 16px;
+  pointer-events: none;
+}
+
+/* R-1 (READ-R19.1): the notice is a two-column card: title and notes on the left, one 44 px button on the right. */
+.content-notice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+  row-gap: 0;
+  box-sizing: border-box;
+  padding: 4px 8px;
+}
+.content-notice-title { grid-column: 1; flex: none; }
+.content-notice-text { grid-column: 1; }
+.content-notice button { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+/* R-1: on phones the one-tap notice sits over the caption stack, just above the player bar, inside the HUD's own
+   strip, so it adds no plate cover and never covers the header or the player. */
+@media (max-width: 899px) {
+  .content-notice { top: auto; bottom: calc(66px + env(safe-area-inset-bottom)); }
+}
+.plate-label[hidden] { display: none; }
+@media (min-width: 900px) {
+  .content-notice { position: fixed; top: 72px; }
+  .plate-label { top: 60px; inset-inline-start: 16px; }
+}
+
+/* N-1: sixteen 44 px step targets are 704 px wide, so the 880 px bar pushed "More" past the right edge at 1440.
+   On wide screens the bar is wide enough for them; narrower widths keep the dots hidden or the phone layout. */
+@media (max-width: 1279px) {
+  .steps { display: none; }
+}
+@media (min-width: 1280px) {
+  .bottom-bar { max-width: 1240px; }
+  .steps-group { flex: 0 1 auto; min-inline-size: 0; }
+}
+
+/* R-6: the end-of-telling link is an anchor styled as a tool button. */
+a.tool-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+a.tool-btn[hidden] { display: none; }
+
+/* R-5: the source line sits on a dark chip so it reads over the bright court plate at every level. */
+.story-kicker {
+  background: rgba(8, 6, 5, 0.78);
+  color: var(--bone, #f4ecde);
+  border-radius: 8px;
+  padding: 2px 6px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
 }

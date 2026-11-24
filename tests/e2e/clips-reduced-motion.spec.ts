@@ -8,7 +8,7 @@ const PNG_1x1 = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0l
 
 async function serveClip(page: Page) {
   const hits = { clip: 0, poster: 0 };
-  await page.route("**/demo/auta-dodo.json", async (route) => {
+  await page.route("**/data/tales/auta-dodo.json", async (route) => {
     const res = await route.fetch();
     const tale = await res.json();
     tale.scenes.lair.clips = [{ src: "./art/test-clip.webm", poster: "./art/test-clip-poster.png", bytes: 4096, durationSec: 4, loop: true, maskedByLamp: true, beat: 4 }];

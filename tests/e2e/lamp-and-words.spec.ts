@@ -1,11 +1,11 @@
 // FRIGHT 2.7. Property FRIGHT-P22. Requirements FRIGHT-R12.1, FRIGHT-R12.2, FRIGHT-R12.4, FRIGHT-R12.5. At 360x800.
 // The demo tale is served with one lamp event and a budget added (the shipped file is untouched; it has no events).
 import { test, expect, type Page } from "@playwright/test";
-import { openReader, setFright, watch } from "./reader-helpers";
+import { openReader, setFright, watch, fetchDemo } from "./reader-helpers";
 
 async function serveLampEvent(page: Page) {
-  await page.route("**/demo/auta-dodo.json", async (route) => {
-    const res = await route.fetch();
+  await page.route("**/data/tales/auta-dodo.json", async (route) => {
+    const res = await fetchDemo(route); // the demo fixture's beat 4 is its dark beat (reader-helpers, V-1)
     const tale = await res.json();
     tale.fright.events = [{ beat: 4, kind: "lamp", score: 4 }];
     tale.fright.budget = { peakThreshold: 4, maxPeaks: 3, maxTotalScore: 18, minRecoverySeconds: 8, maxVibrationPulses: 2 };
@@ -58,7 +58,7 @@ test("the lamp relights by itself within lampOutMs (2500 ms)", async ({ page }) 
 test("words recede on a dark beat but stay in the DOM, and Show text restores the line", async ({ page }) => {
   await openReader(page);
   await setFright(page, "fulldark");
-  await goBeat(page, 3); // dread 0.94
+  await goBeat(page, 7); // the compiled tale's darkest beat, dread 0.95
   const dropped = page.locator('#sub-boko .word-token[data-dropped="true"]');
   await expect.poll(() => dropped.count()).toBeGreaterThan(0);
   expect(await dropped.count()).toBeLessThanOrEqual(3);

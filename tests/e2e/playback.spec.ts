@@ -1,6 +1,6 @@
 // READ 3.6 and 3.7 (READ-R9.1 to READ-R9.6): captions, controls, speeds, loop, hikima and no sound before a gesture.
 import { test, expect } from "@playwright/test";
-import { openReader, watch } from "./reader-helpers";
+import { openReader, watch, useDemoFixture } from "./reader-helpers";
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -18,6 +18,9 @@ test.beforeEach(async ({ page }) => {
 test("captions, badge, controls, speeds, loop and hikima", async ({ page, baseURL }) => {
   const problems = watch(page, baseURL);
   await page.setViewportSize({ width: 1440, height: 900 });
+  // The hikima-card mechanics run on the mock demo fixture: the compiled auta-dodo has no isHikima beat and its `hikima`
+  // copies the last beat (docs/spec-issues.md, 24 Nov 2026, hikima). reader-helpers, V-1.
+  await useDemoFixture(page);
   await openReader(page);
   const tale = await (await page.request.get("/demo/auta-dodo.json")).json();
 
