@@ -10,7 +10,7 @@ const SRC = fs.readFileSync("public/sw.js", "utf8");
 
 type Handler = (e: Record<string, unknown>) => void;
 
-function makeWorld(opts: { online?: boolean; missing?: string[]; src?: string; putFails?: boolean } = {}) {
+function makeWorld(opts: { online?: boolean; missing?: string[]; failing?: string[]; broken?: string[]; src?: string; putFails?: boolean } = {}) {
   const store = new Map<string, Map<string, Response>>();
   const fetched: { url: string; method: string }[] = [];
   const state = { online: opts.online ?? true, skipped: false, claimed: false, putArmed: false };
@@ -44,6 +44,8 @@ function makeWorld(opts: { online?: boolean; missing?: string[]; src?: string; p
     fetched.push({ url: req.url, method: req.method });
     if (!state.online) throw new TypeError("offline");
     const path = new URL(req.url).pathname;
+    if (opts.failing?.includes(path)) throw new TypeError("network error on " + path);
+    if (opts.broken?.includes(path)) return new Response("boom", { status: 503 });
     if (missing.has(path)) return new Response("nope", { status: 404 });
     return new Response(`net:${path}`, { status: 200 });
   };
@@ -61,8 +63,8 @@ function makeWorld(opts: { online?: boolean; missing?: string[]; src?: string; p
     handlers[type]?.({ waitUntil: (p: Promise<unknown>) => { waits.push(p); } });
     await Promise.all(waits);
   };
-  const request = async (url: string, init: { method?: string; navigate?: boolean; headers?: Record<string, string> } = {}) => {
-    const req = new Request(new URL(url, ORIGIN), { method: init.method ?? "GET", headers: init.headers });
+  const request = async (url: string, init: { method?: string; navigate?: boolean; headers?: Record<string, string>; cache?: RequestCache } = {}) => {
+    const req = new Request(new URL(url, ORIGIN), { method: init.method ?? "GET", headers: init.headers, ...(init.cache ? { cache: init.cache } : {}) });
     if (init.navigate) Object.defineProperty(req, "mode", { value: "navigate" });
     let responded: Promise<Response> | undefined;
     handlers.fetch?.({ request: req, respondWith: (p: Promise<Response>) => { responded = Promise.resolve(p); } });
@@ -302,5 +304,41 @@ describe("review fixes", () => {
     const res = await w.request("/api/thing?x=1");
     expect(await res?.text()).toBe("net:/api/thing");
     expect(w.keysOf(w.shellName() as string).some((k) => k.includes("thing"))).toBe(false);
+  });
+});
+
+describe("S-1: a core shell file that fails does not leave a half-built install", () => {
+  it("rejects the install when /shelf cannot be fetched (network error), so the browser retries", async () => {
+    await expect(makeWorld({ failing: ["/shelf"] }).lifecycle("install")).rejects.toThrow();
+  });
+  it("rejects the install on a server error for the reader shell or a built asset", async () => {
+    await expect(makeWorld({ broken: ["/tales/auta-dodo/read"] }).lifecycle("install")).rejects.toThrow();
+    const { src } = stampedSource();
+    await expect(makeWorld({ src, broken: ["/assets/index-Ab12.js"] }).lifecycle("install")).rejects.toThrow();
+  });
+  it("still skips a file the host does not have (404), the way a page not built yet is skipped", async () => {
+    const w = makeWorld({ missing: ["/faq", "/press"] });
+    await w.lifecycle("install");
+    expect(w.keysOf(w.shellName() as string)).toContain("/shelf");
+  });
+});
+
+describe("S-4: the pack code can force a network fetch past the cache-first answer", () => {
+  it("a request with cache: reload goes to the network even when a pack cache holds the URL", async () => {
+    const w = makeWorld();
+    const pack = await w.caches.open("tatsuniya-tale-auta-dodo-v2");
+    await pack.put("/data/tales/auta-dodo.json", new Response("old copy"));
+    const normal = await w.request("/data/tales/auta-dodo.json");
+    expect(await normal?.text()).toBe("old copy");
+    const fresh = await w.request("/data/tales/auta-dodo.json", { cache: "reload" });
+    expect(await fresh?.text()).toBe("net:/data/tales/auta-dodo.json");
+  });
+  it("a reload request fails as a network error when offline; it never answers from the cache", async () => {
+    const w = makeWorld();
+    const pack = await w.caches.open("tatsuniya-tale-auta-dodo-v2");
+    await pack.put("/data/tales/auta-dodo.json", new Response("old copy"));
+    w.setOnline(false);
+    const res = await w.request("/data/tales/auta-dodo.json", { cache: "reload" });
+    expect(res?.type).toBe("error");
   });
 });

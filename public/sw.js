@@ -59,14 +59,12 @@ self.addEventListener("install", function (event) {
   event.waitUntil((async function () {
     const cache = await caches.open(SHELL_CACHE);
     await Promise.all(SHELL_URLS.map(async function (url) {
-      try {
-        const res = await fetch(url, { cache: "reload" });
-        if (res && res.ok) await cache.put(url, await clean(res));
-        else if (url === OFFLINE_URL) throw new Error("offline page not available");
-      } catch (e) {
-        // A shell URL that is not built yet or not reachable is skipped; the fallback page is the one file the worker cannot do without.
-        if (url === OFFLINE_URL) throw e;
-      }
+      // A 404 means the host does not have this file (a page not built yet): skip it. Any other failure (a network error or a
+      // 5xx) rejects the install, so the browser keeps the old worker and tries again later instead of installing half a shell (review S-1).
+      const res = await fetch(url, { cache: "reload" });
+      if (res && res.ok) await cache.put(url, await clean(res));
+      else if (url === OFFLINE_URL) throw new Error("offline page not available");
+      else if (!res || res.status !== 404) throw new Error("shell file failed: " + url + " " + (res ? res.status : "no response"));
     }));
   })());
 });
@@ -121,6 +119,12 @@ self.addEventListener("fetch", function (event) {
   if (startsWithAny(url.pathname, NEVER_STORE_PREFIXES)) return;
 
   const cacheFirst = SHELL_SET.has(url.pathname) || startsWithAny(url.pathname, CACHE_FIRST_PREFIXES);
+  // The pack code asks for `cache: "reload"` to refresh a file it already holds (review S-4): that goes to the network,
+  // never to a cached copy, and a failure is a real network error.
+  if (request.cache === "reload" || request.cache === "no-store") {
+    event.respondWith(fetch(request).catch(function () { return Response.error(); }));
+    return;
+  }
   event.respondWith((async function () {
     if (cacheFirst) {
       const hit = await caches.match(request, MATCH);

@@ -50,6 +50,26 @@ for (const vp of SIZES) {
       await expect(page.getByRole("link", { name: "Back to the shelf" })).toHaveAttribute("href", "/shelf");
     });
 
+    test("S-2: both landing pages fit 360 px with no sideways scroll, controls at least 44x44 and text at least 12 px", async ({ page }) => {
+      for (const slug of ["auta-dodo", "goat-hyena"]) {
+        await page.goto(`/tales/${slug}`);
+        await expect(page.locator(`[data-landing="${slug}"]`)).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+        const small = await page.evaluate(() => {
+          const bad: string[] = [];
+          for (const el of document.querySelectorAll<HTMLElement>("main a, main button")) {
+            const r = el.getBoundingClientRect();
+            if (r.width && (r.width < 44 || r.height < 44)) bad.push(`${el.tagName} ${el.textContent?.trim().slice(0, 20)} ${Math.round(r.width)}x${Math.round(r.height)}`);
+          }
+          for (const el of document.querySelectorAll<HTMLElement>("main *")) {
+            if ([...el.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()) && parseFloat(getComputedStyle(el).fontSize) < 12) bad.push(`text ${el.tagName} ${getComputedStyle(el).fontSize}`);
+          }
+          return bad;
+        });
+        expect(small, slug).toEqual([]);
+      }
+    });
+
     test("SF-2: Family Mode removes a full-dark tale from the Continue banner, and turning it off brings it back", async ({ page }) => {
       await page.addInitScript(() => {
         if (localStorage.getItem("tatsuniya.progress.v2")) return;
