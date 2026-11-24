@@ -1,0 +1,115 @@
+{
+  "tale": "lion-leopard",
+  "by": "agent-vision",
+  "date": "2026-11-24",
+  "status": "agent-checked",
+  "note": "Proposals only. Nothing here is proofread or reviewed. 'lines' counts story-body text lines on the page, from 1, running head and the heading 'No. 22' / title excluded. The scan field is the whole page image plus the line range; no pixel crop was cut. The 'en' object gives the English side of the same paragraph. The print carries length marks (macrons) on many Hausa vowels (for example zāki, dāmisa, kōmō); the OCR has none and the 'proposed' text does not add them. See the report, open question 1. Leaf 15 is the Ajami facsimile and was looked at but not transcribed.",
+  "paragraphs": [
+    {
+      "para": 1,
+      "leaf": 16,
+      "printedPage": "p. 10",
+      "lines": "HA 1-11 (title above line 1); EN 1-13",
+      "scan": ".cache/scans/hausafolklorecus02rattuoft/leaf-0016.jpg",
+      "ocr": "Wanan tatsunlar zaki che da damisa. 1 Gatanan, gatanan, ta je, ta komo. Zaki, da shi, da damisa, su-ka-gamu wurin farauta. Zaki 3 ya kashe nama, ya aje, ya tafi shi-na-bidan wani. Sai damisa ya tafo, ya ishe nama, babu kowa. Shi kua ya ji yunwa, sai ya tsuguna, shi-na-chi. Sai zaki ya tarda shi, shi-na-chi. Sai zaki ya kama shi. Da kokua, su-na-kokua, sai kura ta zo. Ta-na-wuchewa da hamzari. Ba ta che masu komi ba. Ashe fakara ta-na bisa itache, 3 ta-na -ganin kura, sai ta che, ' Ke kura ki-na-gani mainya su-na-fada, ki-na-wuchewa, ba ki raba su.' »• -~/>/«/^ yT",
+      "proposed": "Wanan tatsuniar zaki che da damisa. 1 Gatanan, gatanan, ta je, ta komo. Zaki, da shi, da damisa, su-ka-gamu wurin farauta. Zaki 2 ya kashe nama, ya aje, ya tafi shi-na-bidan wani. Sai damisa ya tafo, ya ishe nama, babu kowa. Shi kua ya ji yunwa, sai ya tsuguna, shi-na-chi. Sai zaki ya tarda shi, shi-na-chi. Sai zaki ya kama shi. Da kokua, su-na-kokua, sai kura ta zo. Ta-na-wuchewa da hamzari. Ba ta che masu komi ba. Ashe fakara ta-na bisa itache, 3 ta-na-ganin kura, sai ta che, ' Ke kura ki-na-gani mainya su-na-fada, ki-na-wuchewa, ba ki raba su.'",
+      "confidence": "certain",
+      "status": "agent-checked",
+      "changes": [
+        "tatsunlar -> tatsuniar (title, p. 10; scan shows i with a length mark)",
+        "footnote marker 3 -> 2 before 'ya kashe' (p. 10, line 3); the 3 before 'ta-na' (line 9) is right",
+        "stray OCR noise '»• -~/>/«/^ yT' after line 11 removed (not print)",
+        "'ta-na' / '-ganin' rejoined across the line break (lines 9-10); hyphen kept as print"
+      ],
+      "en": {
+        "leaf": 16,
+        "lines": "1-13",
+        "ocr": "This story is about a lion and a leopard. A story, a story. Let it go. Let it come. A lion and a leopard met (when) out hunting. The lion killed some game, put it away, (and) went off to look for some more. And the leopard came (and) found the meat, with no one near it. Now he felt hungry, so he squatted down and was eating (it). And the lion came across him as he was eating; and the lion seized him. They were struggling and wrestling, when a hyena came up. He was scuttling past, and did not say anything to them ; but a bush fowl was up above on a tree, (and) she saw the hyena, (and) she said, ' You, hyena, you see the great ones quarrelling, (and) you pass on (and) do not separate them.' • ^IS* 1^ A^ ^",
+        "proposed": "This story is about a lion and a leopard. A story, a story. Let it go. Let it come. A lion and a leopard met (when) out hunting. The lion killed some game, put it away, (and) went off to look for some more. And the leopard came (and) found the meat, with no one near it. Now he felt hungry, so he squatted down and was eating (it). And the lion came across him as he was eating; and the lion seized him. They were struggling and wrestling, when a hyena came up. He was scuttling past, and did not say anything to them ; but a bush fowl was up above on a tree, (and) she saw the hyena, (and) she said, ' You, hyena, you see the great ones quarrelling, (and) you pass on (and) do not separate them.'",
+        "confidence": "certain",
+        "changes": [
+          "stray OCR noise '• ^IS* 1^ A^ ^' after 'them.'' removed (not print)",
+          "'(when)' and '(and)' brackets are the translator's own, kept",
+          "space before ';' in 'to them ;' is print"
+        ]
+      }
+    },
+    {
+      "para": 2,
+      "leaf": 17,
+      "printedPage": "p. 12",
+      "lines": "HA 1-3; EN 1-3",
+      "scan": ".cache/scans/hausafolklorecus02rattuoft/leaf-0017.jpg",
+      "ocr": "Sai ta 4 kyale, ta-na-5 tafia tata. Sai zaki ya daka mata tsawa, ya che, ' Ke, kura, komo.' Sai ta ko- -mo, ta che,",
+      "proposed": "Sai ta 4 kyale, ta-na-5 tafia tata. Sai zaki ya daka mata tsawa, ya che, ' Ke, kura, komo.' Sai ta komo, ta che,",
+      "confidence": "certain",
+      "status": "agent-checked",
+      "changes": [
+        "'ko-' / '-mo' rejoined across the line break (lines 2-3)"
+      ],
+      "en": {
+        "leaf": 17,
+        "lines": "1-3",
+        "ocr": "But she paid no attention, (and) was going off her own way. But the lion roared out at her (and) said, 4 You, hyena, come back.' So she returned and said, (sang)",
+        "proposed": "But she paid no attention, (and) was going off her own way. But the lion roared out at her (and) said, ' You, hyena, come back.' So she returned and said, (sang)",
+        "confidence": "certain",
+        "changes": [
+          "opening quote misread as '4' -> ' (line 2)"
+        ]
+      }
+    },
+    {
+      "para": 3,
+      "leaf": 17,
+      "printedPage": "p. 12",
+      "lines": "HA 4-5; EN 4-7",
+      "scan": ".cache/scans/hausafolklorecus02rattuoft/leaf-0017.jpg",
+      "ocr": "' Zaki bari, damisa ban, fadanku na mainya, wa shi ke shiga, sai wawa, sai mahaukachi ? ' [stranded at the foot of the Hausa block: 'Lion, leave off! leopard, leave off!']",
+      "proposed": "' Zaki bari, damisa bari, fadanku na mainya, wa shi ke shiga, sai wawa, sai mahaukachi ? '",
+      "confidence": "certain",
+      "status": "agent-checked",
+      "changes": [
+        "'damisa ban' -> 'damisa bari' (p. 12, line 4)",
+        "line break kept: the print sets 'sai wawa, sai mahaukachi ?'' on its own centred line (line 5)",
+        "the English chant line 1 'Lion, leave off! leopard, leave off!' sits at the end of the Hausa block in the candidate; it belongs to the English chant (p. 12, EN line 4)"
+      ],
+      "kind": "chant",
+      "en": {
+        "leaf": 17,
+        "lines": "4-7",
+        "ocr": "Your fighting is the quarrelling of the mighty ones, Who is going to mix himself up in it Except a fool, except a madman ? '",
+        "proposed": "' Lion, leave off! leopard, leave off! Your fighting is the quarrelling of the mighty ones, Who is going to mix himself up in it Except a fool, except a madman ? '",
+        "confidence": "certain",
+        "changes": [
+          "first chant line restored from the foot of the Hausa block; the candidate's English omits it",
+          "four verse lines in print (EN 4-7); the Hausa is two lines (HA 4-5)"
+        ]
+      }
+    },
+    {
+      "para": 4,
+      "leaf": 17,
+      "printedPage": "p. 12",
+      "lines": "HA 6-10; EN 8-12",
+      "scan": ".cache/scans/hausafolklorecus02rattuoft/leaf-0017.jpg",
+      "ocr": "Sai zaki ya ji dadi, sai ya 6 kwashi rawa, ya tafi da nisa. Damisa shi kuma ya ji dadi, ya kwa- -shi rawa, ya tafi da nisa. Ba su komo maza ba. Sai 7 kura ta gudu. Shi ke nan. 8 Kungurus kan kusu.",
+      "proposed": "Sai zaki ya ji dadi, sai ya 6 kwashi rawa, ya tafi da nisa. Damisa shi kuma ya ji dadi, ya kwashi rawa, ya tafi da nisa. Ba su komo maza ba. Sai 7 kura ta gudu. Shi ke nan. 8 Kungurus kan kusu.",
+      "confidence": "certain",
+      "status": "agent-checked",
+      "changes": [
+        "'kwa-' / '-shi' rejoined across the line break (lines 7-8)",
+        "'Kungurus' / 'kan kusu.' are on two lines, the second centred (lines 9-10): closing formula"
+      ],
+      "en": {
+        "leaf": 17,
+        "lines": "8-12",
+        "ocr": "Now the lion felt tickled (by the tune) and danced off to it and went far away. The leopard too was pleased (with the song) (and) he commenced to dance, (and) went far away. They did not soon return. And the hyena ran off, That is all. Off with the rat's head.",
+        "proposed": "Now the lion felt tickled (by the tune) and danced off to it and went far away. The leopard too was pleased (with the song) (and) he commenced to dance, (and) went far away. They did not soon return. And the hyena ran off. That is all. Off with the rat's head.",
+        "confidence": "certain",
+        "changes": [
+          "'ran off,' -> 'ran off.' (p. 12, EN line 11)"
+        ]
+      }
+    }
+  ]
+}

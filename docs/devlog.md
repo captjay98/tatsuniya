@@ -447,3 +447,6 @@ Surprise in the same round: `offline-shell.spec.ts` failed 2 of 3 repeats. In de
 - feat(judges): /judges drawer, /sources from compiled tales, /pricing with POST-only waitlist and report forms (ran: vitest 64, node 13, e2e 15, verify 18/0/0)
 - feat(library): shelf, landing, settings sheet and pack controls ported from the mock; settings reach the reader; no dialog inside p (ran: PortedIds 55, DialogNesting 3, verify 18/0/0)
 
+**[auto] 24 Nov 05:16 UTC.** 1 commit, tasks ticked 120 of 281.
+- feat(tale): auta-dodo compiled and audited (Modern Boko draft, agent-checked, not reviewed), alignment-override map, plate briefs and review pack (ran: compile --check match, verify-tales 0 faults, compile-tales tests 25/25)
+

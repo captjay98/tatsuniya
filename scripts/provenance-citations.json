@@ -1,7 +1,28 @@
 {
-  "_note": "Page citations stated by the owner for the checker. Printed page numbers, not scan leaves. A tale with no entry is reported UNCITED with the page where its text was found. Source: docs/interfaces.md ('EN pp. 408-410 / HA p. 151'). mainTellingEndsWith (D20, SI-51): the text the main telling ends with; the variant after it is stripped by the compiler, so the end-of-tale check stops there.",
+  "_note": "Page citations stated by the owner for the checker. Printed page numbers, not scan leaves. A tale with no entry is reported UNCITED with the page where its text was found. Source: docs/interfaces.md ('EN pp. 408-410 / HA p. 151'). mainTellingEndsWith (D20, SI-51): the text the main telling ends with; the variant after it is stripped by the compiler, so the end-of-tale check stops there. Six S5 entries added 24 Nov 2026 on owner approval, from the provenance-checker's best-match pages (docs/evidence/provenance/<id>.json); the end pages of dodo-magic-door (HA), water-of-ladi, cheated-death (HA) and baby-witch-town are unconfirmed, see docs/spec-issues.md.",
   "auta-dodo": {
     "english": { "archive": "cu31924026472278", "pages": "408-410", "mainTellingEndsWith": "That is all." },
     "hausa": { "archive": "cu31924026919518", "pages": "151" }
+  },
+  "gizo-greedy-birds": {
+    "english": { "archive": "cu31924026472278", "pages": "265-266" },
+    "hausa": { "archive": "cu31924026919518", "pages": "88-89" }
+  },
+  "lion-leopard": {
+    "english": { "archive": "hausafolklorecus02rattuoft", "pages": "10-12" }
+  },
+  "dodo-magic-door": {
+    "english": { "archive": "cu31924026472278", "pages": "209-212" },
+    "hausa": { "archive": "cu31924026919518", "pages": "63" }
+  },
+  "water-of-ladi": {
+    "english": { "archive": "hausafolklorecus02rattuoft", "pages": "14-18" }
+  },
+  "cheated-death": {
+    "english": { "archive": "cu31924026472278", "pages": "441-446" },
+    "hausa": { "archive": "cu31924026919518", "pages": "164" }
+  },
+  "baby-witch-town": {
+    "english": { "archive": "hausafolklorecus01rattuoft", "pages": "162-166" }
   }
 }

@@ -141,3 +141,80 @@ Written for the compiled tale `public/data/tales/auta-dodo.json` (16 beats, five
 - Check not run: `verify-tales` and the staging test were not run in this step; this brief has no baby-witch-town material.
 
 Not reviewed by a Hausa reader.
+
+
+---
+
+# Update 2026-11-24: empty plates and separate creature cutouts (all five scenes)
+
+Source of scenes: `public/data/tales/auta-dodo.json` (`scenes` block: `town`, `compound`, `lair`, `dawn`, `court`). This update supersedes the earlier text only where it put a creature or text in a plate. Rule for every plate below: setting, lamp and soot palette, no creature, no text, no lettering. The only creature in the tale is the Dodo; it is briefed as a separate cutout (transparent background, one creature, one pose) for the two scenes where the text shows it present. No text states that the Dodo is seen in `town`, `compound` or `court`, so those get no cutout. This brief has no baby-witch-town material; for that tale violence is never drawn (FRIGHT-R6.1), darkness and sound only, and its own brief says so.
+
+## Empty plate briefs
+
+- **`town` (beat 1):** as written above. Empty. No creature, no figure in the street. Lamp about 0.18, 0.55.
+- **`compound` (beats 2, 3):** as written above. No creature. The boy and the Old Woman stay small silhouettes; they are people, not a creature. Lamp about 0.70, 0.52.
+- **`lair` (beats 4 to 8):** as written above. Empty porch, fire, seven stones, empty arch. No creature, no eyes, no boy.
+- **`dawn` (beats 9 to 12):** change from the earlier prompt: the plate is now empty of the Dodo. Prompt: A path outside a Hausa town at first light, pale ash-grey sky, a thin amber line at the horizon, thorn trees, a long clear stretch of path across the middle distance, left empty and slightly darker where the Dodo will be composited. A few small women silhouettes with calabashes on their heads stop on the path in the foreground, one with a hand raised to her mouth. Far behind, the town wall and a faint drum shape on a rooftop. Hand-painted gouache or woodcut warmth, soot and ash with a little ember amber, 16:9, lower third dark and quiet. Negative prompt: shared negative prompt, plus: any creature, a large mound, a body, text. Composition: the empty path area at about 0.58, 0.55 (cutout anchor); women at about 0.22, 0.70. Hotspot "Dodo, lying where he died" at 0.58, 0.55, 0.10 sits on the cutout, not the plate.
+- **`court` (beats 13 to 16):** as written above. No creature. The tail is a plain dark length held by the boy, no cut end, and is part of the plate, not a cutout.
+
+## Creature cutout briefs (separate, transparent background)
+
+Shared: one creature, one pose, flat solid backdrop for `magick` alpha extraction, then transparent WebP, 1376x768 canvas, no text, no ground shadow, no props, no second figure. Hand-painted gouache or woodcut warmth. The Dodo is a towering ogre shape, a near-black silhouette, never a clear face, no gore. Horns: if shown, heavy single smooth curves like bull or ram horns, never branching. The shape is for the Hausa reader to approve. The reader reveals it only inside the lamp aperture. The same cutout may be reused for `dodo-magic-door` only if that tale's brief and a Hausa reader accept it.
+
+Shared negative prompt (cutout): deer antlers, stag antlers, branching antlers, tines, tree-like horns, a clear face, mouth, teeth, gore, blood, wounds, background scenery, ground, shadow on the ground, text, watermark, photoreal, 3D render, cartoon, anime, a real person.
+
+### Cutout `dodo-lair` (scene `lair`, beats 5 to 8)
+
+- **Pose:** stooping forward at the waist as if to enter a low porch, head lowered and turned slightly away so no face reads, arms hanging heavy, standing at the arch. Faint ember eyes only. Beat 8 reuses this cutout with the lamp dimmed; no second pose is asked for.
+- **Placement in plate:** mid plane just outside the arch, about 0.62, 0.38.
+- **Prompt:** The Dodo of the Hausa folk-tale Auta da Dodo: a towering giant ogre shape, tall and heavy, stooping forward at the waist, head lowered and turned slightly aside, a solid near-black silhouette with two faint ember amber eyes, never a clear face, no gore. On its head a pair of heavy smoothly curved bull or ram horns sweeping outward and forward, each a single unbranched curve tapering to a point. Single figure on a flat plain backdrop of one solid colour, nothing else in the frame. Hand-painted gouache or woodcut warmth.
+- **Existing render:** the 21 Nov antlered cutout is rejected; the production run command is in "Creature `dodo`" above (`lair-creature-horns.png`, not run in this step).
+- **Alt text:** (decorative inside the plate; the plate's alt text carries the scene) A tall dark stooping shape with two faint ember eyes.
+
+### Cutout `dodo-dawn` (scene `dawn`, beats 9 to 12)
+
+- **Pose:** lying on its side along the ground, long and still, seen from a distance and foreshortened, head end turned away and in shadow, no face, no eyes lit, no visible wound, no severed part. The horns, if visible, are the same single curves. Beats 9 to 12 say he is lifeless; nothing here moves.
+- **Placement in plate:** across the path, mid plane, about 0.58, 0.55, low and wide.
+- **Prompt:** The same Dodo of the Hausa folk-tale Auta da Dodo, lifeless, lying on its side along the ground, very large, long and still, seen from far away and foreshortened, a solid near-black silhouette in half shadow, head end turned away and dark, no eyes visible, no face, no gore, no wound. Heavy smoothly curved bull or ram horns, single unbranched curves. Single figure on a flat plain backdrop of one solid colour, nothing else in the frame. Hand-painted gouache or woodcut warmth.
+- **Negative prompt:** shared cutout negative prompt, plus: lit eyes, an open mouth, a severed tail, a cut end, a close view of the body, a standing pose.
+- **Alt text:** A huge dark shape lying still along the path.
+
+### No cutout
+
+`town`, `compound`, `court`: no creature is shown in the printed text. Not briefed.
+
+## Provenance for this update
+
+- **Tool:** to be filled by whoever generates. Primary tool in `art-direction`: `scripts/render-plate.mjs` with `models/gemini-nano-banana-2.1`. Not run in this step (no image generated).
+- **Prompt:** as written above; the run is recorded by the person who runs it.
+- **Date:** brief updated 2026-11-24 (date taken from the session start line, 2026-11-24T05:16Z; `date` not run in this step).
+- **Commercial-use terms:** `unverified` for every new plate and cutout until a person fills them. Plates are labelled AI-assisted.
+- **Files expected:** `art/auta-dodo/town.avif`, `compound.avif`, `lair.avif`, `dawn.avif`, `court.avif`; cutouts `public/art/creatures/` names to be set by the compiler (not made; not run).
+
+Not reviewed by a Hausa reader.
+
+## Render log, 2026-11-24 (fallback tool)
+
+Primary tool `scripts/render-plate.mjs` (gemini-nano-banana-2.1) failed: the key in the environment was rejected (API_KEY_INVALID, HTTP 400). On the parent session's instruction the documented fallback was used: `agy` 1.5.14, model `gemini-4-hydrogen-high`, effort high, `--print-timeout 300s --mode accept-edits`, one call per image, run in `build/art-scratch/auta-dodo/<scene>/`. Date: 2026-11-24 (06:20 to 06:31 WAT, from `date` and file times). Attempts: 1 per image. Prompts: the scene and cutout prompts written above, wrapped in "Generate ONE image file (PNG, 16:9, 1376x768) and save it ... Negative (avoid): <shared negatives plus the scene extras>". Cutouts asked for a flat #00FF00 backdrop; transparency made with `magick -fuzz 22% -transparent "#00FF00"` (same recipe as `render-plate.mjs`). Converted with `cwebp -q 55` (cutouts q 60) and `avifenc -q 55 -s 6` (cutouts q 60, `--qalpha 60`). Budget: `config/pack.json` `plateTargetBytes` 250000, `maxBytes` 8000000; every file is under both (about 0.35 MB in all). All images 1376x768.
+
+Terms for every image: AI-assisted art (agy / gemini-4-hydrogen-high); commercial-use terms NOT confirmed by the owner for this tool; owner review and the Hausa reader's review required (D11, D29). Agent-checked only, not reviewed.
+
+| Image | Scratch file (sha256 first 16, bytes) | Shipped files (bytes) |
+|---|---|---|
+| plate `town` | `town/town-plate.png` 63a04fce387d602f, 1628040 | `public/art/auta-dodo/town.avif` 60763, `.webp` 39782 |
+| plate `compound` | `compound/compound-plate.png` 0bdbe895125da3a0, 1398003 | `compound.avif` 35046, `.webp` 22498 |
+| plate `lair` | `lair/lair-plate.png` b8971afc3658ab6a, 1433047 | `lair.avif` 40914, `.webp` 25856 |
+| plate `dawn` | `dawn/dawn-plate.png` 7cd98fefeb4527bd, 1402201 | `dawn.avif` 29576, `.webp` 22884 |
+| plate `court` | `court/court-plate.png` ecded0e0ca1e6aa0, 1519584 | `court.avif` 45001, `.webp` 28712 |
+| cutout `dodo-lair` | `lair/lair-creature-raw.png` 4287dea08fb40ace, 1065525 | `lair-creature.avif` 21605, `.webp` 11234 (alpha present, 77 % transparent) |
+| cutout `dodo-dawn` | `dawn/dawn-creature-raw.png` deeeef7569384a4c, 851395 | `dawn-creature.avif` 18239, `.webp` 10196 (alpha present, 86 % transparent) |
+
+Agent checks by eye: the five plates contain no creature, no text and no gore. `compound` shows the boy's face in profile and the Old Woman as a silhouette, `court` shows the King as a faceless silhouette. The cutouts have single smooth bull-style horns (no antlers). The `dodo-lair` cutout shows a faint mouth line and a slightly readable brow, which is more face than "never a clear face" asks for; flag for the reviewer. The `dodo-dawn` cutout shows no eyes. An older `lair-creature-horns.png` in the lair scratch directory is not from this run. Hausa reader has not approved any plate or the Dodo's shape.
+
+## Render log, 2026-11-24 retry round 1 (fallback tool)
+
+Tool: `agy` / `gemini-4-hydrogen-high`, effort high (primary key still rejected, HTTP 400). Terms: AI-assisted art (agy / gemini-4-hydrogen-high); commercial-use terms NOT confirmed by the owner; needs the Hausa reader's review (D11, D29). Agent-checked only.
+
+- cutout `dodo-lair` (retry): prompt asked for the Dodo seen from behind, head bowed and turned away, no brow, muzzle, ear, mouth or nose, two tiny ember points, single smooth bull horns, flat #00FF00 backdrop. Attempts: 1. Scratch `lair/lair-creature-r2-raw.png` (1376x768); transparency by `magick -fuzz 22% -transparent "#00FF00"`; shipped as `public/art/auta-dodo/lair-creature.avif` and `.webp` (replaced). Seen by eye: no face features, two ember points, smooth horns; the figure is waist-cropped and the eyes angle slightly toward the viewer. Placement outside the arch is still for the compiler.
+- plate `dawn` (retry): NOT rendered. `agy` returned RESOURCE_EXHAUSTED (HTTP 429), quota reset in about 4h39m. Existing `dawn` plate unchanged.
+- plate `court` (retry): NOT rendered, same 429. Existing `court` plate unchanged.
