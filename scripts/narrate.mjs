@@ -1,47 +1,65 @@
 #!/usr/bin/env node
-// Spitch narration pipeline: one tale id in, hash-keyed synthetic narration files and a manifest out.
+// Synthetic narration pipeline: one tale id in, hash-keyed synthetic narration files and a manifest out.
+// Default provider is Gemini 3.8 Flash TTS (D26, D30; config/voices.json, key GEMINI_API_KEY); Spitch is a fallback; fake is for tests.
 // Spec: CORP-R5 (.kiro/specs/corpus-and-tale-pipeline), docs/interfaces.md section 9.
 //
-// Usage: node scripts/narrate.mjs --tale <slug> [--voice hasan] [--speed 1] [--format ogg_opus]
-//          [--provider spitch|fake] [--dry-run] [--include-unreviewed] [--paid-pack]
+// Usage: node scripts/narrate.mjs --tale <slug> [--voice id] [--speed 1] [--format ogg_opus]
+//          [--provider gemini|spitch|fake] [--dry-run] [--include-unreviewed] [--paid-pack]
 //          [--tale-file path] [--max-chars 20000] [--max-usd 2.50] [--root dir]
-//        node scripts/narrate.mjs --probe     (one GET /voices with SPITCH_API_KEY; prints the HTTP status only)
-// Exit: 0 ok, 1 a check failed or a beat failed (or the estimate is over --max-usd), 2 usage or read error (including no SPITCH_API_KEY),
-//       3 BLOCKED: Spitch answered 402 (no credits); nothing more is sent.
+//        node scripts/narrate.mjs --probe     (one GET with the active provider's key; prints the HTTP status only)
+// Exit: 0 ok, 1 a check failed or a beat failed (or the estimate is over --max-usd), 2 usage or read error (including no key for the provider),
+//       3 BLOCKED: the provider answered 402 (no credits); nothing more is sent.
 //
 // Rules kept here (each has a test in scripts/tests/narrate.test.mjs):
 //  - text comes from beats[].ha only, and only for beats that are review-eligible (see eligibility());
-//  - cache key = SHA-256 of (text, voice, speed, format); a repeat run calls the provider zero times;
-//  - files are only ever written as <nn>.spitch.opus under this tale's own folder; a human <nn>.opus is never touched;
-//  - every manifest says "synthetic"; the Spitch key is read from SPITCH_API_KEY and never printed, logged or stored;
+//  - cache key = SHA-256 of (provider, model, text, voice, style, speed, format); a repeat run calls the provider zero times;
+//  - files are only ever written as <nn>.synthetic.opus under this tale's own folder; a human <nn>.opus is never touched;
+//  - every manifest says "synthetic"; the key is read from the provider's environment variable and never printed, logged or stored;
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { launchStatus, LAUNCH_ORDER } from "./lib/catalogue.mjs";
+import { SpeechError, createGeminiAdapter, redactKey, GEMINI_MODEL } from "../src/lib/speech-adapter.js";
 
+export { SpeechError };
 const API_BASE = "https://api.spitch.app/v1"; // as observed in spikes/spitch/run.mjs; docs page is JS-rendered, not re-verified
+const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
 const SLUG = /^[a-z0-9-]+$/;
 const MAX_BEAT_BYTES = 100 * 1024; // CORP-R5.2
-const USD_PER_SECOND = 0.0014; // published rate, spitch.app/pricing, read in the originality report
+// USD per second of speech. Spitch: published rate (spitch.app/pricing). Gemini: $9.00 per 1M audio tokens at 25 tokens/s = $0.000225/s,
+// from secondary sources (docs/narration/tts-alternatives.md): UNVERIFIED, so config/voices.json `usdPerSecond` overrides it.
+const USD_PER_SECOND = { spitch: 0.0014, gemini: 0.000225 };
 export const DEFAULT_MAX_USD = 2.5; // D24: per tale per run, live provider only
 const CHARS_PER_SECOND = 16.7; // MEASURED on the chosen voices at speed 1.0 (docs/narration/cost-estimate.md); estimates only
+const KEY_ENV = { gemini: "GEMINI_API_KEY", spitch: "SPITCH_API_KEY" };
+const DEFAULT_STYLE = "Warm, unhurried Northern Nigerian Hausa fireside storytelling, clear glottalized consonants (ɓ, ɗ, ƙ).";
 
-export class SpeechError extends Error {
-  constructor(status, body, key) {
-    const clean = redact(String(body ?? ""), key).slice(0, 300);
-    super(`Spitch ${status}: ${clean}`);
-    this.name = "SpeechError";
-    this.status = status;
-    this.body = clean;
-  }
-}
-const redact = (s, key) => (key ? s.split(key).join("[key]") : s);
+const redact = (s, key) => redactKey(s, key);
 
 export const sha256 = (x) => crypto.createHash("sha256").update(x).digest("hex");
-export const cacheKey = ({ text, voice, speed, format }) => sha256(JSON.stringify([text, voice, speed, format]));
-export const beatFileName = (n) => `${String(n).padStart(2, "0")}.spitch.opus`;
+export const cacheKey = ({ provider, model, text, voice, style, speed, format }) => sha256(JSON.stringify([provider, model, text, voice, style, speed, format]));
+export const beatFileName = (n) => `${String(n).padStart(2, "0")}.synthetic.opus`;
 export const estimateSeconds = (text) => Math.max(1, Math.ceil([...text].length / CHARS_PER_SECOND));
+
+// ---- config/voices.json (TATSU-SI-61) -------------------------------------------------------------
+// Read from the run's root, else from this repository. Missing or unreadable falls back to the built-in default (gemini first).
+export function loadVoices(root) {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  for (const dir of [root, path.resolve(here, "..")]) {
+    if (!dir) continue;
+    const f = path.join(dir, "config/voices.json");
+    if (fs.existsSync(f)) { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { /* try the next */ } }
+  }
+  return { providers: ["gemini", "spitch", "fake"], default: "male", tales: {}, gemini: { model: GEMINI_MODEL, voices: {} }, spitch: { voices: {} } };
+}
+// --voice wins and is used literally. Otherwise the tale's role (male or female) picks the provider's id from config.
+function resolveVoice(cfg, provider, slug, flag) {
+  if (flag) return flag;
+  const role = cfg.tales?.[slug]?.voice ?? cfg.default ?? "male";
+  return cfg[provider]?.voices?.[role] ?? (provider === "spitch" ? "hasan" : provider === "fake" ? "fake" : undefined);
+}
 
 // ---- eligibility --------------------------------------------------------------------------------
 // A beat is review-eligible when: the tale's review status is reviewed or complete with a named reviewer and date,
@@ -116,6 +134,37 @@ function retryAfterMs(h, attempt) {
   }
   return 2000 * 2 ** attempt;
 }
+// Gemini 3.8 Flash TTS through the shared adapter (src/lib/speech-adapter.js): WAV in, mono 24 kHz 28 kbps Ogg Opus out (D17).
+// `encode` is injectable for tests; the default pipes through ffmpeg and never puts the key anywhere near it.
+export function encodeOpus(wav) {
+  return new Promise((resolve, reject) => {
+    const p = spawn("ffmpeg", ["-v", "error", "-y", "-i", "pipe:0", "-ac", "1", "-ar", "24000", "-c:a", "libopus", "-b:a", "28k", "-f", "ogg", "pipe:1"], { stdio: ["pipe", "pipe", "pipe"] });
+    const out = [];
+    p.stdout.on("data", (d) => out.push(d));
+    p.on("error", (e) => reject(new Error(e.code === "ENOENT" ? "ffmpeg not found: install it to encode Gemini audio to opus" : `ffmpeg failed: ${e.message}`)));
+    p.on("close", (code) => (code === 0 ? resolve(Buffer.concat(out)) : reject(new Error(`ffmpeg exited ${code}`))));
+    p.stdin.on("error", () => {});
+    p.stdin.end(Buffer.from(wav));
+  });
+}
+export function createGeminiProvider({ apiKey, fetchImpl = (...a) => fetch(...a), sleep = realSleep, maxRetries = 3, encode = encodeOpus, model = GEMINI_MODEL, base = GEMINI_BASE }) {
+  const adapter = createGeminiAdapter({ apiKey, fetchImpl, model, base });
+  return {
+    name: "gemini",
+    model,
+    async speak({ text, voice, style }) {
+      for (let attempt = 0; ; attempt++) {
+        try {
+          const { bytes } = await adapter.speak(text, voice, { style: style || DEFAULT_STYLE });
+          return { bytes: Buffer.from(await encode(bytes)) };
+        } catch (e) {
+          if (e instanceof SpeechError && (e.status === 429 || e.status === 503) && attempt < maxRetries) { await sleep(2000 * 2 ** attempt); continue; }
+          throw e instanceof SpeechError ? e : new Error(redact(String(e?.message ?? e), apiKey));
+        }
+      }
+    },
+  };
+}
 // Deterministic stand-in bytes. They are NOT audio: the fake provider only proves naming, caching and manifest logic.
 export function createFakeProvider() {
   return { name: "fake", async speak(req) { return { bytes: Buffer.from(`FAKE-NOT-AUDIO ${cacheKey(req)}\n`) }; } };
@@ -123,7 +172,7 @@ export function createFakeProvider() {
 
 // ---- cli ----------------------------------------------------------------------------------------
 function parseArgs(argv) {
-  const o = { voice: "hasan", speed: 1, format: "ogg_opus", provider: "spitch", maxChars: 20000, maxUsd: DEFAULT_MAX_USD, probe: false, dryRun: false, includeUnreviewed: false, paidPack: false };
+  const o = { voice: null, speed: 1, format: "ogg_opus", provider: null, maxChars: 20000, maxUsd: DEFAULT_MAX_USD, probe: false, dryRun: false, includeUnreviewed: false, paidPack: false };
   const val = (i) => { if (i + 1 >= argv.length) throw new Error(`${argv[i]} needs a value`); return argv[i + 1]; };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -170,19 +219,26 @@ export async function run(argv, ctx = {}) {
   const sleep = ctx.sleep ?? realSleep;
   let o;
   try { o = parseArgs(argv); } catch (e) { stderr(`narrate: ${e.message}`); return 2; }
+  const cfg = loadVoices(o.root ? path.resolve(o.root) : ctx.root);
+  const chosen = ctx.provider?.name ?? o.provider ?? cfg.providers?.[0] ?? "gemini";
+  if (!(cfg.providers ?? ["gemini", "spitch", "fake"]).includes(chosen)) { stderr(`narrate: --provider is one of ${(cfg.providers ?? []).join(", ")}`); return 2; }
   if (o.probe) {
-    const apiKey = env.SPITCH_API_KEY;
-    if (!apiKey) { stderr("narrate: SPITCH_API_KEY is not set (probe not made)"); return 2; }
+    if (chosen === "fake") { stdout("probe: fake provider needs no key (nothing sent)"); return 0; }
+    const keyVar = KEY_ENV[chosen];
+    const apiKey = env[keyVar];
+    if (!apiKey) { stderr(`narrate: ${keyVar} is not set (probe not made)`); return 2; }
     try {
-      const r = await (ctx.fetchImpl ?? fetch)(`${API_BASE}/voices`, { method: "GET", headers: { Authorization: `Bearer ${apiKey}` } });
-      stdout(`probe: ${r.status} (GET /voices; the key was sent and is never printed)`);
+      const f = ctx.fetchImpl ?? fetch;
+      const r = chosen === "gemini"
+        ? await f(`${GEMINI_BASE}/models/${cfg.gemini?.model ?? GEMINI_MODEL}`, { method: "GET", headers: { "x-goog-api-key": apiKey } })
+        : await f(`${API_BASE}/voices`, { method: "GET", headers: { Authorization: `Bearer ${apiKey}` } });
+      stdout(`probe: ${r.status} (${chosen === "gemini" ? "GET model" : "GET /voices"}; the key was sent and is never printed)`);
       return r.status >= 200 && r.status < 300 ? 0 : 1;
     } catch (e) { stderr(`narrate: probe failed: ${redact(String(e.message), apiKey)}`); return 1; }
   }
   const root = o.root ? path.resolve(o.root) : ctx.root ?? path.resolve(here, "..");
-  if (o.help || !o.tale) { stdout("usage: node scripts/narrate.mjs --tale <slug> [--dry-run] [--max-usd n] [--probe] [--provider spitch|fake] [--include-unreviewed] [--paid-pack] [--voice v] [--speed n] [--format f]"); return o.help ? 0 : 2; }
+  if (o.help || !o.tale) { stdout("usage: node scripts/narrate.mjs --tale <slug> [--dry-run] [--max-usd n] [--probe] [--provider gemini|spitch|fake] [--include-unreviewed] [--paid-pack] [--voice v] [--speed n] [--format f]"); return o.help ? 0 : 2; }
   if (!SLUG.test(o.tale)) { stderr(`narrate: tale id must match ${SLUG}`); return 2; }
-  if (!["spitch", "fake"].includes(o.provider)) { stderr("narrate: --provider is spitch or fake"); return 2; }
   const slug = o.tale;
 
   let loaded;
@@ -194,7 +250,10 @@ export async function run(argv, ctx = {}) {
     if (src && !src.startsWith(`audio/${slug}/`)) { stderr(`narrate: beat ${b.n} audio points at another tale (${src}); refusing`); return 1; }
   }
 
-  const providerName = ctx.provider?.name ?? o.provider;
+  const providerName = chosen;
+  const voice = resolveVoice(cfg, providerName, slug, o.voice);
+  const model = providerName === "gemini" ? (cfg.gemini?.model ?? GEMINI_MODEL) : undefined;
+  const style = providerName === "gemini" ? (cfg.gemini?.style ?? DEFAULT_STYLE) : undefined;
   const el = eligibility(tale, { includeUnreviewed: o.includeUnreviewed });
   const publicDir = path.join(root, "public/audio", slug);
   // The licence gate was removed by owner decision D10 (17 Nov 2026): real-provider audio goes to the shipped folder.
@@ -204,31 +263,36 @@ export async function run(argv, ctx = {}) {
   if (el.taleReason) { stderr(`narrate: ${slug}: ${el.taleReason}`); return 1; }
 
   const plan = el.beats.map((b) => {
-    const req = { text: b.ha, voice: o.voice, speed: o.speed, format: o.format };
+    const req = { provider: providerName, model, text: b.ha, voice, style, speed: o.speed, format: o.format };
     const human = fs.existsSync(path.join(publicDir, `${String(b.n).padStart(2, "0")}.opus`)) || b.audio?.kind === "human";
     return { n: b.n, req, key: cacheKey(req), file: beatFileName(b.n), chars: [...b.ha].length, est: estimateSeconds(b.ha), human };
   });
   const todo = plan.filter((p) => !p.human);
   const chars = todo.reduce((a, p) => a + p.chars, 0);
   const secs = todo.reduce((a, p) => a + p.est, 0);
-  const usd = (secs * USD_PER_SECOND).toFixed(2);
+  const rate = cfg[providerName]?.usdPerSecond ?? USD_PER_SECOND[providerName] ?? 0;
+  const usdRaw = secs * rate;
+  const usd = usdRaw.toFixed(2);
   const ls = launchStatus(root, slug);
   const tag = ls === "stretch" ? "STRETCH tale (D22: built only if time remains, not a launch tale); " : ls === "locked" ? `launch tale ${LAUNCH_ORDER.indexOf(slug) + 1} of ${LAUNCH_ORDER.length}; ` : "";
-  stdout(`${o.dryRun ? "DRY RUN: " : ""}${tag}${slug}: ${plan.length} beats eligible, ${plan.length - todo.length} human-recorded (skipped), ${el.skipped.length} ineligible; ${chars} chars, ~${secs} s of speech (estimate), ~$${usd} at the published rate; label: synthetic; provider ${providerName}${el.unreviewed ? "; ha UNREVIEWED (listening material)" : ""}`);
+  stdout(`${o.dryRun ? "DRY RUN: " : ""}${tag}${slug}: ${plan.length} beats eligible, ${plan.length - todo.length} human-recorded (skipped), ${el.skipped.length} ineligible; ${chars} chars, ~${secs} s of speech (estimate), ~$${usd} (${providerName} rate${providerName === "gemini" ? ", unverified" : ""}); label: synthetic; provider ${providerName}${el.unreviewed ? "; ha UNREVIEWED (listening material)" : ""}`);
   if (o.dryRun) {
     for (const p of plan) stdout(`  ${p.human ? "skip-human" : "plan      "} ${p.file} key ${p.key.slice(0, 12)} ${p.chars} chars`);
     return 0;
   }
-  if (providerName !== "fake" && Number(usd) > o.maxUsd) { stderr(`narrate: estimate ~$${usd} exceeds --max-usd ${o.maxUsd}; nothing was sent`); return 1; }
+  if (providerName !== "fake" && usdRaw > o.maxUsd) { stderr(`narrate: estimate ~$${usd} exceeds --max-usd ${o.maxUsd}; nothing was sent`); return 1; }
   if (chars > o.maxChars) { stderr(`narrate: ${chars} chars exceeds --max-chars ${o.maxChars}; nothing was sent`); return 1; }
 
   let provider = ctx.provider;
   if (!provider) {
-    if (o.provider === "fake") provider = createFakeProvider();
+    if (providerName === "fake") provider = createFakeProvider();
     else {
-      const apiKey = env.SPITCH_API_KEY;
-      if (!apiKey) { stderr("narrate: SPITCH_API_KEY is not set (live run blocked; no call made)"); return 2; }
-      provider = createSpitchProvider({ apiKey, sleep });
+      const keyVar = KEY_ENV[providerName];
+      const apiKey = env[keyVar];
+      if (!apiKey) { stderr(`narrate: ${keyVar} is not set (live run blocked; no call made)`); return 2; }
+      provider = providerName === "gemini"
+        ? createGeminiProvider({ apiKey, sleep, model, fetchImpl: ctx.fetchImpl, encode: ctx.encode })
+        : createSpitchProvider({ apiKey, sleep });
     }
   }
 
@@ -255,14 +319,14 @@ export async function run(argv, ctx = {}) {
           status = "generated";
         }
         const target = path.join(outDir, p.file);
-        if (!target.endsWith(".spitch.opus") || path.dirname(target) !== outDir) throw new Error("refusing to write outside this tale's .spitch.opus files");
+        if (!target.endsWith(".synthetic.opus") || path.dirname(target) !== outDir) throw new Error("refusing to write outside this tale's .synthetic.opus files");
         fs.writeFileSync(`${target}.tmp`, bytes);
         fs.renameSync(`${target}.tmp`, target);
         entries[i] = { ...base, status, bytes: bytes.length, sha256: sha256(bytes), ...(bytes.length > MAX_BEAT_BYTES ? { warning: "over 100 KB: re-encode (ffmpeg -ac 1 -ar 24000 -c:a libopus -b:a 28k)" } : {}) };
       } catch (e) {
         failed++;
         if (e.status === 402) { noCredits = true; next = plan.length; }
-        entries[i] = { ...base, status: "failed", error: redact(String(e.message), env.SPITCH_API_KEY) };
+        entries[i] = { ...base, status: "failed", error: redact(String(e.message), env[KEY_ENV[providerName]]) };
       }
     }
   };
@@ -270,10 +334,12 @@ export async function run(argv, ctx = {}) {
 
   const manifest = {
     label: "synthetic",
-    note: "Synthetic voice (Spitch). Not human narration. Not a reviewed reading.",
+    note: `Synthetic voice (${providerName === "gemini" ? "Gemini" : providerName === "spitch" ? "Spitch" : providerName}). Not human narration. Not a reviewed reading.`,
     tale: slug,
     provider: providerName,
-    voice: o.voice, speed: o.speed, format: o.format,
+    ...(model ? { model } : {}),
+    voice, speed: o.speed, format: o.format,
+    ...(style ? { style } : {}),
     paidPack: o.paidPack,
     haReview: el.unreviewed ? "unreviewed (listening material)" : "reviewed",
     ...(providerName === "fake" ? { warning: "fake provider: files are placeholder bytes, not audio" } : {}),
@@ -284,7 +350,7 @@ export async function run(argv, ctx = {}) {
   const by = (s) => entries.filter((e) => e.status === s).length;
   stdout(`${slug}: generated ${by("generated")}, cached ${by("cached")}, skipped-human ${by("skipped-human")}, failed ${failed}; manifest ${path.relative(root, path.join(outDir, "manifest.json"))}`);
   if (noCredits) {
-    stderr(`narrate: BLOCKED: Spitch answered 402 (no credits); nothing more was sent. Owner: top up at spitch.app, then re-run: set -a; . ./.env; set +a; node scripts/narrate.mjs --tale ${slug} --include-unreviewed. Meanwhile the pipeline is proven with --provider fake.`);
+    stderr(`narrate: BLOCKED: ${providerName} answered 402 (no credits); nothing more was sent. Owner: top up the ${providerName} account, then re-run: node scripts/narrate.mjs --tale ${slug} --include-unreviewed (key from ${KEY_ENV[providerName] ?? "the environment"}). Meanwhile the pipeline is proven with --provider fake.`);
     return 3;
   }
   return failed ? 1 : 0;

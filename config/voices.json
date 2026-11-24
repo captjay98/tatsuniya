@@ -1,0 +1,27 @@
+{
+  "providers": ["gemini", "spitch", "fake"],
+  "gemini": {
+    "model": "gemini-3.8-flash-tts",
+    "voices": { "male": "voice_qeanv3czt2hb", "female": "voice_zv4j2l3z45uf", "dodo": "voice_bm03xb340plq" },
+    "style": "Warm, unhurried Northern Nigerian Hausa fireside storytelling, clear glottalized consonants (ɓ, ɗ, ƙ).",
+    "usdPerSecond": 0.000225
+  },
+  "spitch": {
+    "voices": { "male": "aliyu", "female": "amina" },
+    "usdPerSecond": 0.0014
+  },
+  "default": "male",
+  "tales": {
+    "auta-dodo": { "voice": "male", "characters": { "Dodo": "dodo" } },
+    "gizo-greedy-birds": { "voice": "female" },
+    "lion-leopard": { "voice": "male" },
+    "dodo-magic-door": { "voice": "female", "characters": { "Dodo": "dodo" } },
+    "water-of-ladi": { "voice": "male" },
+    "cheated-death": { "voice": "female" },
+    "baby-witch-town": { "voice": "male" },
+    "goat-hyena": { "voice": "female" },
+    "gizo-hyena-cubs": { "voice": "male" },
+    "gizo-lion": { "voice": "female" }
+  },
+  "encode": { "format": "ogg_opus", "channels": 1, "sampleRateHz": 24000, "bitrateKbps": 28 }
+}

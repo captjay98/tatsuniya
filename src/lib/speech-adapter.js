@@ -1,27 +1,29 @@
-// SpeechAdapter (docs/interfaces.md section 9.1, CORP-R5.1): Spitch implementation and a deterministic fake.
-// The key is passed in (from SPITCH_API_KEY by spitchFromEnv) and never appears in an error, a message or a stack.
+// SpeechAdapter (docs/interfaces.md section 9.1, CORP-R5.1): Gemini 3.8 Flash TTS (default, D26/D30), Spitch (fallback) and a deterministic fake.
+// The key is passed in (GEMINI_API_KEY by geminiFromEnv, SPITCH_API_KEY by spitchFromEnv) and never appears in an error, a message or a stack.
 // Nothing here makes a network call until speak() or align() is called, and tests inject fetchImpl.
 // Node only (it imports tale-core.js): do not import this module from the reader bundle.
 import { z } from "zod";
 import { tokenise } from "./tale-core.js";
 
 const API_BASE = "https://api.spitch.app/v1";
+const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
+export const GEMINI_MODEL = "gemini-3.8-flash-tts"; // docs/narration/gemini-tts-spec.md section 1 (models/gemini-3.8-flash-tts)
 
 // Every spelling of the key that could reach an error: raw, URL-encoded (either hex case), encodeURI, JSON-escaped,
-// base64. Any "Bearer <token>" is cut too, whether or not it is our key.
+// base64. Any "Bearer <token>" and any Google-style key (AIza...) is cut too, whether or not it is our key.
 function redact(s, key) {
   let out = String(s);
   if (key) {
     const forms = new Set([key, encodeURIComponent(key), encodeURIComponent(key).toLowerCase(), encodeURI(key), JSON.stringify(key).slice(1, -1), Buffer.from(key).toString("base64")]);
     for (const f of [...forms].filter(Boolean).sort((a, b) => b.length - a.length)) out = out.split(f).join("[key]");
   }
-  return out.replace(/(Bearer\s+)[^\s"']+/gi, "$1[key]");
+  return out.replace(/(Bearer\s+)[^\s"']+/gi, "$1[key]").replace(/AIza[0-9A-Za-z_-]{20,}/g, "[key]").replace(/(x-goog-api-key["':=\s]+)[^\s"',}]+/gi, "$1[key]");
 }
 
 export class SpeechError extends Error {
-  constructor(status, body, key) {
+  constructor(status, body, key, provider = "Spitch") {
     const clean = redact(body ?? "", key).slice(0, 300);
-    super(`Spitch ${status}: ${clean}`);
+    super(`${provider} ${status}: ${clean}`);
     this.name = "SpeechError";
     this.status = status;
     this.body = clean;
@@ -103,6 +105,66 @@ export function createSpitchAdapter({ apiKey, fetchImpl = (...a) => fetch(...a),
 export function spitchFromEnv(env, opts = {}) {
   return createSpitchAdapter({ apiKey: env?.SPITCH_API_KEY, ...opts });
 }
+
+// Gemini 3.8 Flash TTS (D26, D30; docs/narration/gemini-tts-spec.md). The key goes in the x-goog-api-key header only,
+// never in the URL, and never into an error. speak() returns WAV (PCM wrapped in a RIFF header); the opus encode is the
+// caller's job (scripts/narrate.mjs). Gemini gives no word timings, so align() needs an aligner or is a 501.
+function wavFromPcm(pcm, rate) {
+  const h = Buffer.alloc(44);
+  h.write("RIFF", 0); h.writeUInt32LE(36 + pcm.length, 4); h.write("WAVE", 8); h.write("fmt ", 12);
+  h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24);
+  h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write("data", 36); h.writeUInt32LE(pcm.length, 40);
+  return new Uint8Array(Buffer.concat([h, pcm]));
+}
+
+/** @param {{ apiKey?: string, fetchImpl?: (url: string, init?: any) => Promise<Response>, base?: string, model?: string, aligner?: { align: Function } }} [opts] */
+export function createGeminiAdapter({ apiKey, fetchImpl = (...a) => fetch(...a), base = GEMINI_BASE, model = GEMINI_MODEL, aligner } = {}) {
+  const key = typeof apiKey === "string" ? apiKey.trim() : "";
+  if (!key) throw new Error("GEMINI_API_KEY is not set");
+  const fail = (status, body) => new SpeechError(status, body, key, "Gemini");
+  return {
+    name: "gemini",
+    // opts: { style?: string, speakers?: { speaker, text, voice, style? }[] }
+    async speak(text, voice, opts = {}) {
+      const speakers = Array.isArray(opts.speakers) && opts.speakers.length ? opts.speakers : null;
+      const parts = speakers
+        ? speakers.map((s) => ({ text: s.text, speechMetadata: { speaker: s.speaker, ...(s.style ? { style: s.style } : {}) } }))
+        : [{ text, ...(opts.style ? { speechMetadata: { style: opts.style } } : {}) }];
+      const speechConfig = speakers
+        ? { multiSpeakerVoiceConfig: { speakerVoiceConfigs: speakers.map((s) => ({ speaker: s.speaker, voiceConfig: { voice: s.voice ?? voice } })) } }
+        : { voiceConfig: { voice } };
+      let r;
+      try {
+        r = await fetchImpl(`${base}/models/${model}:generateContent`, {
+          method: "POST",
+          headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { responseModalities: ["AUDIO"], speechConfig } }),
+        });
+      } catch (e) { throw fail(0, `network error: ${e?.message ?? e}`); }
+      if (!r.ok) throw fail(r.status, await r.text());
+      let j;
+      try { j = await r.json(); } catch { throw fail(r.status, "reply was not JSON"); }
+      const inline = j?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+      if (!inline || typeof inline.data !== "string" || !inline.data) throw fail(r.status, "reply had no audio");
+      const raw = Buffer.from(inline.data, "base64");
+      const mime = String(inline.mimeType ?? "");
+      if (/wav/i.test(mime)) return { bytes: new Uint8Array(raw), format: "wav" };
+      const rate = Number(/rate=(\d+)/i.exec(mime)?.[1]) || 24000;
+      return { bytes: wavFromPcm(raw, rate), format: "wav" };
+    },
+    async align(audio, text) {
+      if (aligner) return aligner.align(audio, text);
+      throw fail(501, "Gemini TTS gives no word timings; use an aligner");
+    },
+  };
+}
+
+/** @param {Record<string, string | undefined>} env @param {object} [opts] */
+export function geminiFromEnv(env, opts = {}) {
+  return createGeminiAdapter({ apiKey: env?.GEMINI_API_KEY, ...opts });
+}
+
+export { redact as redactKey };
 
 // Deterministic stand-in bytes. They are NOT audio; words are spaced evenly at 0.4 s each.
 export function createFakeAdapter() {
