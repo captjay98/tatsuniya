@@ -10,6 +10,35 @@
   },
   "gate": {
     "ranAt": null,
-    "results": []
+    "results": [
+      {
+        "command": "node .kiro/hooks/tests/run.mjs",
+        "exit": null
+      },
+      {
+        "command": "node scripts/verify-tales.mjs",
+        "exit": null
+      },
+      {
+        "command": "node scripts/check-tale-sync.mjs",
+        "exit": null
+      },
+      {
+        "command": "node scripts/traceability.mjs --check",
+        "exit": null
+      },
+      {
+        "command": "node scripts/verify-interfaces.mjs",
+        "exit": null
+      },
+      {
+        "command": "node scripts/bundle-budget.mjs",
+        "exit": null
+      },
+      {
+        "command": "node scripts/kiro-ready.mjs",
+        "exit": null
+      }
+    ]
   }
 }

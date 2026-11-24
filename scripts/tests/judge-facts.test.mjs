@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { collectFacts, FactsUnavailable } from "../judge-facts.mjs";
+import { collectFacts, FactsUnavailable, GATE_COMMANDS } from "../judge-facts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const script = path.join(root, "scripts/judge-facts.mjs");
@@ -51,19 +51,48 @@ test("counts follow the filesystem when it changes (property over a few shapes)"
   }
 });
 
-test("a missing gate record is not run: ranAt null and no results (R1.4)", () => {
-  assert.deepEqual(collectFacts(fixture()).gate, { ranAt: null, results: [] });
+// The seven commands of TATSU-R5.1, in the order the requirement names them.
+const NOT_RUN_LIST = GATE_COMMANDS.map((command) => ({ command, exit: null }));
+
+test("the gate list is the seven TATSU-R5.1 commands (S-1)", () => {
+  assert.deepEqual(GATE_COMMANDS, [
+    "node .kiro/hooks/tests/run.mjs",
+    "node scripts/verify-tales.mjs",
+    "node scripts/check-tale-sync.mjs",
+    "node scripts/traceability.mjs --check",
+    "node scripts/verify-interfaces.mjs",
+    "node scripts/bundle-budget.mjs",
+    "node scripts/kiro-ready.mjs",
+  ]);
+});
+
+test("a missing gate record is not run: ranAt null and every command listed with exit null (R1.4, S-1)", () => {
+  assert.deepEqual(collectFacts(fixture()).gate, { ranAt: null, results: NOT_RUN_LIST });
 });
 
 test("a malformed gate record is not run, never a guess", () => {
   for (const bad of ["{not json", JSON.stringify({ ranAt: 5 }), JSON.stringify({ ranAt: "t", results: "x" }), JSON.stringify({ ranAt: "t", results: [{ command: "a", exit: "0" }] })]) {
-    assert.deepEqual(collectFacts(fixture({ gate: bad })).gate, { ranAt: null, results: [] }, bad);
+    assert.deepEqual(collectFacts(fixture({ gate: bad })).gate, { ranAt: null, results: NOT_RUN_LIST }, bad);
   }
 });
 
-test("a recorded gate result is carried through unchanged, with a null exit kept as null", () => {
-  const rec = { ranAt: "2026-11-24T01:00:00Z", results: [{ command: "npm run verify", exit: 0 }, { command: "npm run build", exit: null }] };
-  assert.deepEqual(collectFacts(fixture({ gate: rec })).gate, rec);
+test("a partial record keeps what ran and lists the commands it omits as not run (S-1)", () => {
+  const rec = { ranAt: "2026-11-24T01:00:00Z", results: [{ command: "node scripts/verify-tales.mjs", exit: 0 }, { command: "node scripts/kiro-ready.mjs", exit: 1 }] };
+  const g = collectFacts(fixture({ gate: rec })).gate;
+  assert.equal(g.ranAt, rec.ranAt);
+  assert.deepEqual(g.results.map((r) => r.command), GATE_COMMANDS);
+  assert.deepEqual(g.results.find((r) => r.command === "node scripts/verify-tales.mjs"), { command: "node scripts/verify-tales.mjs", exit: 0 });
+  assert.deepEqual(g.results.find((r) => r.command === "node scripts/kiro-ready.mjs"), { command: "node scripts/kiro-ready.mjs", exit: 1 });
+  assert.deepEqual(g.results.find((r) => r.command === "node scripts/bundle-budget.mjs"), { command: "node scripts/bundle-budget.mjs", exit: null });
+});
+
+test("a recorded gate result is carried through, with a null exit kept as null and an extra command kept after the seven", () => {
+  const rec = { ranAt: "2026-11-24T01:00:00Z", results: [{ command: "npm run verify", exit: 0 }, { command: "node scripts/kiro-ready.mjs", exit: null }] };
+  const g = collectFacts(fixture({ gate: rec })).gate;
+  assert.equal(g.ranAt, rec.ranAt);
+  assert.deepEqual(g.results.slice(0, 7).map((r) => r.command), GATE_COMMANDS);
+  assert.deepEqual(g.results[7], { command: "npm run verify", exit: 0 });
+  assert.equal(g.results.length, 8);
 });
 
 test("a missing counted directory throws FactsUnavailable (R1.4)", () => {
@@ -80,6 +109,7 @@ test("CLI writes the file and exits 0; a missing directory exits 1 and writes no
   const j = JSON.parse(fs.readFileSync(out, "utf8"));
   assert.equal(j.counts.specs, 2);
   assert.equal(j.gate.ranAt, null);
+  assert.equal(j.gate.results.length, 7);
 
   const bad = fixture();
   fs.rmSync(path.join(bad, ".kiro/skills"), { recursive: true });
@@ -90,14 +120,17 @@ test("CLI writes the file and exits 0; a missing directory exits 1 and writes no
   assert.equal(fs.existsSync(out2), false);
 });
 
-test("the committed public/data/judge-facts.json matches the interface and, if present, the repository", () => {
+test("the committed public/data/judge-facts.json has the interface shape and equals what the script writes now (S-2)", () => {
   const p = path.join(root, "public/data/judge-facts.json");
   const j = JSON.parse(fs.readFileSync(p, "utf8"));
   assert.equal(j.generatedFrom, "filesystem");
   assert.deepEqual(Object.keys(j.counts).sort(), ["agents", "hooks", "skills", "specs", "steering", "workflows"]);
   for (const v of Object.values(j.counts)) assert.ok(Number.isInteger(v) && v >= 0);
   assert.ok(j.gate.ranAt === null || typeof j.gate.ranAt === "string");
-  // The file is regenerated at build time; here only the shape and the gate-not-run rule are pinned,
-  // so a new skill or hook added by another lane does not turn this red.
-  if (!fs.existsSync(path.join(root, "docs/gate-last-run.json"))) assert.deepEqual(j.gate, { ranAt: null, results: [] });
+  // Counts are compared with the files on disk. Nothing regenerates the file at build time (package.json is not changed by this lane;
+  // docs/spec-issues.md, 24 Nov 2026), so after adding a skill, hook, agent, steering file, spec or workflow run
+  // `node scripts/judge-facts.mjs`; this test fails until you do.
+  assert.deepEqual(j, collectFacts(root));
+  // /judges imports a copy that sits under src/, because Vite refuses JavaScript imports from public/ (the build output carries the same facts).
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, "src/lib/judges/judge-facts.json"), "utf8")), j);
 });

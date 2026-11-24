@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import "../../styles/fonts.css";
+import "../../styles/tokens.css";
+import "../../styles/public-pages.css";
+import { SourcesPage } from "../../lib/sources/SourcesPage";
 
+// About and sources (docs/ui/screens.md S14, JUDGE 2.2). Prerendered; no script work of its own, so offline it is the cached page.
 export const Route = createFileRoute("/sources/")({
-  component: Placeholder,
+  component: SourcesPage,
+  head: () => ({ meta: [{ title: "Tatsuniya: about and sources" }] }),
 });
-
-// Placeholder shell route (DEPLOY 2.1): About and sources arrive with the JUDGE spec.
-function Placeholder() {
-  return <main />;
-}

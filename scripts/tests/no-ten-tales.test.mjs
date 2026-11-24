@@ -7,10 +7,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const TEN = /\b(?:ten|10)\s+(?:launch\s+)?(?:hausa\s+)?tales\b/i;
+const TEN = /\b(?:ten|10)\s+(?:launch\s+|folk[-\s])?(?:hausa\s+)?(?:folk[-\s])?(?:tales|stories)\b/i;
 
 test("the matcher catches the phrasings it must", () => {
-  for (const s of ["ten tales", "Ten Tales", "10 tales", "ten launch tales", "ten Hausa tales"]) assert.match(s, TEN, s);
+  for (const s of ["ten tales", "Ten Tales", "10 tales", "ten launch tales", "ten Hausa tales", "ten folk-tales", "ten folk tales", "ten stories"]) assert.match(s, TEN, s);
   assert.doesNotMatch("Seven tales, with more to come", TEN);
 });
 

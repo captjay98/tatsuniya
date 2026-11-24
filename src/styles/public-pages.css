@@ -1,0 +1,70 @@
+/* /judges, /sources and /pricing (docs/ui/screens.md S13 to S15). Uses the stage tokens of tokens.css; adds none.
+   Controls are at least 44x44 px and text at least 12 px. The judge-drawer rules are ported from mocks/theater/motion-theater.css
+   (.judge-drawer, .judge-head, .judge-steps, .judge-jump) and laid out in the page flow instead of floating. */
+.pub { background: var(--soot); color: var(--bone); min-height: 100vh; font-family: "Gentium Plus", Georgia, serif; line-height: 1.5; }
+.pub * { box-sizing: border-box; }
+.pub a { color: var(--lamp-hot); }
+.pub a:focus-visible, .pub button:focus-visible, .pub input:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
+
+.pub-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 12px 16px; border-bottom: 1px solid var(--ink-line); }
+.pub-brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.pub-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.pub-pill { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid var(--ochre); border-radius: 22px; color: var(--bone) !important; text-decoration: none; font-size: 0.9375rem; }
+.pub-pill[aria-current="page"] { background: var(--lamp); color: var(--soot) !important; border-color: var(--lamp); }
+
+.pub-main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+.pub h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; font-weight: 600; margin: 8px 0 4px; line-height: 1.2; }
+.pub h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; font-weight: 600; margin: 32px 0 8px; color: var(--ochre); }
+.pub h3 { font-size: 1.125rem; margin: 0 0 6px; font-weight: 600; }
+.pub p, .pub li { font-size: 1rem; max-width: 66ch; }
+.pub-lede { color: var(--bone-dim); margin: 0 0 16px; }
+.pub-muted { color: var(--bone-dim); font-size: 0.9375rem; }
+.pub code { font-size: 0.9375rem; color: var(--lamp-hot); overflow-wrap: anywhere; }
+.pub-note { border: 1px solid var(--lamp); background: var(--soot-2); border-radius: 8px; padding: 12px 16px; }
+.pub-sub { margin-top: 24px; color: var(--bone-dim); }
+
+.pub-button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 20px; border-radius: 22px; border: 1px solid var(--lamp); background: var(--lamp); color: var(--soot) !important; font: inherit; font-size: 1rem; cursor: pointer; text-decoration: none; }
+/* The reader's phone stylesheet hides #btn-judge-tour in the reader header (reader-phone.css). On this page it is the drawer's opener. */
+.pub #btn-judge-tour { display: inline-flex; }
+.pub-button:disabled { opacity: 0.7; cursor: progress; }
+
+.pub-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .pub-cards { grid-template-columns: 1fr 1fr; } }
+.pub-card { border: 1px solid var(--ink-line); border-radius: 8px; background: var(--soot-2); padding: 12px 16px; }
+.pub-dl { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 0; }
+.pub-dl dt { color: var(--bone-dim); font-size: 0.875rem; margin-top: 8px; }
+.pub-dl dd { margin: 0; overflow-wrap: anywhere; }
+.pub-links { list-style: none; margin: 0; padding: 0; }
+.pub-links a { min-height: 44px; display: inline-flex; align-items: center; }
+.pub-credits li { margin: 4px 0; }
+
+.pub-counts, .pub-gate { list-style: none; margin: 0 0 12px; padding: 0; }
+.pub-counts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pub-counts li { border: 1px solid var(--ink-line); border-radius: 4px; padding: 2px 10px; font-size: 0.9375rem; }
+.pub-gate li { padding: 2px 0; overflow-wrap: anywhere; }
+.pub-end { border-top: 1px solid var(--ink-line); margin-top: 32px; }
+
+/* Forms. Status is words plus an "Error:" prefix, never colour alone. */
+.pub-form { border: 1px solid var(--ink-line); border-radius: 8px; background: var(--soot-2); padding: 16px; display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+.pub-field { display: flex; flex-direction: column; gap: 4px; }
+.pub-field label { font-size: 0.9375rem; color: var(--bone-dim); }
+.pub-field input { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--ochre); background: var(--soot); color: var(--bone); font: inherit; font-size: 1rem; }
+.pub-field input[aria-invalid="true"] { border: 2px solid var(--danger); }
+.pub-err { margin: 0; color: var(--bone); font-size: 0.9375rem; border-left: 3px solid var(--danger); padding-left: 8px; }
+.pub-status { margin: 0; min-height: 1.5em; font-size: 0.9375rem; }
+.pub-form[data-state="success"] .pub-status { border-left: 3px solid var(--lamp); padding-left: 8px; }
+.pub-form .pub-button { align-self: flex-start; }
+
+/* The walkthrough drawer, ported from the mock. */
+.judge-drawer { margin: 16px 0; padding: 14px; border-radius: 14px; border: 1px solid rgba(224, 167, 96, 0.45); background: rgba(16, 12, 9, 0.96); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72); }
+.judge-drawer[hidden] { display: none; }
+.judge-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.pub .judge-head h2 { margin: 0; font-family: inherit; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--lamp); }
+.icon-close { min-width: 44px; min-height: 44px; border-radius: 22px; border: 1px solid var(--ink-line); background: transparent; color: var(--bone); font-size: 1.5rem; cursor: pointer; }
+.judge-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.judge-jump { display: flex; align-items: center; width: 100%; min-height: 44px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); font-size: 1rem; line-height: 1.42; color: var(--bone) !important; text-decoration: none; }
+.judge-jump:hover { border-color: var(--lamp); background: rgba(224, 167, 96, 0.1); }
+.judge-skip { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) { .pub *, .pub *::before, .pub *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+html[data-reduced-motion="true"] .pub *, html[data-reduced-motion="true"] .pub *::before, html[data-reduced-motion="true"] .pub *::after { animation: none !important; transition: none !important; }

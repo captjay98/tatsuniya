@@ -1,0 +1,16 @@
+{
+  "auta-dodo": {
+    "pages": "EN pp. 408-410 · HA pp. 151-152 (agent-checked)",
+    "scans": [
+      {
+        "label": "Scan of the printed book (Internet Archive)",
+        "href": "https://archive.org/details/cu31924026472278"
+      },
+      {
+        "label": "Scan of the Hausa text (Internet Archive)",
+        "href": "https://archive.org/details/cu31924026919518"
+      }
+    ],
+    "audio": "No narration: text only"
+  }
+}

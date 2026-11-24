@@ -17,7 +17,18 @@ const COUNTED = [
   ["workflows", ".kiro/workflows", (e) => e.isFile() && e.name.endsWith(".workflow.json")],
 ];
 
-const NOT_RUN = () => ({ ranAt: null, results: [] });
+// The seven commands of TATSU-R5.1, in the order the requirement names them. Each is listed whether or not it has a record.
+export const GATE_COMMANDS = [
+  "node .kiro/hooks/tests/run.mjs",
+  "node scripts/verify-tales.mjs",
+  "node scripts/check-tale-sync.mjs",
+  "node scripts/traceability.mjs --check",
+  "node scripts/verify-interfaces.mjs",
+  "node scripts/bundle-budget.mjs",
+  "node scripts/kiro-ready.mjs",
+];
+
+const NOT_RUN = () => ({ ranAt: null, results: GATE_COMMANDS.map((command) => ({ command, exit: null })) });
 
 function readGate(root) {
   try {
@@ -25,7 +36,11 @@ function readGate(root) {
     const ok =
       g && typeof g.ranAt === "string" && Array.isArray(g.results) &&
       g.results.every((r) => r && typeof r.command === "string" && (r.exit === null || Number.isInteger(r.exit)));
-    return ok ? { ranAt: g.ranAt, results: g.results.map((r) => ({ command: r.command, exit: r.exit })) } : NOT_RUN();
+    if (!ok) return NOT_RUN();
+    const rec = new Map(g.results.map((r) => [r.command, r.exit]));
+    const seven = GATE_COMMANDS.map((command) => ({ command, exit: rec.has(command) ? rec.get(command) : null }));
+    const extra = g.results.filter((r) => !GATE_COMMANDS.includes(r.command)).map((r) => ({ command: r.command, exit: r.exit }));
+    return { ranAt: g.ranAt, results: [...seven, ...extra] };
   } catch {
     return NOT_RUN();
   }
@@ -57,11 +72,18 @@ function main(argv) {
       return 2;
     }
   }
+  const defaultOut = out === undefined;
   out ??= path.join(root, "public/data/judge-facts.json");
   try {
     const facts = collectFacts(root);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, JSON.stringify(facts, null, 2) + "\n");
+    if (defaultOut) {
+      // The /judges route imports this copy: Vite refuses JavaScript imports from public/.
+      const copy = path.join(root, "src/lib/judges/judge-facts.json");
+      fs.mkdirSync(path.dirname(copy), { recursive: true });
+      fs.writeFileSync(copy, JSON.stringify(facts, null, 2) + "\n");
+    }
     console.log(`judge-facts: wrote ${path.relative(root, out) || out}; gate ${facts.gate.ranAt ?? "not run"}`);
     return 0;
   } catch (e) {
