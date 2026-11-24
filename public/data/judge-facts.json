@@ -1,0 +1,15 @@
+{
+  "generatedFrom": "filesystem",
+  "counts": {
+    "specs": 10,
+    "hooks": 22,
+    "agents": 16,
+    "skills": 21,
+    "steering": 20,
+    "workflows": 8
+  },
+  "gate": {
+    "ranAt": null,
+    "results": []
+  }
+}

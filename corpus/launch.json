@@ -1,0 +1,25 @@
+{
+  "reviewOrder": ["auta-dodo", "gizo-greedy-birds", "lion-leopard", "dodo-magic-door", "water-of-ladi", "cheated-death", "baby-witch-town"],
+  "stretchOrder": ["goat-hyena", "gizo-hyena-cubs", "gizo-lion"],
+  "free": ["auta-dodo", "gizo-greedy-birds", "lion-leopard"],
+  "tales": {
+    "auta-dodo": {
+      "frightLevel": "full-dark",
+      "isChant": false,
+      "title": { "ha": "Yadda Auta Ya Kashe Dodo" },
+      "fright": {
+        "events": [
+          { "beat": 4, "kind": "lamp", "score": 2 },
+          { "beat": 5, "kind": "sound", "score": 4 },
+          { "beat": 5, "kind": "lamp", "score": 2 },
+          { "beat": 6, "kind": "sound", "score": 1 },
+          { "beat": 7, "kind": "sound", "score": 1 },
+          { "beat": 8, "kind": "sound", "score": 4 },
+          { "beat": 8, "kind": "lamp", "score": 2 },
+          { "beat": 9, "kind": "sound", "score": 1 }
+        ],
+        "budget": { "peakThreshold": 4, "maxPeaks": 3, "maxTotalScore": 18, "minRecoverySeconds": 8, "maxVibrationPulses": 2 }
+      }
+    }
+  }
+}
