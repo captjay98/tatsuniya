@@ -1,0 +1,3001 @@
+{
+  "schemaVersion": 2,
+  "id": "auta-dodo",
+  "slug": "auta-dodo",
+  "number": 86,
+  "shortId": "86",
+  "roman": "LXXXVI",
+  "night": 3,
+  "status": "retelling-draft",
+  "title": {
+    "ha": "Yadda Auta Ya Kashe Dodo",
+    "en": "How Auta Killed Dodo"
+  },
+  "source": {
+    "collection": "tremearne-1913-1914",
+    "work": "Hausa Superstitions and Customs (1913) & Hausa Folk-Tales (1914)",
+    "author": "Hausa oral tradition (recorded in Northern Nigeria)",
+    "collectorTranslator": "A. J. N. Tremearne",
+    "year": 1913,
+    "hausaYear": 1914,
+    "story": 86,
+    "pages": "EN pp. 408-410 · HA pp. 151-152",
+    "hasAjami": false,
+    "scans": {
+      "primary": "https://archive.org/details/cu31924026472278",
+      "hausa": "https://archive.org/details/cu31924026919518"
+    },
+    "editorialNotes": [
+      "1913 editor endnote markers (1) 'grain-binns (1)' (EN p. 408, leaf 455) and (2) 'Sa(r)rikin Karma (2)' (EN p. 409, leaf 456): no footnotes appear at the foot of EN pp. 408-409 on the scans; both markers refer to Tremearne's back-of-book Notes section in Hausa Superstitions and Customs (1913), deferred to S10 for endnote-leaf transcription.",
+      "1913 editor printed variant (Tremearne, Hausa Superstitions and Customs, 1913, EN pp. 410-413, following 'That is all.'): A variant of this is the more common, perhaps. It states that there was once a certain Rich Man who had a Daughter named Barra, and a Son named Auta. The Father died, and the Mother also died. But as they were about to die, they said \"See here, Barra, you must not let him be unhappy, whatever he wants you to do, do it.\" The Brother and Sister lived there, and one day Auta began crying \"Kuhum,\" and she said \"What is it, Auta?\" He replied that he wanted to assemble all the Slaves, and to sell some, give others away, and kill the rest. Then she said \"Auta, what you want to do is not right.\" But he replied \"Mother and Father said that you must not make me unhappy.\" So she said \"Very well, do it.\" So he assembled all the Slaves, he sold some, he gave others away, and he killed the rest, so that of all the Slaves there were none left, and there had been a hundred! Then again he cried \"Kuhum,\" and she said \"What is it, Auta, the Brother of Barra?\" He replied \"I want to collect all our possessions, and burn them, the clothes, the cowries, the salt, the pounding implements, and the corn.\" Then she said \"Auta, Brother of Barra, what you want to do is not right.\" But he replied \"Mother and Father said that you must not make me unhappy.\" So she said \"Very well, do it.\" So he burned up all their possessions, and the house, so they had nothing to eat. Then she said \"Well, as far as I, Barra, am concerned, I had better take you up and go to another city lest you bring some other misfortune upon us, and kill us both.\" So she took him, and put him on her back, and went to another city, to the King's palace. Now the harvest was ripe, the corn was being brought from the farm, and the whole city assembled to go to the King's farm to get the corn (3). The King had two little Sons, and Barra said \"Now, Auta, you wait here and play with the King's Sons, for I am going to where the corn is being collected\" [and she went off]. After they had been together for a time, Auta said to the King's Sons \"Come and let us play Kirribi, kirribi, rup karupki\" (4), and, he continued, \"I'll lift up one of you, and throw him down on the ground, and then he can lift me up and throw me down also.\" So he lifted up one of them, and dashed him on the ground, and he died, and Auta threw him by the door of his Mother's hut. Then he lifted up the other, and dashed him on the ground, and he died too, and Auta threw him by the door of his Mother's hut. Now, as it happened, Barra was saying to herself \"Let me make haste and outstrip the Harvesters, and get in front of them all, perhaps Auta has done me another evil turn.\" So she outstripped them, and came, and found that Auta had killed both of the King's Sons, and was sitting down and playing in the dirt. No sooner had she arrived, than she snatched him up, put him on her back, and ran. As she was running away, the King returned and found that his two Sons had been killed, so everyone mounted his Horse, and said \"Pursue Barra, her Brother has killed the King's Sons.\" They would have been captured had not a White-Breasted Crow caught them up and flown off with them, and Auta repaid her kindness by wounding her with a sharp stick. The tale is then practically the same as the one above, but in addition to taking Dodo's tail, Auta placed his boots on the body. Next day the boots were taken to the King, who said that he whom the boots fitted had done the deed. So the whole city came and tried on the boots, but they did not fit. Then a certain Man said \"Ah! there is a Boy at the Old Woman's house.\" Then another said \"If all the Strong Men have failed to kill Dodo, could a Boy have done it?\" But the King said \"Summon him, however, one never knows.\" And when the Boy had come he put on the boots, and they fitted exactly (5), and then he produced Dodo's tail."
+    ]
+  },
+  "narrator": {
+    "name": "No narration yet",
+    "dialect": null,
+    "year": 1914
+  },
+  "review": {
+    "status": "retelling-draft",
+    "by": null,
+    "date": null,
+    "haSha256": "03402c60ff2328afc04bcf5319439994f84262f26e99869230adc211811f23de",
+    "needsNativeReview": true,
+    "linguistToneReviewed": false,
+    "note": "Print transcript records: agent-checked (agent-vision). Agent-checked against the scan, not human-proofread. Modern Boko is a draft awaiting a native Hausa reviewer."
+  },
+  "contentNotes": [
+    "killing",
+    "eating people",
+    "slavery",
+    "beating",
+    "marriage/wives",
+    "death"
+  ],
+  "fright": {
+    "level": "full-dark",
+    "dread": [
+      0.2,
+      0.35,
+      0.3,
+      0.55,
+      0.72,
+      0.8,
+      0.85,
+      0.95,
+      0.3,
+      0.1,
+      0.15,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0
+    ],
+    "silenceBefore": [
+      5,
+      8,
+      9
+    ],
+    "interactive": "seven-stones",
+    "interactiveSkipLabel": {
+      "ha": "Tsallake zuwa labari",
+      "en": "Skip to story"
+    },
+    "events": [
+      {
+        "beat": 4,
+        "kind": "lamp",
+        "score": 2
+      },
+      {
+        "beat": 5,
+        "kind": "sound",
+        "score": 4
+      },
+      {
+        "beat": 5,
+        "kind": "lamp",
+        "score": 2
+      },
+      {
+        "beat": 6,
+        "kind": "sound",
+        "score": 1
+      },
+      {
+        "beat": 7,
+        "kind": "sound",
+        "score": 1
+      },
+      {
+        "beat": 8,
+        "kind": "sound",
+        "score": 4
+      },
+      {
+        "beat": 8,
+        "kind": "lamp",
+        "score": 2
+      },
+      {
+        "beat": 9,
+        "kind": "sound",
+        "score": 1
+      }
+    ],
+    "budget": {
+      "peakThreshold": 4,
+      "maxPeaks": 3,
+      "maxTotalScore": 18,
+      "minRecoverySeconds": 8,
+      "maxVibrationPulses": 2
+    }
+  },
+  "scenes": {
+    "town": {
+      "id": "town",
+      "label": "Scene 1 · The town and the grain-bins",
+      "src": "art/auta-dodo/town.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/auta-dodo.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "Plate not yet made."
+    },
+    "compound": {
+      "id": "compound",
+      "label": "Scene 2 · The Old Woman's compound",
+      "src": "art/auta-dodo/compound.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/auta-dodo.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "Plate not yet made."
+    },
+    "lair": {
+      "id": "lair",
+      "label": "Scene 3 · The zaure porch and Dodo in the dark",
+      "src": "art/auta-dodo/lair.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "dread-shift",
+      "brief": "art/briefs/auta-dodo.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "Plate not yet made."
+    },
+    "dawn": {
+      "id": "dawn",
+      "label": "Scene 4 · Dawn and the dead Dodo",
+      "src": "art/auta-dodo/dawn.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "reveal",
+      "brief": "art/briefs/auta-dodo.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "Plate not yet made."
+    },
+    "court": {
+      "id": "court",
+      "label": "Scene 5 · The King's search and the reward",
+      "src": "art/auta-dodo/court.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/auta-dodo.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "Plate not yet made."
+    }
+  },
+  "beats": [
+    {
+      "n": 1,
+      "sceneId": "town",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": true,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Wani Dodo ya zo gari, yana kuka, yana cewa “A garin nan wane ni?” Duk gari sun ɓuya. Sai dare ya yi kuma, su duk sun ɓuya a cikin rafoniya.",
+      "colonial1913": "Wanni Dodo ya zo gari, yana kuka, yana chewa “A garin nan wane ni?” Duk gari sun boya. Sai dare ya yi kuma, su duk sun boya achikkin rafoniya.",
+      "en": "A certain Dodo came to the town, and began calling out “In this town who is able to fight with me ?” And the whole of the People hid, and at night they even lay in the grain-binns (1).",
+      "sourcePage": "HA p. 151 · EN p. 408",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "scans/auta-dodo/tremearne-p408.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 408 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Wani",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Dodo",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "zo",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "gari,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "yana",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "kuka,",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "yana",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "cewa",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "“A",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "garin",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "nan",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "wane",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ni?”",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Duk",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "gari",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "sun",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ɓuya.",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "Sai",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "dare",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ya",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "yi",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "kuma,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "su",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "duk",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "sun",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ɓuya",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "a",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "cikin",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "rafoniya.",
+          "t0": 11.6,
+          "t1": 11.9
+        }
+      ],
+      "notes": [
+        {
+          "w": "ɓuya",
+          "pos": "verb",
+          "gloss": "hid (the printed English: 'hid')",
+          "diff1913": "print: boya"
+        },
+        {
+          "w": "rafoniya",
+          "pos": "noun",
+          "gloss": "a grain store (the printed English: 'grain-binns')",
+          "diff1913": "print form kept; modern form unsure, for the Hausa reader"
+        }
+      ],
+      "hotspots": []
+    },
+    {
+      "n": 2,
+      "sceneId": "compound",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": true,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai wani yaro, wai shi Auta, ya ji labari, ya zo, ya kwanta a gidan wata tsofuwa. Dare ya yi, Dodo ya ce “Wane kamana a gari nan?” Yaro ya ce “Ni ne kamanka.”",
+      "colonial1913": "Sai wanni yaro, wai shi Auta, ya ji labari, ya zo, ya kwanta a gidan wota tsofuwa. Dare ya yi, Dodo ya che “Wane kamana a gari nan?” Yaro ya che “Ni ne kamanka.”",
+      "en": "Now a certain boy called Auta [Little Mite] heard about this, and he came and stopped at the house of an Old Woman in the town. And when night came, and Dodo was calling out “Who is my equal in this town?” Auta said “I am.”",
+      "sourcePage": "HA p. 151 · EN pp. 408-409",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "scans/auta-dodo/tremearne-p408.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, pp. 408-409 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "wani",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "yaro,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "wai",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "shi",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "Auta,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ya",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ji",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "labari,",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ya",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "zo,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "kwanta",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "a",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "gidan",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "wata",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "tsofuwa.",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "Dare",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ya",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "yi,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "Dodo",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ce",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "“Wane",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "kamana",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "a",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "gari",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "nan?”",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "Yaro",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "ya",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "ce",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "“Ni",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "ne",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "kamanka.”",
+          "t0": 13.2,
+          "t1": 13.5
+        }
+      ],
+      "notes": [
+        {
+          "w": "Auta",
+          "pos": "name",
+          "gloss": "the boy's name; the printed English glosses it [Little Mite]",
+          "diff1913": "print: Auta"
+        },
+        {
+          "w": "tsofuwa",
+          "pos": "adj",
+          "gloss": "old (the printed English: 'Old Woman')",
+          "diff1913": "print form kept; unsure"
+        }
+      ],
+      "hotspots": []
+    },
+    {
+      "n": 3,
+      "sceneId": "compound",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": true,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Kamacha ta ce “Kai yaro, ka hauka ne? Shiga daki ka ɓuya, ga Dodo ya zo.” Ya ce mata “Ki yi barci abinki.”",
+      "colonial1913": "Kamacha ta che “Kai yaro, ka hauka ne? Shiga daki ka boya, ga Dodo ya zo.” Ya che mata “ Ki yi barchi abinki.”",
+      "en": "But the Old Woman said “Are you mad, Boy? Come into the house quickly, Dodo is coming.” But Auta said “You go to sleep in peace.”",
+      "sourcePage": "HA p. 151 · EN p. 409",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "scans/auta-dodo/tremearne-p409.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Kamacha",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ta",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ce",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "“Kai",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "yaro,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ka",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "hauka",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ne?",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "Shiga",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "daki",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ka",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ɓuya,",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ga",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Dodo",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ya",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "zo.”",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "Ya",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ce",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "mata",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "“Ki",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "yi",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "barci",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "abinki.”",
+          "t0": 8.8,
+          "t1": 9.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 4,
+      "sceneId": "lair",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": true,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Ya tsinsti dutsi guda bakwai, ya sa wuta. Dodo na magana, yaro na amsa, har Dodo ya zo kusa ga ƙofan zaure.",
+      "colonial1913": "Ya tsinsti dutsi guda bakwai, ya sa wuta. Dodo na magana, yaro na amsa, har Dodo ya zo kussa ga kofan zaure.",
+      "en": "Then he picked up seven stones, and put them in the fire, and Dodo was calling out, and Auta answering back, until at last Dodo came up close to the door !",
+      "sourcePage": "HA p. 151 · EN p. 409",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "scans/auta-dodo/tremearne-p409.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Ya",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "tsinsti",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "dutsi",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "guda",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "bakwai,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "sa",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "wuta.",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "Dodo",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "na",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "magana,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "yaro",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "na",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "amsa,",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "har",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "Dodo",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ya",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "zo",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "kusa",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ga",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ƙofan",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "zaure.",
+          "t0": 8.4,
+          "t1": 8.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 5,
+      "sceneId": "lair",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": true,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Dodo ya ce “Wane ni?” Yaro ya ce “Ga ni.”",
+      "colonial1913": "Dodo ya che “ Wane ni?” Yaro ya che “Ga ni.”",
+      "en": "Then Dodo said “Where is he who is equal to me?” And Auta replied “See me.”",
+      "sourcePage": "HA p. 151 · EN p. 409",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "scans/auta-dodo/tremearne-p409.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Dodo",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ce",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "“Wane",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ni?”",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "Yaro",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ya",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ce",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "“Ga",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ni.”",
+          "t0": 3.6,
+          "t1": 3.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 6,
+      "sceneId": "lair",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": true,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Dodo ya sunkwiya, zaya shiga zaure kaman yaro. Yaro ya ɗauke dutsi ɗaya ya jefa mashi a baki. Dodo ya hadiye, ya koma a waje ya tsaya.",
+      "colonial1913": "Dodo ya sunkwiya, zaya shiga zaure kaman yaro. Yaro ya dauke dutsi daya ya jefa mashi a baki. Dodo ya hadiye, ya koma awoje ya tsaya.",
+      "en": "Then Dodo stooped down, so that he might enter the porch to seize Auta, but Auta took one of the stones and threw it into his mouth, and when Dodo had swallowed it, he went outside again and stood up.",
+      "sourcePage": "HA p. 151 · EN p. 409",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "scans/auta-dodo/tremearne-p409.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Dodo",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "sunkwiya,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "zaya",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "shiga",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "zaure",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "kaman",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "yaro.",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "Yaro",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ya",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ɗauke",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "dutsi",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ɗaya",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ya",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "jefa",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "mashi",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "a",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "baki.",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "Dodo",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ya",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "hadiye,",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "koma",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "a",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "waje",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "ya",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "tsaya.",
+          "t0": 10.4,
+          "t1": 10.7
+        }
+      ],
+      "notes": [
+        {
+          "w": "sunkwiya",
+          "pos": "verb",
+          "gloss": "stooped down (the printed English: 'stooped down')",
+          "diff1913": "print form kept; modern form unsure"
+        }
+      ],
+      "hotspots": []
+    },
+    {
+      "n": 7,
+      "sceneId": "lair",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": true,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Ya ce “Wane ni?” Yaro ya ce “Ni ne ka.” Dodo ya sake shiga zaure, yaro ya ɗauke wani dutsi kuma, ya jefa, Dodo ya hadiye, ya koma waje.",
+      "colonial1913": "Ya che “Wane ni?” Yaro ya che “Ni ne ka.” Dodo ya sake shiga zaure, yaro ya dauke wanni dutsi kuma, ya jefa, Dodo ya hadiye, ya koma woje.",
+      "en": "Then again Dodo said “Who is equal to me?” And Auta replied “I am equal to you.” So Dodo again tried to enter the porch, but Auta took another stone, and threw it, and Dodo swallowed it, and went outside again.",
+      "sourcePage": "HA p. 151 · EN p. 409",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "scans/auta-dodo/tremearne-p409.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Ya",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ce",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "“Wane",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ni?”",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "Yaro",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ce",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "“Ni",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ne",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ka.”",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Dodo",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "sake",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "shiga",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "zaure,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "yaro",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ya",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ɗauke",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "wani",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "dutsi",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "kuma,",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "jefa,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "Dodo",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ya",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "hadiye,",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ya",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "koma",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "waje.",
+          "t0": 11.2,
+          "t1": 11.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 8,
+      "sceneId": "lair",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": true,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Dodo ya sake zuwa, yaro ya sake jefawa, har dutsi bakwai sun ƙare. Dodo ya koma waje, ya zamma har gari ya waye, ya mutu.",
+      "colonial1913": "Dodo ya sake zuwa, yaro ya sake jefawa, har dutsi bakwai sun kare. Dodo ya koma woje, ya zamma har gari ya waye, ya mutu.",
+      "en": "And Dodo kept on coming, and Auta kept on throwing stones until the seven were finished. Then Dodo went outside again, and stayed until the dawn, when he died. [But Auta went out during the night and cut off Dodo's tail, and hid it in the house.]",
+      "sourcePage": "HA p. 151 · EN p. 409",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "scans/auta-dodo/tremearne-p409.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Dodo",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "sake",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "zuwa,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "yaro",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "sake",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "jefawa,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "har",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "dutsi",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "bakwai",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "sun",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ƙare.",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Dodo",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ya",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "koma",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "waje,",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ya",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "zamma",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "har",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "gari",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "waye,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ya",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "mutu.",
+          "t0": 9.6,
+          "t1": 9.9
+        }
+      ],
+      "notes": [
+        {
+          "w": "[But Auta went out…]",
+          "pos": "note",
+          "gloss": "The printed English puts this bracketed sentence at the end of its paragraph 4. In the Hausa the same event is the last sentence of paragraph 5 (beat 9). Kept here with the English as printed.",
+          "diff1913": "editors' placement, not ours"
+        }
+      ],
+      "hotspots": [],
+      "interactive": "seven-stones"
+    },
+    {
+      "n": 9,
+      "sceneId": "dawn",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Mata suka fita da safi za su rafi, suka tafi, suka ga Dodo ya mutu. Suka sa hannu suka yi ƙururuwa “U, U, U.” Yaro ya tashi da da dare ya yanke wuciyar Dodo, ya zo ya ɓoye ta a gida.",
+      "colonial1913": "Mata suka fitta da safi zasu rafi, suka taffi, suka ga Dodo ya mutu. Suka sa hanu suka yi kururuwa “U, U, U.” Yaro ya tashi da da dare ya yanke wuchiyar Dodo, ya zo ya boye ta a gida.",
+      "en": "Now in the morning, the Women came out of their houses to go to the stream, but, as they were going, they saw Dodo lying where he had died. Then they put their hands to their mouths and gave the alarm, calling out “U, U, U.”",
+      "sourcePage": "HA p. 151 · EN p. 409",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "scans/auta-dodo/tremearne-p409.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Mata",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "suka",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "fita",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "da",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "safi",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "za",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "su",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "rafi,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "suka",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "tafi,",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "suka",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ga",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "Dodo",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ya",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "mutu.",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "Suka",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "sa",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "hannu",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "suka",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "yi",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ƙururuwa",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "“U,",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "U,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "U.”",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "Yaro",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "ya",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "tashi",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "da",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "da",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "dare",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "ya",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "yanke",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "wuciyar",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "Dodo,",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "ya",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "zo",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "ya",
+          "t0": 14.4,
+          "t1": 14.7
+        },
+        {
+          "w": "ɓoye",
+          "t0": 14.8,
+          "t1": 15.1
+        },
+        {
+          "w": "ta",
+          "t0": 15.2,
+          "t1": 15.5
+        },
+        {
+          "w": "a",
+          "t0": 15.6,
+          "t1": 15.9
+        },
+        {
+          "w": "gida.",
+          "t0": 16,
+          "t1": 16.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 10,
+      "sceneId": "dawn",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sarkin gari da safi ya sa masu ganga su yi kiɗi gari duk su taru. Ya ce da masu yaƙinshi “Ku tafi wurin Dodo, ku duba ko shina da rai, wanda ya kissa shi, em ba shi bawa goma.”",
+      "colonial1913": "Sarikin gari da safi ya sa masu-ganga su yi kiddi gari duk su taru. Ya che da masu-yakinshi “ Ku taffi wurin Dodo, ku duba ko shina da rai, wanda ya kissa shi, em ba shi bawa goma.”",
+      "en": "Then the King told the Drummers to beat the assembly, and said to his Soldiers “Go to where Dodo is, and see if he be alive or not, to him who has killed him I will give ten Slaves.”",
+      "sourcePage": "HA p. 151 · EN p. 409",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "scans/auta-dodo/tremearne-p409.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 409 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Sarkin",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "gari",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "da",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "safi",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ya",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "sa",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "masu",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ganga",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "su",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "yi",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "kiɗi",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "gari",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "duk",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "su",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "taru.",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "Ya",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ce",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "da",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "masu",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "yaƙinshi",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "“Ku",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "tafi",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "wurin",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "Dodo,",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ku",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "duba",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ko",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "shina",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "da",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "rai,",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "wanda",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "ya",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "kissa",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "shi,",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "em",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "ba",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "shi",
+          "t0": 14.4,
+          "t1": 14.7
+        },
+        {
+          "w": "bawa",
+          "t0": 14.8,
+          "t1": 15.1
+        },
+        {
+          "w": "goma.”",
+          "t0": 15.2,
+          "t1": 15.5
+        }
+      ],
+      "notes": [
+        {
+          "w": "masu ganga",
+          "pos": "noun",
+          "gloss": "drummers (the printed English: 'Drummers')",
+          "diff1913": "print: masu-ganga"
+        }
+      ],
+      "hotspots": []
+    },
+    {
+      "n": 11,
+      "sceneId": "dawn",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Kowane ya zo dokinsa da ya ga Dodo sai ya koma a guje. Sai sarkin karma, mai takobi, ya zo, ya duba, ya ga Dodo ba rai, sai ya tafi ya ce da mutanen gari “Ku zo, ga shi ya mutu.”",
+      "colonial1913": "Kowanni ya zo dokinsa da ya ga Dodo sai ya koma aguje. Sai sarikin karma, mai-takobi, ya zo, ya duba, ya ga Dodo ba rai, sai ya taffi ya che da mutanen gari “ Ku zo, ga shi ya mutu.”",
+      "en": "But as each one came near, his Horse saw Dodo, and at once bolted, until at last the Sa(r)rikin Karma (2), the Swordsman, came, and when he had examined Dodo, he saw that he was lifeless, so he went and said to the Townsmen “Come, look, he is dead.”",
+      "sourcePage": "HA p. 151 · EN pp. 409-410",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "scans/auta-dodo/tremearne-p409.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, pp. 409-410 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Kowane",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "zo",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "dokinsa",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "da",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ga",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "Dodo",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "sai",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ya",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "koma",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "a",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "guje.",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Sai",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "sarkin",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "karma,",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "mai",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "takobi,",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ya",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "zo,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ya",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "duba,",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ya",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ga",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "Dodo",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "ba",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "rai,",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "sai",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "ya",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "tafi",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "ya",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "ce",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "da",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "mutanen",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "gari",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "“Ku",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "zo,",
+          "t0": 14.4,
+          "t1": 14.7
+        },
+        {
+          "w": "ga",
+          "t0": 14.8,
+          "t1": 15.1
+        },
+        {
+          "w": "shi",
+          "t0": 15.2,
+          "t1": 15.5
+        },
+        {
+          "w": "ya",
+          "t0": 15.6,
+          "t1": 15.9
+        },
+        {
+          "w": "mutu.”",
+          "t0": 16,
+          "t1": 16.3
+        }
+      ],
+      "notes": [
+        {
+          "w": "sarkin karma",
+          "pos": "title",
+          "gloss": "the Swordsman (the printed English: 'Sa(r)rikin Karma (2), the Swordsman'); the footnote (2) of the 1913 book is not in our transcript",
+          "diff1913": "print: sarikin karma"
+        }
+      ],
+      "hotspots": []
+    },
+    {
+      "n": 12,
+      "sceneId": "dawn",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sa’an nan suka tashi duk da dokinsu, suka tafi wurin Dodo.",
+      "colonial1913": "Sa’anan suka tashi duk da dokinsu, suka taffi wurin Dodo.",
+      "en": "So then they all arose, and their Horses also, and went to where Dodo was.",
+      "sourcePage": "HA p. 151 · EN p. 410",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "textImg": "scans/auta-dodo/tremearne-p410.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 410 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Sa’an",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "nan",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "suka",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "tashi",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "duk",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "da",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "dokinsu,",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "suka",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "tafi",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "wurin",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Dodo.",
+          "t0": 4,
+          "t1": 4.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 13,
+      "sceneId": "court",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sa’an nan sarki ya nema a cikin gari duk, ba ya samu maikissa ba. Sa’an nan wani ya ce “Ina ji wani yaro shina amsa ma Dodo magana a gidan kamacha.”",
+      "colonial1913": "Sa’anan sariki ya nema achikkin gari duk, ba ya samu maikissa ba. Sa’anan wanni ya che “Ina ji wanni yaro shina amsa ma Dodo magana a gidan kamacha.”",
+      "en": "Then the King sought all over the city, but could not find his Slayer, until one Man said “I heard a certain Boy answering Dodo back from the Old Woman's house.”",
+      "sourcePage": "HA p. 152 · EN p. 410",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p152.webp",
+        "textImg": "scans/auta-dodo/tremearne-p410.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 152 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 410 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Sa’an",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "nan",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "sarki",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ya",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "nema",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "a",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "cikin",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "gari",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "duk,",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ba",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ya",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "samu",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "maikissa",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ba.",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Sa’an",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "nan",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "wani",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ya",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ce",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "“Ina",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ji",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "wani",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "yaro",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "shina",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "amsa",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "ma",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "Dodo",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "magana",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "a",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "gidan",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "kamacha.”",
+          "t0": 12,
+          "t1": 12.3
+        }
+      ],
+      "notes": [
+        {
+          "w": "maikissa",
+          "pos": "noun",
+          "gloss": "slayer, the one who killed him (the printed English: 'his Slayer')",
+          "diff1913": "print: maikissa, kept as printed; the print breaks the word at a line end and the Hausa reader decides between maikissa and mai-kissa"
+        }
+      ],
+      "hotspots": []
+    },
+    {
+      "n": 14,
+      "sceneId": "court",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Ya ce “To, ka tafi gidan, ka duba, idan yaro na nan, a zo da shi.”",
+      "colonial1913": "Ya che “To, ka taffi gidan, ka duba, idan yaro na nan, azo da shi.”",
+      "en": "So the King said “Is that so? Go to the house, and see, and if the Boy is there bring him.”",
+      "sourcePage": "HA p. 152 · EN p. 410",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p152.webp",
+        "textImg": "scans/auta-dodo/tremearne-p410.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 152 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 410 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Ya",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ce",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "“To,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ka",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "tafi",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "gidan,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ka",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "duba,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "idan",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "yaro",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "na",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "nan,",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "a",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "zo",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "da",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "shi.”",
+          "t0": 6,
+          "t1": 6.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 15,
+      "sceneId": "court",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Aka tafi, aka zo da yaron. Sa’an nan yaro ya zo da wuciar Dodo. Ya mika ma sarki.",
+      "colonial1913": "Aka taffi, akazo da yaron. Sa’anan yaro ya zo da wuchiar Dodo. Ya mika ma sariki.",
+      "en": "So they went and brought Auta, and he brought Dodo's tail, and showed it to the King.",
+      "sourcePage": "HA p. 152 · EN p. 410",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p152.webp",
+        "textImg": "scans/auta-dodo/tremearne-p410.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 152 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 410 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Aka",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "tafi,",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "aka",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "zo",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "da",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "yaron.",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "Sa’an",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "nan",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "yaro",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ya",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "zo",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "da",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "wuciar",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Dodo.",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Ya",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "mika",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ma",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "sarki.",
+          "t0": 6.8,
+          "t1": 7.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 16,
+      "sceneId": "court",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sarki ya kama bawa goma ya ba shi, ya kawo yarshi ya ba shi, ya nema gida ya ba shi. Wannan ya ƙare.",
+      "colonial1913": "Sariki ya kama bawa goma ya ba shi, ya kawo yarshi ya ba shi, ya nema gida ya ba shi. Wannan ya kare.",
+      "en": "Then the King chose ten Slaves and gave them to him, he brought his Daughter and married her to him, and he chose a house and gave it to him. That is all.",
+      "sourcePage": "HA p. 152 · EN p. 410",
+      "sourceSpread": {
+        "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p152.webp",
+        "textImg": "scans/auta-dodo/tremearne-p410.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 152 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 410 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Sarki",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "kama",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "bawa",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "goma",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ba",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "shi,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ya",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "kawo",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "yarshi",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ba",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "shi,",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ya",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "nema",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "gida",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ya",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ba",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "shi.",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "Wannan",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ƙare.",
+          "t0": 8.8,
+          "t1": 9.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    }
+  ],
+  "hikima": {
+    "ha": "Sarki ya kama bawa goma ya ba shi, ya kawo yarshi ya ba shi, ya nema gida ya ba shi. Wannan ya ƙare.",
+    "en": "Then the King chose ten Slaves and gave them to him, he brought his Daughter and married her to him, and he chose a house and gave it to him. That is all.",
+    "provenance": "EN pp. 408-410 · HA pp. 151-152 (the closing beat of the telling, copied, not written)"
+  },
+  "prompts": []
+}

@@ -245,3 +245,152 @@ test("D35: narrator.dialect is null when the source states none, and comes from 
   assert.equal(run(root2, "--tale", "test-tale").status, 0);
   assert.equal(JSON.parse(fs.readFileSync(out(root2), "utf8")).narrator.dialect, "Kano");
 });
+
+// Owner decision 24 Nov 2026 (option b): corpus/align/<slug>.json maps HA sentence indexes to EN sentence indexes,
+// beat by beat, for the listed paragraphs only. Test text below is not folk-tale text.
+const MISMATCH = structuredClone(TRANSCRIPT);
+MISMATCH.paragraphs[0].en = "A boy said \u201cWhere?\u201d He went. He came back and sat."; // 4 HA sentences, 3 EN
+const ALIGN = { slug: "test-tale", paragraphs: { 1: [{ ha: [0, 1, 2], en: [0, 1] }, { ha: [3], en: [2] }] } };
+function withAlign(align, transcript = MISMATCH) {
+  const root = makeRoot({ transcript });
+  fs.mkdirSync(path.join(root, "corpus/align"), { recursive: true });
+  if (align !== null) fs.writeFileSync(path.join(root, "corpus/align/test-tale.json"), typeof align === "string" ? align : JSON.stringify(align, null, 2));
+  return root;
+}
+
+test("alignment map: a listed paragraph is split by the map, and the golden join of HA and EN is unchanged", () => {
+  const root = withAlign(ALIGN);
+  const r = run(root, "--tale", "test-tale");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const t = JSON.parse(fs.readFileSync(out(root), "utf8"));
+  assert.equal(t.beats.length, 3);
+  assert.equal(t.beats[0].en, "A boy said \u201cWhere?\u201d He went.");
+  assert.equal(t.beats[1].en, "He came back and sat.");
+  assert.equal(t.beats[0].colonial1913 + " " + t.beats[1].colonial1913, MISMATCH.paragraphs[0].colonial1913);
+  assert.equal(t.beats[0].en + " " + t.beats[1].en, MISMATCH.paragraphs[0].en);
+});
+
+test("alignment map: an unlisted count mismatch still exits 1, with or without a map for other paragraphs", () => {
+  assert.equal(run(withAlign(null), "--tale", "test-tale").status, 1);
+  const other = { slug: "test-tale", paragraphs: { 2: [{ ha: [0], en: [0] }] } };
+  const r = run(withAlign(other), "--tale", "test-tale");
+  assert.equal(r.status, 1);
+  assert.match(r.stdout + r.stderr, /paragraph 1.*sentence/);
+});
+
+test("alignment map: a map that drops, duplicates, reorders or oversizes a sentence exits 1", () => {
+  const bad = {
+    dropsHa: [{ ha: [0, 1], en: [0, 1] }, { ha: [3], en: [2] }],
+    dropsEn: [{ ha: [0, 1, 2], en: [0, 1] }, { ha: [3], en: [] }],
+    dupHa: [{ ha: [0, 1, 2], en: [0, 1] }, { ha: [2, 3], en: [2] }],
+    dupEn: [{ ha: [0, 1, 2], en: [0, 1] }, { ha: [3], en: [1, 2] }],
+    order: [{ ha: [3], en: [2] }, { ha: [0, 1, 2], en: [0, 1] }],
+    tooBig: [{ ha: [0, 1, 2, 3], en: [0, 1, 2] }],
+    pastEnd: [{ ha: [0, 1, 2], en: [0, 1] }, { ha: [3], en: [2, 3] }],
+  };
+  for (const [name, groups] of Object.entries(bad)) {
+    const r = run(withAlign({ slug: "test-tale", paragraphs: { 1: groups } }), "--tale", "test-tale");
+    assert.equal(r.status, 1, `${name} must fail`);
+    assert.match(r.stdout + r.stderr, /alignment map/i, name);
+  }
+});
+
+test("alignment map: a wrong slug, a paragraph that does not exist, or bad JSON exits 1", () => {
+  for (const a of [{ ...ALIGN, slug: "other-tale" }, { slug: "test-tale", paragraphs: { ...ALIGN.paragraphs, 9: [{ ha: [0], en: [0] }] } }, "{ not json"]) {
+    const r = run(withAlign(a), "--tale", "test-tale");
+    assert.equal(r.status, 1);
+    assert.match(r.stdout + r.stderr, /alignment map/i);
+  }
+});
+
+test("alignment map: a map changes no tale text (every other byte of a map-free compile of a matching paragraph is the same)", () => {
+  // paragraph 1 has 4 HA and 4 EN sentences here; the map re-pairs it as 3 + 1, which is what the default does
+  const root = makeRoot();
+  fs.mkdirSync(path.join(root, "corpus/align"), { recursive: true });
+  assert.equal(run(root, "--tale", "test-tale").status, 0);
+  const plain = fs.readFileSync(out(root), "utf8");
+  fs.writeFileSync(path.join(root, "corpus/align/test-tale.json"), JSON.stringify({ slug: "test-tale", paragraphs: { 1: [{ ha: [0, 1, 2], en: [0, 1, 2] }, { ha: [3], en: [3] }] } }));
+  assert.equal(run(root, "--tale", "test-tale", "--check").status, 0);
+  assert.equal(fs.readFileSync(out(root), "utf8"), plain);
+});
+
+test("alignment map: the real auta-dodo map compiles to the on-disk tale's colonial1913 and en, beat for beat", () => {
+  assert.ok(fs.existsSync(path.join(repo, "corpus/align/auta-dodo.json")), "corpus/align/auta-dodo.json");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "compile-tales-ad-"));
+  cleanup.push(root);
+  fs.cpSync(path.join(repo, "config"), path.join(root, "config"), { recursive: true });
+  fs.mkdirSync(path.join(root, "corpus"), { recursive: true });
+  for (const d of ["clean", "align"]) fs.cpSync(path.join(repo, "corpus", d), path.join(root, "corpus", d), { recursive: true });
+  for (const f of ["candidates.json", "launch.json"]) fs.copyFileSync(path.join(repo, "corpus", f), path.join(root, "corpus", f));
+  const r = spawnSync("node", [script, "--tale", "auta-dodo", "--root", root], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const fresh = JSON.parse(fs.readFileSync(path.join(root, "public/data/tales/auta-dodo.json"), "utf8"));
+  const disk = JSON.parse(fs.readFileSync(path.join(repo, "public/data/tales/auta-dodo.json"), "utf8"));
+  assert.equal(fresh.beats.length, disk.beats.length);
+  for (const f of ["colonial1913", "en"]) assert.deepEqual(fresh.beats.map((b) => b[f]), disk.beats.map((b) => b[f]), f);
+});
+
+// Conductor ruling (24 Nov 2026, option b): (1) ha drops the print's stray space after an opening quote,
+// colonial1913 keeps it; (2) the map may carry a page break; (3) --check compares compiler-owned fields only.
+test("ha drops a stray space after an opening quotation mark; colonial1913 keeps the print", () => {
+  const t = structuredClone(TRANSCRIPT);
+  t.paragraphs[0].colonial1913 = "Wani yaro ya che \u201C Ina?\u201D Ya tafi. Ya dawo. Ya zauna.";
+  t.paragraphs[0].en = "A boy said \u201CWhere?\u201D He went. He came back. He sat.";
+  const root = makeRoot({ transcript: t });
+  const r = run(root, "--tale", "test-tale");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const tale = JSON.parse(fs.readFileSync(out(root), "utf8"));
+  assert.match(tale.beats[0].colonial1913, /\u201C Ina/);
+  assert.match(tale.beats[0].ha, /\u201CIna\?/);
+  assert.doesNotMatch(tale.beats[0].ha, /\u201C /);
+  assert.deepEqual(checkWordParity(tale), []);
+});
+
+const TWO_PAGES = structuredClone(MISMATCH);
+TWO_PAGES.paragraphs[0].page = "HA p. 151 \u00B7 EN pp. 408-409";
+test("alignment map: enPageBreak gives each beat its own EN pages; the break sentence spans both pages", () => {
+  const align = { slug: "test-tale", paragraphs: { 1: { enPageBreak: 1, beats: ALIGN.paragraphs[1] } } };
+  const root = withAlign(align, TWO_PAGES);
+  const r = run(root, "--tale", "test-tale");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const t = JSON.parse(fs.readFileSync(out(root), "utf8"));
+  assert.equal(t.beats[0].sourcePage, "HA p. 151 \u00B7 EN pp. 408-409");
+  assert.equal(t.beats[1].sourcePage, "HA p. 151 \u00B7 EN p. 409");
+  assert.equal(t.beats[2].sourcePage, "HA p. 152 \u00B7 EN p. 410");
+});
+
+test("alignment map: a bad enPageBreak exits 1 (single-page paragraph, out of range, not an integer)", () => {
+  const one = structuredClone(MISMATCH);
+  one.paragraphs[0].page = "HA p. 151 \u00B7 EN p. 409";
+  const cases = [[1, one], [7, TWO_PAGES], [1.5, TWO_PAGES], [-1, TWO_PAGES]];
+  for (const [k, tr] of cases) {
+    const r = run(withAlign({ slug: "test-tale", paragraphs: { 1: { enPageBreak: k, beats: ALIGN.paragraphs[1] } } }, tr), "--tale", "test-tale");
+    assert.equal(r.status, 1, `enPageBreak ${k}`);
+    assert.match(r.stdout + r.stderr, /alignment map/i);
+  }
+});
+
+test("enrichment is preserved on write and ignored by --check; compiler-owned fields still fail it", () => {
+  const root = makeRoot();
+  assert.equal(run(root, "--tale", "test-tale").status, 0);
+  const t = JSON.parse(fs.readFileSync(out(root), "utf8"));
+  t.scenes.s1.label = "Hand-made scene";
+  t.fright.dread[0] = 2;
+  t.beats[0].notes = [{ w: "x" }];
+  t.beats[0].words = t.beats[0].words.map((w) => ({ ...w, t1: 9 }));
+  fs.writeFileSync(out(root), `${JSON.stringify(t, null, 2)}\n`);
+  assert.equal(run(root, "--tale", "test-tale", "--check").status, 0, "enrichment edits do not fail --check");
+  assert.equal(run(root, "--tale", "test-tale").status, 0);
+  const again = JSON.parse(fs.readFileSync(out(root), "utf8"));
+  assert.equal(again.scenes.s1.label, "Hand-made scene");
+  assert.equal(again.fright.dread[0], 2);
+  assert.deepEqual(again.beats[0].notes, [{ w: "x" }]);
+  assert.equal(again.beats[0].words[0].t1, 9);
+  // a compiler-owned field fails --check
+  for (const mutate of [(x) => { x.beats[0].en += " X"; }, (x) => { x.beats[0].sourcePage = "HA p. 9 \u00B7 EN p. 9"; }, (x) => { x.beats.pop(); }]) {
+    const c = structuredClone(again);
+    mutate(c);
+    fs.writeFileSync(out(root), `${JSON.stringify(c, null, 2)}\n`);
+    assert.equal(run(root, "--tale", "test-tale", "--check").status, 1);
+  }
+});

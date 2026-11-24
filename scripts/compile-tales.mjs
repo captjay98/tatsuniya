@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { compileTale, parseBoko } from "../src/lib/compile-tale.js";
+import { compileTale, parseBoko, mergeEnrichment, ownedView } from "../src/lib/compile-tale.js";
 import { buildIndex } from "../src/lib/build-catalogue.js";
 import { readCatalogue } from "./lib/catalogue.mjs";
 import { loadPackConfig } from "./lib/pack-config.mjs";
@@ -106,25 +106,36 @@ let changes;
 try { changes = parseBoko(readText(`corpus/clean/${slug}.boko.md`)); } catch (e) { fail(`corpus/clean/${slug}.boko.md: ${e instanceof Error ? e.message : e}`); }
 const fright = readJson("config/fright.json");
 
+// Optional alignment map (owner decision 24 Nov 2026): corpus/align/<slug>.json, for paragraphs whose HA and EN
+// sentence counts differ. Absent file = no map. Bad JSON fails loudly.
+let alignment;
+const alignRel = `corpus/align/${slug}.json`;
+if (fs.existsSync(path.join(root, alignRel))) {
+  try { alignment = JSON.parse(fs.readFileSync(path.join(root, alignRel), "utf8")); } catch (e) { fail(`alignment map ${alignRel} is not valid JSON: ${e instanceof Error ? e.message : e}`); }
+}
+
 let result;
 try {
-  result = compileTale({ candidate, launchEntry: launch.tales?.[slug], transcript: { editorialNotes: [], ...transcript }, changes, fright });
+  result = compileTale({ candidate, launchEntry: launch.tales?.[slug], transcript: { editorialNotes: [], ...transcript }, changes, fright, alignment });
 } catch (e) {
   fail(`${slug}: ${e instanceof Error ? e.message : e}`);
 }
 const rel = `public/data/tales/${slug}.json`;
-const text = `${JSON.stringify(result.tale, null, 2)}\n`;
+let existing = null;
+try { existing = JSON.parse(fs.readFileSync(path.join(root, rel), "utf8")); } catch { /* absent or unreadable: nothing to keep */ }
+// Conductor ruling 24 Nov 2026: scenes, fright and per-beat enrichment are kept on write and left out of --check.
+const finalTale = mergeEnrichment(result.tale, existing);
+const text = `${JSON.stringify(finalTale, null, 2)}\n`;
 
 // CORP 5.3 (CORP-R9.2): the pack must be inside config/pack.json before anything is written.
 let packCfg;
 try { packCfg = loadPackConfig(root); } catch (e) { fail(e instanceof Error ? e.message : String(e)); }
-const packFaults = checkPackBudget(listPackFiles(result.tale, root, { jsonBytes: Buffer.byteLength(text) }).files, packCfg);
+const packFaults = checkPackBudget(listPackFiles(finalTale, root, { jsonBytes: Buffer.byteLength(text) }).files, packCfg);
 if (packFaults.length) fail(`${slug}: pack over budget:\n${packFaults.map((x) => `  ${x.message}`).join("\n")}`);
 
 if (check) {
-  let have = null;
-  try { have = fs.readFileSync(path.join(root, rel), "utf8"); } catch { /* absent */ }
-  if (have !== text) fail(`${rel} ${have === null ? "does not exist and" : ""} differs from a fresh compile`);
+  const same = existing !== null && JSON.stringify(ownedView(existing)) === JSON.stringify(ownedView(result.tale));
+  if (!same) fail(`${rel} ${existing === null ? "does not exist and" : ""} differs from a fresh compile (compiler-owned fields: colonial1913, en, ha, sourcePage, beat count and order, and every field outside scenes and fright)`);
   process.stdout.write(`compile-tales: ${rel} matches a fresh compile\n`);
   process.exit(0);
 }

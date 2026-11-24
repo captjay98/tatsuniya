@@ -1,0 +1,32 @@
+{
+  "slug": "auta-dodo",
+  "note": "Pairing of 1914 HA sentences with 1913 EN sentences (0-based) for paragraphs whose counts differ. Derived from the hand-split public/data/tales/auta-dodo.json beats (2-4, 5-6, 10-12, 13-16), not invented. enPageBreak = the EN sentence in which the page turns: paragraph 2 turns inside sentence 1 (scan tremearne-p409 opens 'town?' Auta said 'I am.'), paragraph 6 inside sentence 1 (p. 409 ends 'he saw that he was life-', clean file record). Indexes only; no text.",
+  "paragraphs": {
+    "2": {
+      "enPageBreak": 1,
+      "beats": [
+        { "ha": [0, 1, 2], "en": [0, 1, 2] },
+        { "ha": [3, 4, 5], "en": [3, 4, 5] },
+        { "ha": [6, 7], "en": [6] }
+      ]
+    },
+    "3": [
+      { "ha": [0, 1], "en": [0, 1] },
+      { "ha": [2, 3, 4], "en": [2] }
+    ],
+    "6": {
+      "enPageBreak": 1,
+      "beats": [
+        { "ha": [0, 1], "en": [0] },
+        { "ha": [2, 3], "en": [1] },
+        { "ha": [4], "en": [2] }
+      ]
+    },
+    "7": [
+      { "ha": [0, 1], "en": [0] },
+      { "ha": [2], "en": [1, 2] },
+      { "ha": [3, 4, 5], "en": [3] },
+      { "ha": [6, 7], "en": [4, 5] }
+    ]
+  }
+}

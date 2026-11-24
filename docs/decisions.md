@@ -465,3 +465,10 @@ These are Gemini Voice Design voices created in the owner's project. They supers
 - `narrator.dialect` in tale JSON schema v2 is `"Kano" | null` (`src/lib/tale-schema.js`, `docs/interfaces.md` 1.1). `"Kano"` stays the only non-null value; `narrator.year` stays a required integer.
 - `auta-dodo` sets `narrator.dialect` to `null` because the 1913-1914 source does not state a dialect. The beat 10 word-note key `masu-ganga` becomes `masu ganga` (key only; no tale text changes).
 - Not changed: `src/lib/compile-tale.js:244` still writes `"Kano"` for every compiled tale, so a recompile of `auta-dodo` will put `"Kano"` back until that line is changed (open, see `docs/spec-issues.md`).
+
+## D36. Compiler alignment-override map for unequal sentence counts (24 Nov 2026, owner approved, option b)
+
+**Decision (owner message of 24 Nov 2026, `auta-dodo-sentence-alignment`).**
+- Where a paragraph's 1913 English and 1914 Hausa sentence counts differ, the pairing is given by `corpus/align/<slug>.json` (indexes only, no text; outside `corpus/clean/`; documented in `docs/interfaces.md` 1.4). `src/lib/compile-tale.js` uses it only for the paragraphs it lists; any other count mismatch still fails.
+- `corpus/align/auta-dodo.json` lists paragraphs 2 (8 HA, 7 EN), 3 (5, 3), 6 (5, 3) and 7 (8, 6). All four failed, not only paragraph 2. The pairing is read off the existing hand-split `public/data/tales/auta-dodo.json` beats (2-4, 5-6, 10-12, 13-16), whose English joins back to each paragraph's `en` exactly (checked).
+- A map that drops, repeats or reorders a sentence, or gives a beat more than 3 Hausa sentences, fails the compile. No tale text changes.

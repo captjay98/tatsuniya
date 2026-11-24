@@ -67,16 +67,16 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | LIB-R6 | 7 | 7 | 4 | 2 | LIB 4.1, LIB 4.5 |
 | LIB-R7 | 3 | 3 | 1 | 0 | LIB 4.4 |
 | LIB-R8 | 6 | 6 | 3 | 0 | LIB 4.1, LIB 4.5, LIB 4.6 |
-| LIB-R9 | 4 | 4 | 3 | 0 | LIB 5.1, LIB 5.2, LIB 5.3 |
+| LIB-R9 | 4 | 4 | 3 | 1 | LIB 5.2, LIB 5.3 |
 | PACK-R1 | 5 | 5 | 2 | 0 | PACK 1.1, PACK 1.2 |
 | PACK-R2 | 3 | 3 | 1 | 0 | PACK 1.3 |
 | PACK-R3 | 4 | 4 | 1 | 0 | PACK 2.1 |
 | PACK-R4 | 5 | 5 | 2 | 0 | PACK 3.1, PACK 3.2 |
 | PACK-R5 | 7 | 7 | 3 | 0 | PACK 4.1, PACK 4.2, PACK 4.3 |
 | PACK-R6 | 6 | 6 | 5 | 0 | PACK 5.1, PACK 5.2, PACK 5.3, PACK 5.4, PACK 5.5 |
-| JUDGE-R1 | 7 | 7 | 4 | 0 | JUDGE 1.1, JUDGE 1.2, JUDGE 1.3, JUDGE 2.1 |
-| JUDGE-R2 | 6 | 6 | 2 | 0 | JUDGE 2.2, JUDGE 2.3 |
-| JUDGE-R3 | 6 | 6 | 2 | 0 | JUDGE 2.4, JUDGE 2.5 |
+| JUDGE-R1 | 7 | 7 | 4 | 4 |  |
+| JUDGE-R2 | 6 | 6 | 2 | 1 | JUDGE 2.3 |
+| JUDGE-R3 | 6 | 6 | 2 | 1 | JUDGE 2.5 |
 | JUDGE-R4 | 6 | 6 | 4 | 0 | JUDGE 3.1, JUDGE 3.2, JUDGE 3.3, JUDGE 3.4 |
 | MKT-R1 | 6 | 6 | 2 | 2 |  |
 | MKT-R2 | 7 | 7 | 6 | 0 | MKT 4.1, MKT 4.2, MKT 4.3, MKT 4.4, MKT 4.5, MKT 6.1 |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 113 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 120 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

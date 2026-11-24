@@ -212,6 +212,25 @@ Boko change list (corpus/clean/<slug>.boko.md): one line per beat, "print form -
 
 Errors: `compile-tales` exits 1 and names the missing file or the paragraph without a `proofread` record.
 
+Alignment map, `corpus/align/<slug>.json` (owner decision D36, 24 Nov 2026; optional; lives outside `corpus/clean/`; indexes only, no text). For a paragraph with more than 3 Hausa sentences whose English has a different sentence count, it pairs the sentences beat by beat. Sentences are split by the compiler's own rule (`sentences()` in `src/lib/compile-tale.js`) and indexed from 0.
+
+```
+AlignmentMap {
+  slug: string                                   // must equal the tale id
+  note?: string
+  paragraphs: { "<n>": { ha: number[], en: number[] }[]          // one entry per beat
+                      | { enPageBreak?: number, beats: { ha: number[], en: number[] }[] } }   // key = paragraph n
+}
+```
+
+Page break: `enPageBreak` is the EN sentence index in which the printed page turns (read from the scan or the clean file's page records; never guessed). It needs a paragraph on exactly two EN pages. A beat whose EN sentences all come after it is labelled with the last page, all before it with the first, and one that includes it with both (`EN pp. a-b`). Without it every beat of the paragraph carries the paragraph's page. The HA part of `sourcePage` is not changed.
+
+`ha` spacing: the compiler drops a space after an opening quotation mark (print spacing) when it builds `ha`; `colonial1913` keeps the print. This rule is in the compiler (`STRAY_OPEN_QUOTE`), not in a change list.
+
+`compile-tales --check` and write: compiler-owned fields are `colonial1913`, `en`, `ha`, `sourcePage` and `n` of every beat (so beat count and order) and every top-level field except `scenes` and `fright`. The rest (`scenes`, `fright`, and per beat `sceneId`, `artFocus`, `artZoom`, `monster`, `interactive`, `sourceSpread`, `audio`, `words`, `notes`, `hotspots`) is enrichment: kept from the file on disk when the compiler writes (`words` are regenerated when that beat's `ha` changed) and left out of `--check`. `verify-tales` checks the enrichment.
+
+Rules: used only for the listed paragraphs; an unlisted paragraph with a count mismatch still fails as before. Across a paragraph's beats the `ha` indexes, in order, are exactly 0..H-1 and the `en` indexes exactly 0..E-1 (nothing dropped, repeated or reordered); each beat has 1 to 3 `ha` and at least 1 `en`. Errors: a wrong slug, an unknown paragraph, bad JSON or a faulty map makes `compile-tales` exit 1 with a message starting "alignment map". Pinned by `scripts/tests/compile-tales.test.mjs`.
+
 ### 1.5 Config files (D3, D5, D10, D15 to D19)
 
 Owner: `corpus-and-tale-pipeline` (`pack.json`, `voices.json`) and `fright-engine` (`fright.json`). Status: `new`. Pinned by `CORP 5.2`, `CORP 7.1`, `FRIGHT 1.6` and `IFACE 12.1`. A limit is a number in one of these files and never a constant in code; changing a number changes behaviour with no release.
@@ -421,6 +440,17 @@ Path             File                                   Render        Offline   
 ```
 
 PWA manifest: `start_url` is `/shelf` (D18 MKT-OP1), never `/`. `/tales` redirects to `/shelf`. `/judges` is `noindex` and unlinked. Directory routes only.
+
+Query parameters of the reader route (added 24 Nov 2026, JUDGE 2.1 review round 2 SF-5; written by `src/lib/judges/tour-flag.ts` `stepHref`, pinned by `tests/unit/JudgesPageTest.ts` and `tests/e2e/judges-tour.spec.ts`):
+
+<!-- iface:reader-query -->
+```
+/tales/:slug/read?tour=<stepId>&beat=<n>
+tour    one of the TOUR_STEPS ids in src/lib/tour.ts: gate | gloss | source | full-dark. Optional. Names the /judges step that opened the reader.
+beat    integer >= 1, one-based as the reader shows it (engine index = beat - 1). Optional. Out of range or not an integer: ignored, the reader opens at its saved or first beat.
+Writer: JUDGE (/judges step links). Reader: READ, not yet implemented; today the reader ignores both parameters (open gap, docs/spec-issues.md).
+Neither parameter is stored; the only tour state kept is the tatsuniya.tour.v2 flag (section 8).
+```
 
 Behaviour: an unknown slug returns the 404 route (prerendered). The reader route offline without a ready pack shows "Not downloaded" (LIB-R7.2). The server never renders inside `#stage-viewport` (READ-R1.5). Flat dot-named route files are forbidden.
 
@@ -663,7 +693,7 @@ scripts/gate.mjs                new      node scripts/gate.mjs                  
 scripts/check-pins.mjs          new      node scripts/check-pins.mjs                           0 / 1        DEPLOY 1.1
 scripts/check-headers.mjs       new      node scripts/check-headers.mjs <url>                  0 / 1        DEPLOY 4.2
 scripts/smoke-url.mjs           new      node scripts/smoke-url.mjs <url>   (needs Playwright)  0 / 1        DEPLOY 5.2
-scripts/judge-facts.mjs         new      node scripts/judge-facts.mjs                          0 / 1        JUDGE 1.1
+scripts/judge-facts.mjs         new      node scripts/judge-facts.mjs                          0 / 1 / 2        JUDGE 1.1
 bin/deploy                      new      bin/deploy --yes-owner-approved                       0 / 1 / 2 (2 without the flag)   DEPLOY 5.2
 Output: one line per failed check "<file>[#beat]: <message>"; a final line "N checks, M failed".
 ```

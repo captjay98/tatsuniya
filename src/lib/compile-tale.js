@@ -20,9 +20,11 @@ export const sentences = (s) => s.split(SENTENCE_BREAK);
  * number of English sentences, so each beat takes its own English; otherwise it throws.
  * @param {string} ha the paragraph's colonial1913
  * @param {string} en the paragraph's English
+ * @param {{ ha: number[], en: number[] }[]} [groups] alignment map entries for this paragraph (corpus/align/<slug>.json)
  * @returns {{ colonial1913: string, en: string, sentences: number }[]}
  */
-export function splitBeats(ha, en) {
+export function splitBeats(ha, en, groups) {
+  if (groups !== undefined) return splitByMap(ha, en, groups);
   const hs = sentences(ha);
   if (hs.length <= MAX_SENTENCES) return [{ colonial1913: ha, en, sentences: hs.length }];
   const es = sentences(en);
@@ -33,6 +35,56 @@ export function splitBeats(ha, en) {
     out.push({ colonial1913: h.join(" "), en: es.slice(i, i + MAX_SENTENCES).join(" "), sentences: h.length });
   }
   return out;
+}
+
+const isIndexList = (a) => Array.isArray(a) && a.length > 0 && a.every((i) => Number.isInteger(i) && i >= 0);
+
+/**
+ * Split one paragraph by its alignment map (corpus/align/<slug>.json, owner decision 24 Nov 2026). `groups` is one
+ * `{ ha: number[], en: number[] }` per beat; the HA indexes of all groups, in order, are exactly 0..n-1, and likewise
+ * the EN indexes, so no sentence is dropped, repeated or moved. Each beat has 1 to 3 Hausa sentences.
+ * Text is only re-joined with a space, never changed.
+ */
+function splitByMap(ha, en, groups) {
+  const hs = sentences(ha);
+  const es = sentences(en);
+  const bad = (m) => new Error(`alignment map: ${m}`);
+  if (!Array.isArray(groups) || groups.length === 0) throw bad("needs at least one beat");
+  let nextH = 0;
+  let nextE = 0;
+  const out = [];
+  for (const [k, g] of groups.entries()) {
+    if (!g || !isIndexList(g.ha) || !isIndexList(g.en)) throw bad(`beat ${k + 1} needs non-empty "ha" and "en" index lists`);
+    if (g.ha.length > MAX_SENTENCES) throw bad(`beat ${k + 1} has ${g.ha.length} Hausa sentences; at most ${MAX_SENTENCES}`);
+    for (const i of g.ha) if (i !== nextH++) throw bad(`beat ${k + 1} Hausa index ${i} drops, repeats or reorders a sentence (expected ${nextH - 1}; the paragraph has ${hs.length})`);
+    for (const i of g.en) if (i !== nextE++) throw bad(`beat ${k + 1} English index ${i} drops, repeats or reorders a sentence (expected ${nextE - 1}; the paragraph has ${es.length})`);
+    if (nextH > hs.length) throw bad(`beat ${k + 1} runs past the ${hs.length} Hausa sentence(s)`);
+    if (nextE > es.length) throw bad(`beat ${k + 1} runs past the ${es.length} English sentence(s)`);
+    out.push({ colonial1913: g.ha.map((i) => hs[i]).join(" "), en: g.en.map((i) => es[i]).join(" "), sentences: g.ha.length, enFirst: g.en[0], enLast: g.en[g.en.length - 1] });
+  }
+  if (nextH !== hs.length) throw bad(`covers ${nextH} of ${hs.length} Hausa sentence(s)`);
+  if (nextE !== es.length) throw bad(`covers ${nextE} of ${es.length} English sentence(s)`);
+  return out;
+}
+
+/**
+ * Check a whole alignment file's shape for one tale. Returns the per-paragraph groups keyed by paragraph number.
+ * @param {unknown} align parsed corpus/align/<slug>.json
+ * @param {string} slug
+ * @param {number} paragraphCount
+ * @returns {Record<string, unknown>}
+ */
+export function checkAlignment(align, slug, paragraphCount) {
+  const bad = (m) => new Error(`alignment map: ${m}`);
+  if (!align || typeof align !== "object" || Array.isArray(align)) throw bad("must be an object with slug and paragraphs");
+  if (align.slug !== slug) throw bad(`slug is ${JSON.stringify(align.slug)}, expected "${slug}"`);
+  const p = align.paragraphs;
+  if (!p || typeof p !== "object" || Array.isArray(p)) throw bad('"paragraphs" must be an object keyed by paragraph number');
+  for (const key of Object.keys(p)) {
+    const n = Number(key);
+    if (!Number.isInteger(n) || n < 1 || n > paragraphCount) throw bad(`paragraph ${key} is not in the transcript (1 to ${paragraphCount})`);
+  }
+  return p;
 }
 
 /**
@@ -130,18 +182,71 @@ function pageNumbers(page, label, p) {
 
 const range = (label, lo, hi) => (lo === hi ? `${label} p. ${lo}` : `${label} pp. ${lo}-${hi}`);
 
+// Print spacing, not a word: the 1913-1914 print sets a space after some opening quotation marks. `ha` drops it
+// (punctuation spacing only); `colonial1913` keeps the print as it is.
+const STRAY_OPEN_QUOTE = /([\u201C\u2018]) (?=\S)/gu;
+
+/**
+ * The beat's own page label. Without a page break it is the paragraph's. With `enPageBreak` k (the sentence in which
+ * the EN page turns, taken from the scan; earlier sentences are on the first page, later ones on the second),
+ * a beat that starts after k is on the last page, one that ends before k on the first, otherwise it spans both.
+ */
+function pageOfBeat(page, e0, e1, brk, part) {
+  if (brk === undefined || part.enFirst === undefined) return page;
+  const from = part.enFirst > brk ? e1 : e0;
+  const to = part.enLast < brk ? e0 : e1;
+  const haPart = page.split(" \u00B7 EN ")[0];
+  return `${haPart} \u00B7 ${range("EN", from, to)}`;
+}
+
+/**
+ * Compiler-owned fields are checked by `compile-tales --check`; the rest is enrichment (scenes, fright, and per beat
+ * everything but these five), kept on write and left out of `--check`.
+ */
+export const OWNED_BEAT_FIELDS = ["n", "colonial1913", "en", "ha", "sourcePage"];
+export const ENRICHED_TOP_FIELDS = ["scenes", "fright"];
+
+/** @param {any} tale */
+export function ownedView(tale) {
+  const top = Object.fromEntries(Object.entries(tale).filter(([k]) => !ENRICHED_TOP_FIELDS.includes(k) && k !== "beats"));
+  return { ...top, beats: tale.beats.map((b) => Object.fromEntries(OWNED_BEAT_FIELDS.map((k) => [k, b[k]]))) };
+}
+
+/**
+ * Fresh compile + the enrichment of the tale already on disk. A beat takes its enrichment from the existing beat
+ * with the same n; `words` are kept only while the existing beat's `ha` is the fresh `ha`.
+ * @param {any} fresh @param {any} existing
+ */
+export function mergeEnrichment(fresh, existing) {
+  if (!existing || !Array.isArray(existing.beats)) return fresh;
+  const out = { ...fresh };
+  for (const k of ENRICHED_TOP_FIELDS) if (existing[k] !== undefined) out[k] = existing[k];
+  out.beats = fresh.beats.map((b) => {
+    const old = existing.beats.find((x) => x.n === b.n);
+    if (!old) return b;
+    const kept = { ...old };
+    for (const k of OWNED_BEAT_FIELDS) kept[k] = b[k];
+    if (old.ha !== b.ha) kept.words = b.words;
+    // keep the fresh key order where it exists, then any extra enrichment keys
+    return { ...b, ...kept };
+  });
+  return out;
+}
+
 /**
  * @param {{
  *   candidate: { id: string, title: string, source: string, archive: string, flags?: string[], night: 1|2|3, launch?: string|null },
  *   launchEntry: { frightLevel?: string, isChant?: boolean, title: { ha: string } },
  *   transcript: { slug: string, paragraphs: { n: number, page: string, colonial1913: string, en: string, proofread: object }[], editorialNotes: string[] },
  *   changes: { print: string, modern: string }[][],
+ *   alignment?: { slug: string, paragraphs: Record<string, { ha: number[], en: number[] }[]> },
  *   fright: { ceilings: { peakThreshold: number, maxPeaks: number, maxTotalScore: number, minRecoverySeconds: number, maxVibrationPulses: number } },
  * }} input
  * @returns {{ tale: any, placeholders: string[] }}
  */
-export function compileTale({ candidate, launchEntry, transcript, changes, fright }) {
+export function compileTale({ candidate, launchEntry, transcript, changes, fright, alignment }) {
   const slug = candidate.id;
+  const maps = alignment === undefined ? {} : checkAlignment(alignment, slug, transcript.paragraphs.length);
   const src = sourceOf(candidate);
   const { level, contentNotes } = levelReplacesAge(candidate, launchEntry);
 
@@ -165,8 +270,18 @@ export function compileTale({ candidate, launchEntry, transcript, changes, frigh
     enPages.push(e0, e1);
     haPages.push(h0, h1);
     let parts;
+    let brkOf;
     try {
-      parts = splitBeats(text, para.en);
+      const entry = Object.hasOwn(maps, String(pn)) ? maps[String(pn)] : undefined;
+      const groups = entry === undefined ? undefined : Array.isArray(entry) ? entry : entry?.beats;
+      const brk = entry && !Array.isArray(entry) ? entry.enPageBreak : undefined;
+      brkOf = brk;
+      if (brk !== undefined) {
+        const ne = sentences(para.en).length;
+        if (!Number.isInteger(brk) || brk < 0 || brk >= ne) throw new Error(`paragraph ${pn}: alignment map: enPageBreak ${JSON.stringify(brk)} is not a sentence index 0 to ${ne - 1}`);
+        if (e1 !== e0 + 1) throw new Error(`paragraph ${pn}: alignment map: enPageBreak needs a paragraph on exactly two EN pages (this one is ${JSON.stringify(para.page)})`);
+      }
+      parts = splitBeats(text, para.en, groups);
     } catch (e) {
       throw new Error(`paragraph ${pn}: ${e instanceof Error ? e.message : e}`);
     }
@@ -174,7 +289,7 @@ export function compileTale({ candidate, launchEntry, transcript, changes, frigh
       const n = beats.length + 1;
       const pairs = changes[n - 1];
       if (!pairs) throw new Error(`beat ${n}: no entry in the change list (write "${n}: (none)" if nothing changes)`);
-      const ha = applyBoko(part.colonial1913, pairs, n);
+      const ha = applyBoko(part.colonial1913.replace(STRAY_OPEN_QUOTE, "$1"), pairs, n);
       const spread = spreadOf(src, slug, h0, e0);
       beats.push({
         n,
@@ -187,7 +302,7 @@ export function compileTale({ candidate, launchEntry, transcript, changes, frigh
         ha,
         colonial1913: part.colonial1913,
         en: part.en,
-        sourcePage: para.page,
+        sourcePage: pageOfBeat(para.page, e0, e1, brkOf, part),
         sourceSpread: spread,
         audio: null,
         words: tokenise(ha).map((w, j) => ({ w, t0: round(j * WORD_SECONDS), t1: round(j * WORD_SECONDS + WORD_SECONDS * 0.75) })),

@@ -1,6 +1,6 @@
 # Plate brief: auta-dodo
 
-Status: first test plate only (scene `lair`). The other scenes of the tale are not briefed yet. Art direction: `.kiro/steering/art-direction.md`. Review: every plate needs the owner's Hausa-reader review before it ships. Label in the product: "AI-assisted art".
+Status: all five scenes of the compiled tale (`town`, `compound`, `lair`, `dawn`, `court`) are briefed below under "Production briefs, scenes 1 to 5" (written 2026-11-24, date taken from the audit step's `date -u` run; this step had no shell). The scene `lair` test plate and creature block that follow were written earlier and are kept as they were. No plate for `town`, `compound`, `dawn` or `court` exists yet. Art direction: `.kiro/steering/art-direction.md`. Review: every plate needs the owner's Hausa-reader review before it ships. Label in the product: "AI-assisted art".
 
 ## Scene `lair`: The Zaure Porch and Dodo in the Dark
 
@@ -50,3 +50,94 @@ node scripts/render-plate.mjs --tale auta-dodo --scene lair --kind cutout --out 
 
 - **Check before it counts:** the horns are single curves (no branches), the eyes are the only light, the edge is clean on a light and a dark background, and the Hausa reader accepts the shape. Record the result in the render log; if antlers come back, change the prompt and say so here.
 
+
+---
+
+# Production briefs, scenes 1 to 5
+
+Written for the compiled tale `public/data/tales/auta-dodo.json` (16 beats, five scenes), after the audit step ended VERDICT: PASS. Quotes are the printed English of each beat. Nothing here adds an event, creature or object the text does not state. Content notes on the tale: killing, eating people, slavery, beating, marriage/wives, death; none of it is drawn.
+
+**Shared style (all five plates).** Hand-painted gouache or woodcut warmth, ember amber on near-black soot, 16:9 (1376x768). Not photoreal, glossy or cartoon. Lower third dark and quiet for the caption. Hausa town of the period: mud-walled (banco) compounds, thatched and flat roofs, a zaure (entrance porch), thorn and acacia trees, grain bins of plastered mud, clay pots, calabashes. Dress plain and period-fitting, drawn small and mostly in silhouette; no caricature.
+
+**Shared negative prompt.** gore, blood, wounds, a clear face on the Dodo, a clear face on any threat, real person, portrait of an identifiable person, text, lettering, watermark, modern objects, European architecture, caricature, exaggerated features, photoreal, glossy, 3D render, cartoon, anime.
+
+**Dodo in every plate.** The Dodo is never painted in the plates. Where it is present in the story (`lair`, `dawn`), the plate is the empty scene and the creature is the separate cutout (see "Creature `dodo`" above), revealed by the lamp. Horns, if shown, are single smooth curves, never antlers.
+
+## Scene `town`: The town and the grain-bins
+
+- **Beats:** 1.
+- **Beat 1 (EN p. 408):** "A certain Dodo came to the town, and began calling out “In this town who is able to fight with me ?” And the whole of the People hid, and at night they even lay in the grain-binns (1)."
+- **Prompt:** A Hausa walled town at night seen from a low rise: mud-walled compounds with closed doors and shuttered gaps, round plastered grain bins standing in the yards, thorn trees against a near-black sky, no person in the open, no light in any doorway except one low ember glow at the left edge. A wide dark gap in the thorn trees beyond the last wall, empty. Hand-painted gouache or woodcut warmth, ember amber on near-black soot, 16:9, lower third dark and quiet.
+- **Negative prompt:** shared negative prompt, plus: a creature, a figure standing in the street, a crowd.
+- **Composition:** Lamp (`--lx`, `--ly`) about 0.18, 0.55 (the ember glow at the left). Threat is absent from the plate; the empty gap beyond the walls at about 0.78, 0.45 is where the unseen caller is. The grain bins sit mid plane, centre and right. Lower third (y 0.67 to 1.0) is dark packed earth.
+- **Camera:** beat 1 `artFocus` [0.5, 0.5], `artZoom` 1 (as compiled). Optional slow drift toward the gap, [0.62, 0.48], `artZoom` 1.1, only when motion is allowed.
+- **Alt text:** A walled Hausa town at night. Doors are shut, round mud grain bins stand in the yards, and a small ember glow shows at the left. Beyond the last wall the dark is empty.
+- **Hotspots (x, y, radius):** a grain bin, 0.46, 0.52, 0.07, "Grain-bin (the people hid in them)"; the dark gap, 0.78, 0.45, 0.08, "Where the calling comes from".
+
+## Scene `compound`: The Old Woman's compound
+
+- **Beats:** 2, 3.
+- **Beat 2 (EN pp. 408-409):** "Now a certain boy called Auta [Little Mite] heard about this, and he came and stopped at the house of an Old Woman in the town. And when night came, and Dodo was calling out “Who is my equal in this town?” Auta said “I am.”"
+- **Beat 3 (EN p. 409):** "But the Old Woman said “Are you mad, Boy? Come into the house quickly, Dodo is coming.” But Auta said “You go to sleep in peace.”"
+- **Prompt:** The yard of an Old Woman's mud compound at night: a low doorway into the house on the right with a faint ember glow inside, a small slight boy seen from behind sitting on a mat in the yard, facing the entrance porch, an old woman reduced to a silhouette in the house doorway with one hand raised, a clay pot and a calabash on the ground. Near-black sky, thorn tree over the wall. Hand-painted gouache or woodcut warmth, ember amber on near-black soot, 16:9, lower third dark and quiet.
+- **Negative prompt:** shared negative prompt, plus: a creature, a face turned to the viewer, a child drawn as a caricature.
+- **Composition:** Lamp about 0.70, 0.52 (the doorway ember). The boy at about 0.42, 0.62, small, back to the viewer. The porch (zaure) at the left edge, about 0.12, 0.50, open to a dark where the unseen caller waits. Lower third dark.
+- **Camera:** beat 2 `artFocus` [0.42, 0.58], `artZoom` 1.05. Beat 3 `artFocus` [0.62, 0.52], `artZoom` 1.15, toward the old woman and the doorway.
+- **Alt text:** A mud-walled yard at night. A small boy sits on a mat with his back to us. In the doorway of the house an old woman, only a dark shape, holds up one hand. A faint ember glows inside, and the porch at the left opens onto darkness.
+- **Hotspots:** the boy, 0.42, 0.62, 0.07, "Auta [Little Mite]"; the old woman at the doorway, 0.72, 0.50, 0.07, "The Old Woman"; the porch, 0.12, 0.50, 0.08, "The entrance porch (zaure)".
+
+## Scene `lair`: The zaure porch and Dodo in the dark
+
+- **Beats:** 4, 5, 6, 7, 8. This is the high-dread run (dread 0.55 to 0.95; peaks on beats 5 and 8).
+- **Beat 4 (EN p. 409):** "Then he picked up seven stones, and put them in the fire, and Dodo was calling out, and Auta answering back, until at last Dodo came up close to the door !"
+- **Beat 5 (EN p. 409):** "Then Dodo said “Where is he who is equal to me?” And Auta replied “See me.”"
+- **Beat 6 (EN p. 409):** "Then Dodo stooped down, so that he might enter the porch to seize Auta, but Auta took one of the stones and threw it into his mouth, and when Dodo had swallowed it, he went outside again and stood up."
+- **Beat 7 (EN p. 409):** "Then again Dodo said “Who is equal to me?” And Auta replied “I am equal to you.” So Dodo again tried to enter the porch, but Auta took another stone, and threw it, and Dodo swallowed it, and went outside again."
+- **Beat 8 (EN p. 409):** "And Dodo kept on coming, and Auta kept on throwing stones until the seven were finished. Then Dodo went outside again, and stayed until the dawn, when he died. [But Auta went out during the night and cut off Dodo's tail, and hid it in the house.]"
+- **Production prompt (empty plate; use the `lair` render-log findings above):** The inside of a mud-walled entrance porch (zaure) seen from within, at night: a small fire on the ground in the foreground with seven round stones lying in the embers, the porch opening a tall dark arch ahead, thorn trees and a ruined mud wall faintly visible beyond it, the sky near black. The arch is empty. No creature, no figure. Hand-painted gouache or woodcut warmth, ember amber on near-black soot, 16:9, lower third dark and quiet.
+- **Negative prompt:** shared negative prompt, plus: a creature in the plate, eyes, antlers, a boy in the plate, text.
+- **Composition:** Lamp about 0.42, 0.70 (the fire in the foreground, low). The arch opening at about 0.60, 0.40, tall. The threat sits in the mid plane just outside the arch, about 0.62, 0.38, as the separate cutout: a stooping near-black silhouette with two faint ember eyes, shown only inside the lamp aperture. The seven stones read as seven small warm points in the embers. Lower third dark.
+- **Camera:** beat 4 `artFocus` [0.45, 0.62], `artZoom` 1.1 (the fire and stones). Beat 5 `artFocus` [0.60, 0.42], `artZoom` 1.25 (the arch, the lamp narrows). Beat 6 `artFocus` [0.60, 0.40], `artZoom` 1.3. Beat 7 `artFocus` [0.55, 0.45], `artZoom` 1.2. Beat 8 `artFocus` [0.5, 0.5], `artZoom` 1.0 (pulls back as the night ends).
+- **Alt text:** A small fire burns low in a mud porch, with seven round stones lying in the embers. Ahead, a tall dark archway opens onto thorn trees and a night sky. Nothing is lit beyond the arch.
+- **Hotspots:** the stones, 0.42, 0.72, 0.08, "Seven stones in the fire"; the archway, 0.60, 0.40, 0.10, "The porch opening (zaure)". No hotspot on the creature.
+- **Note for the Hausa reader (carried from the test):** the first Dodo cutout came back with stag-like antlers. The horns must be single smooth curves; the Dodo's shape is yours to approve.
+
+## Scene `dawn`: Dawn and the dead Dodo
+
+- **Beats:** 9, 10, 11, 12. Dread falls (0.30 to 0.05). Nothing is a threat here; the plate is grey light and relief, with the Dodo seen small and far.
+- **Beat 9 (EN p. 409):** "Now in the morning, the Women came out of their houses to go to the stream, but, as they were going, they saw Dodo lying where he had died. Then they put their hands to their mouths and gave the alarm, calling out “U, U, U.”"
+- **Beat 10 (EN p. 409):** "Then the King told the Drummers to beat the assembly, and said to his Soldiers “Go to where Dodo is, and see if he be alive or not, to him who has killed him I will give ten Slaves.”"
+- **Beat 11 (EN pp. 409-410):** "But as each one came near, his Horse saw Dodo, and at once bolted, until at last the Sa(r)rikin Karma (2), the Swordsman, came, and when he had examined Dodo, he saw that he was lifeless, so he went and said to the Townsmen “Come, look, he is dead.”"
+- **Beat 12 (EN p. 410):** "So then they all arose, and their Horses also, and went to where Dodo was."
+- **Prompt:** A path outside a Hausa town at first light, the sky a pale ash grey with a thin amber line at the horizon, thorn trees, a long low mound lying across the path in the middle distance, very large and dark, seen from far and foreshortened so that no face or detail shows, covered in half shadow. In the foreground a few small women silhouettes with calabashes on their heads stop on the path, one with her hand raised to her mouth. Far behind them the town wall and a faint drum shape on a rooftop. Hand-painted gouache or woodcut warmth, soot and ash with a little ember amber, 16:9, lower third dark and quiet.
+- **Negative prompt:** shared negative prompt, plus: the Dodo's head, face or eyes, a severed tail, a wound, a close view of the body.
+- **Composition:** Lamp (`--lx`, `--ly`) about 0.50, 0.30 (the amber horizon line, the lamp is nearly spent; `--dawn` rises). The large dark mound sits mid plane at about 0.58, 0.55. Women foreground left at about 0.22, 0.70. Lower third dark path earth.
+- **Camera:** beat 9 `artFocus` [0.30, 0.62], `artZoom` 1.1 (the women). Beat 10 `artFocus` [0.78, 0.40], `artZoom` 1.1 (the town edge and the drum). Beat 11 `artFocus` [0.58, 0.55], `artZoom` 1.15 (toward the mound, the bolting horses stay off plate). Beat 12 `artFocus` [0.5, 0.5], `artZoom` 1.
+- **Alt text:** Early morning on a path outside a Hausa town. A few women with calabashes on their heads have stopped, one with her hand raised to her mouth. Far ahead a huge dark shape lies across the path. A thin amber line shows on the horizon.
+- **Hotspots:** the women, 0.22, 0.70, 0.08, "The Women going to the stream"; the dark shape on the path, 0.58, 0.55, 0.10, "Dodo, lying where he died"; the town wall, 0.85, 0.40, 0.07, "The town".
+
+## Scene `court`: The King's search and the reward
+
+- **Beats:** 13, 14, 15, 16. Dread is 0.05 to 0; the last beat has no event and no peak.
+- **Beat 13 (EN p. 410):** "Then the King sought all over the city, but could not find his Slayer, until one Man said “I heard a certain Boy answering Dodo back from the Old Woman's house.”"
+- **Beat 14 (EN p. 410):** "So the King said “Is that so? Go to the house, and see, and if the Boy is there bring him.”"
+- **Beat 15 (EN p. 410):** "So they went and brought Auta, and he brought Dodo's tail, and showed it to the King."
+- **Beat 16 (EN p. 410):** "Then the King chose ten Slaves and gave them to him, he brought his Daughter and married her to him, and he chose a house and gave it to him. That is all."
+- **Prompt:** The open courtyard before a Hausa ruler's palace at morning: a tall banco entrance hall with a decorated lintel and a raised seat in shadow, the King shown only as a seated silhouette in a wide robe and turban, no face, attendants as small standing silhouettes at either side, a small slight boy standing alone in the foreground with something long and dark held across his two hands (the tail, shown only as a plain dark length, no cut end visible). Warm low sun, soot-brown and amber, a calm lit space. Hand-painted gouache or woodcut warmth, 16:9, lower third dark and quiet.
+- **Negative prompt:** shared negative prompt, plus: an identifiable ruler, a visible face, a wound, a cut end, chains, shackles or any depiction of the ten Slaves being bound, a bride drawn in detail.
+- **Composition:** Lamp (`--lx`, `--ly`) about 0.55, 0.45, the widest of the tale (the lamp is open, `--dawn` high). The King's seat at about 0.62, 0.38 in the entrance hall. The boy foreground at about 0.38, 0.66, small. Lower third dark courtyard earth.
+- **Camera:** beat 13 `artFocus` [0.62, 0.40], `artZoom` 1.1. Beat 14 `artFocus` [0.62, 0.40], `artZoom` 1.2. Beat 15 `artFocus` [0.42, 0.62], `artZoom` 1.15. Beat 16 `artFocus` [0.5, 0.5], `artZoom` 1 (pulls back and rests).
+- **Alt text:** A palace courtyard in morning light. A king, only a dark seated shape, sits in the shadow of a tall entrance hall with attendants standing at each side. In front, a small boy stands holding a long dark shape across his hands.
+- **Hotspots:** the King's seat, 0.62, 0.38, 0.09, "The King"; the boy with the tail, 0.38, 0.66, 0.08, "Auta, with Dodo's tail"; the entrance hall, 0.60, 0.30, 0.10, "The King's entrance hall".
+
+## Provenance (all five scenes)
+
+- **Tool:** to be filled by whoever generates each plate. For the earlier `lair` renders see the render log above.
+- **Prompt:** as written in each scene above; the exact prompt run is recorded here by the person who runs it.
+- **Date:** brief written 2026-11-24 (from the audit step's `date -u`; no shell in this step). Generation dates: not run.
+- **Commercial-use terms:** `unverified` for `town`, `compound`, `dawn` and `court` until a person fills them. For the `lair` renders, see the render log above.
+- **Label in the product:** AI-assisted art.
+- **Files expected:** `art/auta-dodo/town.avif`, `compound.avif`, `lair.avif`, `dawn.avif`, `court.avif` (not made; not run).
+- Check not run: `verify-tales` and the staging test were not run in this step; this brief has no baby-witch-town material.
+
+Not reviewed by a Hausa reader.
