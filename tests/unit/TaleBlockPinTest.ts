@@ -142,11 +142,14 @@ describe("iface:tale-v2 pin", () => {
     expect([...drifted.required].filter((k) => !actual.has(k))).toContain("nightX");
   });
 
-  it("narrator.dialect: the block and the validator both pin the literal \"Kano\" (see docs/spec-issues.md, auta-dodo narrator.dialect)", () => {
-    expect(flat.enums.get("narrator.dialect")).toEqual(["Kano"]);
+  it("narrator.dialect: the block and the validator both allow \"Kano\" or null (owner decision 24 Nov 2026)", () => {
+    expect(block).toMatch(/dialect: "Kano" \| null/);
     const t = clone();
     t.narrator.dialect = "Sokoto";
     expect(validateTale(t).ok).toBe(false);
-    expect(read("docs/spec-issues.md")).toMatch(/narrator\.dialect[^\n]*"Kano" because the schema forces it[^\n]*source/);
+    t.narrator.dialect = null;
+    expect(validateTale(t).ok).toBe(true);
+    t.narrator.dialect = "Kano";
+    expect(validateTale(t).ok).toBe(true);
   });
 });

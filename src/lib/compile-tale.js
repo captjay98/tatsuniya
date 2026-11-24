@@ -241,7 +241,7 @@ export function compileTale({ candidate, launchEntry, transcript, changes, frigh
     status: "retelling-draft",
     title: { ha: launchEntry.title.ha, en: candidate.title },
     source,
-    narrator: { name: "No narration yet", dialect: "Kano", year: source.hausaYear ?? source.year },
+    narrator: { name: "No narration yet", dialect: typeof transcript.dialect === "string" && transcript.dialect !== "" ? transcript.dialect : null, year: source.hausaYear ?? source.year },
     review: {
       status: "retelling-draft",
       by: null,

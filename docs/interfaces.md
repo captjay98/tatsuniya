@@ -64,7 +64,7 @@ Tale {
     scans: { primary: url, hausa: url }         // archive.org only
     editorialNotes: string[]                    // (added) variant appendices moved out of the telling
   }
-  narrator: { name: string, dialect: "Kano", year: integer }
+  narrator: { name: string, dialect: "Kano" | null, year: integer }   // null when the source states no dialect (owner decision, 24 Nov 2026)
   review: {
     status: ReviewStatus
     by: string | null                           // person, required for reviewed | complete
@@ -197,7 +197,7 @@ Rule: every reviewOrder slug has launch "locked" in candidates.json and every lo
 
 ### 1.4 Clean transcript, `corpus/clean/<slug>.json`
 
-Owner: `corpus-and-tale-pipeline`. Status: `new` (the directory does not exist; the steering describes it). Pinned by `CORP 1.1`, `CORP 3.2`.
+Owner: `corpus-and-tale-pipeline`. Status: `exists` (`corpus/clean/auta-dodo.json` is written, agent-checked; it differs from this block in places pinned by `IFACE 2.2`, see `docs/spec-issues.md`). Pinned by `CORP 1.1`, `CORP 3.2`.
 
 <!-- iface:clean-transcript -->
 ```
@@ -724,6 +724,8 @@ No tool may write folk-tale text: tale text enters only through the clean transc
 
 ## 15. Environment variables
 
+Owner: `deploy` (host variables) and `corpus-and-tale-pipeline` (`SPITCH_API_KEY`). Status: `new`. Pinned by `IFACE 9.2`.
+
 <!-- iface:env -->
 ```
 SPITCH_API_KEY     optional, only for the narration scripts; never read by the app
@@ -736,6 +738,8 @@ No variable holds a Release/Reject-style code; the app has no server secret beyo
 ---
 
 ## 16. Errors, in one place
+
+Owner: the spec named in each row. Status: `new`. Pinned by `IFACE 9.2`.
 
 <!-- iface:errors -->
 ```

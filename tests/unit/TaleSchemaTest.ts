@@ -116,6 +116,22 @@ describe("validateTale", () => {
     }
   });
 
+  it("narrator.dialect accepts null and \"Kano\", rejects any other string; narrator.year stays an int", () => {
+    const n = compiled();
+    n.narrator.dialect = null;
+    expect(parse(n).ok).toBe(true);
+    const k = compiled();
+    k.narrator.dialect = "Kano";
+    expect(parse(k).ok).toBe(true);
+    const s = compiled();
+    s.narrator.dialect = "anything";
+    expect(parse(s).ok).toBe(false);
+    const y = compiled();
+    y.narrator.dialect = null;
+    y.narrator.year = "1914";
+    expect(parse(y).ok).toBe(false);
+  });
+
   it("rejects out-of-enum and out-of-range values", () => {
     const cases: [string, (t: any) => void][] = [
       ["schemaVersion", (t) => { t.schemaVersion = 1; }],

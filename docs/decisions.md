@@ -458,3 +458,10 @@ These are Gemini Voice Design voices created in the owner's project. They supers
 **Decision (`READ 6.5`, `TATSU-SI-67`, 22 Nov 2026).**
 - `reader-engine 6.5` covers the reader UI (the segmented control `data-set-fright="nightmare"` labelled "Nightmare (tsoro)", mode chip, "Go darker" reaching Nightmare from Full Dark, disabled reasons, and 360 px 44 px targets).
 - The shelf and landing Nightmare badges are deferred to `library-offline-pwa` (`LIB 2.1`) and `marketing-site` (`MKT`) where those routes live.
+
+## D35. `narrator.dialect` may be null (24 Nov 2026, owner approved)
+
+**Decision (owner message of 24 Nov 2026, recorded in `docs/RUN-LEDGER.json` notes).**
+- `narrator.dialect` in tale JSON schema v2 is `"Kano" | null` (`src/lib/tale-schema.js`, `docs/interfaces.md` 1.1). `"Kano"` stays the only non-null value; `narrator.year` stays a required integer.
+- `auta-dodo` sets `narrator.dialect` to `null` because the 1913-1914 source does not state a dialect. The beat 10 word-note key `masu-ganga` becomes `masu ganga` (key only; no tale text changes).
+- Not changed: `src/lib/compile-tale.js:244` still writes `"Kano"` for every compiled tale, so a recompile of `auta-dodo` will put `"Kano"` back until that line is changed (open, see `docs/spec-issues.md`).

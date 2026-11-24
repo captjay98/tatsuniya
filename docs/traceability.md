@@ -59,12 +59,12 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | FRIGHT-R10 | 6 | 6 | 1 | 1 |  |
 | FRIGHT-R11 | 4 | 4 | 2 | 2 |  |
 | FRIGHT-R12 | 5 | 5 | 2 | 2 |  |
-| LIB-R1 | 7 | 7 | 3 | 2 | LIB 2.7 |
+| LIB-R1 | 7 | 7 | 3 | 3 |  |
 | LIB-R2 | 5 | 5 | 3 | 3 |  |
 | LIB-R3 | 5 | 5 | 2 | 2 |  |
 | LIB-R4 | 4 | 4 | 3 | 3 |  |
 | LIB-R5 | 6 | 6 | 2 | 2 |  |
-| LIB-R6 | 7 | 7 | 4 | 0 | LIB 4.1, LIB 4.2, LIB 4.3, LIB 4.5 |
+| LIB-R6 | 7 | 7 | 4 | 2 | LIB 4.1, LIB 4.5 |
 | LIB-R7 | 3 | 3 | 1 | 0 | LIB 4.4 |
 | LIB-R8 | 6 | 6 | 3 | 0 | LIB 4.1, LIB 4.5, LIB 4.6 |
 | LIB-R9 | 4 | 4 | 3 | 0 | LIB 5.1, LIB 5.2, LIB 5.3 |
@@ -105,8 +105,8 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | DEPLOY-R8 | 5 | 5 | 3 | 1 | DEPLOY 5.3, DEPLOY 5.4 |
 | DEPLOY-R9 | 4 | 4 | 2 | 2 |  |
 | DEPLOY-R10 | 5 | 5 | 2 | 1 | DEPLOY 5.5 |
-| IFACE-R1 | 5 | 5 | 2 | 0 | IFACE 1.1, IFACE 1.2 |
-| IFACE-R2 | 4 | 4 | 2 | 0 | IFACE 2.1, IFACE 2.2 |
+| IFACE-R1 | 5 | 5 | 2 | 2 |  |
+| IFACE-R2 | 4 | 4 | 2 | 2 |  |
 | IFACE-R3 | 3 | 3 | 2 | 0 | IFACE 3.1, IFACE 3.2 |
 | IFACE-R4 | 2 | 2 | 2 | 0 | IFACE 4.1, IFACE 4.2 |
 | IFACE-R5 | 2 | 2 | 2 | 0 | IFACE 5.1, IFACE 5.2 |
@@ -115,7 +115,7 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | IFACE-R8 | 3 | 3 | 3 | 0 | IFACE 8.1, IFACE 8.2, IFACE 8.3 |
 | IFACE-R9 | 2 | 2 | 2 | 0 | IFACE 9.1, IFACE 9.2 |
 | IFACE-R10 | 3 | 3 | 2 | 0 | IFACE 3.2, IFACE 10.1 |
-| IFACE-R11 | 3 | 3 | 2 | 0 | IFACE 1.2, IFACE 11.1 |
+| IFACE-R11 | 3 | 3 | 2 | 1 | IFACE 11.1 |
 | IFACE-R12 | 5 | 5 | 2 | 0 | IFACE 12.1, IFACE 12.2 |
 
 ## Criterion to task to test
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 106 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 113 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

@@ -158,7 +158,7 @@ const taleSchema = (mock) =>
       status: z.enum(REVIEW_STATUSES),
       title: lang(),
       source: source(mock),
-      narrator: z.strictObject({ name: str, dialect: z.literal("Kano"), year: int }),
+      narrator: z.strictObject({ name: str, dialect: z.literal("Kano").nullable(), year: int }),
       review,
       contentNotes: z.array(str),
       fright: fright(mock),

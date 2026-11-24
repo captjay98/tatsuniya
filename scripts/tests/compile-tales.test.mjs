@@ -234,3 +234,14 @@ test("--index and --tale together, or --release without --index, are usage error
   assert.equal(run(root, "--index", "--tale", "auta-dodo").status, 2);
   assert.equal(run(root, "--release").status, 2);
 });
+
+test("D35: narrator.dialect is null when the source states none, and comes from the source record when it does", () => {
+  const root = makeRoot();
+  assert.equal(run(root, "--tale", "test-tale").status, 0);
+  const t = JSON.parse(fs.readFileSync(out(root), "utf8"));
+  assert.equal(t.narrator.dialect, null);
+  assert.deepEqual(validateTale(t), { ok: true, errors: [] });
+  const root2 = makeRoot({ transcript: { ...TRANSCRIPT, dialect: "Kano" } });
+  assert.equal(run(root2, "--tale", "test-tale").status, 0);
+  assert.equal(JSON.parse(fs.readFileSync(out(root2), "utf8")).narrator.dialect, "Kano");
+});
