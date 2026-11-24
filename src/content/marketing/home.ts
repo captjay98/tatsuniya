@@ -1,0 +1,53 @@
+// MKT 6.1 (MKT-R4.1, MKT-R2.7). The home page's words after the hero. Plain copy; every count is a word, not a digit; no price.
+// Step pictures are the tale's own plates and a page of the printed source, with the label the guard wants (label-guard.ts).
+// Erasable TypeScript only (copy-lint reads it).
+
+/** The printed page the step four scan shows: the first English page of Auta and the Dodo (public/data/tales/auta-dodo.json, beat 1 `sourcePage`). A number, not copy. */
+const FIRST_PAGE = 408;
+
+export type Step = { n: string; title: string; text: string; media: { kind: "plate" | "scan"; avif?: string; webp: string; alt: string; label: string; caption: string } };
+
+export const HOME = {
+  how: {
+    heading: "How it works",
+    steps: [
+      {
+        n: "One",
+        title: "Choose a tale and how dark",
+        text: "Pick a tale, then Gentle, Night, Full Dark or Nightmare. A first visit starts at Night.",
+        media: { kind: "plate", avif: "art/auta-dodo/town.avif", webp: "art/auta-dodo/town.webp", alt: "A walled Hausa town at night. Doors are shut, round mud grain bins stand in the yards, and a small ember glow shows at the left. Beyond the last wall the dark is empty.", label: "AI-assisted art", caption: "The town, from Auta and the Dodo." },
+      },
+      {
+        n: "Two",
+        title: "Read the Hausa line with the English line",
+        text: "Each line has the modern Hausa spelling with the English beside it. The Hausa is a draft until a Hausa reader signs it.",
+        media: { kind: "plate", avif: "art/auta-dodo/compound.avif", webp: "art/auta-dodo/compound.webp", alt: "A mud-walled yard at night. A small boy sits on a mat with his back to us. In the doorway of the house an old woman, only a dark shape, holds up one hand. A faint ember glows inside.", label: "AI-assisted art", caption: "A compound, from Auta and the Dodo." },
+      },
+      {
+        n: "Three",
+        title: "Light the lamp and hear it",
+        text: "Drag the lamp to see what is in the dark. Sound starts only when you press play, and the tale reads fully with sound off.",
+        media: { kind: "plate", avif: "art/auta-dodo/lair.avif", webp: "art/auta-dodo/lair.webp", alt: "A small fire burns low in a mud porch, with seven round stones lying in the embers. Ahead, a tall dark archway opens onto thorn trees and a night sky.", label: "AI-assisted art", caption: "The porch, from Auta and the Dodo." },
+      },
+      {
+        n: "Four",
+        title: "Open the 1913 page to check the source",
+        text: "Every line names the printed page it came from, and the scan opens beside it.",
+        media: { kind: "scan", webp: `scans/auta-dodo/tremearne-p${FIRST_PAGE}.webp`, alt: "A page of the printed 1913 book, with the English text of Auta and the Dodo.", label: "Public domain scan", caption: "A page of Hausa Superstitions and Customs (1913)." },
+      },
+    ] as readonly Step[],
+  },
+  tales: {
+    heading: "The tales",
+    lead: "Seven tales, with more to come. Free to start.",
+    comingHeading: "Coming",
+    comingNote: "The last three cards are Coming. They are not ready, and they arrive as updates if they are built.",
+    openCard: "Open",
+  },
+  tiers: { heading: "What costs what" },
+  closing: {
+    heading: "Light a lamp and read",
+    text: "Start with a free tale. No account, no payment.",
+    action: "Start reading",
+  },
+} as const;

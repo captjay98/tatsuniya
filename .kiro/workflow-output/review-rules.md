@@ -1,128 +1,100 @@
-# Review, round 2: class-packet-and-exam-mode 1.1, 1.2, 1.3 (agent-checked, two passes)
+# Review round 2: marketing-site 6.1 to 6.6 and 3.3 (uncommitted tree), two passes
 
-Reviewer: `tatsuniya-reviewer`, workflow `wf_a6f5ed0b5fe110f7`. Date from `date -u`: Tue Nov 24 06:41:25 UTC 2026. This round checks the fix round against the round-1 findings (F1 to F14) and looks again at the whole lane.
+Reviewer: tatsuniya-reviewer (agent-checked, not a human review). Date (`date -u`): Tue 24 Nov 2026 20:21 UTC. Workflow `wf_c0e2a94f125a7239`. Round 1 is the merged `.kiro/workflow-output/review.md` (20:13) and the round-1 text that this file replaces.
 
 ## INPUTS
+- Task text: `.kiro/specs/marketing-site/tasks.md` lines 41-44 (3.3) and 94-117 (6.1 to 6.6), all now `[x]`. The task audit in `review.md` ("3.3, 6.1 ... 6.6: DONE ... ticked after post-task-verify was green") records the ticks.
+- Requirements: `.kiro/specs/marketing-site/requirements.md` MKT-R1.5, R2.7, R4.1 to R4.4, R5.1 to R5.5, R6.1 to R6.7, R7.1 to R7.4, R8.1 to R8.4, R10.1 to R10.3, R13.1, R14.3, R17.1 to R17.4.
+- Spec conflicts, scanned first: `docs/spec-issues.md` 765-769 and 896-930 (home JS budget, no `index.json`, no `summary`, MKT-R5.3 wording, 404 hand-over, rails, `scan` label, route counts, MKT-R6.2 and R6.3, D37, B-1 against MKT-R2.1). No new unlogged conflict was found, except F-6 and F-7 below.
+- Code: `src/routes/index.tsx`, `src/lib/marketing/{Deferred,HomeStatic,HomeSections,tale-cards,TalePreview,HowItsMadePage,FaqPage,MarketingLayout,waitlist-send}.tsx/ts`, `src/lib/marketing/tale-previews.json`, `scripts/{make-tale-previews.mjs,lib/tale-previews.mjs}`, `src/content/marketing/{home,tiers}.ts`, `src/lib/shelf-data.ts`, `src/lib/storage-kv.ts`, `src/lib/sources/tale-sources.js`, `src/routes/tales/index.tsx`, `src/routes/tales/$slug/index.tsx`, `src/lib/pricing/{PricingPage,WaitlistForm,waitlist-messages,waitlist-form}.ts(x)` (diff), `src/server/{functions.ts,target/cloudflare.ts}` (validation and limiter), `src/styles/marketing.css` (motion and size rules), `public/sw.js`, `public/data/tales/auta-dodo.json:38-44, 223-252`, `config/marketing.json`.
+- Tests: `tests/e2e/{home-sections,home-js-fetched,judges-unlinked,trailer-player,tale-preview-reveal}.spec.ts`, `tests/unit/{HomeLazyLoadTest,HowItsMadePageTest,FaqPageTest,TaleCardsCatalogueTest}.ts`, and the diffs of `tests/property/ServerInputPropertyTest.ts`, `tests/unit/{ServiceWorkerTest,MarketingConfigSchemaTest}.ts` and `scripts/tests/routes.test.mjs`.
+- Logs: `docs/devlog.md` 162-170 and 586-589, plus `wc -l` of `.kiro/hooks/logs/*.jsonl`.
 
-Lane files (uncommitted): `src/lib/packet.ts` (148 lines), `src/styles/print.css` (146 lines), `src/lib/tale-schema.js` (the `prompts` line only, re-checked by `git diff`), `tests/property/PacketPropertyTest.ts`, `tests/property/PacketMarkdownPropertyTest.ts`, `tests/property/PacketReviewFixTest.ts` (new this round), `tests/e2e/print.spec.ts`, `docs/devlog.md` (one `[live]` entry and one usage row), `docs/spec-issues.md` (new F3/F14 entry).
-
-Read for the rules: `.kiro/workflow-output/review-rules.md` (round 1) and `review.md` (round-1 merge), `.kiro/specs/class-packet-and-exam-mode/{tasks,design}.md`, `src/lib/shelf-data.ts` (`SOURCE_LABEL`), `src/stage/stage.html:374-403` (the real `#packet-dialog`), `src/stage/reader.css:1234`, `:1540-1613` (dialog, packet table and the existing `@media print` block), `src/stage/engine.js:1292-1320` (`syncPacketDialog`), `public/data/tales/auta-dodo.json` (source block, `prompts`), `scripts/tests/font-glyphs.test.mjs:1-25`, `docs/hook-patches.md` (section heads), `git diff .kiro/agents/tatsuniya-reviewer.json`.
-
-Other lanes are writing at the same time. Between my first `git status` and the verify run, `src/styles/fonts.css`, `src/stage/engine.js`, `src/stage/reader.css`, `src/routes/shelf/index.tsx`, `scripts/narrate.mjs`, `src/lib/speech-adapter.js`, `docs/interfaces.md` (section on `config/voices.json`) and `config/voices.json` appeared as changed. None are in this lane's remit, and none touch the packet.
+Skipped because they need an owner signature, a live call or an ffmpeg render: none of 3.3 or 6.1 to 6.6. Not reviewed as tasks: 5.3 (audio, live call) and 5.5 (ffmpeg render). MKT-R15.4 (the owner-signed visual gate) applies to every route and is not run.
 
 ## RAN
-
 | Command | Exit | Output that matters |
 |---|---|---|
-| `git status --short`, `git diff --stat`, `git diff` on the lane files | 0 | schema diff is the single `prompts` line, now `z.array(str.trim().min(1)).refine(0 or 3)` |
-| `node .kiro/hooks/tests/run.mjs` | 0 | `1450/1450 checks passed.` |
-| `node .kiro/hooks/scripts/manifest.mjs --check` | 0 | `manifest ok: 209 protected files match` |
-| `npx vitest run tests/property/PacketPropertyTest.ts tests/property/PacketMarkdownPropertyTest.ts tests/property/PacketReviewFixTest.ts` | 0 | `Test Files 3 passed (3)`, `Tests 25 passed (25)` |
-| `npx tsc --noEmit` | 0 | no output |
-| `npx playwright test tests/e2e/print.spec.ts --reporter=line` | 0 | `10 passed (11.3s)` |
-| `npm run verify` (first run) | 1 | `verify: 16 passed, 2 failed, 0 skipped`; reader JS `177970 bytes gzipped (limit 204800)` |
-| `npm run verify > /tmp/verify-out.txt` (second run) | 1 | `verify: 17 passed, 1 failed`; `FAIL script-tests (exit 1)`: `✖ every @font-face is swap, woff2 and same-origin`, `expected 10 declarations (five faces, latin and latin-ext), got 11` |
-| `git diff src/styles/fonts.css` | 0 | another lane added an 11th `@font-face` ('Tatsu Hooks', "V-5b visual review") |
-| `date -u` | 0 | `Tue Nov 24 06:41:25 UTC 2026` |
+| `git status --short`, `git diff --stat` | 0 | 69 tracked files changed (+1378/-544); 110+ untracked files, including `src/lib/marketing/*`, `src/routes/{faq,how-its-made}/index.tsx`, `tests/e2e/home-js-fetched.spec.ts`, `tests/e2e/tale-preview-reveal.spec.ts` |
+| `npm run build` (log `/tmp/rev-build.log`) | 0 | prerender lists `/how-its-made`, `/faq/`, all ten `/tales/<slug>`; `stamp-sw: version 1fef2c8065d6, 40 hashed assets` |
+| gzip -9 of the JS named by tags in `dist/client/index.html` | 0 | `TOTAL 121289` (8 chunks; `index-Gm2BG2BF.js` alone `108863`) |
+| gzip -9 of the JS tagged in each built route's HTML | 0 | `faq total=148101 zodchunks=1`, `how-its-made total=145806 zodchunks=1`, `pricing 118646`, `sources 143493 zodchunks=1`, `tales/auta-dodo 152149 zodchunks=1` |
+| `npm run verify` (log `/tmp/rev-verify.log`) | 0 (the script prints its result; the gate is red) | **`verify: 17 passed, 1 failed, 0 skipped`**; `FAIL e2e (exit 1)`: `✘ 419 tests/e2e/trailer-player.spec.ts:195:1 › 360x640: no horizontal scroll and every control is at least 44 px`, `TypeError: Cannot read properties of null (reading 'height')` at line 202; `418 passed`; hooks `1450/1450 checks passed`; vitest `165 passed (165)` files, `1462 passed (1462)`; e2e-preview `3 passed`; `home JS fetched with no input at 360x800: 13 files, 129475 bytes gzipped (budget 70000, interim ceiling 130000, over budget by 59475)` (same at 390 and 1440); `home initial JS: 8 chunks, 121123 bytes gzipped` |
+| `npx playwright test tests/e2e/trailer-player.spec.ts -g "360x640" --repeat-each=5` | 0 | `5 passed (3.1s)`: the failure is intermittent, a race |
+| `node scripts/copy-lint.mjs` | 0 | `copy-lint: clean` |
+| `grep` for "ten tales", "natural voice", "native speaker's voice" in `src`, `public`, `config` | 0 | no matches |
+| `git diff --stat -- .kiro/hooks .kiro/settings .kiro/agents .kiroignore` | 0 | only `.kiro/hooks/logs/blocks.jsonl` (+14) and `sessions.jsonl` (+136); no hook, setting or agent file changed |
+| `wc -l .kiro/hooks/logs/*.jsonl` | 0 | `112 blocks.jsonl`, `730 sessions.jsonl` |
+| `grep` in the built `dist/client/tales/auta-dodo/index.html` for "Source pages" | 0 | two lines, `Source pages (agent-checked): EN pp. 408-410 · HA pp. 151-152 (agent-checked)` and `Source pages: EN pp. 408-410 · HA pp. 151-152 (agent-checked)` |
+| `node -e …` to inspect the tale JSON | -1 | refused by the agent profile; I read the file with the read tool instead |
 
-The second failing step of the first verify run was not captured. The second run showed only `script-tests`. The cause sits in another lane's edit, not in this lane (see G1).
+Not run: a visual check by eye at 360, 390 and 1440 (UI-2: the new sections and the reveal are unconfirmed by eye); a real phone; an axe run of my own on `/how-its-made`, `/faq` and `/tales/<slug>`; LCP, CLS and long-task measurement (MKT-R13.3); a no-JavaScript run of `/`; a browser run of a failed `LampHero` or `TrailerPlayer` chunk (F-3 rests on reading the code); the shared 404 route (task 6.9, not built); `marketing-budget.mjs` (task 7.4, not built); listening to any audio.
 
-Not run:
-- A mutation run to watch each test go red. I may not edit code. Red-first is judged from the test text and the devlog.
-- Print emulation of the real `#packet-dialog` with the app's stylesheets. No such test exists, see S1.
-- A real printer, or a human look at a printed sheet.
-- Safari or Firefox download behaviour.
-- Reading `.kiro/hooks/logs/*.jsonl`. This review claims no hook firing, so they were not needed.
+## Round-1 findings, re-checked
+| Id | State | Evidence |
+|---|---|---|
+| B-1 home JS budget | **open, owner decision** | 129,475 bytes fetched with no input (verify log) against 70,000. The framework entry alone is 108,863. Logged at `docs/spec-issues.md:899` and the second 24 Nov entry. |
+| S-1 test that cannot fail on the budget | partly fixed | `tests/e2e/home-js-fetched.spec.ts` sums the fetched bytes in a real browser and fails above `INTERIM_CEILING = 130_000` (line 25). It still passes while the page is over `homeJsGzipBytes`; the comment says so plainly. It keeps 525 bytes of slack. |
+| S-2 devlog wording | fixed | `docs/devlog.md:587` now says the preload list shrank and that a browser still fetched about 156.6 KB. |
+| S-3 step-three alt | fixed | `src/content/marketing/home.ts:31` describes the base plate only (porch, seven stones, arch, thorn trees). |
+| S-4 27 px card links | fixed | `marketing.css:203` `.mkt-card h3 a { display: inline-flex; … min-height: var(--mkt-target); }`; `home-sections.spec.ts:84-86` now checks `.mkt-card h3` links even when inline. |
+| S-5, S-6, S-9 FAQ counts | fixed | `FaqPage.tsx:20-31`; tested at `FaqPageTest.ts:110-133`. |
+| S-7 first-run level | fixed | `home.ts:21` "A first visit starts at Night." |
+| S-8 D37 wording | fixed (comment); the narrowing stays for the owner | `ServerInputPropertyTest.ts:127-129` |
+| S-10 lamp reveal | fixed | `marketing.css:211-222`; `tests/e2e/tale-preview-reveal.spec.ts` checks computed style and the Reduced Motion state. |
+| N-1, N-2, N-3 | fixed | `tales/$slug/index.tsx:17-18`, `marketing.css:247`, `home-sections.spec.ts:109-112` |
+| N-4 `FIRST_PAGE = 408` | open (nit) | `home.ts:6` |
+| N-6 "HA pp. 151-152" | deferred to S10 by the owner | the built tale page, see F-8 |
 
-## RESULT
+## RESULT, pass 1 (rules)
 
-### Round-1 findings: status
+### Blocker
+**F-1. `npm run verify` is red, and the failure comes from this change.** `tests/e2e/trailer-player.spec.ts:195-205` failed in my run (`TypeError … reading 'height'` at line 202). It passes 5 of 5 when run alone, so it is a race. The cause is in the new `Deferred` wrapper (`src/lib/marketing/Deferred.tsx:55-58`). `scrollIntoViewIfNeeded` fires a `scroll` event, which arms the island. The tree then changes from `<>{fallback}</>` to `<Suspense fallback={fallback}>`, so React unmounts the static trailer and mounts it again, then swaps in `TrailerPlayer`. The test is still holding the old button handles, and `boundingBox()` returns null for a detached node. Rules broken: PR-3 ("Done" needs a green `npm run verify`) and the honesty rule on done claims. The devlog's "verify 18 passed, 0 failed" is true only of the engineer's run.
+- Smallest fix, in code: render the same element type in both states, so the static markup is not remounted. For example, always return `<Suspense fallback={fallback}>{armed ? children : fallback}</Suspense>`. This also fixes F-4.
+- Smallest fix, in the test: before collecting handles, wait for the island (for example, the enabled "Play without sound" button). Also treat a null box as a failure with a message, not a TypeError.
 
-| Id | Round 1 | Now | Evidence |
-|---|---|---|---|
-| F1 credit erases Malam Shaihu | blocker | **fixed** | `packet.ts:65` uses `SOURCE_LABEL[s.collection]`. `PacketReviewFixTest.ts` "F1" checks the packet, the markdown and the HTML for both collections, plus "names Malam Shaihu". `PacketPropertyTest.ts` P4 checks it for any tale. |
-| F2 R2.1 only on synthetic markup | should-fix | **partly fixed** | `print.css:56-62` forces `#packet-dialog` to black on white with an id selector and `!important`, which beats `.sheet-dialog`. Still no test on the real dialog, see S1. |
-| F3 `workbench.ts` vs `packet.ts` | should-fix | **recorded** | `docs/spec-issues.md` new entry "F3". Owner to confirm. |
-| F4 download untested, revoked at once | should-fix | **fixed** | `packet.ts:113` guards a missing Blob or URL. `:123` revokes after 4 s. `PacketReviewFixTest.ts` "F4" checks the click, the file name, the delayed revoke and the `false` return. |
-| F5 PDF test name over-claims | should-fix | **fixed (renamed)** | `print.spec.ts:119` now says "header only checked: %PDF- and page count, not its text". |
-| F6 constant and declared-font assertions | nit | open | `print.spec.ts:67` still reads the declared `font-family`. |
-| F7 reviewer agent drops `docs/interfaces.md` | should-fix, owner | open | `git diff .kiro/agents/tatsuniya-reviewer.json` still shows `-    "file://docs/interfaces.md",`. |
-| F8 `no-ai-plot-text` patch not logged | should-fix, owner | open | the last `##` section of `docs/hook-patches.md` is still "Patch 10", and there is no section for the `no-ai-plot-text` change. |
-| F9 notes label claims "agent-checked" | should-fix | **fixed** | `packet.ts:46` reads "Word notes are ours, not the 1913-1914 editors'." `PacketReviewFixTest.ts` "F9" checks it. |
-| F10 row number from the index | nit | **fixed** | `packet.ts:52` uses `b.n` when present. `PacketReviewFixTest.ts` "F10" checks it. |
-| F11 whitespace-only prompt passes | nit | **fixed** | `tale-schema.js:169` uses `str.trim().min(1)`. See N2 for the test. |
-| F12 NFC dedupe | nit | open, recorded | `docs/spec-issues.md` "F12 ... recorded as open nits" |
-| F13 markdown inline escapes | nit | open, recorded | same entry |
-| F14 no source page column | nit | recorded | `docs/spec-issues.md` "F14" |
+**F-2. The home page JS is still over budget, and the owner has not ruled (B-1 from round 1, still open).** `src/routes/index.tsx:17-18` and `src/lib/marketing/Deferred.tsx`. 129,475 bytes are fetched with no input against `homeJsGzipBytes: 70000` (MKT-R13.1). The brief says to keep the page under 70 KB, and that cannot be done by lazy loading: `index-Gm2BG2BF.js` is 108,863 bytes on its own. No code fix is left inside these tasks. **Owner decision:** raise `homeJsGzipBytes` in `config/marketing.json` to a measured value (about 130000), or replace the framework entry. The 6.1 tick stands only if the owner accepts the overrun.
 
-### Pass 1: rules
+### Should-fix
+- **F-3. A failed island chunk takes the page down, and the comment says the opposite.** `src/lib/marketing/Deferred.tsx:8` says "A failed chunk load leaves the fallback in place". `Deferred` has no error boundary, though. `Suspense` does not catch a rejected `lazy()` import, so the error goes up to the router's error boundary and replaces the home page. This is a real path. When a new deploy activates the worker, `public/sw.js:76-85` deletes the old shell cache. An open tab with the old HTML then asks for the old `LampHero-*.js` or `TrailerPlayer-*.js`, which no longer exists. `TrailerPlayer`'s own `StageBoundary` covers only `TrailerStage`, and the test at `trailer-player.spec.ts:143` aborts only `TrailerStage`. Fix: wrap `children` in a small boundary inside `Deferred` that renders `fallback` on error. Add an e2e that aborts `/LampHero|TrailerPlayer/` and checks that the Calm hero and the poster stay, test first (TE-1). Not run in a browser by me.
+- **F-4. Arming the island remounts the static hero and trailer under the visitor (UI-12).** This is the same mechanism as F-1, at `Deferred.tsx:55-58`. A keyboard user who has focused the trailer's transcript `<summary>` (`HomeStatic.tsx:60-65`), or opened it, loses focus and the open state on the first scroll, key or idle moment. UI-12 says never to remove an element that holds focus. Fix: the F-1 code fix, plus an e2e that opens the transcript before arming and checks that it is still open and focused afterwards.
+- **F-5. The other marketing routes ship about six times their JS budget, and `/faq` and `/how-its-made` pull zod into the page.** Built HTML: `/faq` 148,101 bytes, `/how-its-made` 145,806 bytes, `/sources` 143,493 bytes and `/tales/auta-dodo` 152,149 bytes, each with one chunk that contains zod (`invalid_type`). The budget is `otherJsGzipBytes: 25000` (MKT-R13.1). The zod comes in through `FaqPage.tsx:2` `PRIVACY` (`src/lib/sources/sources-data.ts:87-90`, `Object.keys(waitlistSchema.shape)`). The fix used on the home page (`storage-kv.ts`, `waitlist-messages.ts`) was not carried over. Fix: export the two field lists as plain constants, with a unit test that they equal `Object.keys(schema.shape)`, and import those. The framework floor is the same owner decision as F-2. Task 7.4 owns the gate, but these pages are built in 6.4 and 6.6.
+- **F-6. The home Free tier says "These tales are free to read" with no tales listed.** `src/content/marketing/tiers.ts:20`, rendered by `HomeSections.tsx:73-79`. On `/pricing` the sentence comes before the list of free tales. On `/` nothing follows it, and two of the three free tales are Coming. Rule broken: honesty (round-1 S-6 fixed the same claim in the FAQ only). Fix: on the home card, name the readable free tales from `freeTierSlugs()` and `landingFor(slug).readHref`, the way `FaqPage.tsx:20-22` does, and add a test to `TiersModuleTest.ts`.
+- **F-7. The tale landing page narrowing of DEPLOY-R7.7 still rests on a conductor ruling.** `tests/property/ServerInputPropertyTest.ts:127-159` no longer scans `src/routes/tales/$slug/index.tsx`, which now imports `waitlistSend`. The change also makes the check stricter, because it follows imports. Rule: "never loosen a test to go green". The change is disclosed (D37, `docs/spec-issues.md:766`), so it is not silent, but it is not approved. **Owner:** confirm D37, or revert it and drop the tale-page form from MKT-R7.2.
+- **F-8. The tale page prints the source pages twice, with "(agent-checked)" said twice on one line.** `src/routes/tales/$slug/index.tsx:57` adds "(agent-checked)" in front of a value that `taleSourceFacts` already ends with "(agent-checked)" (`src/lib/sources/tale-sources.js:42`). `TalePreview.tsx:30` then prints it a second time. Built output: "Source pages (agent-checked): EN pp. 408-410 · HA pp. 151-152 (agent-checked)" and then "Source pages: …". Fix: drop the `data-pages` line from `TalePreview` when `withNotes={false}`, or drop the route's line, and remove the duplicated label. The HA range against AGENTS.md "HA p. 151" stays deferred to S10.
+- **F-9. If audio gets wired, the narration label will name the wrong provider.** `src/lib/sources/tale-sources.js:15` maps every synthetic badge to "Synthetic voice (Spitch)". D26 made Gemini the default, and `public/audio/auta-dodo/*.synthetic.opus` (16 files plus one other, untracked) exist from Lane A. `/how-its-made` and the FAQ read this line (`HowItsMadePage.tsx:27`, `FaqPage.tsx:23`). Today every beat has `audio: null`, so the page still says "No narration: text only", which is true. Rule: honesty (provider-qualified from config). Fix: take the provider from `config/voices.json` or the tale's audio record, with a test, before any audio is wired. This is outside these tasks' diff but sits on their pages.
 
-**1. Tale text: no fault found.** `buildPacket` copies `colonial1913`, `ha`, `en` and `sourcePage` field for field (`packet.ts:52`). The markdown and HTML only escape the text, and `mdCell` turns a line break into a space (documented and tested). The label comes from `provenanceLabel` and reads "Modern Boko draft". The Modern Boko column head says "(Draft)". The lane wrote no prompt text: auta-dodo `prompts` is `[]` (`public/data/tales/auta-dodo.json:3000`). The prompts label says the prompts are ours (`packet.ts:47`). Notes are attributed as ours.
+### Nits
+- **N-a.** `Deferred.tsx:50-51` says the island also arms "within 300 px of the viewport", but line 34 uses `rootMargin: "0px"`. Fix the comment or the margin.
+- **N-b.** `WaitlistForm.tsx` `onSubmit`: one `catch` around both `loadSubmit()` and `submitWaitlistForm(...)` turns any thrown error into `{ kind: "offline" }`. Catch only the chunk load.
+- **N-c.** The compact form says "We keep your email and nothing else" (`WaitlistForm.tsx`, compact branch). The waitlist row also stores `tier` and `created_at` (`src/server/target/cloudflare.ts:16`). Neither is personal data, but the sentence is literally wrong. Write "We keep your email, the tier and the date. Nothing is charged."
+- **N-d.** `scripts/lib/tale-previews.mjs:19` takes `t.beats[0]` and never checks `n === 1`. Use `t.beats.find((b) => b.n === 1)` and fail if it is missing.
+- **N-e.** `home.ts:6` `FIRST_PAGE = 408` (round-1 N-4, still open).
+- **N-f.** The preview reveal (`marketing.css:213-222`) has no `html[data-fright="gentle"]` override. It is a mild one-shot mask with no flash, so this is a nit only.
 
-**2. Stage contract: no fault found.** The lane changes no stage file. `print.css` declares no token and no `:root`. It only hides ids and classes.
+### Checked and found holding (with evidence)
+- **Tale text.** `tale-previews.json` beat 1 `ha`, `en` and `sourcePage` equal `public/data/tales/auta-dodo.json:235-238`. The beat-1 Hausa sits in a "Modern Boko draft" wrapper (`TalePreview.tsx:41-44`). `review.by` is null, `needsNativeReview` is true, `haSha256` is present and no tale is `complete` (`auta-dodo.json:38-43`). No plot text was written: the cards, the FAQ and how-it-works give no summary ("Summary: not recorded.", `TalePreview.tsx:29`).
+- **Cards (6.2).** Ten cards in build order, seven `locked` and three `stretch`. One is Ready, with the badge "Modern Boko draft"; the stretch cards say Coming. "Seven tales, with more to come" appears and "ten tales" appears nowhere (`home-sections.spec.ts:30-47`, passed; my grep found no match).
+- **Stage contract.** No file under `src/stage` is touched by these tasks (the stage diff belongs to Lane A's reader work). No marketing component renders a stage id.
+- **Fright and safety.** Content notes come before the plate on tale pages (`$slug/index.tsx:63-69`, then `TalePreview`). The dark-tale sentence is limited to `baby-witch-town` (`TalePreview.tsx:15-20`). No audio or video element is on these pages. The reveal has no flash and no loop and is off under Reduced Motion (computed-style e2e). The hero and trailer start no sound on load (`hero-silent-by-default`, passed in verify).
+- **Accessibility.** The card links are now 44 px. One h1 on `/how-its-made` and `/faq` (`judges-unlinked.spec.ts:41-58`). Marketing text is 13 px or more (`--mkt-note: 0.8125rem`, `--mkt-small: 0.9375rem`). `zero-errors.spec.ts` found no request leaving the origin.
+- **3.3.** `/sources` is linked from the body, the header and the footer of `/how-its-made` and `/faq`, and the click opens it (`judges-unlinked.spec.ts:41-66`, passed in verify). None of the seven checked pages links `/judges`. `/shelf` still does (logged at `docs/spec-issues.md:765`, for the owner).
+- **6.5.** `/pricing` reuses `WaitlistForm` and `submitWaitlist`, and has the no-JS note and "No price is set yet." (`PricingPage.tsx` diff).
+- **Secrets and data.** The verify step `guard-secrets` passed; I read no `.env` file. No new server write. `submitWaitlist` keeps its Zod validator and its `WRITE_LIMITER` limit (`src/server/functions.ts:34-36`, `target/cloudflare.ts:33-37`).
+- **Hooks, agents, MCP.** Only the two hook logs changed, as appended by the hooks.
 
-**3. Fright and safety: no fault found.** The lane adds no sound, motion or flash. `print.css:68-69` sets `animation: none; transition: none`.
+## RESULT, pass 2 (behaviour)
+- **Beat numbering.** The preview takes the first array element, which is `n: 1` today (N-d). Its page label is beat 1's own `sourcePage` (SP-5). The dread (zero-based) and `silenceBefore` (one-based) arrays are not touched by these tasks.
+- **Offline and cache invalidation.** `public/sw.js:62-73` skips a 404 on install (`/data/tales/index.json` and `/press` do not exist yet) and rejects on any other failure. `SHELL_VERSION` is a content hash, so the re-rendered plates and the new chunks change the cache name. `activate` deletes the older shell cache, which leads to the F-3 path for an open tab. The lazy form chunk and zod are hashed `/assets` files, so they are in `BUILD_ASSETS` and precached; an offline first submit therefore works after install.
+- **Service worker scope.** Scope is `/`. `/how-its-made` and `/faq` are in `ROUTES` (`sw.js:27`). A POST and `/_serverFn/` are never intercepted (`sw.js:105-110`).
+- **IndexedDB failure and quota.** `storage-kv.ts:83-95` `peekSettingsJson` returns `{ ok: false }` when every backend fails, and the hero then stays Calm (fails closed). `onblocked` and `onerror` reset the cached handle, and `InvalidStateError` is retried once. Writes are not on this path. No finding.
+- **Server writes.** No new write. `waitlistSend` loads the same validated, rate-limited function on the first send.
+- **Tests that pass without proving anything.** `home-js-fetched.spec.ts` guards a ceiling, not the budget (F-2). `trailer-player.spec.ts:195` is racy (F-1). No test covers a failed island chunk (F-3) or focus across the island swap (F-4).
+- **Red first.** I cannot confirm from the tree that `home-js-fetched.spec.ts` and `tale-preview-reveal.spec.ts` were seen failing. The devlog says that for other files, and pastes no failing output for these two (TE-1, unverified).
+- **Ticks.** 3.3 and 6.1 to 6.6 were ticked by the task audit (`review.md`) while verify was green. With verify red now (F-1) and F-2 open, those ticks should be held until verify is green again and the owner rules on the budget. Nothing is committed (`git log -1`: `2041acb chore(autopilot): checkpoint`).
 
-**4. Accessibility and budget: no fault found.** Print text is 11pt (about 14.7 px) and credits are 10.5pt (14 px). No route imports `packet.ts`, and reader JS is 177970 B gzipped (limit 204800). The lane files make no request. Gentium Plus is self-hosted.
+LESSONS CHECKED: UI-1, UI-2, UI-3, UI-9, UI-10, UI-11, UI-12, TE-1, TE-2, TE-3, TE-4, TE-5, TE-6, TE-7, SP-1, SP-2, SP-5, SP-6, PL-6, PL-9, NA-2, PR-1, PR-3.
 
-**5. Interfaces and specs.** These pass, each with a named test:
-- PACK-R1.1 and R1.2 (P1): `PacketPropertyTest.ts` "one row per beat in order", "vocabulary has each distinct headword once and no other".
-- PACK-R1.3 (P2): "prompts equal the tale's prompts", plus the schema tests "accepts 0 or 3" and "rejects 1, 2 or 4 prompts and an empty prompt", and `PacketReviewFixTest.ts` "F11".
-- PACK-R1.4 (P3): `PacketMarkdownPropertyTest.ts` "interlinear table has the same head, rows and columns".
-- PACK-R1.5 (P4): `PacketPropertyTest.ts` "an unreviewed tale carries 'Modern Boko draft' and the collector credit", and `PacketReviewFixTest.ts` "F1".
-- PACK-R2.1 to R2.3 (P5): `print.spec.ts`, 5 cases each on A4 and Letter, all on generated HTML (see S1).
-- `docs/interfaces.md` already lists `prompts: string[]` (0 or 3), and the schema now enforces it.
+OWNER COMMAND: decide the home and route JS budgets (raise `homeJsGzipBytes` in `config/marketing.json` to about 130000 and `otherJsGzipBytes` to a measured value, or replace the framework entry), and confirm or revert D37 (the compact waitlist form on `/tales/:slug` and the narrowed DEPLOY-R7.7 test).
 
-**S1 (should-fix): PACK-R2.1 is still proven only on `packetToHtml` output, and the real dialog does not get the packet type rules.** The product's sheet is `#packet-dialog` (`src/stage/stage.html:374`), filled by `engine.js:1309-1318`. Its table has no `.packet-print` ancestor. So the Gentium Plus and 11pt rules on `.packet-print *` (`print.css:64-75`) and the colour rule on `#packet-dialog .packet-print *` (`print.css:59`) never reach it. `.packet-table th, td` (`print.css:121-132`) still gives black at 11pt, but the cells keep the dialog's own face. `print.spec.ts:17-31` replaces the body and links only `print.css`, so this gap cannot show up in a test.
-Fix: change `print.css:58-59` to `#packet-dialog *` (keep the `.packet-print` rule). Add `#packet-dialog .packet-table` to the font rule at `:64-65`. Add one print.spec case that loads the `stage.html` packet dialog markup with `reader.css` and `print.css` in app order and asserts black on white, at least 12 px, and the stage hidden. If wiring is a later task, the 1.3 tick must say "R2.1 proven on generated HTML only".
-
-**S2 (should-fix): no task wires `packet.ts` or `print.css` into the reader, and the spec does not record that.** No route imports `print.css` (devlog `[live]` entry: "not yet imported by a route"). The real dialog is still built by `engine.js:1310-1318`, which has a hard-coded "Story 86" caption (`stage.html:390`) and does not print the PACK-R1.5 credits or the notes label. `tasks.md` §1 to §3 have no task that replaces it with `buildPacket`. So PACK-R1.5 holds in the library but not on screen.
-Fix: add an entry to `docs/spec-issues.md` naming the gap. Either the owner adds a task (for example "1.4 Wire `buildPacket`/`packetToHtml` and `print.css` into `#packet-dialog`"), or the task is assigned to the visual-gate or stage lane.
-
-**6. Red first.** `PacketReviewFixTest.ts` is new for the fix round. Each case targets a round-1 defect, and against the round-1 code F1, F4, F9, F10 and F11 would fail (the old credit lacked `SOURCE_LABEL`, the old revoke was synchronous, the old label said "agent-checked", the old `n` was `i + 1`, and the old schema used `str.min(1)`). I did not watch them fail. Not run: mutation. The devlog has no entry for the fix round (N3).
-
-**7. Secrets and data: no fault found.** The lane has no key, no `.env` read, no network call, no storage and no server write.
-
-**8. Hooks, agents and MCP.** The lane changes nothing here. F7 and F8 are still open owner items (table above). Hook tests pass 1450/1450 and the manifest matches.
-
-**9. Honesty.**
-- The devlog `[live]` entry is accurate for round 1: it says "npm run verify: not run" and claims no hook firing.
-- It does not cover the fix round, see N3.
-- The `docs/spec-issues.md` entry matches the code.
-
-**G1 (gate, not this lane): `npm run verify` is red at review time.** `scripts/tests/font-glyphs.test.mjs:15` expects 10 `@font-face` blocks. The uncommitted 'Tatsu Hooks' face at `src/styles/fonts.css:91-101` (visual-gate lane, "V-5b") makes 11. This lane did not touch `fonts.css`. Per `tasks.md:3` ("ticked only after its test is green and the gate passes"), 1.1 to 1.3 cannot be ticked until that lane makes verify green. That fix is out of scope here.
-
-### Pass 2: behaviour
-
-- **Beat numbering: no fault found.** `n` comes from `b.n`, falling back to the index plus 1 (`packet.ts:52`). auta-dodo beats run from 1. The packet reads neither `dread` (zero-based) nor `silenceBefore` (one-based).
-- **Offline, service worker scope, cache invalidation: do not apply.** No route imports the lane files, so nothing new is precached. When S2 wires them, `print.css` must sit in the precache list or the print view goes unstyled offline.
-- **IndexedDB failure and quota: do not apply.** The lane does not touch storage.
-- **Server writes: none.**
-- **Download edge cases: no fault found.** With no Blob or URL, `downloadPacket` returns `false` without throwing. The revoke is delayed.
-
-**N1 (nit): Ctrl-P anywhere on the reader will print the packet once `print.css` is wired.** `print.css:36-41` sets `.packet-dialog { display: block }`, an author rule that beats the browser's `dialog:not([open]) { display: none }`. A closed packet dialog therefore prints whenever the page prints. That may be intended (the stage is hidden, so the packet is the only thing printed), but no spec text or test says so.
-Fix: either scope the rule to `.packet-dialog[open]`, or record that printing the reader always prints the packet and add a case for it.
-
-**N2 (nit): the F11 test can pass for the wrong reason.** `PacketReviewFixTest.ts:76` asserts `validateTale(...).ok === false`. Any other fault in auta-dodo would also make that pass.
-Fix: filter `errors` on `path.startsWith("prompts")`, as `PacketPropertyTest.ts:99` does.
-
-**N3 (nit): the devlog does not record the fix round.** `docs/devlog.md` has only the round-1 `[live]` entry ("17 packet tests"). There are now 25 tests and a new test file.
-Fix: add a short `[live]` line for round 2 (F1, F4, F9, F10, F11 fixed; F3 and F14 recorded; tests 25/25).
-
-**N4 (nit): the compiled-tale test checks only `ha`.** `PacketPropertyTest.ts:93` compares `ha` only.
-Fix: also compare `printed` with `colonial1913`, `en` with `en`, and `sourcePage`, so the real-data check covers every copied field.
-
-**N5 (nit): the Tremearne credit repeats the Hausa year.** `packet.ts:65` prints "... Hausa Folk-Tales (1914) (Hausa text 1914)." for auta-dodo because `work` already names the 1914 book.
-Fix: drop the `hausaYear` suffix when `work` already contains it, or leave it and accept the repetition.
-
-**Outside this lane (for the stage lane):** `engine.js:1314-1317` builds the packet rows with `innerHTML` and unescaped `${b.colonial1913}` and `${b.en}`. The data is compiled tale text and the risk is low. When S2 replaces it, use `packetToHtml`, which escapes.
-
-## Summary
-
-The fix round closed the round-1 blocker (F1) and F4, F5, F9, F10 and F11. F3 and F14 are recorded for the owner. The lane changes no tale text. It carries the "Modern Boko draft" label and the credit that names Malam Shaihu, and it writes no prompts. The two should-fix items left (S1, S2) are about the reader's real dialog, which the lane may not touch. Neither is a fault in the files this lane owns. Before 1.1 to 1.3 are ticked:
-- `npm run verify` must be green. It is red now because of another lane's `fonts.css` (G1).
-- The 1.3 tick must say R2.1 is proven on generated HTML only, until S1 is done.
-
-OWNER COMMAND: decide S2, add a wiring task for `#packet-dialog`, or assign it to the stage or visual-gate lane. Decide F7 (`tatsuniya-reviewer.json`) and F8 (the `no-ai-plot-text` hook-patches entry). Have the visual-gate lane make `npm run verify` green (font-glyphs expects 10 faces) before the conductor ticks 1.1 to 1.3.
-
-VERDICT: APPROVED
+VERDICT: CHANGES REQUESTED

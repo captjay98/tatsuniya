@@ -92,14 +92,35 @@ export function badgeFor(beat) {
 }
 
 /** Hausa line first (rendered by renderTokens), English beneath unless off or in Exam mode, hikima on its beat only. */
-export function renderCaptions(doc, tale, beat, { showEn = true, exam = false } = {}) {
+export function renderCaptions(doc, tale, beat, { showEn = true, exam = false, revealed = false } = {}) {
+  // PACK-R3: in Exam mode the English stays laid out but is blurred (CSS on data-masked) and out of the
+  // accessibility tree (aria-hidden) until "Reveal" is pressed for this beat. Off, it is plain text again.
+  const masked = exam && !revealed;
   const en = doc.getElementById("sub-en");
   en.textContent = beat.en;
-  en.hidden = exam || !showEn;
+  en.hidden = !showEn;
+  setMask(en, masked);
+  const root = doc.documentElement;
+  root.dataset.exam = String(exam);
+  root.dataset.examRevealed = String(exam && revealed);
+  const btn = doc.querySelector("[data-exam-reveal]");
+  if (btn) btn.hidden = !(showEn && masked);
   const card = doc.getElementById("hikima-card");
   card.hidden = !beat.isHikima;
   if (beat.isHikima) {
     doc.getElementById("hikima-ha").textContent = tale.hikima?.ha ?? "";
-    doc.getElementById("hikima-en").textContent = exam ? "" : tale.hikima?.en ?? "";
+    const hen = doc.getElementById("hikima-en");
+    hen.textContent = tale.hikima?.en ?? "";
+    setMask(hen, masked && showEn); // S-6: with English off Reveal is hidden, so a mask on the hikima could never be lifted
+  }
+}
+
+function setMask(node, masked) {
+  if (masked) {
+    node.dataset.masked = "true";
+    node.setAttribute("aria-hidden", "true");
+  } else {
+    delete node.dataset.masked;
+    node.removeAttribute("aria-hidden");
   }
 }

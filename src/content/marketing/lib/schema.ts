@@ -40,6 +40,11 @@ const shotSchema = z
     sound: z.array(z.string().min(1)),
     vo: z.string().nullable(),
     caption: z.string().nullable(),
+    // MKT 5.1/5.2: what the picture shows. All optional; a name must resolve to a file (scripts/tests/trailer-assets.test.mjs).
+    creature: z.string().nullable().optional(),
+    capture: z.string().nullable().optional(),
+    feature: z.string().nullable().optional(),
+    clip: z.object({ tale: z.string().min(1), bytes: z.number().int().nonnegative() }).strict().nullable().optional(),
   })
   .strict();
 

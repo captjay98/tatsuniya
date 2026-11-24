@@ -17,7 +17,7 @@ description: Use when working with the Rattray or Tremearne source books, the sc
 - Comparative notes and attached variants do not belong to the telling (story 86 also has a variant paragraph about Auta's boots). They go into `notes`.
 
 ## What the print looks like
-- No hooked letters (ɓ ɗ ƙ ƴ) and no tone or length marks appear in the print (for example `boya`, `dutsi`, `kussa`). Never add them to the print transcript (`colonial1913`).
+- No hooked letters (ɓ ɗ ƙ ƴ) appear in the print. Tremearne's 1914 print has no tone or length marks (for example `boya`, `dutsi`, `kussa`), whereas Rattray vols 1 and 2 use print macrons: preserve Rattray's print macrons as printed in `colonial1913`, normalise them to standard Modern Boko in `ha`, and never add marks that are not in the print.
 - Spellings seen on p. 151, all kept as printed in `colonial1913`: `che` where modern Hausa has `ce`, doubled consonants (`taffi`, `fitta`, `zamma`, `kiddi`), `wanni`, `shina`, `barchi`, `wuchiyar`, the print's “ ” quotation marks and hyphenated compounds such as `masu-ganga`, `mai-takobi`.
 - The print transcript never changes except to fix OCR faults against the scan. If you do not know a word, write its gloss as `unverified`; never guess a meaning.
 - OCR faults seen in this corpus: digits for letters (`20` for `zo`), merged words (`Nine ka` for `Ni ne ka`), dropped letters (`a ida` for `a gida`), a missing space (`gaDodo`), running heads and the neighbouring story leaking in.

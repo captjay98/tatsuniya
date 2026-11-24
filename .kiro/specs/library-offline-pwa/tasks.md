@@ -57,7 +57,7 @@ Implements `requirements.md` (LIB-R1 to LIB-R7) per `design.md` (properties LIB-
 
 ## 4. Packs
 
-- [ ] 4.1 Generate `public/data/packs.json` per tale (with `bytes`, `kind` and `lazy` per file, clips and atlases included) and make the pack-size check in `scripts/bundle-budget.mjs` read `config/pack.json`; raising the config number changes the verdict with no code change.
+- [x] 4.1 Generate `public/data/packs.json` per tale (with `bytes`, `kind` and `lazy` per file, clips and atlases included) and make the pack-size check in `scripts/bundle-budget.mjs` read `config/pack.json`; raising the config number changes the verdict with no code change.
   - _Requirements: LIB-R6.4, LIB-R8.1_
   - _Properties: LIB-P17_
   - _Test: `scripts/tests/bundle-budget.test.mjs`_
@@ -69,7 +69,7 @@ Implements `requirements.md` (LIB-R1 to LIB-R7) per `design.md` (properties LIB-
   - _Requirements: LIB-R6.6, LIB-R6.7_
   - _Properties: LIB-P18_
   - _Test: `tests/unit/PackQuotaTest.ts`_
-- [ ] 4.4 Verify that a downloaded tale reads end to end offline at 360x800 with zero failed requests, and that an uncached tale shows the notice.
+- [x] 4.4 Verify that a downloaded tale reads end to end offline at 360x800 with zero failed requests, and that an uncached tale shows the notice.
   - _Requirements: LIB-R7.1, LIB-R7.2, LIB-R7.3_
   - _Properties: LIB-P19_
   - _Test: `tests/e2e/offline-reading.spec.ts`_

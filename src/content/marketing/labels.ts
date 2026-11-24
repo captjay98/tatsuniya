@@ -11,6 +11,8 @@ export const LABEL_KINDS = {
   text: ["Modern Boko draft", "Full main telling", "Agent-checked"],
   // Shelf and card status (docs/ui/screens.md S2).
   status: ["Complete", "Coming", "Coming · Text Preview", "Ready"],
+  // A page image of the 1913 and 1914 books: the print is public domain, and it is never called art.
+  scan: ["Public domain scan"],
 } as const;
 
 export type LabelKind = keyof typeof LABEL_KINDS;

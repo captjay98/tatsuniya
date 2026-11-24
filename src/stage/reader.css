@@ -243,6 +243,19 @@ button {
   pointer-events: none;
 }
 
+/* R4 N1: the creature cutout is dimmed to the plate's own values; in Night and darker only the lamp reveals it
+   (the same aperture the atlas creature uses). Gentle keeps it visible, dimmed. No animation, so no override needed. */
+.layer-img[data-layer="mid-threat"] {
+  filter: brightness(0.5) saturate(0.7);
+}
+/* R4 N5: only the lair creature hides in the dark. The dead Dodo sits in the lit dawn plate and is never masked away. */
+html[data-fright="night"] .layer-img[data-layer="mid-threat"][data-layer-id="dodo-lair"],
+html[data-fright="fulldark"] .layer-img[data-layer="mid-threat"][data-layer-id="dodo-lair"],
+html[data-fright="nightmare"] .layer-img[data-layer="mid-threat"][data-layer-id="dodo-lair"] {
+  -webkit-mask-image: radial-gradient(circle at var(--lamp-x) var(--lamp-y), #000 0, #000 calc(var(--lamp-inner, 360px) * 0.6), transparent var(--lamp-inner, 360px));
+  mask-image: radial-gradient(circle at var(--lamp-x) var(--lamp-y), #000 0, #000 calc(var(--lamp-inner, 360px) * 0.6), transparent var(--lamp-inner, 360px));
+}
+
 /* The creature atlas (READ 8.2, READ-R18.2): a full-plane wrapper masked by the lamp aperture, so the creature is
    seen only where the lamp falls. The frames are stepped by JS (atlas.js); Reduced Motion, Gentle and
    baby-witch-town hold the still frame there, so there is no CSS animation to override. */
@@ -423,6 +436,12 @@ html[data-fright="nightmare"] .dodo-threat-plane[data-lit="false"] .dodo-silhoue
 .dodo-threat-plane[data-lit="true"] .dodo-silhouette-svg {
   opacity: 0;
   filter: drop-shadow(0 0 26px rgba(130, 180, 217, 0.38));
+}
+
+/* R4 N2: the tale's own cutout replaces the mock's ember eyes and silhouette. */
+.dodo-threat-plane[data-cutout="true"] .dodo-eye,
+.dodo-threat-plane[data-cutout="true"] .dodo-silhouette-svg {
+  display: none;
 }
 
 /* R-3: Gentle has no glowing red eyes (a creeping threat cue). The silhouette stays, static, so the story still shows it. */
@@ -804,6 +823,24 @@ html[data-fright="nightmare"] .hotspot-pin.is-monster[data-lit="true"] {
   line-height: 1.45;
   color: var(--muted);
 }
+
+/* PACK-R3 Exam mode: English blurred and unselectable until Reveal; underlines and the popover cue
+   come back on hover, focus or reveal. The Hausa stays readable. Blur is a static state (no motion). */
+.sub-en[data-masked="true"],
+.hikima-en[data-masked="true"] {
+  filter: blur(5px);
+  user-select: none;
+}
+html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note {
+  text-decoration: none;
+}
+html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note:hover,
+html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note:focus,
+html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note:focus-visible {
+  text-decoration: underline dotted rgba(224, 167, 96, 0.58);
+  text-underline-offset: 4px;
+}
+[data-exam-reveal][hidden] { display: none; }
 
 .hikima-card {
   padding: 10px 14px;

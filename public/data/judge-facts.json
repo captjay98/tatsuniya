@@ -5,7 +5,7 @@
     "hooks": 22,
     "agents": 16,
     "skills": 21,
-    "steering": 20,
+    "steering": 21,
     "workflows": 8
   },
   "gate": {

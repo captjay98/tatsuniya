@@ -1,0 +1,160 @@
+{
+  "label": "synthetic",
+  "note": "Synthetic voice (Gemini). Not human narration. Not a reviewed reading.",
+  "tale": "auta-dodo",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_qeanv3czt2hb",
+  "speed": 1,
+  "format": "ogg_opus",
+  "style": "Warm, unhurried Northern Nigerian Hausa fireside storytelling, clear glottalized consonants (ɓ, ɗ, ƙ).",
+  "paidPack": false,
+  "haReview": "unreviewed (listening material)",
+  "entries": [
+    {
+      "n": 1,
+      "file": "01.synthetic.opus",
+      "key": "fb6d0cc3e66361ca9f963514391951890f101047c6b996ffe1569da1f3de4b0f",
+      "chars": 139,
+      "status": "cached",
+      "bytes": 57982,
+      "sha256": "68df4642e63117141f1e11d6cbdb5919bca637c7d160888220419c596f08acae"
+    },
+    {
+      "n": 2,
+      "file": "02.synthetic.opus",
+      "key": "55699139ecb23e0634ed1e6e47bca831aa3bc3ab8fef3a308fc5f165a43575d8",
+      "chars": 158,
+      "status": "cached",
+      "bytes": 68162,
+      "sha256": "953bff73b5010b2ffe59f9ef800ad4f3da56fc97c4ac29d48201d6f9689de959"
+    },
+    {
+      "n": 3,
+      "file": "03.synthetic.opus",
+      "key": "2e5c5700ff99460710f0adfc37e86761dc485869ea886397bcbbb2645523f403",
+      "chars": 106,
+      "status": "cached",
+      "bytes": 41149,
+      "sha256": "4c4ab1304d1b073ec82eb1affa0ccbf6cf2ace782ebea1893812c38ecb035504"
+    },
+    {
+      "n": 4,
+      "file": "04.synthetic.opus",
+      "key": "6d9e8a6908e77cb85eb7eae536e5971b26a622a5f745b5151e727099890ad4f1",
+      "chars": 107,
+      "status": "cached",
+      "bytes": 47099,
+      "sha256": "fb473f1e89264cac188c96bb2270a32691480d601e2b05aae95225f1ee79ed36"
+    },
+    {
+      "n": 5,
+      "file": "05.synthetic.opus",
+      "key": "52d4a04bf9b9198323dfc31f1c9e81afa2c291dd01f4a66cf9ae57d9e975e01d",
+      "chars": 41,
+      "status": "cached",
+      "bytes": 23275,
+      "sha256": "7e3e7504dee4b8182e1770d42c11129cdd1d0206b4f8aa9e21b1aaab5903b54e"
+    },
+    {
+      "n": 6,
+      "file": "06.synthetic.opus",
+      "key": "368deda4f8d18014ef43825d8b5c528937b838383568827168cdabd967c4c1ca",
+      "chars": 134,
+      "status": "cached",
+      "bytes": 57882,
+      "sha256": "f2f787c860206099e3ce4e68b0773d49f0c28d6ce7155d64c77e18424bde9562"
+    },
+    {
+      "n": 7,
+      "file": "07.synthetic.opus",
+      "key": "c9095c3b3c1d08ad847b46e1315baa585dc3f12c2bf724c42a75f3b0877dd569",
+      "chars": 135,
+      "status": "cached",
+      "bytes": 65238,
+      "sha256": "ad2e3a7642acd79c0de9d2eb04dc20c50aaacd00670aefa73fcbf34463879df2"
+    },
+    {
+      "n": 8,
+      "file": "08.synthetic.opus",
+      "key": "c99313ee4027e258c2e6e88e0051c63cdbc7aa2b5ce4114e9446b2b9d76ac7c4",
+      "chars": 121,
+      "status": "cached",
+      "bytes": 55511,
+      "sha256": "98976c62418968d66d01371364fc95054f075d18a6976bb6ac5deeb06dda26cd"
+    },
+    {
+      "n": 9,
+      "file": "09.synthetic.opus",
+      "key": "9c80e62d54fd868f22151a72a393deb51ed50b2c5684c4cc4d5ef6c41900d280",
+      "chars": 182,
+      "status": "cached",
+      "bytes": 78634,
+      "sha256": "e2cd90496bf4b6efc1e8c9b3faeb92de4d46744f93abd77dd8707aa0f362ff83"
+    },
+    {
+      "n": 10,
+      "file": "10.synthetic.opus",
+      "key": "9e59eff89e085aa1cb361f24b4712cfe0837a47f85dbe90b0d145da58da55ae4",
+      "chars": 176,
+      "status": "cached",
+      "bytes": 64271,
+      "sha256": "3aa3ca4b9a6c5d333f5d176c2a1cbd58acc1d04c07d20ad85aadb53ead677acd"
+    },
+    {
+      "n": 11,
+      "file": "11.synthetic.opus",
+      "key": "9d891efad3f93da01fa2e32e55411a3b280de57b13597dd91952033896620cf9",
+      "chars": 178,
+      "status": "cached",
+      "bytes": 74505,
+      "sha256": "b6fda9946e3f5b232ab43dafb1649f10c03fed44418018a58764d8fb28635a1f"
+    },
+    {
+      "n": 12,
+      "file": "12.synthetic.opus",
+      "key": "5965ee514171567611e4a4e6ba51bb7b283a1c6a85b088a30de3fc06f3e57a46",
+      "chars": 58,
+      "status": "cached",
+      "bytes": 26777,
+      "sha256": "aa4900e98b7fb5f18176c8ea262dbf8a6402a41ad84d330e6627911c3ba52b19"
+    },
+    {
+      "n": 13,
+      "file": "13.synthetic.opus",
+      "key": "35c108f7ff572596b8eba686971ab352f85e1827d3cbf463a8abacd876533bea",
+      "chars": 148,
+      "status": "generated",
+      "bytes": 58826,
+      "sha256": "59ba363adc56583a5d0db86ad490cc6454b777bbdf4f028cc43637719e9a65b7"
+    },
+    {
+      "n": 14,
+      "file": "14.synthetic.opus",
+      "key": "d9329dad6d629b1d2b476951af235b2e1700c8f4648b86ac94c741d6c514f4e3",
+      "chars": 66,
+      "status": "cached",
+      "bytes": 26274,
+      "sha256": "4d95729b09edb194819c87106fca131195bf6e0ab006aebee3b1fbf63f399346"
+    },
+    {
+      "n": 15,
+      "file": "15.synthetic.opus",
+      "key": "6de2fb062d3ee48b2e17faf098526652150fa5920a4d4caf4ce7a4e9fff4cf1d",
+      "chars": 81,
+      "status": "generated",
+      "bytes": 31976,
+      "sha256": "1a8bc30215609e51b1c28b3d1822849a0eb13ab09be7b088f7b4d6763d27d09e"
+    },
+    {
+      "n": 16,
+      "file": "16.synthetic.opus",
+      "key": "c51fb72f11fdab74c1251dcf2a7e2036c0a9c6ebc40ca8256d602eb1363a2edd",
+      "chars": 100,
+      "status": "cached",
+      "bytes": 48245,
+      "sha256": "2b89436fd07d95baf78fed747435dd6eae5085f64acde04018f6a6d0cc16d4fd"
+    }
+  ],
+  "skipped": []
+}

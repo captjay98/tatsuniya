@@ -159,7 +159,7 @@ html:has(#content-notice:not([hidden])) .drag-hint { visibility: hidden; }
 }
 .caption-tools {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
   flex: none;
 }
@@ -350,6 +350,27 @@ html[data-density="immersive"] .sub-word[data-revealed="true"] {
   }
   .hikima-ha {
     font-size: 14px;
+  }
+
+  .caption-tools {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .caption-tools .tool-btn {
+    flex: 1 1 auto;
+    min-inline-size: 44px;
+    padding: 0 8px;
+  }
+  /* R4 N4 (READ-R19.1): Listening and Immersive owe the plate at least half the phone screen. */
+  html[data-density="listening"] .caption-stack,
+  html[data-density="immersive"] .caption-stack {
+    max-height: calc(50vh - 240px);
+    max-height: calc(50dvh - 240px);
+  }
+  html[data-stones="true"][data-density="listening"] .caption-stack,
+  html[data-stones="true"][data-density="immersive"] .caption-stack {
+    max-height: calc(50vh - 290px);
+    max-height: calc(50dvh - 290px);
   }
 
   /* English is collapsed behind "Show English": clipped, not removed, so assistive technology still reads it. */
@@ -671,10 +692,11 @@ html[data-no-popover="true"] .more-popover.\:popover-open {
 .content-notice-title { grid-column: 1; flex: none; }
 .content-notice-text { grid-column: 1; }
 .content-notice button { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-/* R-1: on phones the one-tap notice sits over the caption stack, just above the player bar, inside the HUD's own
-   strip, so it adds no plate cover and never covers the header or the player. */
+/* R4 F2 (READ-R19.2, R19.5): on phones the notice is in the flow of the HUD column, between the meta row and the
+   captions, so it reserves its own height and covers no text or control (the absolute card clipped the last Hausa line,
+   hid "Show English" and "Back to shelf"). The HUD scrolls its own text if the card makes it tall. */
 @media (max-width: 899px) {
-  .content-notice { top: auto; bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .content-notice { position: static; inset-inline: auto; margin-inline: 0; max-inline-size: none; flex: none; }
 }
 .plate-label[hidden] { display: none; }
 @media (min-width: 900px) {

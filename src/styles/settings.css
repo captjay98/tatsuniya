@@ -30,3 +30,9 @@
 
 /* The mock fades the dialog in; here it appears without a transition, so there is nothing to override. This keeps it so. */
 @media (prefers-reduced-motion: reduce) { .sheet-dialog, .sheet-dialog::backdrop { transition: none !important; animation: none !important; } }
+/* LIB 4.4 review F-3: the Not downloaded notice (UI-10: 44 px targets from the first write). */
+#reader-not-downloaded { max-width: 32rem; margin: 0 auto; padding: 24px 16px; color: var(--bone); }
+#reader-not-downloaded h1 { font-size: 1.5rem; margin: 0 0 12px; }
+#reader-not-downloaded p { font-size: 1rem; line-height: 1.5; margin: 0 0 16px; }
+#reader-not-downloaded a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 8px; color: var(--lamp-hot); }
+#reader-not-downloaded a:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }

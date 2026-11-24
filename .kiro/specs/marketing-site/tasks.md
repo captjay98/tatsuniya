@@ -30,49 +30,49 @@ Implements `requirements.md` (MKT-R1 to MKT-R17) per `design.md` (properties MKT
 
 ## 3. Shell and shared components
 
-- [ ] 3.1 Port the header, buttons, focus ring and tokens from `mocks/theater/` into `MarketingLayout` (mark, five links, "Read free", skip link, footer with Sources, Press, licence line and honest-label line), with no link to `/judges`, and the shared 360, 390 and 1440 layout rules.
+- [x] 3.1 Port the header, buttons, focus ring and tokens from `mocks/theater/` into `MarketingLayout` (mark, five links, "Read free", skip link, footer with Sources, Press, licence line and honest-label line), with no link to `/judges`, and the shared 360, 390 and 1440 layout rules.
   - _Requirements: MKT-R10.2, MKT-R10.3, MKT-R15.1, MKT-R15.2_
   - _Properties: MKT-P22, MKT-P33_
   - _Test: `tests/unit/MarketingLayoutTest.ts`, `tests/unit/MarketingTokensOnlyTest.ts`_
-- [ ] 3.2 Add the `compact` mode to the JUDGE `WaitlistForm` (email only) and mount it on the home page and tale-page footers with the same schema and server function and the collected-fields and "Nothing is charged" statements.
+- [x] 3.2 Add the `compact` mode to the JUDGE `WaitlistForm` (email only) and mount it on the home page and tale-page footers with the same schema and server function and the collected-fields and "Nothing is charged" statements.
   - _Requirements: MKT-R7.2, MKT-R7.3_
   - _Properties: MKT-P18_
   - _Test: `tests/unit/WaitlistFormCompactTest.ts`, `tests/e2e/marketing-waitlist.spec.ts`_
-- [ ] 3.3 Place `/sources` and `/judges` in the marketing layout, link `/sources` from the footer, how-its-made and FAQ, keep `/judges` `noindex` and unlinked, and leave their content to the JUDGE spec.
+- [x] 3.3 Place `/sources` and `/judges` in the marketing layout, link `/sources` from the footer, how-its-made and FAQ, keep `/judges` `noindex` and unlinked, and leave their content to the JUDGE spec.
   - _Requirements: MKT-R10.1, MKT-R10.2, MKT-R10.3_
   - _Properties: MKT-P22_
   - _Test: `tests/e2e/judges-unlinked.spec.ts`_
 
 ## 4. The lamp-lit hero
 
-- [ ] 4.1 Test then implement the pure `lampPosition(t, mode, input, bounds)` with the modes `idle-drift`, `hint`, `idle-sweep` and `user-control`.
+- [x] 4.1 Test then implement the pure `lampPosition(t, mode, input, bounds)` with the modes `idle-drift`, `hint`, `idle-sweep` and `user-control`.
   - _Requirements: MKT-R2.1, MKT-R2.2_
   - _Properties: MKT-P4_
   - _Test: `tests/property/LampPositionPropertyTest.ts`_
-- [ ] 4.2 Build `LampHero` from the reader's lamp mask: drift, "drag the lamp" hint, idle sweep, pointer, finger drag (`touch-action: none` and pointer capture on `#hero-stage` only), arrow keys and the "Light the lamp" button.
+- [x] 4.2 Build `LampHero` from the reader's lamp mask: drift, "drag the lamp" hint, idle sweep, pointer, finger drag (`touch-action: none` and pointer capture on `#hero-stage` only), arrow keys and the "Light the lamp" button.
   - _Requirements: MKT-R2.1, MKT-R2.2_
   - _Properties: MKT-P4, MKT-P5_
   - _Test: `tests/e2e/hero-lamp.spec.ts` (360x640 touch swipe outside and drag inside the stage)_
-- [ ] 4.3 Build the hero's reveal: the `auta-dodo` plate and the creature frame sequence in the aperture only, the product name and one plain sentence, "Read a tale free", `100vh` before `100dvh`, and the labels.
+- [x] 4.3 Build the hero's reveal: the `auta-dodo` plate and the creature frame sequence in the aperture only, the product name and one plain sentence, "Read a tale free", `100vh` before `100dvh`, and the labels.
   - _Requirements: MKT-R2.3, MKT-R2.6_
   - _Properties: MKT-P7, MKT-P2_
   - _Test: `tests/e2e/hero-fit.spec.ts` (360x640 and 390x844)_
-- [ ] 4.4 Build the opt-in `HeroSound` (headphones prompt, heartbeat, breath, footsteps; Night cap; no peak) and prove that nothing sounds, vibrates or autoplays on load.
+- [x] 4.4 Build the opt-in `HeroSound` (headphones prompt, heartbeat, breath, footsteps; Night cap; no peak) and prove that nothing sounds, vibrates or autoplays on load.
   - _Requirements: MKT-R2.4, MKT-R17.1, MKT-R17.3_
   - _Properties: MKT-P6, MKT-P38_
   - _Test: `tests/e2e/hero-silent-by-default.spec.ts`, `tests/unit/HeroSoundCapTest.ts`_
-- [ ] 4.5 Build the Calm hero (static plate, same text and actions) for Reduced Motion, Gentle, no JavaScript and the "Calm" control stored in local storage only, and the flash counter test.
+- [x] 4.5 Build the Calm hero (static plate, same text and actions) for Reduced Motion, Gentle, no JavaScript and the "Calm" control stored in local storage only, and the flash counter test.
   - _Requirements: MKT-R2.5, MKT-R17.2_
   - _Properties: MKT-P6, MKT-P30_
   - _Test: `tests/e2e/hero-calm.spec.ts`, `tests/unit/FlashRateTest.ts`_
 
 ## 5. The trailer
 
-- [ ] 5.1 Test then implement `trailerTimeline` and `scaleTo` over `config/trailer.json`: contiguous shots, the default 40 s, a configured length in min and max, the 1.5 s silence, at most one peak, the end card, the `Ga ta nan` line kept in shot 3 with `earCheck` recorded (D18), and a clip taken from a tale refused when its bytes exceed `clipBudgetPerTaleBytes` (600000).
+- [x] 5.1 Test then implement `trailerTimeline` and `scaleTo` over `config/trailer.json`: contiguous shots, the default 40 s, a configured length in min and max, the 1.5 s silence, at most one peak, the end card, the `Ga ta nan` line kept in shot 3 with `earCheck` recorded (D18), and a clip taken from a tale refused when its bytes exceed `clipBudgetPerTaleBytes` (600000).
   - _Requirements: MKT-R3.1, MKT-R3.2, MKT-R3.4, MKT-R3.6, MKT-R3.8_
   - _Properties: MKT-P9, MKT-P3_
   - _Test: `tests/property/TrailerTimelinePropertyTest.ts`_
-- [ ] 5.2 Write the shot list of `design.md` into `config/trailer.json` and the voice-over script and captions into `src/content/marketing/trailer.ts`, with the honest labels on the end card, and check that every named plate, creature and capture exists and no shot shows a feature the built app lacks.
+- [x] 5.2 Write the shot list of `design.md` into `config/trailer.json` and the voice-over script and captions into `src/content/marketing/trailer.ts`, with the honest labels on the end card, and check that every named plate, creature and capture exists and no shot shows a feature the built app lacks.
   - _Requirements: MKT-R3.2, MKT-R3.3, MKT-R3.4, MKT-R16.5_
   - _Properties: MKT-P10, MKT-P11_
   - _Test: `scripts/tests/trailer-assets.test.mjs`, `tests/unit/TrailerCaptionsTest.ts`_
@@ -80,7 +80,7 @@ Implements `requirements.md` (MKT-R1 to MKT-R17) per `design.md` (properties MKT
   - _Requirements: MKT-R3.3_
   - _Properties: MKT-P10_
   - _Test: `tests/unit/TrailerSoundCuesTest.ts`, `scripts/tests/trailer-audio-sources.test.mjs`_
-- [ ] 5.4 Build `TrailerPlayer`: poster first, "Play trailer (sound)" and "Play without sound", lazy load on first press, captions, transcript, pause, the Calm cut, and nothing playing on load.
+- [x] 5.4 Build `TrailerPlayer`: poster first, "Play trailer (sound)" and "Play without sound", lazy load on first press, captions, transcript, pause, the Calm cut, and nothing playing on load.
   - _Requirements: MKT-R3.5, MKT-R3.6, MKT-R17.1, MKT-R17.2_
   - _Properties: MKT-P12_
   - _Test: `tests/e2e/trailer-player.spec.ts`_
@@ -91,27 +91,27 @@ Implements `requirements.md` (MKT-R1 to MKT-R17) per `design.md` (properties MKT
 
 ## 6. Pages
 
-- [ ] 6.1 Build the home sections after the hero in order: trailer, how it works (four steps with real captures and labels), the seven tales, the tiers and the closing action.
+- [x] 6.1 Build the home sections after the hero in order: trailer, how it works (four steps with real captures and labels), the seven tales, the tiers and the closing action.
   - _Requirements: MKT-R2.7, MKT-R4.1, MKT-R4.3_
   - _Properties: MKT-P8, MKT-P15_
   - _Test: `tests/e2e/home-sections.spec.ts`, `tests/unit/TiersModuleTest.ts`_
-- [ ] 6.2 Build the seven launch-tale cards plus three "Coming" stretch cards (D22) from `index.json` in build order, with title, credit, fright level, content notes, provenance label, audio badge and a "Ready" or "Coming" status from the file, linking each to its page.
+- [x] 6.2 Build the seven launch-tale cards plus three "Coming" stretch cards (D22) from `index.json` in build order, with title, credit, fright level, content notes, provenance label, audio badge and a "Ready" or "Coming" status from the file, linking each to its page.
   - _Requirements: MKT-R4.2, MKT-R4.4_
   - _Properties: MKT-P14_
   - _Test: `tests/unit/TaleCardsCatalogueTest.ts`_
-- [ ] 6.3 Build `/tales` and `/tales/:slug` with the fields of MKT-R5.1, the spoiler-free preview plate and first beat, the content notes before the plate, the darkest-tale sentence and "Coming" with the waitlist link; the unknown slug returns the 404 route.
+- [x] 6.3 Build `/tales` and `/tales/:slug` with the fields of MKT-R5.1, the spoiler-free preview plate and first beat, the content notes before the plate, the darkest-tale sentence and "Coming" with the waitlist link; the unknown slug returns the 404 route.
   - _Requirements: MKT-R5.1, MKT-R5.2, MKT-R5.3, MKT-R5.4, MKT-R5.5, MKT-R17.3, MKT-R17.4_
   - _Properties: MKT-P16, MKT-P14, MKT-P38_
   - _Test: `tests/unit/TalePreviewPageTest.ts`, `tests/e2e/tale-preview.spec.ts`_
-- [ ] 6.4 Build `/how-its-made` from the catalogue and review fields with the required statements and "not recorded" for an absent source.
+- [x] 6.4 Build `/how-its-made` from the catalogue and review fields with the required statements and "not recorded" for an absent source.
   - _Requirements: MKT-R6.1, MKT-R6.2, MKT-R6.3, MKT-R6.4, MKT-R6.5, MKT-R6.6, MKT-R6.7_
   - _Properties: MKT-P17_
   - _Test: `tests/unit/HowItsMadePageTest.ts`_
-- [ ] 6.5 Mount `/pricing` in the marketing layout, reusing the JUDGE forms, schema, states and function with no second implementation, and the no-JavaScript reading note.
+- [x] 6.5 Mount `/pricing` in the marketing layout, reusing the JUDGE forms, schema, states and function with no second implementation, and the no-JavaScript reading note.
   - _Requirements: MKT-R7.1, MKT-R7.3, MKT-R7.4_
   - _Properties: MKT-P18_
   - _Test: `tests/e2e/marketing-pricing.spec.ts`_
-- [ ] 6.6 Build `/faq` with the ten questions, answers of at most 60 words from recorded facts, the review-state answer from the catalogue, and `FAQPage` data from the same source.
+- [x] 6.6 Build `/faq` with the ten questions, answers of at most 60 words from recorded facts, the review-state answer from the catalogue, and `FAQPage` data from the same source.
   - _Requirements: MKT-R8.1, MKT-R8.2, MKT-R8.3, MKT-R8.4_
   - _Properties: MKT-P19_
   - _Test: `tests/unit/FaqPageTest.ts`_

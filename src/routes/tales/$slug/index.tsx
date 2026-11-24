@@ -2,14 +2,21 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import "../../../styles/fonts.css";
 import "../../../styles/tokens.css";
 import "../../../styles/shelf.css";
+import "../../../styles/public-pages.css";
+import "../../../styles/marketing.css";
+import { MarketingFooter } from "../../../lib/marketing/MarketingLayout";
+import { waitlistSend } from "../../../lib/marketing/waitlist-send";
 import { landingFor, SHELF_ENTRIES } from "../../../lib/shelf-data";
 import { scansFor, SOURCE_ROWS } from "../../../lib/sources/sources-data";
 import { SettingsSheet } from "../../../lib/ui/SettingsSheet";
 import { PackControls } from "../../../lib/ui/PackControls";
+import { TalePreview } from "../../../lib/marketing/TalePreview";
 
 // Tale landing page (docs/interfaces.md 6.1: title, source, content notes, fright level). Prerendered per slug.
 // A Read link appears only for a tale that has a reader; every page links back to the shelf. LIB review SF-1.
 // An unknown slug is a real 404 (review N-2) that still links back to the shelf.
+// MKT 3.2: the marketing footer, with the compact waitlist form (MKT-R7.2). DEPLOY-R7.7 forbids a server function in a tale route;
+// the conflict and the conductor ruling D37 are in docs/spec-issues.md (24 Nov 2026) for the owner to confirm or revert.
 export const Route = createFileRoute("/tales/$slug/")({
   beforeLoad: ({ params }) => { if (!landingFor(params.slug)) throw notFound(); },
   component: Landing,
@@ -60,6 +67,7 @@ function Landing() {
           </section>
         )}
         {!t.toldInDark && t.contentNotes.length > 0 && <p data-content-notes>Content notes: {t.contentNotes.join(", ")}.</p>}
+        <TalePreview slug={t.slug} withNotes={false} />
         {t.readHref ? <a className="shelf-read is-primary" href={t.readHref}>Read</a> : <p>This tale is not built yet.</p>}
         {t.readHref && <PackControls slug={t.slug} />}
         <p className="shelf-note">
@@ -67,6 +75,7 @@ function Landing() {
         </p>
         <a className="shelf-read" href={t.shelfHref}>Back to the shelf</a>
       </main>
+      <MarketingFooter send={waitlistSend} />
     </div>
   );
 }

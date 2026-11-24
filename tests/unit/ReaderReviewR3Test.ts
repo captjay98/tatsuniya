@@ -27,8 +27,8 @@ describe("reader review round 3", () => {
     expect(phone).toMatch(/min-width:\s*1280px\)[\s\S]*\.bottom-bar\s*{\s*max-width:\s*1240px/);
   });
 
-  it("R-1: on phones the content notice sits above the player bar, inside the HUD strip, not over the plate", () => {
-    expect(phone).toMatch(/max-width:\s*899px\)\s*{\s*\.content-notice\s*{\s*top:\s*auto;\s*bottom:/);
+  it("R-1: on phones the content notice sits in the HUD flow (R4 F2), not over the plate or the text", () => {
+    expect(phone).toMatch(/max-width:\s*899px\)\s*{\s*\.content-notice\s*{[^}]*position:\s*static/);
     // #stage-viewport has `perspective`, a stacking context, so a notice inside it sits under the HUD and takes no taps.
     expect(engine).toMatch(/createContentNotice\(\{ before: document\.getElementById\("stones-bar"\)/);
   });

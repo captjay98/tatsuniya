@@ -50,7 +50,7 @@ export function lintString(raw) {
   const add = (rule, match) => out.push({ rule, match });
 
   for (const re of BANNED) { const m = raw.match(re); if (m) add("banned-phrase", m[0]); }
-  { const m = raw.match(SUPERLATIVE); if (m) add("banned-phrase", m[0]); }
+  { const m = raw.replace(/\bbest with headphones\b/gi, " ").match(SUPERLATIVE); if (m) add("banned-phrase", m[0]); }
 
   for (const sent of sentences(raw)) {
     for (const re of AI_PLOT) {

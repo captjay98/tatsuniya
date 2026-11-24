@@ -72,6 +72,15 @@ describe("media labels (MKT-P2)", () => {
     expect(checkHtml(`<img src="/logo.svg" alt="" data-mkt-decorative>`)).toEqual([]);
   });
 
+  it("MKT 6.1: a printed page image is a scan, labelled as one, never as AI art; a scan with no visible label fails", () => {
+    expect(requiredLabel({ kind: "scan" })).toBe("Public domain scan");
+    expect(LABELS).toContain("Public domain scan");
+    const scan = (text: string) => `<figure data-mkt-media="scan" data-mkt-label="Public domain scan"><img src="/scans/x.webp" alt="a page"><figcaption>${text}</figcaption></figure>`;
+    expect(checkHtml(scan("Public domain scan: page 408"))).toEqual([]);
+    expect(rules(scan("A printed page"))).toContain("label-not-visible");
+    expect(rules(`<figure data-mkt-media="scan" data-mkt-label="AI-assisted art"><img src="/scans/x.webp" alt="a page"><figcaption>AI-assisted art</figcaption></figure>`)).toContain("wrong-label");
+  });
+
   it("refuses an unknown media kind", () => {
     expect(rules(`<div data-mkt-media="poster" data-mkt-label="AI-assisted art">AI-assisted art</div>`)).toContain("unknown-kind");
   });

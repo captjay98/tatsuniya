@@ -28,6 +28,15 @@ export function planeDepths(layers) {
   return out;
 }
 
+/**
+ * True when any scene of the tale ships its own `mid-threat` cutout. Such a tale draws its creature from the plate
+ * art, so the mock's ember-eyed silhouette plane stays hidden (it drew a second pair of eyes, R4 N2).
+ * @param {{scenes?: Record<string, {layers?: {role?: string, src?: string}[]}>} | undefined} tale
+ */
+export function hasThreatCutout(tale) {
+  return Object.values(tale?.scenes ?? {}).some((s) => (s?.layers ?? []).some((l) => l?.role === "mid-threat" && typeof l.src === "string" && l.src));
+}
+
 /** @param {{reducedMotion: boolean, fright: string, taleId?: string}} s */
 export function layersFrozen({ reducedMotion, fright, taleId }) {
   return Boolean(reducedMotion) || fright === "gentle" || STILL_TALES.has(String(taleId ?? ""));
@@ -59,6 +68,7 @@ export function mountLayerImages(scene, { asset, onError, doc = document }) {
     const img = doc.createElement("img");
     img.className = "layer-img";
     img.dataset.layer = l.role;
+    if (typeof l.id === "string" && l.id) img.dataset.layerId = l.id;
     img.alt = "";
     img.setAttribute("aria-hidden", "true");
     img.decoding = "async";

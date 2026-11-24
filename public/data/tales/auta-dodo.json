@@ -145,7 +145,7 @@
       "brief": "art/briefs/auta-dodo.md",
       "aiAssisted": true,
       "layers": [],
-      "alt": "Plate not yet made."
+      "alt": "A walled Hausa town at night. Doors are shut, round mud grain bins stand in the yards, and a small ember glow shows at the left. Beyond the last wall the dark is empty."
     },
     "compound": {
       "id": "compound",
@@ -159,7 +159,7 @@
       "brief": "art/briefs/auta-dodo.md",
       "aiAssisted": true,
       "layers": [],
-      "alt": "Plate not yet made."
+      "alt": "A mud-walled yard at night. A small boy sits on a mat with his back to us. In the doorway of the house an old woman, only a dark shape, holds up one hand. A faint ember glows inside."
     },
     "lair": {
       "id": "lair",
@@ -172,8 +172,16 @@
       "reason": "dread-shift",
       "brief": "art/briefs/auta-dodo.md",
       "aiAssisted": true,
-      "layers": [],
-      "alt": "Plate not yet made."
+      "layers": [
+        {
+          "role": "mid-threat",
+          "src": "art/auta-dodo/lair-creature.avif",
+          "id": "dodo-lair",
+          "depth": 0.75,
+          "revealInDark": true
+        }
+      ],
+      "alt": "A small fire burns low in a mud porch, with seven round stones lying in the embers. Ahead, a tall dark archway opens onto thorn trees and a night sky. A tall dark shape stoops outside the arch, head turned away, with two faint ember points for eyes."
     },
     "dawn": {
       "id": "dawn",
@@ -186,8 +194,16 @@
       "reason": "reveal",
       "brief": "art/briefs/auta-dodo.md",
       "aiAssisted": true,
-      "layers": [],
-      "alt": "Plate not yet made."
+      "layers": [
+        {
+          "role": "mid-threat",
+          "src": "art/auta-dodo/dawn-creature.avif",
+          "id": "dodo-dawn",
+          "depth": 0.75,
+          "revealInDark": true
+        }
+      ],
+      "alt": "Early morning on a path outside a Hausa town. Three women with calabashes on their heads have stopped, one with her hand raised to her mouth. Across the path a huge dark shape lies still. A thin amber line shows on the horizon."
     },
     "court": {
       "id": "court",
@@ -201,7 +217,7 @@
       "brief": "art/briefs/auta-dodo.md",
       "aiAssisted": true,
       "layers": [],
-      "alt": "Plate not yet made."
+      "alt": "A palace courtyard in the last of the light. A king, only a dark seated shape, sits in the shadow of a tall decorated entrance hall with attendants at each side. In front, a small boy stands holding a long dark shape across his hands."
     }
   },
   "beats": [
@@ -411,10 +427,10 @@
       "n": 2,
       "sceneId": "compound",
       "artFocus": [
-        0.5,
-        0.5
+        0.58,
+        0.6
       ],
-      "artZoom": 1,
+      "artZoom": 1.05,
       "monster": true,
       "isChant": false,
       "isHikima": false,
@@ -633,8 +649,8 @@
       "n": 3,
       "sceneId": "compound",
       "artFocus": [
-        0.5,
-        0.5
+        0.62,
+        0.55
       ],
       "artZoom": 1,
       "monster": true,
@@ -787,10 +803,10 @@
       "n": 4,
       "sceneId": "lair",
       "artFocus": [
-        0.5,
-        0.5
+        0.35,
+        0.65
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": true,
       "isChant": false,
       "isHikima": false,
@@ -936,10 +952,10 @@
       "n": 5,
       "sceneId": "lair",
       "artFocus": [
-        0.5,
-        0.5
+        0.52,
+        0.44
       ],
-      "artZoom": 1,
+      "artZoom": 1.2,
       "monster": true,
       "isChant": false,
       "isHikima": false,
@@ -1025,10 +1041,10 @@
       "n": 6,
       "sceneId": "lair",
       "artFocus": [
-        0.5,
-        0.5
+        0.52,
+        0.44
       ],
-      "artZoom": 1,
+      "artZoom": 1.25,
       "monster": true,
       "isChant": false,
       "isHikima": false,
@@ -1206,10 +1222,10 @@
       "n": 7,
       "sceneId": "lair",
       "artFocus": [
-        0.5,
-        0.5
+        0.52,
+        0.46
       ],
-      "artZoom": 1,
+      "artZoom": 1.2,
       "monster": true,
       "isChant": false,
       "isHikima": false,
@@ -1390,8 +1406,8 @@
       "n": 8,
       "sceneId": "lair",
       "artFocus": [
-        0.5,
-        0.5
+        0.52,
+        0.48
       ],
       "artZoom": 1,
       "monster": true,
@@ -1562,10 +1578,10 @@
       "n": 9,
       "sceneId": "dawn",
       "artFocus": [
-        0.5,
-        0.5
+        0.24,
+        0.62
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -1806,10 +1822,10 @@
       "n": 10,
       "sceneId": "dawn",
       "artFocus": [
-        0.5,
-        0.5
+        0.82,
+        0.42
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -2047,10 +2063,10 @@
       "n": 11,
       "sceneId": "dawn",
       "artFocus": [
-        0.5,
-        0.5
+        0.59,
+        0.56
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -2298,8 +2314,8 @@
       "n": 12,
       "sceneId": "dawn",
       "artFocus": [
-        0.5,
-        0.5
+        0.55,
+        0.55
       ],
       "artZoom": 1,
       "monster": false,
@@ -2392,10 +2408,10 @@
       "n": 13,
       "sceneId": "court",
       "artFocus": [
-        0.5,
-        0.5
+        0.74,
+        0.48
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -2593,10 +2609,10 @@
       "n": 14,
       "sceneId": "court",
       "artFocus": [
-        0.5,
-        0.5
+        0.74,
+        0.48
       ],
-      "artZoom": 1,
+      "artZoom": 1.2,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -2712,8 +2728,8 @@
       "n": 15,
       "sceneId": "court",
       "artFocus": [
-        0.5,
-        0.5
+        0.52,
+        0.55
       ],
       "artZoom": 1,
       "monster": false,
@@ -2841,7 +2857,7 @@
       "n": 16,
       "sceneId": "court",
       "artFocus": [
-        0.5,
+        0.36,
         0.5
       ],
       "artZoom": 1,

@@ -20,6 +20,12 @@ const rows = block
 // A routed page with a param is visited at one real slug; 404 and the offline page are visited by their own paths.
 const visit = (u: string) => (u === "/tales/:slug" ? "/tales/auta-dodo" : u === "404" ? "/no-such-page" : u);
 
+// The catalogue's own Hausa (MKT 6.3): the beat lines of the compiled tales. A tale page may quote its first beat as a Modern Boko draft.
+const catalogueHausa = fs.readdirSync("public/data/tales").filter((f) => f.endsWith(".json")).flatMap((f) => {
+  const t = JSON.parse(fs.readFileSync(path.join("public/data/tales", f), "utf8"));
+  return Array.isArray(t?.beats) ? t.beats.map((b: { ha?: string }) => b.ha ?? "").filter(Boolean) : [];
+});
+
 test.use({ viewport: { width: 360, height: 800 } });
 
 for (const r of rows.filter((x) => x.status === "built")) {
@@ -27,7 +33,7 @@ for (const r of rows.filter((x) => x.status === "built")) {
     const res = await page.goto(visit(r.url));
     expect(res?.status(), r.url).toBe(r.url === "404" ? 404 : 200);
     const html = await page.content();
-    expect(checkHtml(html), r.url).toEqual([]);
+    expect(checkHtml(html, { catalogueHausa }), r.url).toEqual([]);
   });
 }
 

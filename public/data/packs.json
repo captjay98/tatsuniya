@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "packs": {
+    "auta-dodo": {
+      "bytes": 843806,
+      "files": [
+        {
+          "url": "/art/auta-dodo/compound.avif",
+          "bytes": 35046,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/auta-dodo/court.avif",
+          "bytes": 27331,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/auta-dodo/dawn-creature.avif",
+          "bytes": 7487,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/auta-dodo/dawn.avif",
+          "bytes": 50123,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/auta-dodo/lair-creature.avif",
+          "bytes": 6574,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/auta-dodo/lair.avif",
+          "bytes": 40914,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/auta-dodo/town.avif",
+          "bytes": 60763,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/data/tales/auta-dodo.json",
+          "bytes": 70792,
+          "kind": "json",
+          "lazy": false
+        },
+        {
+          "url": "/scans/auta-dodo/hausa-folk-tales-p151.webp",
+          "bytes": 116208,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/auta-dodo/hausa-folk-tales-p152.webp",
+          "bytes": 105802,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/auta-dodo/tremearne-p408.webp",
+          "bytes": 92838,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/auta-dodo/tremearne-p409.webp",
+          "bytes": 112864,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/auta-dodo/tremearne-p410.webp",
+          "bytes": 117064,
+          "kind": "scan",
+          "lazy": false
+        }
+      ]
+    }
+  }
+}

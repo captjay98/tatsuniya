@@ -30,23 +30,23 @@ Implements `requirements.md` (IFACE-R1 to IFACE-R12) per `design.md` (properties
 
 ## 3. Contract pins
 
-- [ ] 3.1 Add the pin for `iface:stage-contract` against `contract/stage-contract.json`, including the Option B prohibition.
+- [x] 3.1 Add the pin for `iface:stage-contract` against `contract/stage-contract.json`, including the Option B prohibition.
   - _Requirements: IFACE-R3.1, IFACE-R3.3_
   - _Properties: IFACE-P7_
   - _Test: `scripts/tests/contract-block-pin.test.mjs`_
-- [ ] 3.2 Add the check that every DOM id in `docs/ui/screens.md` is a contract id or marked `new`, and that `new` ids are listed as additions.
+- [x] 3.2 Add the check that every DOM id in `docs/ui/screens.md` is a contract id or marked `new`, and that `new` ids are listed as additions.
   - _Requirements: IFACE-R3.2, IFACE-R10.3_
   - _Properties: IFACE-P8_
   - _Test: `scripts/tests/screens-ids.test.mjs`_
 
 ## 4. Engine pins
 
-- [ ] 4.1 Add the pins for `iface:mount-stage` and `iface:events` against the exports of `src/stage/mount.js`.
+- [x] 4.1 Add the pins for `iface:mount-stage` and `iface:events` against the exports of `src/stage/mount.js`.
   - _Requirements: IFACE-R4.1_
   - _Properties: IFACE-P9_
   - _Depends: READ 4.1_
   - _Test: `tests/unit/MountStageBlockPinTest.ts`_
-- [ ] 4.2 Add the pin for `iface:hotspot-position` against `clampPin` constants and formulas.
+- [x] 4.2 Add the pin for `iface:hotspot-position` against `clampPin` constants and formulas.
   - _Requirements: IFACE-R4.2_
   - _Properties: IFACE-P9_
   - _Depends: READ 1.1_
@@ -54,7 +54,7 @@ Implements `requirements.md` (IFACE-R1 to IFACE-R12) per `design.md` (properties
 
 ## 5. Routes and server pins
 
-- [ ] 5.1 Add the pin for `iface:routes` against the generated route tree and render modes.
+- [x] 5.1 Add the pin for `iface:routes` against the generated route tree and render modes.
   - _Requirements: IFACE-R5.1_
   - _Properties: IFACE-P10_
   - _Depends: DEPLOY 2.1_

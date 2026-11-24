@@ -16,7 +16,7 @@ import { frightLimitsFrom, levelUnavailable } from "./fright-config.js";
 import { familyCap } from "../lib/family-mode.js";
 import { createContentNotice } from "./content-notice.js";
 import { placeMenu } from "./place-menu.js";
-import { planeDepths, layersFrozen, parallaxOffset, mountLayerImages } from "./layers.js";
+import { planeDepths, layersFrozen, parallaxOffset, mountLayerImages, hasThreatCutout } from "./layers.js";
 import { interactiveBeat, skipLabel, skipAriaLabel } from "./interactive.js";
 import { createCreepLoop } from "./creep-loop.js";
 import { createStonesBar } from "./stones-bar.js";
@@ -78,7 +78,7 @@ function getScene(beat) {
   return scenes[beat.sceneId] || {
     id: beat.sceneId || "courtyard",
     label: beat.sceneId || "Scene 1",
-    src: beat.art || "/art/tale-29-cow.jpg",
+    src: beat.art || "",
     alt: beat.artAlt || ""
   };
 }
@@ -119,6 +119,7 @@ const state = {
   speed: 1,
   loopLine: false,
   examMode: false,
+  examRevealedBeat: -1, // PACK-R3.2: the one beat whose English Reveal has unmasked
   showEn: true,
   showAjami: false,
   playing: false,
@@ -663,14 +664,21 @@ function updateCameraForBeat(beat) {
   const plateLabel = document.getElementById("plate-label");
   if (plateLabel) plateLabel.hidden = scene.aiAssisted === false;
   if (els.stageArt.dataset.sceneId !== scene.id) {
-    els.stageArt.classList.add("is-fading");
     const nextSrc = asset(scene.src);
+    if (!els.stageArt.dataset.sceneId) {
+      // First paint: the markup ships no placeholder, so the plate is set at once, with no fade.
+      if (nextSrc) els.stageArt.src = nextSrc;
+      els.stageArt.alt = beat.artAlt || scene.alt;
+      els.stageArt.dataset.sceneId = scene.id;
+    } else {
+    els.stageArt.classList.add("is-fading");
     later(() => {
-      els.stageArt.src = nextSrc;
+      if (nextSrc) els.stageArt.src = nextSrc; else els.stageArt.removeAttribute("src");
       els.stageArt.alt = beat.artAlt || scene.alt;
       els.stageArt.dataset.sceneId = scene.id;
       els.stageArt.classList.remove("is-fading");
     }, state.reducedMotion ? 40 : 180);
+    }
   }
 
   // Compute safe subtle camera shift + focal object-position for portrait viewports
@@ -692,6 +700,8 @@ function updateCameraForBeat(beat) {
 
   // Independent Dodo Threat Silhouette Layer active on Beast/Monster Beat 4
   const isThreat = Boolean(beat.monster);
+  // R4 N2: a tale with its own creature cutouts keeps the plane (the monster stays present) but not the mock's eyes or shape.
+  els.dodoThreatPlane.dataset.cutout = String(hasThreatCutout(state.tale));
   els.dodoThreatPlane.hidden = !isThreat;
   startOrStopCreep(isThreat);
 
@@ -1180,7 +1190,12 @@ function renderBeat({ fromSettings = false } = {}) {
   });
 
   // English layer, Exam mode and the hikima card (READ-R9.1, READ-R9.5)
-  renderCaptions(document, state.tale, beat, { showEn: state.showEn, exam: state.examMode });
+  renderCaptions(document, state.tale, beat, { showEn: state.showEn, exam: state.examMode, revealed: state.examRevealedBeat === state.beatIdx });
+  // S-3: the two switches show the state the engine holds (a stored setting, or setSettings), not only what was clicked.
+  const chkExamEl = document.getElementById("chk-exam");
+  if (chkExamEl) chkExamEl.checked = state.examMode;
+  const chkEnEl = document.getElementById("chk-en");
+  if (chkEnEl) chkEnEl.checked = state.showEn;
 
   // Update bookmark state in overflow menu
   const isMarked = state.bookmarks.has(beat.n);
@@ -1217,6 +1232,7 @@ function creditLine() {
 
 function goBeat(nextIdx, { autoPlayNext = false } = {}) {
   const clamped = Math.max(0, Math.min(state.tale.beats.length - 1, nextIdx));
+  if (clamped !== state.beatIdx) state.examRevealedBeat = -1; // PACK-R3.2: Reveal lasts for the current beat only
   stopPlayback(true);
   state.beatIdx = clamped;
   extra.textShown = false;
@@ -1654,7 +1670,20 @@ function wireEvents() {
   });
   document.getElementById("chk-exam").addEventListener("change", (e) => {
     state.examMode = e.target.checked;
+    state.examRevealedBeat = -1;
     renderBeat();
+    emit({ type: "settings", settings: { exam: state.examMode } }); // PACK-R3.4: the reader stores it (interfaces section 3)
+  });
+  document.querySelector("[data-exam-reveal]")?.addEventListener("click", () => {
+    state.examRevealedBeat = state.beatIdx;
+    if (root.dataset.enOpen !== "true") setEnOpen(true, false); // a phone keeps English collapsed: open it so the press shows something
+    renderBeat();
+    // S-5: Reveal hides itself, so keyboard focus moves to the English line and the line is announced.
+    const en = document.getElementById("sub-en");
+    en.setAttribute("tabindex", "-1");
+    en.focus({ preventScroll: true });
+    const cue = document.getElementById("stage-cue");
+    if (cue) cue.textContent = en.textContent;
   });
   hideSoundSwitchIfUnavailable(document.getElementById("chk-sound"), soundFirst.bed); // FRIGHT-R4.3
   // FRIGHT-R10.6: the sound and vibration switches are remembered; nothing starts before a gesture.
@@ -1872,7 +1901,7 @@ function applySettings(patch = {}, fromOS = false) {
   }
   if (patch.loop != null) state.loopLine = Boolean(patch.loop);
   if (patch.showEnglish != null) state.showEn = Boolean(patch.showEnglish);
-  if (patch.exam != null) state.examMode = Boolean(patch.exam);
+  if (patch.exam != null) { state.examMode = Boolean(patch.exam); state.examRevealedBeat = -1; }
   if (patch.sound != null) {
     state.soundWanted = Boolean(patch.sound);
     if (hasGesture) { if (state.soundWanted) soundFirst.start(); ambient.setEnabled(state.soundWanted); if (!state.soundWanted) soundFirst.stop(); }
@@ -1922,6 +1951,8 @@ return {
     root.removeAttribute("data-dawn-scene");
     delete root.dataset.density;
     delete root.dataset.reducedMotion;
+    delete root.dataset.exam; // N-1
+    delete root.dataset.examRevealed;
     for (const k of LAYOUT_FLAGS) delete root.dataset[k];
   },
   getState: () => ({ beatIdx: state.beatIdx, playing: state.playing, fright: state.fright, reducedMotion: state.reducedMotion }),

@@ -472,3 +472,10 @@ These are Gemini Voice Design voices created in the owner's project. They supers
 - Where a paragraph's 1913 English and 1914 Hausa sentence counts differ, the pairing is given by `corpus/align/<slug>.json` (indexes only, no text; outside `corpus/clean/`; documented in `docs/interfaces.md` 1.4). `src/lib/compile-tale.js` uses it only for the paragraphs it lists; any other count mismatch still fails.
 - `corpus/align/auta-dodo.json` lists paragraphs 2 (8 HA, 7 EN), 3 (5, 3), 6 (5, 3) and 7 (8, 6). All four failed, not only paragraph 2. The pairing is read off the existing hand-split `public/data/tales/auta-dodo.json` beats (2-4, 5-6, 10-12, 13-16), whose English joins back to each paragraph's `en` exactly (checked).
 - A map that drops, repeats or reorders a sentence, or gives a beat more than 3 Hausa sentences, fails the compile. No tale text changes.
+
+## D37. Compact waitlist form on tale landing pages (24 Nov 2026, conductor ruling B-1, owner to confirm at S10)
+
+**Decision (`MKT-R7.2`, `DEPLOY-R7.7`; conductor ruling, not an owner decision).**
+- `/tales/:slug` (the landing page, not the reader) may carry the compact waitlist form in the marketing footer, through `src/lib/marketing/waitlist-send.ts`. "Never run a server function while reading a tale" is read as covering the reader (`src/stage`) and the reading route (`src/routes/tales/$slug/read`), not the landing page.
+- Pin tightened, not loosened: `tests/property/ServerInputPropertyTest.ts` (DEPLOY-R7.7) now scans `src/stage` and `src/routes/tales/$slug/read`, follows relative imports, and also matches the `waitlist-send` wrapper. A second test proves the walker catches a wrapper.
+- Owner to confirm at S10. If rejected: remove `send` from `src/routes/tales/$slug/index.tsx`, expect 0 forms on the tale page in `tests/e2e/marketing-waitlist.spec.ts`, and drop tale pages from `MKT-R7.2`.

@@ -19,29 +19,29 @@ Implements `requirements.md` (PACK-R1 to PACK-R5) per `design.md` (properties PA
 
 ## 2. Exam mode
 
-- [ ] 2.1 Test then implement Exam Mode with blur, hidden underlines, Reveal, accessibility-tree hiding and persistence.
+- [x] 2.1 Test then implement Exam Mode with blur, hidden underlines, Reveal, accessibility-tree hiding and persistence.
   - _Requirements: PACK-R3.1, PACK-R3.2, PACK-R3.3, PACK-R3.4_
   - _Properties: PACK-P6_
   - _Test: `tests/e2e/exam-mode.spec.ts`, `tests/unit/ExamModeTest.ts`_
 
 ## 3. Share card
 
-- [ ] 3.1 Test then implement `layoutShareCard` with the font floor and the attribution rule.
+- [x] 3.1 Test then implement `layoutShareCard` with the font floor and the attribution rule.
   - _Requirements: PACK-R4.2, PACK-R4.3_
   - _Properties: PACK-P7, PACK-P4_
   - _Test: `tests/property/ShareLayoutPropertyTest.ts`_
-- [ ] 3.2 Test then implement `drawShareCard`, the preview, the download name and the font wait.
+- [x] 3.2 Test then implement `drawShareCard`, the preview, the download name and the font wait.
   - _Requirements: PACK-R4.1, PACK-R4.4, PACK-R4.5_
   - _Properties: PACK-P8_
   - _Test: `tests/e2e/share-card.spec.ts`_
 
 ## 4. Mistake report
 
-- [ ] 4.1 Test then implement the report form validation and the five-field body.
+- [x] 4.1 Test then implement the report form validation and the five-field body.
   - _Requirements: PACK-R5.1, PACK-R5.2, PACK-R5.6_
   - _Properties: PACK-P9, PACK-P11_
   - _Test: `tests/unit/ReportFormTest.ts`_
-- [ ] 4.2 Test then implement the outbox reducer and its retry timing.
+- [x] 4.2 Test then implement the outbox reducer and its retry timing.
   - _Requirements: PACK-R5.3, PACK-R5.4, PACK-R5.5, PACK-R5.6_
   - _Properties: PACK-P10_
   - _Test: `tests/property/OutboxPropertyTest.ts`_

@@ -26,11 +26,11 @@ Implements `requirements.md` (CORP-R1 to CORP-R13) per `design.md` (properties C
   - _Requirements: CORP-R3.5_
   - _Properties: CORP-P8_
   - _Test: `tests/property/NfcPropertyTest.ts`_
-- [ ] 1.6 Add the two-text rule check and the Ajami flag rule per collection.
+- [x] 1.6 Add the two-text rule check and the Ajami flag rule per collection.
   - _Requirements: CORP-R3.7, CORP-R3.8_
   - _Properties: CORP-P10_
   - _Test: `tests/unit/TwoTextRuleTest.ts`_
-- [ ] 1.7 Change `scripts/check-tale-sync.mjs` to the CORP-R3.2 hash rule and to cover every tale file; test that one changed byte fails.
+- [x] 1.7 Change `scripts/check-tale-sync.mjs` to the CORP-R3.2 hash rule and to cover every tale file; test that one changed byte fails.
   - _Requirements: CORP-R7.8, CORP-R3.2_
   - _Properties: CORP-P14_
   - _Test: `scripts/tests/check-tale-sync.test.mjs`_
@@ -41,7 +41,7 @@ Implements `requirements.md` (CORP-R1 to CORP-R13) per `design.md` (properties C
   - _Requirements: CORP-R7.1, CORP-R7.2, CORP-R7.3, CORP-R7.4, CORP-R7.5, CORP-R7.7_
   - _Properties: CORP-P13_
   - _Test: `scripts/tests/verify-tales.test.mjs` (one mutation per check)_
-- [ ] 2.2 Add `--viewport`: the Playwright hotspot bounds check at 360x800 and 1440x900, and the skip message when it is not requested.
+- [x] 2.2 Add `--viewport`: the Playwright hotspot bounds check at 360x800 and 1440x900, and the skip message when it is not requested.
   - _Requirements: CORP-R7.6_
   - _Test: `tests/e2e/hotspot-bounds.spec.ts`_
 - [x] 2.3 Add the fonts check: the self-hosted woff2 files contain `ɓ ɗ ƙ ƴ` and the capitals.

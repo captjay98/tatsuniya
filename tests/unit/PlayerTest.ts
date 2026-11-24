@@ -25,7 +25,7 @@ describe("READ-P16 captions follow the layers", () => {
         const stack = document.querySelector(".caption-stack") as HTMLElement;
         const order = [...stack.children].map((c) => c.id);
         expect(order.indexOf("sub-boko-wrap")).toBeLessThan(order.indexOf("sub-en"));
-        expect($("sub-en").hidden).toBe(!showEn || exam);
+        expect($("sub-en").hidden).toBe(!showEn); // PACK-R3.1 supersedes: Exam masks (blur, aria-hidden), it no longer hides; see docs/spec-issues.md 24 Nov PACK 2.1
         expect($("sub-en").textContent).toBe(beat.en);
         expect($("hikima-card").hidden).toBe(!beat.isHikima);
         if (beat.isHikima) expect($("hikima-ha").textContent).toBe(tale.hikima.ha);

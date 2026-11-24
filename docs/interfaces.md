@@ -418,6 +418,8 @@ Path                     File                                   Render        Of
 /judges                  src/routes/judges/index.tsx            prerendered   shell cache    JUDGE
 /sources                 src/routes/sources/index.tsx           prerendered   shell cache    JUDGE
 /pricing                 src/routes/pricing/index.tsx           prerendered   shell cache    JUDGE
+/how-its-made            src/routes/how-its-made/index.tsx      prerendered   shell cache    MKT     (moved here from the marketing table by task 6.4)
+/faq                     src/routes/faq/index.tsx               prerendered   shell cache    MKT     (moved here by task 6.6)
 (root layout)            src/routes/__root.tsx                  -             -              DEPLOY
 Offline fallback         public/offline.html                    static        shell cache    LIB
 ```
@@ -431,9 +433,9 @@ Path             File                                   Render        Offline   
 /shelf           src/routes/shelf/index.tsx             prerendered   shell cache    built
 /tales           src/routes/tales/index.tsx             prerendered   shell cache    built
 /tales/:slug     src/routes/tales/$slug/index.tsx       prerendered   shell cache    built
-/how-its-made    src/routes/how-its-made/index.tsx      prerendered   shell cache    task 6.4
+/how-its-made    src/routes/how-its-made/index.tsx      prerendered   shell cache    built
 /pricing         src/routes/pricing/index.tsx           prerendered   shell cache    built
-/faq             src/routes/faq/index.tsx               prerendered   shell cache    task 6.6
+/faq             src/routes/faq/index.tsx               prerendered   shell cache    built
 /press           src/routes/press/index.tsx             prerendered   shell cache    task 6.7
 /sources         src/routes/sources/index.tsx           prerendered   shell cache    built
 /judges          src/routes/judges/index.tsx            prerendered   shell cache    built

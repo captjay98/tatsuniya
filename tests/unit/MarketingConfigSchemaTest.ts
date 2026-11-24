@@ -96,7 +96,7 @@ describe("labels.ts (the closed list)", () => {
   });
 
   it("groups labels by kind and every label has one kind", () => {
-    expect(Object.keys(LABEL_KINDS).sort()).toEqual(["plate", "status", "text", "voice"]);
+    expect(Object.keys(LABEL_KINDS).sort()).toEqual(["plate", "scan", "status", "text", "voice"]); // "scan" added by marketing 6.1 (docs/spec-issues.md)
     const all = Object.values(LABEL_KINDS).flat();
     expect([...all].sort()).toEqual([...LABELS].sort());
   });

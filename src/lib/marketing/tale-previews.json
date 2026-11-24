@@ -1,0 +1,20 @@
+{
+  "auta-dodo": {
+    "plate": {
+      "avif": "art/auta-dodo/town.avif",
+      "webp": "art/auta-dodo/town.webp",
+      "alt": "A walled Hausa town at night. Doors are shut, round mud grain bins stand in the yards, and a small ember glow shows at the left. Beyond the last wall the dark is empty.",
+      "scene": "town",
+      "brief": "art/briefs/auta-dodo.md"
+    },
+    "firstBeat": {
+      "ha": "Wani Dodo ya zo gari, yana kuka, yana cewa “A garin nan wane ni?” Duk gari sun ɓuya. Sai dare ya yi kuma, su duk sun ɓuya a cikin rafoniya.",
+      "en": "A certain Dodo came to the town, and began calling out “In this town who is able to fight with me ?” And the whole of the People hid, and at night they even lay in the grain-binns (1).",
+      "page": "HA p. 151 · EN p. 408"
+    },
+    "review": {
+      "status": "retelling-draft",
+      "by": null
+    }
+  }
+}

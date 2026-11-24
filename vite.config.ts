@@ -33,6 +33,8 @@ export default defineConfig({
         { path: "/judges" },
         { path: "/sources" },
         { path: "/pricing" },
+        { path: "/how-its-made" },
+        { path: "/faq" },
         ...taleSlugs.map((slug) => ({ path: `/tales/${slug}` })),
       ],
     }),

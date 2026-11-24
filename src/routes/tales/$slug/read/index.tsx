@@ -11,6 +11,8 @@ import { browserStorage } from "../../../../lib/storage";
 import { recordProgress, resumePoint, type ProgressPatch } from "../../../../lib/progress";
 import { readerSettings } from "../../../../lib/reader-settings";
 import { landingFor } from "../../../../lib/shelf-data";
+import { download } from "../../../../lib/packs";
+import "../../../../styles/settings.css";
 
 // Client-only reader island (READ-R1.5, READ-R8.1). React renders one empty host element and never renders, diffs
 // or re-renders anything inside it: mountStage inserts the ported stage markup once and returns destroy().
@@ -26,11 +28,26 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const taleUrl = (slug: string): string | null => (SLUG.test(slug) && landingFor(slug)?.readHref ? `/data/tales/${slug}.json` : null);
 
 type Handle = { destroy(): void; on(type: string, fn: (e: Record<string, unknown>) => void): () => void };
+class NetworkFailure extends Error {}
 
 function Reader() {
   const { slug } = Route.useParams();
   const host = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState<"loading" | "ready" | "missing" | "error">("loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "missing" | "error" | "not-downloaded">("loading");
+  const [busy, setBusy] = useState(false);
+  const [online, setOnline] = useState(typeof navigator === "undefined" ? true : navigator.onLine);
+
+  // F-2 (LIB-R7.2): the Download action appears when the connection returns, and goes when it drops.
+  useEffect(() => {
+    const on = () => setOnline(true);
+    const off = () => setOnline(false);
+    window.addEventListener("online", on);
+    window.addEventListener("offline", off);
+    return () => {
+      window.removeEventListener("online", on);
+      window.removeEventListener("offline", off);
+    };
+  }, []);
 
   useEffect(() => {
     const url = taleUrl(slug);
@@ -41,6 +58,8 @@ function Reader() {
     let handle: Handle | null = null;
     let cancelled = false;
     fetch(url)
+      // F-4: only the rejection of this fetch is a network failure (the tale is in no cache and there is no connection).
+      .catch(() => { throw new NetworkFailure(); })
       .then((r) => {
         if (r.status === 404) { if (!cancelled) setStatus("missing"); return null; }
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -72,10 +91,15 @@ function Reader() {
         });
         h.on("stone", (e) => save({ stonesThrown: Number(e.thrown) }));
         h.on("ended", () => save({ completed: true }));
+        // PACK-R3.4: the Exam switch inside the reader is kept across reloads, in the same store the settings sheet writes.
+        h.on("settings", (e) => {
+          const s = (e.settings ?? {}) as { exam?: unknown };
+          if (typeof s.exam === "boolean") { const exam = s.exam; void storage.update("settings", (cur) => ({ ...cur, exam })).catch(() => undefined); }
+        });
         setStatus("ready");
       })
-      .catch(() => {
-        if (!cancelled) setStatus("error");
+      .catch((e) => {
+        if (!cancelled) setStatus(e instanceof NetworkFailure ? "not-downloaded" : "error");
       });
     return () => {
       cancelled = true;
@@ -88,6 +112,19 @@ function Reader() {
       {status === "missing" && (
         <main className="reader-missing">
           <p>This tale is not ready to read yet.</p>
+        </main>
+      )}
+      {status === "not-downloaded" && (
+        // LIB-R7.2, screens.md S16: an uncached tale opened offline. The Download action needs the network, so it shows online only.
+        <main className="reader-missing" id="reader-not-downloaded">
+          <h1>Not downloaded</h1>
+          <p>This tale is not on this device yet. {online ? "Download it to read it with no connection." : "Connect to the internet to download it, then you can read it offline."}</p>
+          {online && (
+            <button type="button" className="pack-btn" id="btn-reader-download" aria-busy={busy} disabled={busy} onClick={() => { setBusy(true); void download(slug).then((r) => { if (r === "ready" || r === "partial") window.location.reload(); else setBusy(false); }).catch(() => setBusy(false)); }}>
+              {busy ? "Downloading…" : "Download offline"}
+            </button>
+          )}
+          <p><a href="/shelf">Back to shelf</a></p>
         </main>
       )}
       {status === "error" && (

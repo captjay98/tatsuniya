@@ -27,7 +27,7 @@ Implements `requirements.md` (JUDGE-R1 to JUDGE-R3) per `design.md` (properties 
   - _Requirements: JUDGE-R2.1, JUDGE-R2.2, JUDGE-R2.3, JUDGE-R2.4, JUDGE-R2.5_
   - _Properties: JUDGE-P5, JUDGE-P6_
   - _Test: `tests/unit/SourcesPageTest.ts`_
-- [ ] 2.3 Verify `/sources` offline.
+- [x] 2.3 Verify `/sources` offline.
   - _Requirements: JUDGE-R2.6_
   - _Properties: JUDGE-P7_
   - _Test: `tests/e2e/sources-offline.spec.ts`_
@@ -35,18 +35,18 @@ Implements `requirements.md` (JUDGE-R1 to JUDGE-R3) per `design.md` (properties 
   - _Requirements: JUDGE-R3.1, JUDGE-R3.2, JUDGE-R3.3_
   - _Properties: JUDGE-P8, JUDGE-P9_
   - _Test: `tests/property/WaitlistSchemaPropertyTest.ts`, `tests/unit/PricingPageTest.ts`_
-- [ ] 2.5 Verify no third-party request, no price commitment and the error states.
+- [x] 2.5 Verify no third-party request, no price commitment and the error states.
   - _Requirements: JUDGE-R3.4, JUDGE-R3.5, JUDGE-R3.6_
   - _Properties: JUDGE-P10, JUDGE-P11_
   - _Test: `tests/e2e/pricing.spec.ts`_
 
 ## 3. Inner pages as designed pages (D8)
 
-- [ ] 3.1 Port `#judge-drawer` from `mocks/theater/` and test that every mock id and token it uses exists; build the layout, hierarchy and tokens of `/judges`, `/sources` and `/pricing` at 360, 390 and 1440 px.
+- [x] 3.1 Port `#judge-drawer` from `mocks/theater/` and test that every mock id and token it uses exists; build the layout, hierarchy and tokens of `/judges`, `/sources` and `/pricing` at 360, 390 and 1440 px.
   - _Requirements: JUDGE-R4.1, JUDGE-R4.2_
   - _Properties: JUDGE-P14, JUDGE-P12_
   - _Test: `tests/unit/PortedJudgeDrawerTest.ts`, `tests/e2e/public-pages-layout.spec.ts`_
-- [ ] 3.2 Design and test every form state of the two forms (empty, typing, error, sending, success, offline, rate-limited) at 360x800 with the typed values kept on failure.
+- [x] 3.2 Design and test every form state of the two forms (empty, typing, error, sending, success, offline, rate-limited) at 360x800 with the typed values kept on failure.
   - _Requirements: JUDGE-R4.2_
   - _Properties: JUDGE-P13_
   - _Test: `tests/e2e/pricing-form-states.spec.ts`_

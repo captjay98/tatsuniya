@@ -2,6 +2,9 @@
 // LIB 1.1. Requirements LIB-R2.4, LIB-R2.5, LIB-R4.1, LIB-R4.3. Properties LIB-P6, LIB-P7.
 // Every call returns a Result and never throws into the UI. A corrupt record is dropped with a warning that carries no reader text.
 import { z } from "zod";
+import { SETTINGS_KEY, idbKV, localKV, type KV } from "./storage-kv";
+// The backends live in storage-kv.ts (no schema library) so the home page can read settings without zod; re-exported unchanged.
+export { SETTINGS_KEY, idbKV, localKV, type KV };
 
 export const STORE_KEYS = {
   progress: "tatsuniya.progress.v2",
@@ -10,8 +13,6 @@ export const STORE_KEYS = {
   reports: "tatsuniya.reports.v2",
 } as const;
 
-/** The settings record of section 8. It is not one of the four LIB-R4.1 stores but is cleared with them. */
-export const SETTINGS_KEY = "tatsuniya.settings.v2";
 const KEY_OF = { ...STORE_KEYS, settings: SETTINGS_KEY } as const;
 /** Every key this module owns in a backend. */
 export const ALL_KEYS: readonly string[] = Object.values(KEY_OF);
@@ -19,12 +20,6 @@ export const ALL_KEYS: readonly string[] = Object.values(KEY_OF);
 export type StoreName = keyof typeof STORE_KEYS | "settings";
 export type Result<T> = { ok: true; value: T } | { ok: false; error: string };
 
-/** A backend holds one JSON string per key. */
-export interface KV {
-  get(key: string): Promise<string | undefined>;
-  set(key: string, value: string): Promise<void>;
-  remove(key: string): Promise<void>;
-}
 
 const iso = z.iso.datetime({ offset: true });
 const idx = z.number().int().min(0);
@@ -245,69 +240,6 @@ export function createStorage(opts: { backends: KV[] }): Storage2 {
       }
       return ok ? { ok: true, value: true } as const : { ok: false, error: last } as const;
     }),
-  };
-}
-
-/** A KV over a `localStorage`-like object. */
-export function localKV(ls: Pick<globalThis.Storage, "getItem" | "setItem" | "removeItem">): KV {
-  return {
-    async get(key) { return ls.getItem(key) ?? undefined; },
-    async set(key, value) { ls.setItem(key, value); },
-    async remove(key) { ls.removeItem(key); },
-  };
-}
-
-const DB_NAME = "tatsuniya";
-const DB_STORE = "kv";
-
-/** A KV over IndexedDB (one object store, one JSON string per key). Tested in Node with fake-indexeddb (IdbStorageTest). */
-export function idbKV(factory: IDBFactory): KV {
-  let opened: Promise<IDBDatabase> | undefined;
-  const open = (): Promise<IDBDatabase> => {
-    if (opened) return opened;
-    const p: Promise<IDBDatabase> = new Promise((resolve, reject) => {
-    const req = factory.open(DB_NAME, 1);
-    req.onupgradeneeded = () => { req.result.createObjectStore(DB_STORE); };
-    req.onsuccess = () => {
-      const db = req.result;
-      // The browser may close the connection (another tab upgrades the database, storage is cleared): drop the cached
-      // handle so the next call opens a fresh one instead of failing and leaving writes only in localStorage (SF-4).
-      db.addEventListener("versionchange", () => { db.close(); if (opened === p) opened = undefined; });
-      db.addEventListener("close", () => { if (opened === p) opened = undefined; });
-      resolve(db);
-    };
-    req.onerror = () => { opened = undefined; reject(req.error ?? new Error("indexedDB open failed")); };
-    req.onblocked = () => { opened = undefined; reject(new Error("indexedDB blocked")); };
-    });
-    opened = p;
-    return p;
-  };
-  const attempt = async <T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> => {
-    const db = await open();
-    return new Promise<T>((resolve, reject) => {
-      try {
-        const tx = db.transaction(DB_STORE, mode);
-        const req = f(tx.objectStore(DB_STORE));
-        tx.oncomplete = () => resolve(req.result);
-        tx.onerror = () => reject(tx.error ?? new Error("indexedDB transaction failed"));
-        tx.onabort = () => reject(tx.error ?? new Error("indexedDB transaction aborted"));
-      } catch (e) { reject(e); }
-    });
-  };
-  const run = async <T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> => {
-    try { return await attempt(mode, f); } catch (e) {
-      // A closed connection throws InvalidStateError (or "database connection is closing") before the transaction exists:
-      // reopen once and retry. Any other error is real and goes up.
-      const name = (e as { name?: string } | null)?.name;
-      if (name !== "InvalidStateError") throw e;
-      opened = undefined;
-      return attempt(mode, f);
-    }
-  };
-  return {
-    async get(key) { const v = await run("readonly", (s) => s.get(key)); return typeof v === "string" ? v : undefined; },
-    async set(key, value) { await run("readwrite", (s) => s.put(value, key)); },
-    async remove(key) { await run("readwrite", (s) => s.delete(key)); },
   };
 }
 

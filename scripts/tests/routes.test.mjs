@@ -32,9 +32,9 @@ function walk(dir) {
 
 const routeRows = () => tableRows().filter((r) => r.file.startsWith("src/routes/"));
 
-test("the table parses to the 9 route files and the offline fallback", () => {
+test("the table parses to the 11 route files and the offline fallback", () => {
   const rows = tableRows();
-  assert.equal(rows.length, 10);
+  assert.equal(rows.length, 12); // 10 until marketing 6.4 and 6.6 moved /how-its-made and /faq in (docs/spec-issues.md, 24 Nov 2026)
   assert.ok(rows.some((r) => r.file === "public/offline.html"));
 });
 

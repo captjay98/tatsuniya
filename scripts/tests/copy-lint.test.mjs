@@ -67,6 +67,12 @@ test("superlatives are refused (R1.1)", () => {
   }
 });
 
+test("'best with headphones' is the headphones prompt the spec names (MKT-R2.4, R17.3), not a superlative; other 'best' still is", () => {
+  assert.deepEqual(lintString("Sound on (best with headphones)"), []);
+  assert.ok(rules("Sound on (best with headphones), the best reader.").includes("banned-phrase"));
+  assert.ok(rules("Best with the lamp.").includes("banned-phrase"));
+});
+
 test("lintDir reads subfolders and .tsx files (review N-1)", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "copy-lint-"));
   fs.mkdirSync(path.join(dir, "sub"));

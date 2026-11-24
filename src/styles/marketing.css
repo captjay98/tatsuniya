@@ -1,0 +1,259 @@
+/* The marketing shell (MKT 3.1; MKT-R15.1, R15.2). Colours and fonts come from tokens.css and fonts.css only.
+   Spacing and sizes go through the --mkt-* properties below, declared once. Controls are at least 44x44 px, text at least 12 px.
+   Every animation has a reduced-motion override. */
+.mkt, .mkt-foot, .mkt-preview {
+  --mkt-space-1: 4px;
+  --mkt-space-2: 8px;
+  --mkt-space-3: 12px;
+  --mkt-space-4: 16px;
+  --mkt-space-6: 24px;
+  --mkt-space-8: 32px;
+  --mkt-space-12: 48px;
+  --mkt-h1: 2rem;
+  --mkt-h2: 1.75rem;
+  --mkt-label-col: 12rem;
+  --mkt-step-img: 14rem;
+  --mkt-target: 44px;
+  --mkt-mask-ink: #000; /* mask alpha only: the opaque stop of the preview plate's lamp-reveal (MKT-R5.2) */
+  --mkt-measure: 66ch;
+  --mkt-page: 960px;
+  --mkt-radius: 22px;
+  --mkt-text: 1rem;
+  --mkt-small: 0.9375rem;
+  --mkt-brand-size: 1.5rem;
+  --mkt-form: 480px;
+  --mkt-lede: 1.125rem;
+}
+
+.mkt { background: var(--soot); color: var(--bone); min-height: 100vh; display: flex; flex-direction: column; font-family: "Gentium Plus", Georgia, serif; font-size: var(--mkt-text); line-height: 1.5; }
+.mkt *, .mkt *::before, .mkt *::after { box-sizing: border-box; }
+.mkt a { color: var(--lamp-hot); }
+.mkt a:focus-visible, .mkt button:focus-visible, .mkt input:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
+
+.mkt-skip { position: absolute; left: var(--mkt-space-2); top: 0; z-index: 10; min-height: var(--mkt-target); display: inline-flex; align-items: center; padding: 0 var(--mkt-space-4); background: var(--lamp); color: var(--soot) !important; border-radius: var(--mkt-radius); transform: translateY(-120%); }
+.mkt-skip:focus { transform: none; }
+
+.mkt-head { border-bottom: 1px solid var(--ink-line); }
+.mkt-head-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--mkt-space-2) var(--mkt-space-3); padding: var(--mkt-space-3) var(--mkt-space-4); max-width: var(--mkt-page); width: 100%; margin: 0 auto; }
+/* Inside the marketing shell the page column is .mkt-main's; a second, narrower centred column would shift the h1 off the brand's edge. */
+.mkt-main .pub-main { max-width: none; margin: 0; }
+.mkt-brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--mkt-brand-size); text-decoration: none; min-height: var(--mkt-target); display: inline-flex; align-items: center; }
+.mkt-nav { display: flex; flex-wrap: wrap; gap: var(--mkt-space-2); order: 3; width: 100%; }
+.mkt-link { min-height: var(--mkt-target); min-width: var(--mkt-target); display: inline-flex; align-items: center; justify-content: center; padding: 0 var(--mkt-space-3); border: 1px solid var(--ochre); border-radius: var(--mkt-radius); color: var(--bone) !important; text-decoration: none; font-size: var(--mkt-small); }
+.mkt-link[aria-current="page"] { background: var(--lamp); color: var(--soot) !important; border-color: var(--lamp); }
+.mkt-link.is-soon { border: 0; min-height: 0; min-width: 0; padding: 0 var(--mkt-space-1); color: var(--bone-dim) !important; }
+.mkt-soon { font-size: var(--mkt-small); margin-left: var(--mkt-space-1); }
+.mkt-button { min-height: var(--mkt-target); min-width: var(--mkt-target); display: inline-flex; align-items: center; justify-content: center; padding: 0 var(--mkt-space-4); border-radius: var(--mkt-radius); border: 1px solid var(--lamp); background: var(--lamp); color: var(--soot) !important; font: inherit; font-size: var(--mkt-text); text-decoration: none; }
+@media (min-width: 900px) { .mkt-nav { order: 0; width: auto; flex: 1; justify-content: center; } }
+
+.mkt-main { flex: 1; width: 100%; max-width: var(--mkt-page); margin: 0 auto; padding: var(--mkt-space-4) var(--mkt-space-4) var(--mkt-space-12); }
+
+.mkt-foot { border-top: 1px solid var(--ink-line); padding: var(--mkt-space-6) var(--mkt-space-4); display: flex; flex-direction: column; gap: var(--mkt-space-3); max-width: var(--mkt-page); width: 100%; margin: 0 auto; font-family: "Gentium Plus", Georgia, serif; color: var(--bone); line-height: 1.5; }
+.mkt-foot *, .mkt-foot *::before, .mkt-foot *::after { box-sizing: border-box; }
+.mkt-foot a { color: var(--lamp-hot); }
+.mkt-foot .mkt-link { color: var(--bone) !important; }
+.mkt-foot a:focus-visible, .mkt-foot button:focus-visible, .mkt-foot input:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
+.mkt-foot-links { display: flex; flex-wrap: wrap; gap: var(--mkt-space-2); margin: 0; }
+.mkt-muted { color: var(--bone-dim); font-size: var(--mkt-small); margin: 0; max-width: var(--mkt-measure); }
+.mkt-foot .pub-form { max-width: var(--mkt-form); }
+.mkt-foot .pub-form-title { font-size: var(--mkt-lede); margin: 0 0 var(--mkt-space-1); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mkt *, .mkt *::before, .mkt *::after, .mkt-foot * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* The lamp-lit hero (MKT 4.2 to 4.5; MKT-R2.1 to R2.6). The Calm hero is the base: a static plate lit at the token position (--lx, --ly
+   from tokens.css, not redeclared here). The live loop only sets those two properties and --mkt-breath inline on #hero-stage.
+   The viewport height is written in vh first; the dynamic unit replaces it only where the browser understands it (@supports), so an
+   old browser keeps vh. (Keep a digit and the dynamic unit apart in comments: tests/e2e/no-dvh-360x640.spec.ts strips declarations
+   only, and a bare mention in a comment made its observer rewrite the stylesheet forever.) */
+.mkt-hero {
+  --mkt-vh: 100vh;
+  --mkt-head: 12.5rem;
+  --mkt-hero-min: 20rem;
+  --mkt-aperture: 9rem;
+  --mkt-breath: 1;
+  --mkt-hero-title: 2.25rem;
+  --mkt-note: 0.8125rem;
+  --mkt-hint-size: 1.125rem;
+}
+@supports (height: 100dvh) {
+  .mkt-hero {
+    --mkt-vh: 100vh;
+    --mkt-vh: 100dvh;
+  }
+}
+@media (min-width: 900px) {
+  .mkt-hero {
+    --mkt-aperture: 15rem;
+    --mkt-head: 5.5rem;
+    --mkt-hero-title: 3rem;
+  }
+}
+
+.mkt-hero { display: flex; flex-direction: column; gap: var(--mkt-space-3); height: calc(var(--mkt-vh) - var(--mkt-head)); min-height: var(--mkt-hero-min); }
+.mkt-hero-plate { position: relative; flex: 1 1 0; min-height: 0; margin: 0; overflow: hidden; border-radius: var(--mkt-radius); background: var(--soot-2); border: 1px solid var(--ink-line); }
+.mkt-hero-stage { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; cursor: grab; background: var(--soot); }
+.mkt-hero-stage[data-live="true"] { touch-action: none; }
+.mkt-hero-stage[data-live="false"] { cursor: default; }
+.mkt-hero-stage:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: -2px; }
+.mkt-hero-dark, .mkt-hero-lit { position: absolute; inset: 0; pointer-events: none; }
+.mkt-hero-dark { opacity: 0.22; }
+.mkt-hero-lit {
+  filter: brightness(var(--mkt-breath));
+  -webkit-mask-image: radial-gradient(circle var(--mkt-aperture) at var(--lx) var(--ly), var(--soot) 0, var(--soot) 55%, transparent 100%);
+  mask-image: radial-gradient(circle var(--mkt-aperture) at var(--lx) var(--ly), var(--soot) 0, var(--soot) 55%, transparent 100%);
+}
+.mkt-hero-stage picture { position: absolute; inset: 0; display: block; }
+.mkt-hero-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; user-select: none; -webkit-user-drag: none; }
+/* The creature is the lair scene's own cutout, drawn only inside the lit (masked) layer and dimmed as the reader dims it (R4 N1). */
+.mkt-hero-creature img { filter: brightness(0.5) saturate(0.7); }
+
+.mkt-hero-label { position: absolute; left: var(--mkt-space-2); bottom: var(--mkt-space-2); margin: 0; padding: var(--mkt-space-1) var(--mkt-space-2); border-radius: var(--mkt-radius); background: var(--soot); color: var(--bone); font-size: var(--mkt-small); line-height: 1.3; pointer-events: none; }
+.mkt-hero-hint { position: absolute; left: 0; right: 0; bottom: var(--mkt-space-12); margin: 0; text-align: center; color: var(--bone); font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--mkt-hint-size); pointer-events: none; }
+.mkt-hero-hint[hidden] { display: none; }
+.mkt-hero-tools { position: absolute; top: var(--mkt-space-2); left: var(--mkt-space-2); right: var(--mkt-space-2); display: flex; justify-content: space-between; gap: var(--mkt-space-2); pointer-events: none; }
+.mkt-hero-tools > * { pointer-events: auto; }
+.mkt-hero-tools > :only-child { margin-left: auto; }
+
+.mkt-ghost { min-height: var(--mkt-target); min-width: var(--mkt-target); display: inline-flex; align-items: center; justify-content: center; padding: 0 var(--mkt-space-4); border-radius: var(--mkt-radius); border: 1px solid var(--ochre); background: var(--soot); color: var(--bone); font: inherit; font-size: var(--mkt-small); cursor: pointer; }
+.mkt-ghost[aria-pressed="true"] { background: var(--lamp); color: var(--soot); border-color: var(--lamp); }
+.mkt-ghost:disabled { cursor: default; color: var(--bone-dim); }
+.mkt-ghost[aria-pressed="true"]:disabled { color: var(--soot); }
+
+.mkt-hero-copy { display: flex; flex-direction: column; gap: var(--mkt-space-2); }
+.mkt-hero-copy h1 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--mkt-hero-title); line-height: 1.05; font-weight: 600; }
+.mkt-hero-sentence { margin: 0; font-size: var(--mkt-lede); max-width: var(--mkt-measure); }
+.mkt-hero-actions { display: flex; flex-wrap: wrap; gap: var(--mkt-space-2); }
+.mkt-hero-notes, .mkt-hero-calmwhy { margin: 0; color: var(--bone-dim); font-size: var(--mkt-note); line-height: 1.35; max-width: var(--mkt-measure); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mkt-hero-hint { display: none; }
+  .mkt-hero-lit { filter: none; }
+}
+
+/* The trailer (MKT 5.4; MKT-R3.5, R3.6, R17.2). A poster first; the stage is drawn by TrailerStage only after a press. The live cut lights
+   each plate through a lamp circle (--mkt-tr-x, --mkt-tr-y, --mkt-tr-open set by the script); the Calm cut shows the plate whole and cross-fades. The one
+   brightness spike (data-peak, 250 ms, once) never runs in the Calm cut, and the reduced-motion rule below removes it as well. */
+.mkt-trailer {
+  --mkt-trailer-title: 1.75rem;
+  --mkt-trailer-end: 2rem;
+}
+.mkt-trailer { display: flex; flex-direction: column; gap: var(--mkt-space-3); max-width: var(--mkt-page); width: 100%; margin: 0 auto; padding: var(--mkt-space-6) var(--mkt-space-4); }
+.mkt-trailer h2 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--mkt-trailer-title); font-weight: 600; }
+.mkt-trailer-frame { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--mkt-radius); background: var(--soot); border: 1px solid var(--ink-line); }
+.mkt-trailer-poster, .mkt-trailer-poster img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.mkt-trailer-poster img { filter: brightness(0.45); }
+.mkt-trailer-stage {
+  --mkt-tr-open: 0;
+  --mkt-tr-fade: 1;
+  --mkt-tr-x: 50%;
+  --mkt-tr-y: 45%;
+  --mkt-tr-aperture: 9rem;
+}
+.mkt-trailer-stage { position: absolute; inset: 0; overflow: hidden; background: var(--soot); }
+@media (min-width: 900px) {
+  .mkt-trailer-stage {
+    --mkt-tr-aperture: 15rem;
+  }
+}
+.mkt-trailer-lit { position: absolute; inset: 0; opacity: var(--mkt-tr-fade);
+  -webkit-mask-image: radial-gradient(circle calc(var(--mkt-tr-open) * var(--mkt-tr-aperture)) at var(--mkt-tr-x) var(--mkt-tr-y), var(--soot) 0, var(--soot) 55%, transparent 100%);
+  mask-image: radial-gradient(circle calc(var(--mkt-tr-open) * var(--mkt-tr-aperture)) at var(--mkt-tr-x) var(--mkt-tr-y), var(--soot) 0, var(--soot) 55%, transparent 100%); }
+.mkt-trailer-stage[data-calm="true"] .mkt-trailer-lit { -webkit-mask-image: none; mask-image: none; }
+.mkt-trailer-lit picture, .mkt-trailer-capture { position: absolute; inset: 0; display: block; }
+.mkt-trailer-lit img, .mkt-trailer-capture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; user-select: none; -webkit-user-drag: none; }
+.mkt-trailer-capture { opacity: var(--mkt-tr-fade); background: var(--soot); }
+.mkt-trailer-capture img { object-fit: contain; }
+.mkt-trailer-creature img { filter: brightness(0.5) saturate(0.7); }
+.mkt-trailer-frame[data-peak="true"] .mkt-trailer-stage { filter: brightness(1.6); }
+.mkt-trailer-levels { position: absolute; left: var(--mkt-space-3); top: var(--mkt-space-3); margin: 0; padding: var(--mkt-space-2) var(--mkt-space-3); list-style: none; background: var(--soot); border-radius: var(--mkt-radius); color: var(--bone-dim); font-size: var(--mkt-small); }
+.mkt-trailer-levels li[data-on="true"] { color: var(--bone); font-weight: 700; text-decoration: underline; }
+.mkt-trailer-levels li[data-on="true"]::before { content: "\203A  "; }
+.mkt-trailer-endcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--mkt-space-2); padding: var(--mkt-space-4); text-align: center; background: var(--soot); }
+.mkt-trailer-endcard p { margin: 0; }
+.mkt-trailer-endname { font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--mkt-trailer-end); font-weight: 600; }
+.mkt-trailer-endlabels { color: var(--bone-dim); font-size: var(--mkt-small); }
+.mkt-trailer-caption { position: absolute; left: var(--mkt-space-3); right: var(--mkt-space-3); bottom: var(--mkt-space-8); margin: 0; padding: var(--mkt-space-1) var(--mkt-space-3); border-radius: var(--mkt-radius); background: var(--soot); color: var(--bone); text-align: center; font-size: var(--mkt-small); line-height: 1.35; }
+.mkt-trailer-caption[data-visual="false"] { position: absolute; width: 0; height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; background: transparent; }
+.mkt-trailer-label, .mkt-trailer-source { position: absolute; left: var(--mkt-space-2); bottom: var(--mkt-space-2); margin: 0; padding: var(--mkt-space-1) var(--mkt-space-2); border-radius: var(--mkt-radius); background: var(--soot); color: var(--bone); font-size: var(--mkt-small); line-height: 1.3; pointer-events: none; }
+.mkt-trailer-failed { margin: 0; color: var(--bone); font-size: var(--mkt-small); line-height: 1.35; max-width: var(--mkt-measure); }
+.mkt-trailer-actions { display: flex; flex-wrap: wrap; gap: var(--mkt-space-2); }
+.mkt-trailer-notes, .mkt-trailer-calmwhy, .mkt-trailer-voice { margin: 0; color: var(--bone-dim); font-size: var(--mkt-small); line-height: 1.35; max-width: var(--mkt-measure); }
+.mkt-trailer-transcript summary { min-height: var(--mkt-target); min-width: var(--mkt-target); display: flex; align-items: center; cursor: pointer; }
+.mkt-trailer-transcript ol { margin: 0; padding-left: var(--mkt-space-6); }
+.mkt-trailer-time { color: var(--bone-dim); font-variant-numeric: tabular-nums; margin-right: var(--mkt-space-2); }
+@media (prefers-reduced-motion: reduce) {
+  .mkt-trailer-frame[data-peak="true"] .mkt-trailer-stage { filter: none; }
+}
+
+/* Home sections, tale preview, /tales list, how it's made and FAQ (MKT 6.1 to 6.6). One column at 360; steps, /tales cards and tiers are a two-column grid from 900, and the home tale rail stays a scrolling row. Images never exceed their box.
+   The preview classes are also used on the tale page, outside .mkt, so they carry their own colours. */
+.mkt-section { display: flex; flex-direction: column; gap: var(--mkt-space-3); padding: var(--mkt-space-6) 0; border-top: 1px solid var(--ink-line); }
+.mkt-section h1, .mkt-section h2, .mkt-article h1, .mkt-article h2 { font-family: "Cormorant Garamond", Georgia, serif; margin: 0; font-weight: 600; }
+.mkt-section h2, .mkt-article h2 { font-size: var(--mkt-h2); }
+.mkt-section h1, .mkt-article h1 { font-size: var(--mkt-h1); }
+.mkt-section p, .mkt-article p { margin: 0; max-width: var(--mkt-measure); }
+.mkt-sub { font-size: var(--mkt-lede); margin: var(--mkt-space-4) 0 0; }
+.mkt-steps, .mkt-cards, .mkt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--mkt-space-4); grid-template-columns: 100%; }
+.mkt-step, .mkt-card { display: flex; flex-direction: column; gap: var(--mkt-space-2); min-width: 0; }
+.mkt-card { padding: var(--mkt-space-4); border: 1px solid var(--ink-line); border-radius: var(--mkt-radius); background: var(--soot-2); }
+.mkt-card h3, .mkt-step h3 { margin: 0; font-size: var(--mkt-lede); }
+.mkt-card a { color: var(--lamp-hot); }
+.mkt-card h3 a { display: inline-flex; align-items: center; min-height: var(--mkt-target); }
+.mkt-step-n { color: var(--lamp-hot); }
+.mkt-step-media, .mkt-preview-plate { margin: 0; display: flex; flex-direction: column; gap: var(--mkt-space-1); }
+.mkt-step-media picture, .mkt-preview-plate picture { display: block; overflow: hidden; border-radius: var(--mkt-radius); background: var(--soot); }
+.mkt-step-media img, .mkt-preview-plate img { display: block; width: 100%; max-width: 100%; height: auto; }
+.mkt-step-media figcaption, .mkt-preview-plate figcaption { color: var(--bone-dim); font-size: var(--mkt-small); }
+/* MKT-R5.2: a short lamp-reveal on the preview plate (review S-10). A lamp-shaped mask opens once from the lamp's place and stays
+   open; no flash, no loop, no sound. Reduced Motion (system or in-app) shows the static, fully lit plate. */
+@property --mkt-reveal { syntax: "<percentage>"; inherits: false; initial-value: 160%; }
+@keyframes mkt-lamp-reveal { from { --mkt-reveal: 12%; } to { --mkt-reveal: 160%; } }
+.mkt-preview-plate picture {
+  --mkt-reveal: 160%; /* the static, fully lit state; the animation overrides it while it runs */
+  -webkit-mask-image: radial-gradient(circle at 52% 44%, var(--mkt-mask-ink) calc(var(--mkt-reveal) - 10%), transparent var(--mkt-reveal));
+  mask-image: radial-gradient(circle at 52% 44%, var(--mkt-mask-ink) calc(var(--mkt-reveal) - 10%), transparent var(--mkt-reveal));
+  animation: mkt-lamp-reveal 1.8s ease-out 0.2s 1 both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mkt-preview-plate picture { animation: none; -webkit-mask-image: none; mask-image: none; }
+}
+html[data-reduced-motion="true"] .mkt-preview-plate picture { animation: none; -webkit-mask-image: none; mask-image: none; }
+.mkt-label { color: var(--bone-dim); font-size: var(--mkt-small); }
+.mkt-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--mkt-space-2); }
+.mkt-badge { display: inline-block; padding: var(--mkt-space-1) var(--mkt-space-3); border: 1px solid var(--ochre); border-radius: var(--mkt-radius); font-size: var(--mkt-small); color: var(--bone); }
+.mkt-list li { min-height: var(--mkt-target); display: flex; flex-wrap: wrap; align-items: center; gap: var(--mkt-space-2); }
+.mkt-list a { min-height: var(--mkt-target); display: inline-flex; align-items: center; }
+.mkt-preview { display: flex; flex-direction: column; gap: var(--mkt-space-3); margin: var(--mkt-space-4) 0; max-width: 100%; color: var(--bone); font-family: "Gentium Plus", Georgia, serif; }
+.mkt-preview p { margin: 0; max-width: var(--mkt-measure); }
+.mkt-preview .mkt-muted { color: var(--bone-dim); font-size: var(--mkt-small); }
+.mkt-preview-beat { display: flex; flex-direction: column; gap: var(--mkt-space-1); padding: var(--mkt-space-3) var(--mkt-space-4); border-left: 3px solid var(--lamp); }
+.mkt-preview-ha { font-size: var(--mkt-lede); line-height: 1.5; }
+.mkt-preview-en { line-height: 1.5; }
+.mkt-coming { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mkt-space-2); }
+.mkt-coming a { min-height: var(--mkt-target); display: inline-flex; align-items: center; color: var(--lamp-hot); }
+.mkt-article { display: flex; flex-direction: column; gap: var(--mkt-space-4); padding: var(--mkt-space-6) 0; }
+.mkt-article section { display: flex; flex-direction: column; gap: var(--mkt-space-2); }
+.mkt-article ol, .mkt-article ul { margin: 0; padding-left: var(--mkt-space-6); max-width: var(--mkt-measure); }
+.mkt-faq details { border: 1px solid var(--ink-line); border-radius: var(--mkt-radius); padding: 0 var(--mkt-space-4); background: var(--soot-2); }
+.mkt-faq summary { min-height: var(--mkt-target); display: flex; align-items: center; cursor: pointer; font-size: var(--mkt-lede); }
+.mkt-faq details p { padding-bottom: var(--mkt-space-3); }
+@media (min-width: 900px) {
+  .mkt-steps, .mkt-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Each home section is at most one phone screen tall (MKT-R2.7): on a narrow screen a list of steps, cards or tiers is a rail that scrolls
+   inside its own box, so the page itself never scrolls sideways. From 900 px the same lists are a grid. */
+.mkt-rail { display: flex; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; gap: var(--mkt-space-3); padding-bottom: var(--mkt-space-2); }
+.mkt-rail > li { flex: 0 0 82%; scroll-snap-align: start; }
+.mkt-rail:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
+.mkt-rail .mkt-step-media img { max-height: var(--mkt-step-img); object-fit: cover; }
+.mkt-table-wrap { overflow-x: auto; max-width: 100%; }
+.mkt-table { border-collapse: collapse; width: 100%; font-size: var(--mkt-small); }
+.mkt-table th, .mkt-table td { text-align: left; vertical-align: top; padding: var(--mkt-space-2) var(--mkt-space-3); border-bottom: 1px solid var(--ink-line); }
+.mkt-table th[scope="row"] { font-weight: 600; min-width: var(--mkt-label-col); }
+@media (min-width: 900px) {
+  .mkt-rail > li { flex-basis: 31%; }
+  .mkt-steps.mkt-rail > li { flex-basis: 24%; }
+}

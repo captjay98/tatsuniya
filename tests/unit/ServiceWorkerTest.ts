@@ -77,7 +77,17 @@ function makeWorld(opts: { online?: boolean; missing?: string[]; failing?: strin
 
 const SLUGS = SHELF_ENTRIES.map((e) => e.slug);
 const ROUTES = ["/", "/shelf", "/tales", ...SLUGS.map((s) => `/tales/${s}`), "/how-its-made", "/pricing", "/faq", "/press", "/sources", "/judges"];
-const FILES = ["/offline.html", "/manifest.webmanifest", "/data/tales/index.json", "/data/packs.json", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-192.png", "/icons/icon-maskable-512.png"];
+const TRAILER_SHOTS = (JSON.parse(fs.readFileSync("config/trailer.json", "utf8")) as { shots: { plate?: string | null; creature?: string; capture?: string }[] }).shots;
+/** Every image the trailer's shots name (review B-1): offline without the tale's pack, the shot must still draw. */
+const TRAILER_FILES = [...new Set(TRAILER_SHOTS.flatMap((s) => [
+  ...(s.plate ? [`/art/${s.plate}.avif`, `/art/${s.plate}.webp`] : []),
+  ...(s.creature ? [`/art/${s.creature}.avif`, `/art/${s.creature}.webp`] : []),
+  ...(s.capture ? [`/${s.capture}`] : []),
+]))];
+const FILES = [...new Set(["/offline.html", "/manifest.webmanifest", "/data/tales/index.json", "/data/packs.json", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-192.png", "/icons/icon-maskable-512.png",
+  // The home hero's plate and creature (marketing 4.3, review S-3): the home page is in the shell, so its art is too.
+  "/art/auta-dodo/lair.avif", "/art/auta-dodo/lair.webp", "/art/auta-dodo/lair-creature.avif", "/art/auta-dodo/lair-creature.webp",
+  ...TRAILER_FILES])];
 const FONTS = fs.readdirSync("public/fonts").filter((f) => f.endsWith(".woff2")).map((f) => `/fonts/${f}`);
 
 describe("P14: install precaches exactly the shell list", () => {

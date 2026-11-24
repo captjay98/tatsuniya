@@ -207,3 +207,91 @@ test("CLI: a bad config/pack.json exits 2 naming the key", () => {
   assert.equal(r.status, 2);
   assert.match(r.stdout + r.stderr, /scanMaxBytes/);
 });
+
+// LIB 4.1 (LIB-R6.4, LIB-R8.1; LIB-P17): public/data/packs.json is generated per tale from the tale JSON and the files on
+// disk, with `bytes`, `kind` and `lazy` per file; bundle-budget then judges it against config/pack.json.
+import { buildPacks, writePacks } from "../lib/make-packs.mjs";
+
+function packRoot(files, tales) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mp-root-"));
+  fs.mkdirSync(path.join(dir, "config"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "config/pack.json"), JSON.stringify(PACK_CFG));
+  for (const [rel, n] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(dir, "public", rel)), { recursive: true });
+    fs.writeFileSync(path.join(dir, "public", rel), Buffer.alloc(n, 1));
+  }
+  fs.mkdirSync(path.join(dir, "public/data/tales"), { recursive: true });
+  for (const t of tales) fs.writeFileSync(path.join(dir, `public/data/tales/${t.slug}.json`), JSON.stringify(t));
+  return dir;
+}
+const taleOf = (slug) => ({
+  slug,
+  scenes: {
+    a: { src: "art/t/a.avif", layers: [{ src: "art/t/a-fig.avif" }], atlas: { src: "art/t/atlas.webp" }, clips: [{ src: "art/t/c.webm", poster: "art/t/c.avif", bytes: 40 }] },
+  },
+  beats: [{ sourceSpread: { ajamiImg: "scans/t/h.webp", textImg: "scans/t/e.webp" }, audio: { src: "audio/t/01.opus" } }, { audio: null }],
+});
+const T_FILES = { "art/t/a.avif": 50, "art/t/a-fig.avif": 20, "art/t/atlas.webp": 30, "art/t/c.webm": 40, "art/t/c.avif": 10, "scans/t/h.webp": 60, "scans/t/e.webp": 60, "audio/t/01.opus": 70 };
+
+test("buildPacks lists every file of a tale with an absolute url, its real bytes, its kind and the lazy flag (sprite, shader, clip only)", () => {
+  const rootDir = packRoot(T_FILES, [taleOf("t")]);
+  const { schemaVersion, packs } = buildPacks(rootDir);
+  assert.equal(schemaVersion, 1);
+  const byUrl = Object.fromEntries(packs.t.files.map((f) => [f.url, f]));
+  assert.equal(byUrl["/art/t/a.avif"].kind, "plate");
+  assert.equal(byUrl["/art/t/a-fig.avif"].kind, "layer");
+  assert.deepEqual([byUrl["/art/t/atlas.webp"].kind, byUrl["/art/t/atlas.webp"].lazy, byUrl["/art/t/atlas.webp"].bytes], ["sprite", true, 30]);
+  assert.deepEqual([byUrl["/art/t/c.webm"].kind, byUrl["/art/t/c.webm"].lazy], ["clip", true]);
+  assert.deepEqual([byUrl["/art/t/c.avif"].kind, byUrl["/art/t/c.avif"].lazy], ["poster", false]);
+  assert.equal(byUrl["/audio/t/01.opus"].kind, "audio");
+  assert.equal(byUrl["/scans/t/h.webp"].kind, "scan");
+  assert.equal(byUrl["/data/tales/t.json"].kind, "json");
+  assert.ok(packs.t.files.every((f) => f.url.startsWith("/") && Number.isInteger(f.bytes) && typeof f.lazy === "boolean"));
+  assert.equal(packs.t.bytes, packs.t.files.reduce((n, f) => n + f.bytes, 0));
+  for (const f of packs.t.files) assert.equal(f.lazy, ["sprite", "shader", "clip"].includes(f.kind));
+});
+
+test("buildPacks fails loudly when a tale names a file that is not on disk (never a silent short pack)", () => {
+  const files = { ...T_FILES };
+  delete files["scans/t/e.webp"];
+  const rootDir = packRoot(files, [taleOf("t")]);
+  assert.throws(() => buildPacks(rootDir), /scans\/t\/e\.webp/);
+});
+
+test("buildPacks fails when a clip is declared but its file is not on disk (F-5: no pack that always ends partial)", () => {
+  const files = { ...T_FILES };
+  delete files["art/t/c.webm"];
+  const rootDir = packRoot(files, [taleOf("t")]);
+  assert.throws(() => buildPacks(rootDir), /art\/t\/c\.webm/);
+});
+
+test("buildPacks skips data/tales/index.json, is sorted by slug and writePacks writes a stable file that bundle-budget reads", () => {
+  const rootDir = packRoot(T_FILES, [taleOf("t")]);
+  fs.writeFileSync(path.join(rootDir, "public/data/tales/index.json"), JSON.stringify({ tales: [] }));
+  assert.deepEqual(Object.keys(buildPacks(rootDir).packs), ["t"]);
+  const file = writePacks(rootDir);
+  assert.equal(file, path.join(rootDir, "public/data/packs.json"));
+  const first = fs.readFileSync(file, "utf8");
+  writePacks(rootDir);
+  assert.equal(fs.readFileSync(file, "utf8"), first);
+  const r = run(["--dist", okDist(), "--root", rootDir]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /pack t \d+ bytes \(limit 1200\)/);
+});
+
+test("the generated pack is judged by config/pack.json: raising maxBytes changes the verdict with no code change", () => {
+  const rootDir = packRoot(T_FILES, [taleOf("t")]);
+  fs.writeFileSync(path.join(rootDir, "config/pack.json"), JSON.stringify({ ...PACK_CFG, maxBytes: 300, clipBytesPerTaleMax: 300 }));
+  writePacks(rootDir);
+  const bad = run(["--dist", okDist(), "--root", rootDir]);
+  assert.equal(bad.status, 1, bad.stdout + bad.stderr);
+  assert.match(bad.stdout, /pack of \d+ file\(s\).*over the limit 300 \(maxBytes/);
+  fs.writeFileSync(path.join(rootDir, "config/pack.json"), JSON.stringify({ ...PACK_CFG, maxBytes: 5000 }));
+  assert.equal(run(["--dist", okDist(), "--root", rootDir]).status, 0);
+});
+
+test("the real repo: public/data/packs.json is what the generator makes from the shipped tales, and fits config/pack.json", () => {
+  const onDisk = JSON.parse(fs.readFileSync(path.join(root, "public/data/packs.json"), "utf8"));
+  assert.deepEqual(onDisk, buildPacks(root));
+  assert.equal(measurePacks(onDisk.packs, JSON.parse(fs.readFileSync(path.join(root, "config/pack.json"), "utf8"))).ok, true);
+});

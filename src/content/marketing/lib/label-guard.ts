@@ -9,11 +9,13 @@ export type MediaSpec =
   | { kind: "voice"; voice: "human" }
   | { kind: "voice"; voice: "none" }
   | { kind: "voice"; voice: "synthetic"; provider: string }
-  | { kind: "modern-boko"; review?: { by: string; date: string } };
+  | { kind: "modern-boko"; review?: { by: string; date: string } }
+  | { kind: "scan" };
 
 /** The label a marketing component must show for this media. null only for a Modern Boko line with a named, dated review. */
 export function requiredLabel(m: MediaSpec): string | null {
   if (m.kind === "plate") return "AI-assisted art";
+  if (m.kind === "scan") return "Public domain scan";
   if (m.kind === "voice") {
     if (m.voice === "human") return "Human narration";
     if (m.voice === "none") return "Text preview";
@@ -46,7 +48,7 @@ export function normaliseHausa(s: string): string {
     .replace(/^[\s"'“”‘’.,;:!?]+|[\s"'“”‘’.,;:!?]+$/gu, "");
 }
 
-const KIND_OF: Record<string, LabelKind> = { plate: "plate", voice: "voice", "modern-boko": "text" };
+const KIND_OF: Record<string, LabelKind> = { plate: "plate", voice: "voice", "modern-boko": "text", scan: "scan" };
 const VOID = new Set(["img", "source", "br", "hr", "input", "meta", "link", "area", "base", "col", "embed", "track", "wbr"]);
 const BARE = new Set(["img", "picture", "audio", "video"]);
 
@@ -143,7 +145,7 @@ export function checkHtml(htmlIn: string, opts: GuardOptions = {}): Finding[] {
     const isPicture = t.name === "img" || t.name === "picture";
     if (isPicture && "data-mkt-decorative" in t.attrs) continue;
     const need = isPicture ? "plate" : "voice";
-    if (!wrapped.some((w) => w.kind === need && t.start >= w.from && t.start <= w.to)) out.push({ rule: "bare-media", detail: `<${t.name}> outside a labelled ${need} wrapper` });
+    if (!wrapped.some((w) => (w.kind === need || (isPicture && w.kind === "scan")) && t.start >= w.from && t.start <= w.to)) out.push({ rule: "bare-media", detail: `<${t.name}> outside a labelled ${need} wrapper` });
   }
 
   tags.forEach((t, i) => {

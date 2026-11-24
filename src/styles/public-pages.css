@@ -12,7 +12,7 @@
 .pub-pill { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid var(--ochre); border-radius: 22px; color: var(--bone) !important; text-decoration: none; font-size: 0.9375rem; }
 .pub-pill[aria-current="page"] { background: var(--lamp); color: var(--soot) !important; border-color: var(--lamp); }
 
-.pub-main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+.pub-main { max-width: 760px; margin: 0 auto; }
 .pub h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; font-weight: 600; margin: 8px 0 4px; line-height: 1.2; }
 .pub h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; font-weight: 600; margin: 32px 0 8px; color: var(--ochre); }
 .pub h3 { font-size: 1.125rem; margin: 0 0 6px; font-weight: 600; }

@@ -6,19 +6,19 @@ Implements `requirements.md` (TATSU-R1 to TATSU-R6) per `design.md` (properties 
 
 ## 1. Gate and process
 
-- [ ] 1.1 Test then implement `scripts/traceability.mjs` (port of kira's `traceability.php`): it parses requirements, properties and tasks, exits 1 and lists any task citing an unknown id, regenerates `docs/traceability.md`, and `--check` exits 1 when the file is stale.
+- [x] 1.1 Test then implement `scripts/traceability.mjs` (port of kira's `traceability.php`): it parses requirements, properties and tasks, exits 1 and lists any task citing an unknown id, regenerates `docs/traceability.md`, and `--check` exits 1 when the file is stale.
   - _Requirements: TATSU-R3.2, TATSU-R5.1_
   - _Properties: TATSU-P6_
   - _Test: `scripts/tests/traceability.test.mjs` (fixture tree with a bad id and a stale file)_
-- [ ] 1.2 Add the catalogue equality test against `corpus/candidates.json`: seven locked ids in build order, the three stretch ids after them, no reserve, titles from the file; red first in `scripts/tests/catalogue.test.mjs` (data side exists from D22) and `tests/catalogue.test.ts` (the built `index.json` equals it).
+- [x] 1.2 Add the catalogue equality test against `corpus/candidates.json`: seven locked ids in build order, the three stretch ids after them, no reserve, titles from the file; red first in `scripts/tests/catalogue.test.mjs` (data side exists from D22) and `tests/catalogue.test.ts` (the built `index.json` equals it).
   - _Requirements: TATSU-R1.1, TATSU-R1.2, TATSU-R1.3, TATSU-R1.7_
   - _Properties: TATSU-P2_
   - _Test: `scripts/tests/catalogue.test.mjs` (data side, exists) and `tests/property/CatalogueEqualsLockedSetPropertyTest.ts`_
-- [ ] 1.3 Add `provenanceLabel(tale)` and the label property test over generated tales (needsNativeReview, status, reviewer present or absent).
+- [x] 1.3 Add `provenanceLabel(tale)` and the label property test over generated tales (needsNativeReview, status, reviewer present or absent).
   - _Requirements: TATSU-R2.1, TATSU-R2.2_
   - _Properties: TATSU-P1_
   - _Test: `tests/property/ProvenanceLabelPropertyTest.ts`, `tests/unit/provenanceLabel.test.ts`_
-- [ ] 1.4 Add the audio-ownership check: every non-null `beat.audio` path starts with `audio/<slug>/` and its kind matches the narrator label.
+- [x] 1.4 Add the audio-ownership check: every non-null `beat.audio` path starts with `audio/<slug>/` and its kind matches the narrator label.
   - _Requirements: TATSU-R2.3_
   - _Properties: TATSU-P3_
   - _Test: `scripts/tests/audio-ownership.test.mjs`_

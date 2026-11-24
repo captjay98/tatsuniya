@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import "../../styles/fonts.css";
 import "../../styles/tokens.css";
 import "../../styles/public-pages.css";
+import "../../styles/marketing.css";
 import { PricingPage } from "../../lib/pricing/PricingPage";
 import { submitWaitlist } from "../../server/functions";
 import type { WaitlistSend } from "../../lib/pricing/waitlist-form";

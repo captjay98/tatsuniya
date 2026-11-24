@@ -229,10 +229,36 @@ test("usage and read errors exit 2", () => {
   assert.equal(r.status, 2, r.stdout + r.stderr);
 });
 
-test("--viewport is not available until CORP 2.2 and says so (exit 2, not a silent pass)", () => {
-  const r = run(makeRoot(makeTale()), "--viewport");
-  assert.equal(r.status, 2);
-  assert.match(r.stderr + r.stdout, /viewport.*CORP 2\.2/);
+// CORP 2.2 (CORP-R7.6): --viewport runs the Playwright hotspot bounds check (tests/e2e/hotspot-bounds.spec.ts, 360x800
+// and 1440x900). The command is swapped for a stand-in script through VERIFY_TALES_PLAYWRIGHT so this test needs no browser.
+const stub = (code, text = "") => {
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "vt-pw-")), "pw.mjs");
+  fs.writeFileSync(f, `process.stdout.write(${JSON.stringify(text)}); process.exit(${code});\n`);
+  return f;
+};
+const runVp = (root, pw) => spawnSync(process.execPath, [script, "--root", root, "--viewport"], { encoding: "utf8", env: { ...process.env, VERIFY_TALES_PLAYWRIGHT: pw } });
+
+test("--viewport runs the hotspot spec when asked, passes on exit 0 and does not print the skip line", () => {
+  const r = runVp(makeRoot(makeTale()), stub(0));
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /viewport: ok .*hotspot-bounds\.spec\.ts/);
+  assert.doesNotMatch(r.stdout, /viewport: skipped/);
+});
+
+test("--viewport fails the gate (exit 1, one line) when the Playwright check fails", () => {
+  const r = runVp(makeRoot(makeTale()), stub(1, "1 failed: pin outside [8, W-8]"));
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /hotspot-bounds\.spec\.ts: \[viewport\] Playwright exited 1: .*pin outside/);
+});
+
+test("--viewport exits 2 when Playwright cannot start", () => {
+  const r = runVp(makeRoot(makeTale()), path.join(os.tmpdir(), "no-such-playwright-runner.mjs"));
+  assert.equal(r.status, 2, r.stdout + r.stderr);
+});
+
+test("without --viewport the check is skipped and says so", () => {
+  const r = run(makeRoot(makeTale()));
+  assert.match(r.stdout, /viewport: skipped \(pass --viewport/);
 });
 
 test("--json prints one object per fault", () => {

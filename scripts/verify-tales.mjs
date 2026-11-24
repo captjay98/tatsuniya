@@ -4,9 +4,10 @@
 // Checks every public/data/tales/*.json (not index.json) and mocks/theater/data/tales/*.json: schema, parity, hash,
 // fright budget, audio, NFC, plus the self-hosted fonts. One line per fault. Exit 0 clean, 1 a check failed, 2 usage or read error.
 // Also (CORP 5.1, 5.3): the scene rule and the pack budget from config/pack.json, for compiled tales; scene guideline
-// misses print as warnings and never fail. Not done here: --viewport (CORP 2.2), the animation-asset checks (CORP-R10).
+// misses print as warnings and never fail. --viewport (CORP 2.2) runs tests/e2e/hotspot-bounds.spec.ts. Not done here: the animation-asset checks (CORP-R10).
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { verifyTale } from "./lib/verify-tales.mjs";
 import { checkFonts } from "./lib/font-check.mjs";
@@ -26,7 +27,6 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === "--root") { const v = argv[++i]; if (!v) die("--root needs a directory"); root = path.resolve(v); }
   else die(`unknown argument ${a}. Usage: node scripts/verify-tales.mjs [--viewport] [--root <dir>] [--json]`);
 }
-if (viewport) die("--viewport is not available yet: the hotspot bounds check is CORP 2.2 and needs a running reader");
 if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) die(`root ${root} is not a directory`);
 
 const readJson = (p) => {
@@ -54,6 +54,27 @@ for (const { file, mock } of files) {
 }
 faults.push(...checkFonts(root));
 
+// CORP 2.2 (CORP-R7.6): the hotspot bounds check, Playwright at 360x800 and 1440x900, only when asked. The spec is run
+// from the repository that holds this script (it needs the dev server in playwright.config.ts), whatever --root says.
+// VERIFY_TALES_PLAYWRIGHT names a stand-in runner script for tests; it is not a user option.
+const SPEC = "tests/e2e/hotspot-bounds.spec.ts";
+let viewportLine = "viewport: skipped (pass --viewport to run the hotspot bounds check; CORP 2.2)";
+if (viewport) {
+  const repo = path.resolve(here, "..");
+  const stub = process.env.VERIFY_TALES_PLAYWRIGHT;
+  const cmd = stub ? process.execPath : "npx";
+  const args = stub ? [stub, "test", SPEC] : ["playwright", "test", SPEC];
+  const r = spawnSync(cmd, args, { cwd: repo, encoding: "utf8", timeout: 600_000 });
+  if (r.error || r.status === null) die(`cannot run Playwright for --viewport: ${r.error ? r.error.message : `signal ${r.signal}`}`);
+  if (r.status === 0) viewportLine = `viewport: ok (${SPEC} at 360x800 and 1440x900)`;
+  else if (stub && !fs.existsSync(stub)) die(`cannot run Playwright for --viewport: ${stub} not found`);
+  else {
+    const tail = `${r.stdout}${r.stderr}`.replace(/\x1b\[[0-9;]*m/g, "").trim().split("\n").filter(Boolean).slice(-3).join(" | ");
+    faults.push({ file: SPEC, check: "viewport", message: `Playwright exited ${r.status}: ${tail}`.slice(0, 400) });
+    viewportLine = `viewport: failed (${SPEC})`;
+  }
+}
+
 if (json) {
   process.stdout.write(`${JSON.stringify(faults, null, 2)}\n`);
 } else {
@@ -61,7 +82,7 @@ if (json) {
     process.stdout.write(`${f.file}:${f.beat ? ` beat ${f.beat}:` : ""} [${f.check}] ${f.path ? `${f.path}: ` : ""}${f.message}\n`);
   }
   for (const w of warnings) process.stdout.write(`${w.file}: warning ${w.path}: ${w.message}\n`);
-  process.stdout.write("viewport: skipped (pass --viewport to run the hotspot bounds check; CORP 2.2)\n");
+  process.stdout.write(`${viewportLine}\n`);
   process.stdout.write(`verify-tales: ${files.length} tale file(s) checked, ${faults.length} fault(s), ${warnings.length} warning(s)\n`);
 }
 process.exit(faults.length ? 1 : 0);
