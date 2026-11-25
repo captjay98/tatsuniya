@@ -1,6 +1,8 @@
 /* Ported from mocks/theater/motion-theater.js (D8: port, never regenerate). The body is unchanged except where a comment
    says "port:". It runs once per mount inside startEngine() and returns a dispose function (READ-R8.3). */
 import { createShadowTheater } from "./shadows.js";
+import { ashAllowed } from "./ash-specks.js";
+import { createLingerEyes } from "./linger-eyes.js";
 import { setHidden } from "./set-hidden.js";
 import { asset as assetPath } from "./asset-path.js";
 import { createHauntedAudio } from "./audio.js";
@@ -316,6 +318,13 @@ function setupDialogFallbacks() {
    ENGINES: SHADOW CANVAS + HAUNTED AMBIENT AUDIO + VOICE-REACTIVE FITILA
    ========================================================================= */
 const shadows = createShadowTheater(els.shadowCanvas);
+// D41 C: pinpoint eyes that stay in the dark for about a second after the lamp leaves a revealed monster. Decorative only
+// (aria-hidden, no pointer events, no text): it is not a notice, so UI-1's "no overlay in #stage-viewport" rule is not touched.
+const lingerHost = document.createElement("div");
+lingerHost.className = "linger-eyes";
+lingerHost.innerHTML = '<span class="linger-eye linger-eye-l"></span><span class="linger-eye linger-eye-r"></span>';
+els.stageViewport?.append(lingerHost);
+const lingerEyes = createLingerEyes(lingerHost);
 // SF-B: the ambient layer (crackle, drum, omens) borrows the sound bed's AudioContext and plays no wind of its own.
 const ambient = createHauntedAudio({ context: () => soundFirst.bed.context(), bed: false });
 const soundFirst = createSoundFirst({ store, cfg: frightCfg, voiceElement: () => beatAudio }); // FRIGHT-R10: panned cues, held silences, the synthesised bed
@@ -544,6 +553,8 @@ function setFrightLevel(level, { explicit = false, why } = {}) {
   if (lampDeath.isOut() && (lv === "gentle" || state.reducedMotion)) lampDeath.relight("level"); // FRIGHT-R5.1
   if (lv === "gentle") { dropCreatureView(); clearCounterpart(); soundFirst.cancelPending(); } // SF-E (FRIGHT-R5.2): Gentle and Reduced Motion drop a drawn creature at once
   ambient.setReducedMotion(state.reducedMotion);
+  shadows.setState({ ash: ashAllowed(lv, state.reducedMotion) }); // D41 C: no ash in Gentle or under Reduced Motion
+  soundFirst.setCalm(lv === "gentle" || state.reducedMotion); // D41: no Northern night voices in Gentle or under Reduced Motion
   creepLoop.resume(); // live toggle: starts again when Gentle or reduced motion turns off, stops itself when on
   root.dataset.fright = lv;
   syncParallaxFreeze();
@@ -717,10 +728,12 @@ function updateCameraForBeat(beat) {
     beatIndex: beat.n - 1,
     caution: cam.dread >= 0.7,
     wickPct: Math.max(22, Math.round((1 - cam.dread) * 100)),
-    motion: state.reducedMotion ? "still" : "drift"
+    motion: state.reducedMotion ? "still" : "drift",
+    ash: ashAllowed(state.fright, state.reducedMotion)
   });
   ambient.setTension(cam.dread);
   soundFirst.setDread(cam.dread);
+  if (!beat.monster) soundFirst.setProximity(0); // D41: a beat with no threat lets the crickets back
 }
 
 /* FRIGHT 2.1: one rAF loop writes --creep (0..1); --threat-creep (px) follows it for the existing silhouette rule. */
@@ -934,6 +947,7 @@ function evaluateLampProximity() {
 
   const pins = els.hotspotPlane.querySelectorAll(".hotspot-pin");
   let threatWasLit = false;
+  let threatAt = null;
 
   pins.forEach((pin, idx) => {
     const hs = beat.hotspots[idx];
@@ -946,10 +960,13 @@ function evaluateLampProximity() {
     pin.dataset.lit = String(lit);
     if (hs.monster && lit) {
       threatWasLit = true;
+      threatAt = { x: pinX, y: pinY };
     }
   });
 
   state.dodoLit = threatWasLit;
+  lingerEyes.update({ lit: threatWasLit, monster: Boolean(beat.monster), x: threatAt?.x ?? state.lampX, y: threatAt?.y ?? state.lampY, fright: state.fright, reducedMotion: state.reducedMotion });
+  soundFirst.setProximity(beat.monster && threatWasLit ? 1 : 0); // D41: the crickets cut when the lamp finds the threat
   stonesBar?.setLamp(threatWasLit);
   els.dodoThreatPlane.dataset.lit = String(threatWasLit);
 
@@ -1967,6 +1984,8 @@ return {
     if (playbackRaf) cancelAnimationFrame(playbackRaf);
     if (wordClipEndTimer) clearTimeout(wordClipEndTimer);
     shadows.destroy();
+    lingerEyes.dispose();
+    lingerHost.remove();
     notePop.dispose();
     contentNoticeHandle?.dispose();
     ambient.destroy();

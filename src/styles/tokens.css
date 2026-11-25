@@ -4,15 +4,21 @@
 :root {
   color-scheme: dark;
 
-  --soot: #0b0907;
-  --soot-2: #15110d;
-  --ink-line: rgba(232, 196, 140, 0.16);
-  --lamp: #f2b35e;
-  --lamp-hot: #ffd28a;
-  --ochre: #c99a5b;
-  --bone: #efe4cf;
-  --bone-dim: #b7a888;
-  --danger: #b3382a;
+  /* D41 "Blood & Ash" (docs/decisions.md): void, ash surface, bone, muted ash, dried arterial blood, dying tallow. */
+  --soot: #030304;
+  --soot-2: #0a0909;
+  --ink-line: rgba(166, 30, 23, 0.42); /* the blood hairline */
+  --lamp: #c87d32;
+  --lamp-hot: #e29a4f;
+  --ochre: #c87d32;
+  --tallow: #c87d32;
+  --bone: #e2dcd2;
+  --bone-dim: #8a8177;
+  --blood: #a61e17;
+  --blood-text: #e0584c; /* the stamp's ink: --blood is too dark to read as text on the void */
+  --ash: #b9afa2; /* drifting specks */
+  --edge: 2px; /* sharp chrome instead of pills */
+  --danger: #a61e17;
   --lamp-r: 34vmax;
   --dark: 0.94;
   --lx: 52%;

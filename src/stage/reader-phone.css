@@ -3,7 +3,7 @@
    Every new animation has a reduced-motion override. */
 
 :root {
-  --ambient-floor: 0.18; /* fallback; the engine sets it from config/reader.json `ambientFloor` on mount */
+  --ambient-floor: 0.05; /* fallback; the engine sets it from config/reader.json `ambientFloor` on mount */
   --chrome-budget: 50vh;
 }
 
@@ -34,7 +34,7 @@
   padding: 8px 16px;
   min-height: 36px;
   border-radius: 999px;
-  border: 1px solid rgba(224, 167, 96, 0.55);
+  border: 1px solid rgba(200, 125, 50, 0.55);
   background: rgba(11, 9, 7, 0.9);
   color: var(--ink);
   font-family: var(--sans);
@@ -69,7 +69,7 @@
   max-inline-size: 340px;
   padding: 12px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(224, 167, 96, 0.55);
+  border: 1px solid rgba(200, 125, 50, 0.55);
   background: rgba(11, 9, 7, 0.94);
   color: var(--ink);
   font-family: var(--sans);
@@ -95,7 +95,7 @@
   gap: 10px;
   padding: 6px 10px;
   border-radius: 12px;
-  border: 1px solid rgba(224, 167, 96, 0.55);
+  border: 1px solid rgba(200, 125, 50, 0.55);
   background: rgba(11, 9, 7, 0.96);
   color: var(--ink);
   font-family: var(--sans);
@@ -142,7 +142,7 @@ html:has(#content-notice:not([hidden])) .drag-hint { visibility: hidden; }
   margin: 0;
   padding: 2px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(224, 167, 96, 0.3);
+  border: 1px solid rgba(200, 125, 50, 0.3);
   background: rgba(8, 6, 5, 0.82); /* F9 */
   font-family: var(--sans);
   font-size: 12px;
@@ -178,7 +178,7 @@ html:has(#content-notice:not([hidden])) .drag-hint { visibility: hidden; }
   white-space: nowrap;
 }
 .tool-btn-accent {
-  border-color: rgba(224, 167, 96, 0.58);
+  border-color: rgba(200, 125, 50, 0.58);
   color: var(--accent);
 }
 .seg-reason {
@@ -684,7 +684,7 @@ html[data-no-popover="true"] .more-popover.\:popover-open {
   margin: 0;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(224, 167, 96, 0.4);
+  border: 1px solid rgba(200, 125, 50, 0.4);
   background: rgba(11, 9, 7, 0.82);
   color: var(--ink);
   font-family: var(--sans);
@@ -739,3 +739,7 @@ a.tool-btn[hidden] { display: none; }
   padding: 2px 6px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
 }
+
+/* D41 edges: sharp chrome instead of pills (docs/decisions.md D41). */
+html .drag-hint, html .light-lamp-btn, html .headphones-prompt, html .content-notice, html .draft-badge,
+html .mode-chip, html .density-btn, html .tool-btn, html .plate-label { border-radius: var(--edge); }

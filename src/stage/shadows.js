@@ -1,5 +1,6 @@
 /* Kinetic 2.5D Shadow Theater, Perimeter Predator Eyes, Procedural Lightning,
    and Cursor-Wind Hearth Embers for Tatsuniya */
+import { makeAsh, stepAsh } from "./ash-specks.js";
 
 function createShadowTheater(canvas) {
   const ctx = canvas.getContext("2d");
@@ -17,8 +18,27 @@ function createShadowTheater(canvas) {
     paused: false,
     lampNormX: 0.52,
     lampNormY: 0.44,
-    lampRadiusNorm: 0.28
+    lampRadiusNorm: 0.28,
+    ash: false // D41 C: drifting ash specks; the engine sets it with ashAllowed (off in Gentle and Reduced Motion)
   };
+  let ash = [];
+
+  // D41 C: ash settles through the beam; brightest where the lamp falls, almost gone outside it. Never flashes.
+  function drawAsh() {
+    if (!w || !h) return;
+    if (!ash.length) ash = makeAsh(w, h);
+    stepAsh(ash, w, h);
+    const lx = state.lampNormX * w;
+    const ly = state.lampNormY * h;
+    const lr = Math.max(1, state.lampRadiusNorm * Math.max(w, h));
+    for (const a of ash) {
+      const beam = Math.max(0.12, 1 - Math.hypot(a.x - lx, a.y - ly) / lr);
+      ctx.fillStyle = `rgba(185, 175, 162, ${(a.alpha * beam).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
 
   // Perimeter eyes lurking outside the Fitila circle
   const EYES = [
@@ -261,6 +281,8 @@ function createShadowTheater(canvas) {
     }
 
     drawPredatorEyes(t, dimFactor);
+    if (state.ash && !reducedMotion) drawAsh();
+    else if (ash.length) ash = [];
     raf = requestAnimationFrame(frame);
   }
 

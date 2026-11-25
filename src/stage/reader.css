@@ -5,7 +5,7 @@
   /* Mapped surface tokens */
   --bg: var(--soot);
   --surface: var(--soot-2);
-  --surface-elev: #1e1610;
+  --surface-elev: #141110;
   --ink: var(--bone);
   --muted: var(--bone-dim);
   --accent: var(--lamp);
@@ -142,7 +142,7 @@ button {
 }
 
 .head-pill-accent {
-  border-color: rgba(224, 167, 96, 0.58);
+  border-color: rgba(200, 125, 50, 0.58);
   color: var(--accent);
 }
 
@@ -481,10 +481,10 @@ html[data-fright="gentle"] .dodo-eye {
   pointer-events: none;
   background: radial-gradient(
     circle at var(--lamp-x) var(--lamp-y),
-    rgba(255, 198, 108, calc(0.08 + var(--voice-glow) * 0.07)) 0%,
-    rgba(16, 11, 7, 0.14) calc(var(--lamp-inner) * var(--lamp-scale, 1)),
+    rgba(226, 154, 79, calc(0.08 + var(--voice-glow) * 0.07)) 0%,
+    rgba(10, 9, 9, 0.14) calc(var(--lamp-inner) * var(--lamp-scale, 1)),
     rgba(8, 6, 5, min(var(--veil-edge), calc(1 - var(--ambient-floor, 0.18)))) calc(var(--lamp-mid) * var(--lamp-scale, 1)),
-    rgba(5, 3, 2, calc(1 - var(--ambient-floor, 0.18))) calc(var(--lamp-outer) * var(--lamp-scale, 1))
+    rgba(3, 3, 4, calc(1 - var(--ambient-floor, 0.18))) calc(var(--lamp-outer) * var(--lamp-scale, 1))
   );
   transition: background 180ms ease-out;
 }
@@ -492,7 +492,7 @@ html[data-fright="gentle"] .dodo-eye {
 /* FRIGHT-R12.2: the lamp is out. The veil is uniform at the ambient floor, so the plate is never fully black.
    FRIGHT-R12.1, R5.1: Reduced Motion and Gentle keep the full aperture and never show the lamp out. */
 html[data-lamp="out"] .fitila-veil {
-  background: rgba(5, 3, 2, calc(1 - var(--ambient-floor, 0.18)));
+  background: rgba(3, 3, 4, calc(1 - var(--ambient-floor, 0.18)));
 }
 html[data-reduced-motion="true"] .fitila-veil,
 html[data-fright="gentle"] .fitila-veil {
@@ -502,6 +502,46 @@ html[data-fright="gentle"] .fitila-veil {
 html[data-dawn-scene] .fitila-veil {
   --ambient-floor: 0.82;
   --lamp-scale: 2;
+}
+
+/* D41 C: Night and darker keep the near-black floor (config/reader.json ambientFloor, 0.05). Gentle keeps the old,
+   readable floor so the plate is never almost black there (READ-R16.1, recorded in docs/spec-issues.md). */
+html[data-fright="gentle"]:not([data-dawn-scene]) .fitila-veil {
+  --ambient-floor: 0.18;
+}
+
+/* D41 C: lingering pinpoint eyes. Above the veil, decorative, no taps; shown for LINGER_MS (linger-eyes.js), then one fade. */
+.linger-eyes {
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms ease-out;
+}
+.linger-eyes[data-linger="true"] {
+  opacity: 0.85;
+  transition: none;
+}
+.linger-eye {
+  position: absolute;
+  top: var(--linger-y, 50%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ash);
+  box-shadow: 0 0 6px rgba(185, 175, 162, 0.55);
+}
+.linger-eye-l { left: calc(var(--linger-x, 50%) - 7px); }
+.linger-eye-r { left: calc(var(--linger-x, 50%) + 4px); }
+html[data-fright="gentle"] .linger-eyes,
+html[data-reduced-motion="true"] .linger-eyes {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .linger-eyes {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .fitila-veil { --lamp-scale: 1; transition: none; }
@@ -588,7 +628,7 @@ html[data-fright="nightmare"] {
   padding: 4px 11px 4px 8px;
   white-space: nowrap; /* S2-F3: a label is one line in a pill, never a wrapped circle */
   border-radius: 999px;
-  border: 1px solid rgba(224, 167, 96, 0.5);
+  border: 1px solid rgba(200, 125, 50, 0.5);
   background: rgba(16, 11, 8, 0.84);
   backdrop-filter: blur(4px);
   color: var(--ink);
@@ -622,7 +662,7 @@ html[data-fright="nightmare"] {
   inset: 17.5px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 10px rgba(224, 167, 96, 0.85);
+  box-shadow: 0 0 10px rgba(200, 125, 50, 0.85);
 }
 
 .hotspot-pin.is-monster {
@@ -665,7 +705,7 @@ html[data-fright="nightmare"] .hotspot-pin.is-monster[data-lit="true"] {
   width: min(390px, calc(100vw - 20px));
   padding: 14px;
   border-radius: 14px;
-  border: 1px solid rgba(224, 167, 96, 0.45);
+  border: 1px solid rgba(200, 125, 50, 0.45);
   background: rgba(16, 12, 9, 0.96);
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
   font-family: var(--sans);
@@ -708,7 +748,7 @@ html[data-fright="nightmare"] .hotspot-pin.is-monster[data-lit="true"] {
 
 .judge-jump:hover {
   border-color: var(--accent);
-  background: rgba(224, 167, 96, 0.1);
+  background: rgba(200, 125, 50, 0.1);
 }
 
 .judge-jump code {
@@ -763,7 +803,7 @@ html[data-fright="nightmare"] .hotspot-pin.is-monster[data-lit="true"] {
 .audio-badge {
   padding: 2px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(224, 167, 96, 0.3);
+  border: 1px solid rgba(200, 125, 50, 0.3);
   background: rgba(8, 6, 5, 0.82); /* F9: a dark pill so the label holds AA over the brightest plate */
   color: var(--accent);
 }
@@ -791,7 +831,7 @@ html[data-fright="nightmare"] .hotspot-pin.is-monster[data-lit="true"] {
   width: auto;
   object-fit: contain;
   border-radius: 4px;
-  border: 1px solid rgba(224, 167, 96, 0.25);
+  border: 1px solid rgba(200, 125, 50, 0.25);
   background: #0d0a08;
 }
 
@@ -817,12 +857,12 @@ html[data-fright="nightmare"] .hotspot-pin.is-monster[data-lit="true"] {
 }
 
 .sub-word.has-note {
-  text-decoration: underline dotted rgba(224, 167, 96, 0.58);
+  text-decoration: underline dotted rgba(200, 125, 50, 0.58);
   text-underline-offset: 4px;
 }
 
 .sub-word.is-spoken {
-  background: rgba(224, 167, 96, 0.26);
+  background: rgba(200, 125, 50, 0.26);
   color: #fff5df;
 }
 
@@ -851,7 +891,7 @@ html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note {
 html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note:hover,
 html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note:focus,
 html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note:focus-visible {
-  text-decoration: underline dotted rgba(224, 167, 96, 0.58);
+  text-decoration: underline dotted rgba(200, 125, 50, 0.58);
   text-underline-offset: 4px;
 }
 [data-exam-reveal][hidden] { display: none; }
@@ -1069,7 +1109,7 @@ html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note:focus
   position: absolute;
   inset: -5px;
   border-radius: 50%;
-  border: 2px solid rgba(224, 167, 96, 0.72);
+  border: 2px solid rgba(200, 125, 50, 0.72);
   opacity: calc(var(--voice-glow) * 0.9);
   transform: scale(calc(1 + var(--voice-glow) * 0.26));
   pointer-events: none;
@@ -1170,7 +1210,7 @@ html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note:focus
   margin: 0;
   color: var(--ink);
   background: var(--surface-elev);
-  border: 1px solid rgba(224, 167, 96, 0.45);
+  border: 1px solid rgba(200, 125, 50, 0.45);
   border-radius: 14px;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78);
   opacity: 0;
@@ -1203,7 +1243,14 @@ html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note:focus
 }
 
 .more-item:hover {
-  background: rgba(224, 167, 96, 0.14);
+  background: rgba(200, 125, 50, 0.14);
+}
+
+/* D41: the muted ash (#8a8177) falls under AA on the menu while it fades in (axe, layout-a11y "more"); the Hausa gloss in a menu
+   item is told apart by italic, not by a dimmer colour. */
+.more-item .pill-ha {
+  color: var(--ink);
+  font-style: italic;
 }
 
 .note-popover {
@@ -1261,8 +1308,8 @@ html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note:focus
   margin: 8px 0 0;
   padding: 7px 10px;
   border-radius: 8px;
-  background: rgba(224, 167, 96, 0.1);
-  border: 1px solid rgba(224, 167, 96, 0.25);
+  background: rgba(200, 125, 50, 0.1);
+  border: 1px solid rgba(200, 125, 50, 0.25);
   font-family: var(--sans);
   font-size: 12px;
   color: #f3d29b;
@@ -1299,7 +1346,7 @@ html[data-exam="true"]:not([data-exam-revealed="true"]) .sub-word.has-note:focus
   max-height: min(88vh, 820px);
   max-height: min(88dvh, 820px);
   overflow-y: auto;
-  border: 1px solid rgba(224, 167, 96, 0.35);
+  border: 1px solid rgba(200, 125, 50, 0.35);
   border-radius: 16px;
   background: var(--surface);
   color: var(--ink);
@@ -1472,7 +1519,7 @@ dialog[open]:where(:not([data-closing])) {
 .scan-mark {
   position: absolute;
   border: 2px solid var(--accent);
-  background: rgba(224, 167, 96, 0.18);
+  background: rgba(200, 125, 50, 0.18);
   border-radius: 4px;
 }
 
@@ -1714,7 +1761,7 @@ dialog[open]:where(:not([data-closing])) {
   gap: 12px;
   padding: 20px clamp(16px, 4vw, 32px) calc(20px + env(safe-area-inset-bottom, 0px));
   background: rgba(12, 9, 7, 0.97);
-  border-top: 1px solid rgba(224, 167, 96, 0.4);
+  border-top: 1px solid rgba(200, 125, 50, 0.4);
   color: var(--ink);
   font-family: var(--serif);
 }
@@ -1766,7 +1813,7 @@ dialog[open]:where(:not([data-closing])) {
     inset: 50% auto auto 50%;
     transform: translate(-50%, -50%);
     width: min(560px, calc(100vw - 32px));
-    border: 1px solid rgba(224, 167, 96, 0.4);
+    border: 1px solid rgba(200, 125, 50, 0.4);
     border-radius: 16px;
   }
 }
@@ -1825,3 +1872,10 @@ html[data-reduced-motion="true"] .theater-shell {
   block-size: 100%;
   pointer-events: none;
 }
+
+/* D41 edges: sharp chrome instead of pills (docs/decisions.md D41). Dots, eyes and rings stay round. */
+html .head-pill, html .stage-cue, html .judge-drawer, html .judge-jump, html .audio-badge, html .hikima-card,
+html .stones-bar, html .stone-throw-btn, html .stone-skip-btn, html .bar-btn, html .more-popover, html .note-popover,
+html .more-item, html .pop-action-btn, html .sheet-dialog, html .primary-btn, html .ghost-btn, html .scan-frame,
+html .diff-box, html .set-group, html .seg-btn, html .share-preview-canvas, html .wordbook-list li,
+html .form-row select, html .form-row textarea, html .threshold-gate { border-radius: var(--edge); }

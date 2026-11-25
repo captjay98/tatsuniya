@@ -17,7 +17,11 @@
   --mkt-mask-ink: #000; /* mask alpha only: the opaque stop of the preview plate's lamp-reveal (MKT-R5.2) */
   --mkt-measure: 66ch;
   --mkt-page: 960px;
-  --mkt-radius: 22px;
+  --mkt-radius: 2px; /* D41: sharp edges, no pill chrome */
+  --mkt-chip: 7px; /* D41 A: the chipped corner of a call to action */
+  --mkt-stamp: 0.8125rem; /* D41 B: folio stamp text, 13 px */
+  --mkt-sigil: 28px;
+  --mkt-relief-h: 6px;
   --mkt-text: 1rem;
   --mkt-small: 0.9375rem;
   --mkt-brand-size: 1.5rem;
@@ -268,3 +272,77 @@ html[data-fright="gentle"] .mkt-preview-plate picture { animation: none; -webkit
   .mkt-rail > li { flex-basis: 31%; }
   .mkt-steps.mkt-rail > li { flex-basis: 24%; }
 }
+
+/* D41 A + B (docs/decisions.md): the Dagin Arewa sigil, eroded relief bands, chipped calls to action and the folio stamp.
+   All static: nothing here moves, so there is nothing for Reduced Motion to stop. Colours are tokens only. */
+.mkt-brand { gap: var(--mkt-space-2); }
+.mkt-brand .arewa-sigil {
+  display: inline-block;
+  width: var(--mkt-sigil);
+  height: var(--mkt-sigil);
+  flex: none;
+  background-color: var(--blood-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M24 4l6 8-6 8-6-8zM44 24l-8 6-8-6 8-6zM24 44l-6-8 6-8 6 8zM4 24l8-6 8 6-8 6zM24 14l10 10-10 10-10-10z'/%3E%3Cpath d='M12 12l24 24M36 12L12 36' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M24 4l6 8-6 8-6-8zM44 24l-8 6-8-6 8-6zM24 44l-6-8 6-8 6 8zM4 24l8-6 8 6-8 6zM24 14l10 10-10 10-10-10z'/%3E%3Cpath d='M12 12l24 24M36 12L12 36' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mkt-head::after, .mkt-foot::before {
+  content: "";
+  display: block;
+  height: var(--mkt-relief-h);
+  border-top: 1px solid var(--ink-line);
+  background-image:
+    repeating-linear-gradient(45deg, var(--ink-line) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-45deg, var(--blood) 0 1px, transparent 1px 11px);
+  opacity: 0.8;
+}
+.mkt-head { border-bottom-color: transparent; }
+.mkt-foot { border-top-color: transparent; }
+.mkt-button {
+  border-color: transparent;
+  background-color: transparent;
+  background-image:
+    linear-gradient(135deg, transparent var(--mkt-chip), var(--lamp) 0),
+    linear-gradient(-135deg, transparent var(--mkt-chip), var(--lamp) 0),
+    linear-gradient(45deg, transparent var(--mkt-chip), var(--lamp) 0),
+    linear-gradient(-45deg, transparent var(--mkt-chip), var(--lamp) 0);
+  background-position: top left, top right, bottom left, bottom right;
+  background-size: 51% 51%;
+  background-repeat: no-repeat;
+}
+.mkt-button:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
+.mkt-preview-beat { border-left-color: var(--blood); position: relative; }
+.folio-stamp {
+  align-self: flex-start;
+  margin: 0 0 var(--mkt-space-1);
+  padding: var(--mkt-space-1) var(--mkt-space-2);
+  border: 2px double var(--blood);
+  color: var(--blood-text);
+  font-family: "Gentium Plus", Georgia, serif;
+  font-size: var(--mkt-stamp);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  transform: rotate(-2.5deg);
+  transform-origin: left center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.pub-card .folio-stamp { display: inline-block; }
+
+/* MKT 6.7: the press kit. D41 B: the contest quote sits in a double-ruled manuscript frame. */
+.mkt-article .mkt-lede { font-size: var(--mkt-lede); }
+.mkt-press section { display: flex; flex-direction: column; gap: var(--mkt-space-3); margin-top: var(--mkt-space-8); }
+.mkt-press h3 { margin: var(--mkt-space-2) 0 0; font-size: var(--mkt-lede); }
+.mkt-facts { display: grid; grid-template-columns: 100%; gap: var(--mkt-space-1) var(--mkt-space-4); margin: 0; }
+.mkt-facts dt { font-weight: 700; color: var(--bone); }
+.mkt-facts dd { margin: 0 0 var(--mkt-space-2); color: var(--bone); }
+.mkt-fact-row { display: contents; }
+@media (min-width: 720px) { .mkt-facts { grid-template-columns: var(--mkt-label-col) 1fr; } }
+.mkt-plain { margin: 0; padding: 0 0 0 var(--mkt-space-4); display: flex; flex-direction: column; gap: var(--mkt-space-1); }
+.mkt-quote { margin: 0; padding: var(--mkt-space-3) var(--mkt-space-4); border: 3px double var(--blood); background: var(--soot-2); font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: var(--mkt-lede); }
+
+/* MKT 6.9: the lamp that went out. Static: nothing animates, at any level or motion setting. */
+.mkt-not-found { display: flex; flex-direction: column; gap: var(--mkt-space-4); align-items: flex-start; padding-top: var(--mkt-space-8); }
+.lamp-out { color: var(--bone-dim); }
+.lamp-out-ember { fill: var(--blood); }
+.mkt-not-found-links { display: flex; flex-wrap: wrap; gap: var(--mkt-space-3); }

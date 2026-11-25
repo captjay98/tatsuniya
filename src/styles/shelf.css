@@ -57,3 +57,6 @@
 
 /* L-1: on the landing page "Read" is the one filled button; Download and the rest stay outlines. */
 .shelf-read.is-primary { background: var(--lamp); color: var(--soot); border-color: var(--lamp); font-weight: 600; }
+
+/* D41 edges: sharp chrome instead of pills (docs/decisions.md D41). */
+html .shelf-pill, html .shelf-filter, html .shelf-switch, html .shelf-read, html .shelf-clear { border-radius: 2px; } /* --edge; LIB-P24 keeps this sheet to the mock's tokens */

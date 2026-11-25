@@ -198,7 +198,7 @@ function createHauntedAudio({ context, bed = true } = {}) {
     const intervalMs = Math.round(60000 / bpm);
 
     drumTimer = setTimeout(() => {
-      if (enabled && ctx && ctx.state === "running" && tension > 0.16) {
+      if (bed && enabled && ctx && ctx.state === "running" && tension > 0.16) { // D41: with the bed in charge (bed: false) its kalangu throb is the only drum
         const vol = 0.025 + tension * 0.055;
         playKalanguHit(124 + tension * 22, 72, vol);
         setTimeout(() => {

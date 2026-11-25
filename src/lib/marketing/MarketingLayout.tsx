@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { WaitlistSend } from "../pricing/waitlist-messages";
 import { WaitlistForm } from "../pricing/WaitlistForm";
+import { ArewaSigil } from "./ArewaSigil";
 
 // The form is in the first chunk; the schema library behind it loads on the first submit (review B-1).
 
@@ -23,7 +24,7 @@ export const NAV_LINKS: readonly ShellLink[] = [
 /** The footer's page links. */
 export const FOOTER_LINKS: readonly ShellLink[] = [
   { key: "sources", label: "Sources", href: "/sources", built: true },
-  { key: "press", label: "Press", href: "/press", built: false }, // marketing-site task 6.7
+  { key: "press", label: "Press", href: "/press", built: true }, // marketing-site task 6.7
 ];
 
 function ShellItem({ link, current }: { link: ShellLink; current?: NavKey }) {
@@ -41,7 +42,7 @@ export function MarketingLayout({ current, send, children }: { current?: NavKey;
       <a className="mkt-skip" href="#main">Skip to content</a>
       <header className="mkt-head">
         <div className="mkt-head-inner">
-          <a className="mkt-brand" href="/">Tatsuniya</a>
+          <a className="mkt-brand" href="/"><ArewaSigil />Tatsuniya</a>
           <nav aria-label="Pages" className="mkt-nav">
             {NAV_LINKS.map((l) => <ShellItem key={l.key} link={l} current={current} />)}
           </nav>

@@ -36,3 +36,6 @@
 #reader-not-downloaded p { font-size: 1rem; line-height: 1.5; margin: 0 0 16px; }
 #reader-not-downloaded a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 8px; color: var(--lamp-hot); }
 #reader-not-downloaded a:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
+
+/* D41 edges: sharp chrome instead of pills (docs/decisions.md D41). */
+html .sheet-dialog, html .set-group, html .seg-btn, html .pack-btn { border-radius: 2px; } /* --edge; LIB-P24 keeps this sheet to the mock's tokens */

@@ -49,22 +49,25 @@
 .pub-field { display: flex; flex-direction: column; gap: 4px; }
 .pub-field label { font-size: 0.9375rem; color: var(--bone-dim); }
 .pub-field input { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--ochre); background: var(--soot); color: var(--bone); font: inherit; font-size: 1rem; }
-.pub-field input[aria-invalid="true"] { border: 2px solid var(--danger); }
+.pub-field input[aria-invalid="true"] { border: 2px solid var(--blood-text); }
 .pub-err { margin: 0; color: var(--bone); font-size: 0.9375rem; border-left: 3px solid var(--danger); padding-left: 8px; }
 .pub-status { margin: 0; min-height: 1.5em; font-size: 0.9375rem; }
 .pub-form[data-state="success"] .pub-status { border-left: 3px solid var(--lamp); padding-left: 8px; }
 .pub-form .pub-button { align-self: flex-start; }
 
 /* The walkthrough drawer, ported from the mock. */
-.judge-drawer { margin: 16px 0; padding: 14px; border-radius: 14px; border: 1px solid rgba(224, 167, 96, 0.45); background: rgba(16, 12, 9, 0.96); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72); }
+.judge-drawer { margin: 16px 0; padding: 14px; border-radius: 14px; border: 1px solid rgba(200, 125, 50, 0.45); background: rgba(16, 12, 9, 0.96); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72); }
 .judge-drawer[hidden] { display: none; }
 .judge-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .pub .judge-head h2 { margin: 0; font-family: inherit; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--lamp); }
 .icon-close { min-width: 44px; min-height: 44px; border-radius: 22px; border: 1px solid var(--ink-line); background: transparent; color: var(--bone); font-size: 1.5rem; cursor: pointer; }
 .judge-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .judge-jump { display: flex; align-items: center; width: 100%; min-height: 44px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); font-size: 1rem; line-height: 1.42; color: var(--bone) !important; text-decoration: none; }
-.judge-jump:hover { border-color: var(--lamp); background: rgba(224, 167, 96, 0.1); }
+.judge-jump:hover { border-color: var(--lamp); background: rgba(200, 125, 50, 0.1); }
 .judge-skip { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
 
 @media (prefers-reduced-motion: reduce) { .pub *, .pub *::before, .pub *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 html[data-reduced-motion="true"] .pub *, html[data-reduced-motion="true"] .pub *::before, html[data-reduced-motion="true"] .pub *::after { animation: none !important; transition: none !important; }
+
+/* D41 edges: sharp chrome instead of pills (docs/decisions.md D41). */
+html .pub-pill, html .pub-button, html .judge-drawer, html .judge-jump { border-radius: var(--edge); }

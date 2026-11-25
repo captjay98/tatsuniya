@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type Poin
 import { HERO } from "../../content/marketing/hero";
 import { lampPosition, type Point } from "./lamp-position";
 import { CALM_KEY, arrowMove, calmReason, heroLuminance, phaseAt, smoothTo, type CalmReason } from "./hero-state";
-import { createHeroSound } from "./hero-sound";
+import type { createHeroSound } from "./hero-sound";
 import { peekSettingsJson } from "../storage-kv"; // read only, no schema library: the reader owns the settings record
 
 // MKT 4.2 to 4.5 (MKT-R2.1 to R2.6, R17.1 to R17.3). The home hero. The server renders the Calm hero (static plate lit at the token
@@ -144,9 +144,12 @@ export function LampHero({ children }: { children?: ReactNode }) {
     if (stageRef.current) stageRef.current.dataset.phase = "idle-sweep";
   };
 
-  const toggleSound = () => {
+  const toggleSound = async () => {
     if (soundRef.current?.isOn()) { soundRef.current.stop(); setSoundOn(false); return; }
-    soundRef.current ??= createHeroSound();
+    // The sound module loads on the first press, not with the page: it is not needed before a gesture (no sound before the
+    // first tap), and keeping it out of the first load holds the home JS ceiling (132,000 B gz, D39). The click's user
+    // activation is sticky, so the AudioContext made a moment later may still start.
+    if (!soundRef.current) { const { createHeroSound } = await import("./hero-sound"); soundRef.current ??= createHeroSound(); }
     setSoundOn(soundRef.current.start());
   };
 

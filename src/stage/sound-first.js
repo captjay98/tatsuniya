@@ -110,7 +110,12 @@ export function createSoundFirst({ AudioContextCtor, store, cfg = {}, voiceEleme
     setDread(d) {
       level = 0.12 + 0.28 * clamp(Number.isFinite(d) ? d : 0, 0, 1);
       if (!bedMuted) bed.setLevel(level);
+      bed.setDread(d); // D41: the drum quickens and the algaita rises with it
     },
+    /** D41: how near the threat is in [0, 1]; the bush crickets cut dead silent when it is close. */
+    setProximity(p) { bed.setProximity(p); },
+    /** D41: Gentle and Reduced Motion switch the Northern voices off (the bed also reads the media query and data-reduced-motion itself). */
+    setCalm(v) { bed.setCalm(v); },
     breath: ({ pan = 0 } = {}) => ready() && voice(noise, pan, 0, 1.1),
     footsteps({ pan = 0, count = 3 } = {}) {
       if (!ready()) return false;
