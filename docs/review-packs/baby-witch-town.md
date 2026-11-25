@@ -323,73 +323,66 @@ No audio exists for this tale (`audio: null` on all 45 beats, narrator "No narra
 
 ## Sound cue sheet
 
-Agent-drafted by the sound-designer lane (25 Nov 2026). Not listened to. Not reviewed. The cue sheet is a proposal: the tale's `fright` block is still all zeros with no events, so none of this plays yet.
+Agent-drafted by the sound-designer lane (25 Nov 2026), re-cut the same day to the fright patch applied in `public/data/tales/baby-witch-town.json` (peaks at beats 20 and 35; events 9 lamp 3, 12 sound 2, 20 sound 4, 33 sound 2, 35 lamp 4, 38 sound 2; total 17 of 18) and to the D41 Northern night soundscape (`src/stage/audio-bed.js`). It replaces the earlier sheet (peaks 20 and 34, events 9, 20, 32, 34, 40). Not listened to. Not reviewed. `checkBudget` not run on the sheet.
 
-### 1. Inputs and status
-- The sound lane read `public/data/tales/baby-witch-town.json` and the dread budget (D5/D19 in `docs/decisions.md`). The audit verdict it was given was PASS.
-- The sound skill says not to invent events in tale data, so the dread values and events below are a proposal for the fright-director to write into the tale. They are not data.
-- Not run: tests (no code edited); `checkBudget` on the proposed curve; any listening check, which needs a phone and headphones.
-- Budget (D19): `peakThreshold` 4, `maxPeaks` 3, `maxTotalScore` 18, `minRecoverySeconds` 8, `maxVibrationPulses` 2.
+### 1. Status
+- The tale's `fright` block now carries the patch (dread has 45 values; `silenceBefore` is [9, 20, 33, 35, 38]; `interactive` null; budget 4/3/18/8/2). This sheet follows the data; where they ever differ the data wins.
+- Not run: tests of this sheet, any listening check (it needs a phone and headphones).
 
-### 2. Staging rules for this tale
-- The throat-cutting, the eyes in the milk and the boiled daughter are never sounded graphically: no slicing, splashing, scream or cry of pain. Fear comes from silence, a stopped breath, a stopped heartbeat and a domestic sound that goes wrong.
-- No sound is carried by the effect alone. The narration and text tell each event, so the tale reads complete with sound off.
+### 2. Staging rules for this tale (non-literal sound only)
+- The throat-cutting, the eyes in the milk and the boiled daughter are told through darkness, silence, breath, a low pulse and the lamp. There is no cut, impact, chewing, slicing, splashing, wet, scream or cry of pain, at any level, and no pot-simmer or pot-lid sound stands in for the cooking.
+- No sound is carried by the effect alone: the narration and text tell each event, so the tale reads complete with sound off.
 - Everything is synthesised in WebAudio. Nothing is fetched and no audio starts before the first tap.
 
-### 3. Layers, fixed for the whole tale
-- Bed: looped filtered noise for the night bush, with low ember crackle; a quiet room tone with a dry reverb indoors (beats 8-12 and 22-41). At or below the level ceiling.
-- Heartbeat: follows `heartbeatBpm(dread)` (50 at dread 0, 140 at dread 1, never decreasing as dread rises). Two low sine thumps per beat. Off at Gentle; weight capped at Night.
-- Breath: band-passed noise with a slow envelope, panned right (about +0.6), toward the witch's side. Only where listed.
-- Footsteps outside the lamp: soft low-passed noise bursts at an irregular interval on a `StereoPanner`; the pan follows the lamp (lamp left, steps right); fewer and farther when the lamp is wide.
-- Held silence: `silenceMs` 900 on the `silenceBefore` beats. The bed and heartbeat ramp to 0 with a non-zero time constant, then the cue plays. No `gain.value =` jump.
+### 3. The voices (D41; numbers are the bed's, from `audio-bed.js`)
+- Harmattan wind: a low dry hush at every beat, with thin dry gusts through the eaves from Night up.
+- Bush crickets: chirping at Night and above, a little less as dread rises. They cut dead silent (15 ms) when the threat is near (the lamp has found it, or a beat named below) and return slowly (1.5 s) after. The cut is the fright here: the dark goes quiet before the line.
+- Kalangu/ganga throb: a distant low membrane with a bending pitch. Silent below dread 0.16; 44 bpm plus 36 per unit of dread (46 bpm at 0.05, 62 at 0.5, 78 at 0.95). It replaces the old sine heartbeat. It stops dead at each held silence.
+- Algaita groan: two low reeds a minor second apart (16:15), silent below dread 0.5, rising slowly to at most 0.2 of the bed (about 0.12 at 0.8, 0.18 at 0.95). Time constant 1.2 s: it never bursts in.
+- Held silence: `silenceMs` 900 on the `silenceBefore` beats. The bed ramps to 0 with a non-zero time constant; the drum and the chirps schedule nothing meanwhile; then the cue plays.
+- Gentle and Reduced Motion (the media query and `data-reduced-motion="true"`) switch off the crickets, the drum, the algaita and the gusts: only the plain low hush and the voice stay. No peak, silence beat, footsteps or vibration.
+- Footsteps outside the lamp: soft low-passed noise bursts on a `StereoPanner`, the pan following the lamp (lamp left, steps right). Breath: band-passed noise panned right (about +0.6), toward the witch's side, only where listed.
 - Haptics: only through `vibrationFor(...)`.
 
-### 4. Proposed dread curve (the sound lane's, for the fright-director)
-- Beats 1-5: 0.05, 0.05, 0.10, 0.10, 0.15
-- Beats 6-12: 0.20, 0.20, 0.40, 0.65, 0.55, 0.35, 0.40
-- Beats 13-19: 0.50, 0.50, 0.40, 0.40, 0.45, 0.30, 0.50
-- Beats 20-26: 0.85, 0.50, 0.30, 0.45, 0.40, 0.35, 0.40
-- Beats 27-33: 0.60, 0.65, 0.55, 0.50, 0.60, 0.75, 0.80
-- Beats 34-40: 0.95, 0.75, 0.55, 0.60, 0.70, 0.80, 0.90
-- Beats 41-45: 0.60, 0.20, 0.10, 0.05, 0.00
+### 4. Dread curve (the tale's own, `fright.dread`)
+- Beats 1-9: 0.05, 0.10, 0.15, 0.20, 0.25, 0.20, 0.30, 0.50, 0.80
+- Beats 10-19: 0.60, 0.40, 0.70, 0.55, 0.50, 0.35, 0.30, 0.45, 0.25, 0.40
+- Beats 20-29: 0.90, 0.75, 0.45, 0.65, 0.60, 0.55, 0.60, 0.70, 0.60, 0.55
+- Beats 30-39: 0.75, 0.70, 0.85, 0.85, 0.70, 0.95, 0.65, 0.50, 0.85, 0.70
+- Beats 40-45: 0.75, 0.45, 0.15, 0.10, 0.10, 0.05
 
-The longest run above 0.7 is beats 32-35 (4 beats); a silence sits at beat 34 inside it.
-
-### 5. Proposed scored events (the sound lane's)
-| Beat | Score | What it is |
+### 5. Scored events and peaks (the tale's own)
+| Beat | Kind, score | What it is |
 |---|---|---|
-| 9 | 3 | The old woman cuts the sleepers' throats. Told by silence only. |
-| 20 | 4 (peak) | The eyes fall out of the brother who looked into the milk. |
-| 32 | 2 | She boils the hot water. |
-| 34 | 5 (peak) | The witch's own daughter is cooked. |
-| 40 | 3 | The witch catches at the baby's foot. |
+| 9 | lamp, 3 | The old woman cuts the sleepers' throats. The lamp dims and the world goes quiet; no sound of the act. |
+| 12 | sound, 2 | The brothers get home; the old woman finds her daughters. A low breath and a held stillness; no sound of what she finds. |
+| 20 | sound, 4 (peak) | The eyes fall out of the brother who looked into the milk. One slow algaita swell out of a held silence; nothing wet. |
+| 33 | sound, 2 | The girl cries "Mother, it is I". No voice and no cry in the sound: room tone tightens and the narration carries the line. |
+| 35 | lamp, 4 (peak) | The girl is cooked and the pot is offered. The lamp goes out for at most 2500 ms, and the sound goes with it; nothing is sounded of the pot. |
+| 38 | sound, 2 | The old woman closes the door; the baby climbs to the beam. One soft low door sound, and breath on the right. |
 
-- Peaks at 20 and 34. At Full Dark the score caps at 4, so beat 34 plays at 4; only Nightmare plays 5. At Night nothing above 3 plays, so beats 20 and 34 drop to a held silence. At Gentle nothing above 1 plays and there are no timed cues.
-- `silenceBefore` beats in the sound sheet: 9, 20, 34, 40.
-- The 8-second recovery rule cannot be confirmed yet: all `words[]` timings are placeholders and there is no narration.
+- Peaks at 20 and 35. At Full Dark the score caps at 4. At Night nothing above 3 plays, so beats 20 and 35 drop to a held silence. At Gentle and Reduced Motion nothing is timed or startling.
+- Recovery after each peak is at least 8 s and 2 beats: 20 to 33 and 35 to 38 clear the beat rule; the 8-second rule needs real narration timings, which do not exist yet (no narration for this tale).
 
 ### 6. Per-beat cues (summary)
-- Beats 1-7 (arrival): bed only; heartbeat 50-60 bpm; no footsteps, no held silence, no haptic.
-- Beat 8: slow irregular footsteps on the right outside the lamp; heartbeat about 85; low breath on the right; no event.
-- Beat 9 (throats): bed and heartbeat ramp to 0 over about 900 ms, then one dry low swell with no attack and no cutting or wet sound; breath and footsteps stop; the bed returns slowly. Full Dark and Nightmare only; at Night a held silence.
-- Beats 10-12: scratch of earth on the left; heartbeat falls to about 70; day-break lift in the bed.
-- Beats 13-14: low wind swell (not a tearing sound); distant footsteps on the right; heartbeat about 95.
-- Beats 15-18: muted bed, soft slow footfall like a calf's; beat 18 a short rising tone of relief.
-- Beat 19: a soft pour or hollow clay-calabash tone.
-- Beat 20 (milk, eyes): ramp to 0 over about 900 ms, then one low swell of about 2 s that stops abruptly; nothing wet. Haptic 1 of 2: one pattern of 250 ms or less, first play only, Full Dark or above, vibration switch on, Reduced Motion off.
-- Beats 21-22: a short wind rush left to right; heartbeat falls to about 80; recovery.
-- Beats 23-26: quiet room tone, heartbeat 70-90; one dry water-pot lift tone; brisk soft footsteps on the left; a small tension swell not above score 1.
-- Beats 27-31: footfall and muffled breath on the right; footsteps recede; beat 29 an empty bed, lowest dread in the run; a small plain sound from the left; cloth rustle and fire crackle, heartbeat about 100.
-- Beat 32: a simmer; heartbeat about 110; low breath on the right.
-- Beat 33: no shouted sound; room tone and heartbeat tighten; the narration carries the voice.
-- Beat 34 (the boiled daughter): the simmer stops; ramp to 0 over about 900 ms; one very low sub swell of about 2.5 s; no scream, no cutting or splashing; a faint far simmer after. Plays at 5 only at Nightmare. Haptic 2 of 2: 300 ms or less, same conditions.
-- Beat 35: a soft spoon-on-pot tap; heartbeat about 90; recovery.
-- Beats 36-37: heartbeat falls; slow held low breath on the right; a short pause, steps move away and one turns back.
-- Beat 38: a wooden door closing, soft and low; footsteps on the right; heartbeat about 105.
-- Beat 39: a quick dry noise flick for the peppers (not a hiss or cry); heartbeat about 115.
-- Beat 40: held silence 900 ms, then a short low thump of a grip and a wood-knock; breath on the right, then it stops; no haptic (both pulses used).
-- Beat 41: a rising fire crackle as the bed (not a cry); heartbeat falls to about 70.
-- Beats 42-45: the bed opens to day or evening air; a soft warm tone, no heartbeat above about 55 bpm; beat 45 almost silent, a single bed fade; the "Back to shelf" link (R-6) is kept.
+- Beats 1-7 (arrival): wind and crickets only; no drum below dread 0.16 (beats 1-3), then a far, slow throb from beat 4 (about 51-55 bpm); no footsteps, no held silence, no haptic.
+- Beat 8 (the old woman comes): dread 0.50; the drum at about 62 bpm; slow irregular footsteps on the right outside the lamp; low breath on the right; no event.
+- Beat 9 (the throats; lamp 3): `silenceBefore`. The crickets CUT dead silent; the drum and wind ramp to 0 over about 900 ms; the lamp dims. One dry low algaita swell, no attack, nothing that cuts or splashes. Breath and footsteps stop. The wind returns slowly, the crickets later. Full Dark and Nightmare only; at Night a held silence.
+- Beats 10-12: dread 0.60, 0.40, 0.70. The scratch of earth on the left (dug with the baby's hands: a dry scrape); the drum falls to about 58 bpm and rises again; beat 12 a low breath and a held stillness (sound 2), the day-break lift in the wind after.
+- Beats 13-14: a low wind swell (not a tearing sound); distant footsteps on the right; the drum about 62-64 bpm.
+- Beats 15-18: muted bed, soft slow footfall like a calf's; the crickets return; beat 18 a short rising reed tone of relief at dread 0.25 (below the algaita threshold: use the wind's gust, not the reed).
+- Beat 19: the old witch turns into a Fulani woman with milk: a soft hollow clay-calabash tap.
+- Beat 20 (milk, eyes; peak): the crickets CUT dead silent; ramp to 0 over about 900 ms; then one low algaita swell of about 2 s that stops abruptly. Nothing wet and no sound of the eyes. Haptic 1 of 2: one pattern of 250 ms or less, first play only, Full Dark or above, vibration switch on, Reduced Motion off.
+- Beats 21-22: a short wind rush left to right (the whirlwind); the drum falls toward 60 bpm; the crickets return slowly; recovery.
+- Beats 23-31: quiet room tone, the drum 66-72 bpm; one dry water-pot lift tone; brisk soft footsteps on the left; footfall and muffled breath on the right; beat 29 the lowest dread in the run; a small plain sound from the left; cloth rustle and an ember tick. Nothing above score 1.
+- Beats 32-33: dread 0.85; the drum about 75 bpm and the reed at about 0.14. Beat 33 (sound 2): `silenceBefore`; no shouted sound; room tone and drum tighten; the narration carries the voice.
+- Beat 34 (the girl is lifted out and cut up, told in the narration only): the sheet gives it no event and no sound of the act: the wind drops, the drum slows, the crickets are already cut. The silence carries it.
+- Beat 35 (the girl cooked, the pot offered; lamp peak): `silenceBefore`. The ember tick stops; the drum stops at the 900 ms silence; the lamp goes out; one very low algaita note held for about 2.5 s, no scream and nothing of the pot. The light and the wind come back slowly. Haptic 2 of 2: 300 ms or less, same conditions. At Gentle and Reduced Motion no lamp-out and no sound.
+- Beats 36-37: the drum falls to about 66 then 62 bpm; slow held low breath on the right; a short pause, steps move away and one turns back. Recovery.
+- Beat 38 (door; sound 2): `silenceBefore`; a wooden door closing, soft and low; footsteps on the right; breath on the right.
+- Beats 39-40: a quick dry noise flick for the peppers (not a hiss or cry); the drum about 70-71 bpm. No sound for the witch's grip: nothing impacts and no wood knocks.
+- Beat 41: a rising ember crackle (not a cry); the drum falls toward 60 bpm.
+- Beats 42-45: the bed opens to day or evening air: wind softens, the crickets return full; the drum is off below 0.16 (from beat 42), no reed; beat 45 almost silent, a single bed fade; the "Back to shelf" link (R-6) is kept.
 
 ### 7. Headphone prompt
 - Shown once, before the tale starts, at Night or above; not at Gentle; in the HUD, not inside `#stage-viewport`.
@@ -397,21 +390,20 @@ The longest run above 0.7 is beats 32-35 (4 beats); a silence sits at beat 34 in
 - Buttons at least 44x44 px: "Start sound" (creates the `AudioContext` inside that tap) and "Read without sound".
 
 ### 8. Haptics summary
-- Two pulses in all, at beats 20 and 34 (250 ms and 300 ms). Only at Full Dark or above, vibration switch on, Reduced Motion off, first play only. None at Gentle or Night. Both through `vibrationFor`; no direct `navigator.vibrate`.
+- Two pulses in all, at beats 20 and 35 (250 ms and 300 ms). Only at Full Dark or above, vibration switch on, Reduced Motion off, first play only. None at Gentle or Night. Both through `vibrationFor`; no direct `navigator.vibrate`.
 
 ### 9. Open points
-- The fright-director's patch (see "Fright patch status" below) and this sheet disagree; the owner or the conductor must pick one before anything is written to the tale.
 - The 8-second recovery check needs real narration timings, which do not exist yet.
 - Footstep side and breath side (right) are a design choice the owner can flip.
 - Nightmare (tsoro) label: awaiting the Hausa reviewer's glance. The id `nightmare` does not change.
-- The beat 9, 20 and 34 swells are untested by ear. Listening check: not run.
-- Tests the build must carry, per the sound-design skill: heartbeat monotone, no node before the first gesture, silence 900 ms on `silenceBefore` beats, budget respected under revisits and seeks, ladder caps, Reduced Motion live, panner follows the threat side, haptics limited, `fetch` stubbed to throw.
+- The beat 20 and 35 swells are untested by ear. Listening check: not run.
+- The beat mapping for 8, 9, 34 and 35 was read against the English line of each beat in the tale data on 25 Nov 2026; the Hausa reader has not checked it.
 
 ## Fright patch status
 
 Update (25 Nov 2026, conductor ruling, owner confirms at S10): the fright-director's patch is now applied to the tale's `fright` block. Level stays full-dark; budget 4/3/18/8/2. Dread has 45 values; `silenceBefore` 9, 20, 33, 35, 38; `interactive` null. Events: 9 lamp 3; 12 sound 2; 20 sound 4; 33 sound 2; 35 lamp 4; 38 sound 2 (total 17 of 18; peaks at 20 and 35).
 
-This patch supersedes the sound sheet's peaks (20 and 34) and its event set (9, 20, 32, 34, 40). The sound-designer must re-cut the sheet to the new beats. The earlier note that beat 35 is the meal and beat 34 the cooking still stands, so the beat mapping for 8, 9, 28 and 29 should be checked against the text.
+This patch superseded the earlier sound sheet's peaks (20 and 34) and its event set (9, 20, 32, 34, 40). The sound sheet above was re-cut on 25 Nov 2026 to the new beats (peaks 20 and 35, non-literal sound only) and to the D41 Northern night voices. Beat 34 is the girl lifted out and cut up and beat 35 the cooked meal; the sheet gives 34 no event and no sound. The engine cuts the crickets only when the lamp finds a threat hotspot; the cuts the sheet names at beats 9, 20 and 35 are design intent until a task drives proximity from those beats.
 
 Conductor rulings: sound stays non-literal (silence, breath, low pulse, lamp; no cut, impact or chewing sounds); nothing is drawn at any level.
 

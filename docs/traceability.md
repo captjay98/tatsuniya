@@ -8,26 +8,26 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 
 | Requirement | Criteria | Covered | Tasks citing it | Ticked | Open tasks |
 |---|---|---|---|---|---|
-| TATSU-R1 | 8 | 8 | 7 | 0 | TATSU 1.2, TATSU 1.5, TATSU 3.1, TATSU 3.2, TATSU 4.3, TATSU 4.4, TATSU 4.6 |
-| TATSU-R2 | 8 | 8 | 6 | 2 | TATSU 3.1, TATSU 3.6, TATSU 3.7, TATSU 4.5 |
+| TATSU-R1 | 8 | 8 | 7 | 3 | TATSU 1.5, TATSU 4.3, TATSU 4.4, TATSU 4.6 |
+| TATSU-R2 | 8 | 8 | 6 | 4 | TATSU 3.6, TATSU 4.5 |
 | TATSU-R3 | 5 | 5 | 4 | 2 | TATSU 4.1, TATSU 4.2 |
 | TATSU-R4 | 6 | 6 | 6 | 0 | TATSU 1.7, TATSU 1.8, TATSU 1.9, TATSU 5.8, TATSU 5.9, TATSU 5.7 |
 | TATSU-R5 | 4 | 4 | 4 | 3 | TATSU 2.2 |
-| TATSU-R6 | 6 | 6 | 6 | 0 | TATSU 1.5, TATSU 3.1, TATSU 3.3, TATSU 3.4, TATSU 3.5, FRIGHT 3.2 |
+| TATSU-R6 | 6 | 6 | 6 | 1 | TATSU 1.5, TATSU 3.3, TATSU 3.4, TATSU 3.5, FRIGHT 3.2 |
 | TATSU-R7 | 6 | 6 | 9 | 0 | TATSU 5.1, TATSU 5.2, TATSU 5.3, TATSU 5.4, TATSU 5.5, TATSU 5.6, TATSU 5.8, TATSU 5.9, TATSU 5.7 |
-| CORP-R1 | 7 | 7 | 5 | 1 | CORP 3.4, CORP 9.1, CORP 9.7, CORP 9.11 |
+| CORP-R1 | 7 | 7 | 5 | 2 | CORP 3.4, CORP 9.1, CORP 9.7 |
 | CORP-R2 | 7 | 7 | 4 | 3 | CORP 3.4 |
-| CORP-R3 | 8 | 8 | 11 | 8 | CORP 4.10, CORP 6.1, CORP 6.4 |
+| CORP-R3 | 8 | 8 | 11 | 10 | CORP 4.10 |
 | CORP-R4 | 5 | 5 | 5 | 2 | CORP 4.5, CORP 4.6, CORP 4.8 |
 | CORP-R5 | 6 | 6 | 7 | 3 | CORP 4.6, CORP 4.9, CORP 4.11, CORP 4.12 |
 | CORP-R6 | 4 | 4 | 2 | 1 | CORP 4.8 |
 | CORP-R7 | 9 | 9 | 6 | 5 | CORP 3.4 |
 | CORP-R8 | 5 | 5 | 1 | 1 |  |
 | CORP-R9 | 5 | 5 | 4 | 3 | CORP 5.5 |
-| CORP-R10 | 8 | 8 | 6 | 0 | CORP 6.1, CORP 6.2, CORP 6.3, CORP 6.4, CORP 7.5, CORP 9.7 |
+| CORP-R10 | 8 | 8 | 6 | 4 | CORP 7.5, CORP 9.7 |
 | CORP-R11 | 7 | 7 | 5 | 0 | CORP 7.1, CORP 7.2, CORP 7.3, CORP 7.4, CORP 7.5 |
-| CORP-R12 | 6 | 6 | 11 | 0 | CORP 9.0, CORP 9.1, CORP 9.2, CORP 9.3, CORP 9.4, CORP 9.5, CORP 9.6, CORP 9.7, CORP 9.8, CORP 9.9, CORP 9.10 |
-| CORP-R13 | 4 | 4 | 3 | 0 | CORP 8.1, CORP 8.2, CORP 8.3 |
+| CORP-R12 | 6 | 6 | 11 | 1 | CORP 9.1, CORP 9.2, CORP 9.3, CORP 9.4, CORP 9.5, CORP 9.6, CORP 9.7, CORP 9.8, CORP 9.9, CORP 9.10 |
+| CORP-R13 | 4 | 4 | 3 | 1 | CORP 8.1, CORP 8.3 |
 | READ-R1 | 5 | 5 | 4 | 4 |  |
 | READ-R2 | 2 | 2 | 1 | 1 |  |
 | READ-R3 | 5 | 5 | 3 | 2 | READ 4.5 |
@@ -86,11 +86,11 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | MKT-R6 | 7 | 7 | 1 | 1 |  |
 | MKT-R7 | 4 | 4 | 2 | 2 |  |
 | MKT-R8 | 4 | 4 | 1 | 1 |  |
-| MKT-R9 | 5 | 5 | 2 | 0 | MKT 6.7, MKT 6.8 |
-| MKT-R10 | 3 | 3 | 3 | 2 | MKT 6.7 |
-| MKT-R11 | 4 | 4 | 2 | 0 | MKT 6.9, MKT 8.2 |
+| MKT-R9 | 5 | 5 | 2 | 2 |  |
+| MKT-R10 | 3 | 3 | 3 | 3 |  |
+| MKT-R11 | 4 | 4 | 2 | 1 | MKT 8.2 |
 | MKT-R12 | 5 | 5 | 3 | 3 |  |
-| MKT-R13 | 6 | 6 | 5 | 3 | MKT 7.6, MKT 8.4 |
+| MKT-R13 | 6 | 6 | 5 | 4 | MKT 8.4 |
 | MKT-R14 | 4 | 4 | 3 | 2 | MKT 7.9 |
 | MKT-R15 | 6 | 6 | 6 | 2 | MKT 8.1, MKT 8.2, MKT 8.3, MKT 8.4 |
 | MKT-R16 | 5 | 5 | 3 | 3 |  |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 188 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 203 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

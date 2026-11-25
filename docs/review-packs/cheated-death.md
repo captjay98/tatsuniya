@@ -363,51 +363,58 @@ Source note (25 Nov 2026): these values are the fright-director's restated patch
 - `silenceBefore`: beats 22, 36, 40 and 48.
 - `events`: beat 21 sound 3, beat 22 sound 4, beat 28 sound 2, beat 36 sound 1, beat 40 sound 4, beat 48 lamp 4. Total 18 (limit 18). Peaks: 3 (beats 22, 40 and 48; limit 3). The beat 48 event is kind `lamp` per the fright-director's FRIGHT-R10.4 reason; the owner may revert it to `sound` at S10.
 - Vibration is at most 2 pulses, never in Gentle or Reduced Motion.
-- The sound cue sheet below was written against the earlier proposal (peaks at 22 and 38, events at 28, 37 and 38). Where it differs from this patch, this patch wins; the sound-designer lane must re-cut the sheet to peaks 22, 40 and 48.
+- The sound cue sheet below was re-cut on 25 Nov 2026 to this patch (peaks 22, 40 and 48; beat 48 a lamp event) and to the D41 Northern night voices. The earlier sheet (peaks 22 and 38) is gone.
 - The `verify-tales` run reports 0 faults for this tale (see below). Its one warning is the scene count (1 scene, guideline 5 to 9), which is a plate matter, not a fright one.
 
 ## Sound cue sheet
 
-SOUND CUE SHEET: cheated-death (agent-checked draft, not reviewed). Written by the sound-designer lane after the audit ended VERDICT: PASS. Not listened to by anyone; no `checkBudget` run on the sheet itself.
+SOUND CUE SHEET: cheated-death (agent-checked draft, not reviewed). Re-cut 25 Nov 2026 to the fright patch applied in `public/data/tales/cheated-death.json` (peaks at beats 22, 40 and 48; beat 48 is a lamp event) and to the D41 Northern night soundscape (`src/stage/audio-bed.js`). It replaces the earlier sheet (peaks 22 and 38), which no longer applies. Not listened to by anyone; no `checkBudget` run on the sheet itself.
 
 Global rules (all synthesised WebAudio, no samples, nothing fetched)
 - No node is created or resumed before the first tap, and the tale reads complete with sound off.
-- Every gain change goes through a ramp, with a master limiter and a mute control.
-- Gentle and Reduced Motion allow only a quiet bed and the voice. They get no heartbeat rise, footsteps, peaks, silence beats or vibration.
-- Night allows bed, heartbeat, breath and footsteps, with no event above score 3 and no vibration.
-- Full Dark adds the held silences and the score-4 peaks, plus vibration if the switch is on.
-- Nightmare is not declared for this tale, so it plays as Full Dark.
+- Every gain change goes through a ramp with a non-zero time constant, with a master limiter and a mute control.
+- Gentle and Reduced Motion (the media query and `data-reduced-motion="true"`) switch off the crickets, the drum, the algaita and the gusts. What is left is the plain low hush under the reader's own sound switch, and the voice. No peak, silence beat, footsteps or vibration.
+- Night plays the wind, crickets and drum, with no event above score 3 and no vibration. Full Dark adds the algaita, the held silences, the score-4 peaks and vibration if the switch is on. Nightmare is not declared for this tale, so it plays as Full Dark.
 - Quiet start is beats 1 to 10 and the quiet close is beat 50. The `hikima` is quiet.
-- No gore sound. The deaths are told through narration and room tone only.
+- No gore sound. The killing of the guests (beats 36 to 38) is told by narration, a held silence and room tone only.
+
+The voices (D41; numbers are the bed's, from `audio-bed.js`)
+- Harmattan wind: a low dry hush that stays at every beat, with thin dry gusts through the eaves from Night up.
+- Bush crickets: always chirping at Night and above, a little less as dread rises. They cut dead silent (a 15 ms ramp) when the threat is near (proximity 0.6 or more: the lamp has found it, or the beat is a chase beat the sheet names below), and return slowly (1.5 s) after.
+- Kalangu/ganga throb: a distant low membrane, pitch squeezed up then let fall, a damped tap after it. It is silent below dread 0.16 and runs at 44 bpm plus 36 per unit of dread (46 bpm at 0.05, 62 at 0.5, 76 at 0.9). It replaces the old sine heartbeat.
+- Algaita groan: two low reeds a minor second apart (16:15). Silent below dread 0.5, then rising slowly to a ceiling of 0.2 of the bed at dread 1 (about 0.04 at 0.6, 0.12 at 0.8, 0.16 at 0.9). It arrives with a time constant of 1.2 s, so it never bursts in.
 
 Headphone prompt: offered once, before the tale, at Night or above. The text is "Best with headphones", with a button that starts audio and a "Skip" button of at least 44x44 px. It is not shown at Gentle, and it never demands headphones.
 
-Per-beat cues. Dread values are the proposal; the heartbeat follows `heartbeatBpm(dread)` (50 bpm at 0, 140 at 1).
+Per-beat cues. Dread values are the tale's own (`fright.dread`).
 
-| Beats | Dread | Bed / room | Heartbeat | Breath | Footsteps | Silence / peak / haptic |
+| Beats | Dread | Bed / wind / crickets | Drum throb | Algaita | Footsteps / breath | Silence / peak / haptic |
 |---|---|---|---|---|---|---|
-| 1-4 (rich man, king's son) | 0.05 | Soft palace-courtyard wind | Off at Night+ (about 50 bpm, very low) | None | None | None |
-| 5-9 (Death's town, the dare) | 0.10-0.20 | Wind thins, a low drone under it | about 55-65 bpm | A faint breath far on the left, at Night+ | None | None |
-| 10-15 (stool, hammer, firewood) | 0.20-0.35 | Open-road wind and distant bush | about 65-80 bpm | None | The rider's own horse steps, soft, centre | None. Each gift gets one small tonal marker (wood tap on 11, ringing tap on 13, rustle on 15). These are unscored. |
-| 16-18 (Death's house) | 0.45-0.60 | Compound room tone, fire crackle | about 90-105 bpm | Slow breath from beyond the lamp, panned right | One slow pair of steps outside the lamp on 18 | Swell with no hit at 18 (unscored in the patch) |
-| 19-21 (the meal, the children warn) | 0.60-0.75 | Fire crackle fades, pot bubbling then still | about 105-120 bpm | Breath closer | Footsteps move behind the listener on 21 | Score 3 at 21 (low swell) |
-| 22 (Death close behind) | 0.90 | Bed ducks | Rises, then stops | Short close breath | Fast steps | `silenceBefore` 22: a 900 ms held silence, then peak A, score 4: a short low hit and a swell. Haptic 1: one pulse of at most 400 ms, Full Dark+ with the switch on. |
-| 23-24 (axe, chopping, tree falls) | 0.80, 0.70 | Wind returns, rhythmic chopping noise burst (wood, no flesh) | about 120 bpm, easing | Fades | Pursuit steps, panned left to right | Recovery: no cue scores 2 or more on 23-24 |
-| 25-27 (hoe, return for the axe) | 0.55, 0.60, 0.50 | Wind, a metallic tick | about 100 bpm, easing | None | Receding steps | None |
-| 28 (gate of his city) | 0.80 | Chopping, then a sudden stillness at the gate | Rising | One breath | Fast steps then stop | Score 3 (swell, no hit). Six beats after peak A. |
-| 29-31 (Death calls out, the king's son mocks) | 0.40, 0.20, 0.15 | City ambience, wind | Falls toward 55 | None | None | None |
-| 32-35 (Rago's house, the second dare) | 0.30, 0.20, 0.20, 0.35 | Quiet compound, low drone | about 60-75 bpm | None | Steps arrive on 35 (the Rago greets him) | None |
-| 36 (guest killed for the meal) | 0.50 | Hushed room tone only | about 85 bpm | None | None | A low swell only (unscored in the patch). No violence sound: the line is carried by narration and silence. |
-| 37 (back door opened) | 0.70 | Door creak (filtered noise), cold air | about 110 bpm | Slow breath, panned right | Slow steps beyond the lamp | Score 3 (low swell) |
-| 38 (another stranger arrives) | 0.90 | Bed ducks | Rises, then stops | None | Quick steps | `silenceBefore` 38: a 900 ms silence, then peak B, score 4: a short low hit. Haptic 2: one pulse of at most 400 ms. |
-| 39-41 (wives deny, Rago chases) | 0.35, 0.45, 0.30 | Room tone, wind | Falls, about 75 bpm | None | Footsteps follow and fade on 41 (unscored) | Recovery: nothing scores 2 or more on 39-40 |
-| 42-44 (back to the king's son, next morning) | 0.10 | Calm dawn bed, birds as filtered noise | about 55 bpm | None | None | None |
-| 45-49 (the horse race, the door) | 0.10-0.20 | Hoofbeat pattern, light | about 60-70 bpm | None | Hooves, centre | None |
-| 50 (king mourns) | 0.00 | Single low sustained tone fading to the bed | Off | None | None | None |
+| 1-4 (rich man, king's son) | 0.05 | Soft dry wind, crickets at full | Off (under 0.16) | Off | None | None |
+| 5-9 (Death's town, the dare) | 0.10-0.20 | Wind thins to the open road; crickets | Starts faintly from beat 8 (about 50 bpm) | Off | A faint breath far left at Night+ | None |
+| 10-15 (stool, hammer, firewood) | 0.20-0.35 | Open-road wind and distant bush; crickets | about 51-57 bpm | Off | The rider's own horse steps, soft, centre | None. One small tonal marker per gift (wood tap on 11, ringing tap on 13, rustle on 15), unscored. |
+| 16-18 (Death's house) | 0.45-0.60 | Compound room tone, fire crackle; crickets thin | about 60-66 bpm | Enters at beat 17 (0.52), barely there, about 0.01 at 0.52, 0.04 at 0.6 | One slow pair of steps outside the lamp on 18 | Swell with no hit on 18 (unscored) |
+| 19-21 (the meal, the children warn) | 0.62-0.75 | Fire crackle fades, the pot goes still; crickets quieter | about 66-71 bpm | Rising, about 0.05 to 0.10 | Breath closer; footsteps move behind the listener on 21 | Score 3 at 21: a low swell, no hit |
+| 22 (Death close behind: the stool becomes a tree) | 0.90 | Crickets CUT dead silent; wind drops | Quickens to 76 bpm, then stops at the silence | At about 0.16, then held | Short close breath, fast steps | `silenceBefore` 22: a 900 ms held silence, then peak A, score 4: one short low drum hit and an algaita swell. Haptic 1: one pulse of at most 400 ms, Full Dark+ with the switch on, first play only. |
+| 23-24 (axe, chopping, tree falls) | 0.80, 0.70 | Crickets stay cut on 23, return slowly on 24; wind returns; rhythmic chopping as a wood-block noise burst (wood, no flesh) | 73 then 69 bpm, easing | Falls to about 0.08 | Pursuit steps panned left to right; breath fades | Recovery: nothing scores 2 or more on 23-24 |
+| 25-27 (hoe, return for the axe) | 0.55, 0.60, 0.50 | Wind, a metallic tick; crickets back | about 62-66 bpm | About 0.02, off at 0.5 | Receding steps | None |
+| 28 (gate of his city) | 0.80 | Chopping, then a sudden stillness at the gate | 73 bpm | About 0.12 | One breath; fast steps then stop | Score 2: a swell, no hit. Six beats after peak A. |
+| 29-31 (Death calls out, the king's son mocks) | 0.40, 0.20, 0.15 | City ambience, dry wind, crickets full | Falls toward 49 bpm, off at 0.15 | Off | None | None |
+| 32-35 (Rago's house, the second dare) | 0.30, 0.20, 0.20, 0.35 | Quiet compound, dry wind; crickets | about 51-57 bpm | Off | Steps arrive on 35 (the Rago greets him) | None |
+| 36 (a stranger is killed for the meal) | 0.60 | Hushed room tone only; the crickets fall to a hush | about 66 bpm, then silent | About 0.04 | None | `silenceBefore` 36, score 1: the held silence is the cue. No violence sound; the narration carries the line. |
+| 37 (back door opened) | 0.70 | Door creak (filtered noise), cold air | about 69 bpm | About 0.08 | Slow breath panned right; slow steps beyond the lamp | None (unscored) |
+| 38-39 (another stranger arrives, the wives deny) | 0.60 | Room tone, wind | about 66 bpm | About 0.04 | None | None. No sound for the stranger's killing. |
+| 40 (the Rago chases: "O Rich Man's Son, stop") | 0.90 | Crickets CUT dead silent | 76 bpm, stops at the silence | About 0.16 | Quick steps | `silenceBefore` 40: 900 ms silence, then peak B, score 4: one short low drum hit, an algaita swell. Haptic 2: one pulse of at most 400 ms. |
+| 41 (Rago gives up) | 0.30 | Crickets return slowly; wind | about 55 bpm | Off | Footsteps follow and fade (unscored) | Recovery: nothing scores 2 or more on 41-47 |
+| 42-46 (back to the king's son, the horse race) | 0.10-0.12 | Calm dry wind, crickets full; light hoofbeat pattern | Off (under 0.16) | Off | Hooves, centre | None |
+| 47 (the King's Son gallops off) | 0.30 | Wind, hooves | about 55 bpm | Off | Hooves recede | None |
+| 48 (the horse neighs and the King's Son and his Horse are gone) | 0.90 | Crickets CUT dead silent; wind drops | 76 bpm, stops at the silence | About 0.16 | None | `silenceBefore` 48: 900 ms silence, then peak C, score 4, a lamp event: the lamp goes out for at most `lampOutMs` (2500 ms) and the neigh carries on as one thin, rising reed note. At Gentle and Reduced Motion no lamp-out and no sound: the line carries it. No haptic (both pulses are used). |
+| 49 (he tells his father) | 0.20 | Crickets return slowly; wind | about 51 bpm | Off | None | None |
+| 50 (king mourns) | 0.00 | Wind and a single low sustained tone fading to the hush | Off | Off | None | None |
 
-Budget check from the sheet: scored events in the patch are 21 (3), 22 (4), 28 (3), 37 (3), 38 (4) = 17 of 18; peaks 2 of 3; recovery at least 8 s and 2 beats after each peak; vibration 2 pulses, each at most 400 ms, never on a revisit; quiet start and quiet close respected; `silenceBefore` is [22, 38] and covers the run above 0.5 dread at beats 18 to 24.
+Budget check from the tale's patch: scored events are 21 (3), 22 (4), 28 (2), 36 (1), 40 (4) and 48 (4) = 18 of 18; peaks 3 of 3 (22, 40, 48); recovery after each peak is at least 8 s and 2 beats (22 to 40 is 18 beats, 40 to 48 is 8); vibration 2 pulses (beats 22 and 40), each at most 400 ms, never on a revisit; quiet start and quiet close respected; `silenceBefore` is [22, 36, 40, 48]. The sheet adds no scored event: every cue marked unscored above is a texture, not an event.
 
-Owner notes: haptics use `navigator.vibrate` only through `vibrationFor`. Not run: a listening check, and any device test with headphones (owner or `device-dogfood`).
+Owner notes: haptics use `navigator.vibrate` only through `vibrationFor`. The beat 48 event is kind `lamp`; the owner may revert it to `sound` at S10. The engine cuts the crickets when the lamp finds a threat hotspot (`setProximity`); beats 22, 40 and 48 are written here as cuts too, and the reader does not yet drive proximity from those beats (it does so only from the lit threat hotspot), so on those beats the cut is a design intent until a task wires it. Not run: a listening check, a device test with headphones (owner or `device-dogfood`), and `checkBudget` on this sheet.
 
 ## Audio
 
