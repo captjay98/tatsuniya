@@ -3,6 +3,15 @@
   "stretchOrder": ["goat-hyena", "gizo-hyena-cubs", "gizo-lion"],
   "free": ["auta-dodo", "gizo-greedy-birds", "lion-leopard"],
   "tales": {
+    "gizo-greedy-birds": { "frightLevel": "gentle", "isChant": false, "title": { "ha": "Gizo da Tsuntsaye" } },
+    "lion-leopard": { "frightLevel": "gentle", "isChant": false, "title": { "ha": "Zaki da Damisa" } },
+    "dodo-magic-door": { "frightLevel": "full-dark", "isChant": false, "title": { "ha": "Dodo da Ƙofar Sihiri" } },
+    "water-of-ladi": { "frightLevel": "night", "isChant": false, "title": { "ha": "Ruwan Ladi" } },
+    "cheated-death": { "frightLevel": "full-dark", "isChant": false, "title": { "ha": "Ɗan Mai Kuɗi da Ɗan Sarki" } },
+    "baby-witch-town": { "frightLevel": "full-dark", "isChant": false, "title": { "ha": "Tatsuniyar Maya" } },
+    "goat-hyena": { "frightLevel": "night", "isChant": false, "title": { "ha": "Akuya da Kura" } },
+    "gizo-hyena-cubs": { "frightLevel": "gentle", "isChant": false, "title": { "ha": "Gizo da Ƴaƴan Kura" } },
+    "gizo-lion": { "frightLevel": "night", "isChant": false, "title": { "ha": "Gizo da Zaki" } },
     "auta-dodo": {
       "frightLevel": "full-dark",
       "isChant": false,

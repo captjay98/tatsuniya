@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { verifyTale } from "./lib/verify-tales.mjs";
+import { verifyTale, checkExternalRequests } from "./lib/verify-tales.mjs";
 import { checkFonts } from "./lib/font-check.mjs";
 import { loadPackConfig } from "./lib/pack-config.mjs";
 
@@ -53,6 +53,7 @@ for (const { file, mock } of files) {
   faults.push(...verifyTale(tale, { file, mock, root, fright, pack, warnings }));
 }
 faults.push(...checkFonts(root));
+faults.push(...checkExternalRequests(root));
 
 // CORP 2.2 (CORP-R7.6): the hotspot bounds check, Playwright at 360x800 and 1440x900, only when asked. The spec is run
 // from the repository that holds this script (it needs the dev server in playwright.config.ts), whatever --root says.

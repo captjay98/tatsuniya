@@ -1,0 +1,35 @@
+{
+  "slug": "dodo-magic-door",
+  "note": "Pairing of 1914 HA sentences with 1913 EN sentences (0-based, split by sentences() in src/lib/compile-tale.js) for a 16-beat plan; one beat per natural turn, indexes only, no sentence changed. Paragraph 3 pairs HA paragraph 3 with EN paragraphs 3 and 4 (corpus/proofread/dodo-magic-door.md); the clean file joins them, so EN sentence 1 of paragraph 3 holds the 'spat' sentence and the 'When Dodo returned' paragraph (it contains a blank line, as in the clean file). Paragraph 2 has 11 HA sentences against 10 EN; EN sentence 8 is only the stray closing quote and '(2).' of EN sentence 7, so it goes with 7. The door calls ('Zirka bude', 'Zirka gumgum') are in HA paragraph 4 sentences 1 and 2 and the robber's song is HA paragraph 5 sentence 0, each kept whole inside a beat. PAGE TURNS (read on the scans 25 Nov 2026, agent-checked): HA p. 63 to p. 64 turns inside paragraph 4 sentence 1 ('gum- | gum.'), so haPageBreak 1 is set. EN page turns, NOT yet set because the clean file labels those paragraphs as one EN page and the compiler refuses an enPageBreak then: paragraph 1 turns in sentence 1 (p. 209 to p. 210 after 'brought her to'), paragraph 3 turns in sentence 4 (p. 210 to p. 211 after 'they had'), paragraph 5 turns in sentence 0 (p. 211 to p. 212 after 'did not give'). Once the owner corrects those three labels in corpus/clean/dodo-magic-door.json (EN pp. 209-210, EN pp. 210-211, EN pp. 211-212), add enPageBreak 1, 4 and 0 to paragraphs 1, 3 and 5 (shape: 'N': { 'enPageBreak': k, 'beats': [...] }). Paragraph 3 pairs HA 0-1 with EN 0-1, HA 2-4 with EN 2 and HA 5-6 with EN 3-4, which needs the compiler to treat the printed blank line between 'on the floor.' and 'When Dodo returned' as a sentence boundary (done 25 Nov 2026). Agent-drafted, not human-checked; for the owner to check against the scan.",
+  "paragraphs": {
+    "1": [
+      { "ha": [0], "en": [0] },
+      { "ha": [1], "en": [1] }
+    ],
+    "2": [
+      { "ha": [0, 1], "en": [0] },
+      { "ha": [2, 3], "en": [1, 2] },
+      { "ha": [4, 5, 6], "en": [3, 4, 5] },
+      { "ha": [7, 8], "en": [6, 7, 8] },
+      { "ha": [9, 10], "en": [9] }
+    ],
+    "3": [
+        { "ha": [0, 1], "en": [0, 1] },
+        { "ha": [2, 3, 4], "en": [2] },
+        { "ha": [5, 6], "en": [3, 4] }
+    ],
+    "4": {
+      "haPageBreak": 1,
+      "beats": [
+        { "ha": [0], "en": [0] },
+        { "ha": [1], "en": [1] },
+        { "ha": [2, 3], "en": [2, 3] }
+      ]
+    },
+    "5": [
+      { "ha": [0, 1], "en": [0] },
+      { "ha": [2], "en": [1] },
+      { "ha": [3], "en": [2] }
+    ]
+  }
+}

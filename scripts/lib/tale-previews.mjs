@@ -11,11 +11,14 @@ export function buildPreviews(root) {
     let t;
     try { t = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch { continue; }
     if (!t || !t.slug || !Array.isArray(t.beats) || !t.beats.length || !t.scenes) continue; // not a compiled tale (index, packs, fright ...)
-    const b = t.beats[0];
+    const b = t.beats.find((x) => x && x.n === 1) ?? null; // beat n = 1, not whatever is first in the array (review N-d)
+    if (!b) continue;
     const s = t.scenes[b.sceneId];
     if (!s) continue;
+    // A plate is previewed only when its file ships under public/art/<slug>/ (PL-9, UI-3): a pending plate is null, never drawn or labelled.
+    const shipped = typeof s.src === "string" && s.src.startsWith(`art/${t.slug}/`) && fs.existsSync(path.join(root, "public", s.src));
     out[t.slug] = {
-      plate: { avif: s.src, webp: s.src.replace(/\.avif$/, ".webp"), alt: s.alt, scene: b.sceneId, brief: s.brief ?? null },
+      plate: shipped ? { avif: s.src, webp: s.src.replace(/\.avif$/, ".webp"), alt: s.alt, scene: b.sceneId, brief: s.brief ?? null } : null,
       firstBeat: { ha: b.ha, en: b.en, page: b.sourcePage },
       review: { status: t.review?.status ?? "unknown", by: t.review?.by ?? null },
     };

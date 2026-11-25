@@ -6,7 +6,7 @@ import { buildPacks, writePacks } from "./lib/make-packs.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 try {
   writePacks(root);
-  const { packs } = buildPacks(root);
+  const { packs } = buildPacks(root, { warn() {} });
   for (const [slug, p] of Object.entries(packs)) console.log(`make-packs: ${slug} ${p.files.length} files, ${p.bytes} bytes`);
 } catch (e) {
   console.error(`make-packs: ${e instanceof Error ? e.message : e}`);

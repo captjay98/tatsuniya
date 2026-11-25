@@ -1,0 +1,2047 @@
+{
+  "schemaVersion": 2,
+  "id": "gizo-greedy-birds",
+  "slug": "gizo-greedy-birds",
+  "number": 36,
+  "shortId": "36",
+  "roman": "XXXVI",
+  "night": 1,
+  "status": "retelling-draft",
+  "title": {
+    "ha": "Gizo da Tsuntsaye",
+    "en": "The Greedy Spider and the Birds"
+  },
+  "source": {
+    "collection": "tremearne-1913-1914",
+    "work": "Hausa Superstitions and Customs (1913) & Hausa Folk-Tales (1914)",
+    "author": "Hausa oral tradition (recorded in Northern Nigeria)",
+    "collectorTranslator": "A. J. N. Tremearne",
+    "year": 1913,
+    "hausaYear": 1914,
+    "story": 36,
+    "pages": "EN pp. 265-266 · HA pp. 88-89",
+    "hasAjami": false,
+    "scans": {
+      "primary": "https://archive.org/details/cu31924026472278",
+      "hausa": "https://archive.org/details/cu31924026919518"
+    },
+    "editorialNotes": []
+  },
+  "narrator": {
+    "name": "No narration yet",
+    "dialect": null,
+    "year": 1914
+  },
+  "review": {
+    "status": "retelling-draft",
+    "by": null,
+    "date": null,
+    "haSha256": "98244ff280cb5f4f7eb0d55c31b6d904b04ca75a864d188dd6aa7ba9ac97f9d6",
+    "needsNativeReview": true,
+    "linguistToneReviewed": false,
+    "note": "Print transcript records: agent-checked (agent-vision). Agent-checked against the scan, not human-proofread. Modern Boko is a draft awaiting a native Hausa reviewer."
+  },
+  "contentNotes": [
+    "death"
+  ],
+  "fright": {
+    "level": "gentle",
+    "dread": [
+      0,
+      0,
+      0.05,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.35,
+      0.5,
+      0.1
+    ],
+    "silenceBefore": [
+      9
+    ],
+    "interactive": null,
+    "events": [],
+    "budget": {
+      "peakThreshold": 4,
+      "maxPeaks": 1,
+      "maxTotalScore": 8,
+      "minRecoverySeconds": 8,
+      "maxVibrationPulses": 2
+    }
+  },
+  "scenes": {
+    "s1": {
+      "id": "s1",
+      "label": "Scene 1 · The lake and the fruit",
+      "src": "art/gizo-greedy-birds/s1.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/gizo-greedy-birds.md",
+      "aiAssisted": true,
+      "layers": [
+        {
+          "role": "mid",
+          "src": "art/gizo-greedy-birds/s1-creature.avif",
+          "id": "birds-s1",
+          "depth": 0.75
+        }
+      ],
+      "alt": "A wide lake at dusk with dark mud banks and a few round fruits lying in the mud. A small flock of dark and pale birds wades among the fruits."
+    },
+    "s2": {
+      "id": "s2",
+      "label": "Scene 2 · The Spider's door at daybreak",
+      "src": "art/gizo-greedy-birds/s2.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/gizo-greedy-birds.md",
+      "aiAssisted": true,
+      "layers": [
+        {
+          "role": "mid",
+          "src": "art/gizo-greedy-birds/s2-creature.avif",
+          "id": "spider-s2",
+          "depth": 0.75
+        }
+      ],
+      "alt": "The low doorway of a mud-walled compound at daybreak, with one round fruit on the ground by the threshold. A small dark eight-legged spider stands inside the doorway, with no face."
+    },
+    "s3": {
+      "id": "s3",
+      "label": "Scene 3 · The wings",
+      "src": "art/gizo-greedy-birds/s3.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/gizo-greedy-birds.md",
+      "aiAssisted": true,
+      "layers": [
+        {
+          "role": "mid",
+          "src": "art/gizo-greedy-birds/s3-creature.avif",
+          "id": "spider-wings-s3",
+          "depth": 0.75
+        }
+      ],
+      "alt": "A swept earth yard in pale morning light, with a thick mud wall and a thatched roof behind it. A small spider-shaped figure with a dark wing spread on each side rises above the wall."
+    },
+    "s4": {
+      "id": "s4",
+      "label": "Scene 4 · The tree and the Spider's greed",
+      "src": "art/gizo-greedy-birds/s4.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/gizo-greedy-birds.md",
+      "aiAssisted": true,
+      "layers": [
+        {
+          "role": "mid",
+          "src": "art/gizo-greedy-birds/s4-creature.avif",
+          "id": "spider-s4",
+          "depth": 0.75
+        }
+      ],
+      "alt": "A broad tree against an amber sky, its dark leaves hung with bunches of ripe orange fruit, over dark empty ground. A small black spider sits at the right edge of the crown."
+    },
+    "s5": {
+      "id": "s5",
+      "label": "Scene 5 · The water",
+      "src": "art/gizo-greedy-birds/s5.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "dread-shift",
+      "brief": "art/briefs/gizo-greedy-birds.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "Dark still water of a wide lake at first light, with an acacia branch framing the upper left and an ember band on the horizon. A small twig floats on the surface with faint rings around it. No figure is visible."
+    }
+  },
+  "beats": [
+    {
+      "n": 1,
+      "sceneId": "s1",
+      "artFocus": [
+        0.55,
+        0.5
+      ],
+      "artZoom": 1.1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Waddanan tsuntsaye ne, su hankaki. Shi ke nan, sai suna tafiya tsakkan kogi, sai suna zuwa sai suna samu abinci a cikin tabo, ɗan kadainiya. Shi ke nan, kullum kullum suna zuwa.",
+      "colonial1913": "Waddanan tsuntsaye ne, su hankaki. Shi ke nan, sai suna taffiya tsakkan kogi, sai suna zuwa sai suna samu abinchi achikkin tabo, dan kadainiya. Shi ke nan, kullum kullum suna zuwa.",
+      "en": "This story is about certain Birds, Magpies. They used to go to the middle of a lake where they could get food in the mud, the fruit of a small kadainya (1) like mangoes.",
+      "sourcePage": "HA p. 88 · EN p. 265",
+      "sourceSpread": {
+        "ajamiImg": "scans/gizo-greedy-birds/hausa-folk-tales-p88.webp",
+        "textImg": "scans/gizo-greedy-birds/tremearne-p265.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 36, p. 88 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 36, p. 265 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/gizo-greedy-birds/01.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 18.167,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Waddanan",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "tsuntsaye",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ne,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "su",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "hankaki.",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "Shi",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ke",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "nan,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "sai",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "suna",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "tafiya",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "tsakkan",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "kogi,",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "sai",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "suna",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "zuwa",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "sai",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "suna",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "samu",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "abinci",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "a",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "cikin",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "tabo,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ɗan",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "kadainiya.",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "Shi",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ke",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "nan,",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "kullum",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "kullum",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "suna",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "zuwa.",
+          "t0": 12.4,
+          "t1": 12.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 2,
+      "sceneId": "s2",
+      "artFocus": [
+        0.34,
+        0.6
+      ],
+      "artZoom": 1.3,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ran nan sai guda ɗaya ya faɗi a ƙofar gidan gizo. Sai gizo da gari ya waye sai ya ɗauko, ya ci.",
+      "colonial1913": "Sai ran nan sai guda daya ya fadi a kofar gidan gizzo. Sai gizzo da gari ya waye sai ya dauko, ya chi.",
+      "en": "They did this every day, and once they let fall one of the fruits just by the door of the Spider's house, so next morning at daybreak the Spider found it (2) and ate it.",
+      "sourcePage": "HA p. 88 · EN p. 265",
+      "sourceSpread": {
+        "ajamiImg": "scans/gizo-greedy-birds/hausa-folk-tales-p88.webp",
+        "textImg": "scans/gizo-greedy-birds/tremearne-p265.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 36, p. 88 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 36, p. 265 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/gizo-greedy-birds/02.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 10.087,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ran",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "nan",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "sai",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "guda",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ɗaya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ya",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "faɗi",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "a",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ƙofar",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "gidan",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "gizo.",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "Sai",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "gizo",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "da",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "gari",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ya",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "waye",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "sai",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ya",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ɗauko,",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ci.",
+          "t0": 8.8,
+          "t1": 9.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 3,
+      "sceneId": "s2",
+      "artFocus": [
+        0.36,
+        0.5
+      ],
+      "artZoom": 1.15,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ya ce “To.” Sai ya je gidan tsuntsaye, sai ya tambaya su, ya ce “Enna ku ke samu abin nan?” Sai suka ce “Can ne da nisa.”",
+      "colonial1913": "Sai ya che “To.” Sai ya je gidan tsuntsaye, sai ya tambaya su, ya che “Enna ku ke samu abin nan?” Sai suka che “Chan ne da nisa.”",
+      "en": "Then he said \" Ahem,\" and he went to the house of the Birds and asked them about it, he said \" Where do you get this ? \" And they replied \" Over there far away.\"",
+      "sourcePage": "HA p. 88 · EN p. 265",
+      "sourceSpread": {
+        "ajamiImg": "scans/gizo-greedy-birds/hausa-folk-tales-p88.webp",
+        "textImg": "scans/gizo-greedy-birds/tremearne-p265.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 36, p. 88 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 36, p. 265 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/gizo-greedy-birds/03.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 11.727,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ce",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "“To.”",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "Sai",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "je",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "gidan",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "tsuntsaye,",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "sai",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ya",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "tambaya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "su,",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ya",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ce",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "“Enna",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ku",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ke",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "samu",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "abin",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "nan?”",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "Sai",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "suka",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ce",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "“Can",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "ne",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "da",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "nisa.”",
+          "t0": 10.8,
+          "t1": 11.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 4,
+      "sceneId": "s2",
+      "artFocus": [
+        0.36,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ya ce “To, da za ku tafi ba kuwa yi kira na en tafi ba?” Sai suka ce “To.”",
+      "colonial1913": "Sai ya che “To, da zaku taffi ba kuwa yi kirra na en taffi ba?” Sai suka che “ To.”",
+      "en": "Then he said \" When you are going next time will you not ask me to go too ? \" So they said very well,\" [and he went home].",
+      "sourcePage": "HA p. 88 · EN pp. 265-266",
+      "sourceSpread": {
+        "ajamiImg": "scans/gizo-greedy-birds/hausa-folk-tales-p88.webp",
+        "textImg": "scans/gizo-greedy-birds/tremearne-p265.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 36, p. 88 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 36, pp. 265-266 (English; the page turns inside this beat)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/gizo-greedy-birds/04.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 8.167,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ce",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "“To,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "da",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "za",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ku",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "tafi",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ba",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "kuwa",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "yi",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "kira",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "na",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "en",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "tafi",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ba?”",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "Sai",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "suka",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ce",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "“To.”",
+          "t0": 7.6,
+          "t1": 7.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 5,
+      "sceneId": "s3",
+      "artFocus": [
+        0.5,
+        0.45
+      ],
+      "artZoom": 1.2,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai gari ya waye sai gizo ya tafi gidansu, sai suka ciri fukafuken ɗayansu suka sa ma gizo, suka ciri ɗaya kuma suka sa mashi a wannan gun. Shi ke nan, sai suka tashi, suka tafi.",
+      "colonial1913": "Sai gari ya waye sai gizzo ya taffi gidansu, sai suka chiri fukafuken dayansu suka sa ma gizzo, suka chiri daya kuma suka sa mashi a wannan gun. Shi ke nan, sai suka tashi, suka taffi.",
+      "en": "By this time the People were walking about, and the Spider went again to the Bird's house, and they took the wing of one of their number and put it on the Spider, and they took the wing of another and put it on the Spider's other side, and then they started and flew away.",
+      "sourcePage": "HA p. 88 · EN p. 266",
+      "sourceSpread": {
+        "ajamiImg": "scans/gizo-greedy-birds/hausa-folk-tales-p88.webp",
+        "textImg": "scans/gizo-greedy-birds/tremearne-p266.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 36, p. 88 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 36, p. 266 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/gizo-greedy-birds/05.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 15.687,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "gari",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "waye",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "sai",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "gizo",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ya",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "tafi",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "gidansu,",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "sai",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "suka",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ciri",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "fukafuken",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ɗayansu",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "suka",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "sa",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ma",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "gizo,",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "suka",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ciri",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ɗaya",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "kuma",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "suka",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "sa",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "mashi",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "a",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "wannan",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "gun.",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "Shi",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "ke",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "nan,",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "sai",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "suka",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "tashi,",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "suka",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "tafi.",
+          "t0": 14,
+          "t1": 14.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 6,
+      "sceneId": "s4",
+      "artFocus": [
+        0.95,
+        0.45
+      ],
+      "artZoom": 1.1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Da suka isa gindin itace, sai gizo kowane ya ga ya nuna sai ya ce “Wannan nawa ne.” Sai suka ce “To.” Ko ɗaya ba wanda ya samu abincinsu, sai gizo duk ya debe.",
+      "colonial1913": "Da suka issa gindin itche, sai gizzo kowanni ya ga ya nuna sai ya che “ Wannan nawa ne.” Sai suka che “To.” Ko daya ba wanda ya samu abinchinsu, sai gizzo duk ya debe.",
+      "en": "When they had arrived at the tree, every fruit that the Spider saw was ripe he claimed as part of his share, and they let him have it, and so not one of them got any, for the Spider ate them all.",
+      "sourcePage": "HA p. 88 · EN p. 266",
+      "sourceSpread": {
+        "ajamiImg": "scans/gizo-greedy-birds/hausa-folk-tales-p88.webp",
+        "textImg": "scans/gizo-greedy-birds/tremearne-p266.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 36, p. 88 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 36, p. 266 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/gizo-greedy-birds/06.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 14.247,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Da",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "suka",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "isa",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "gindin",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "itace,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "sai",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "gizo",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "kowane",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ya",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ga",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ya",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "nuna",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "sai",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ya",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ce",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "“Wannan",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "nawa",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ne.”",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "Sai",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "suka",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ce",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "“To.”",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "Ko",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ɗaya",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ba",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "wanda",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ya",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "samu",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "abincinsu,",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "sai",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "gizo",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "duk",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "ya",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "debe.",
+          "t0": 13.2,
+          "t1": 13.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 7,
+      "sceneId": "s4",
+      "artFocus": [
+        0.98,
+        0.45
+      ],
+      "artZoom": 1.1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai gizo da ya debe, sai suka bar gizo ya yi barci a kan sama. Shi ke nan da za su tashi, sai suka ciri fukafiki, sai suka tafi gida.",
+      "colonial1913": "Sai gizzo da ya debe, sai suka bar gizzo ya yi barchi akan samma. Shi ke nan da zasu tashi, sai suka chiri fukafiki, sai suka taffi gida.",
+      "en": "Now when the Spider had finished, they let him go to sleep in the tree, and when they were ready to start, they pulled the wings from him, and went off home.",
+      "sourcePage": "HA p. 88 · EN p. 266",
+      "sourceSpread": {
+        "ajamiImg": "scans/gizo-greedy-birds/hausa-folk-tales-p88.webp",
+        "textImg": "scans/gizo-greedy-birds/tremearne-p266.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 36, p. 88 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 36, p. 266 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/gizo-greedy-birds/07.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 14.527,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "gizo",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "da",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ya",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "debe,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "sai",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "suka",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "bar",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "gizo",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ya",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "yi",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "barci",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "a",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "kan",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "sama.",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "Shi",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ke",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "nan",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "da",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "za",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "su",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "tashi,",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "sai",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "suka",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ciri",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "fukafiki,",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "sai",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "suka",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "tafi",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "gida.",
+          "t0": 11.6,
+          "t1": 11.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 8,
+      "sceneId": "s5",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1.1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Da suka je, sai gizo ya faraka daga barci. Sai gizo da zaya tashi sai ya ce “A.” Sai ya ɗauke ɗan tsinke, sai ya sa a ruwa, sai ya ce “En de da ruwa nan da zurifi karan ya nutse.”",
+      "colonial1913": "Da suka je, sai gizzo ya faraka dagga barchi. Sai gizzo da zaya tashi sai ya che “A.” Sai ya dauke dan tsinke, sai ya sa a ruwa, sai ya che “ En de da ruwa nan da zurifi karan ya nutse.”",
+      "en": "And as they went the Spider awoke from his sleep [and was going to fly off, but he found that he had no wings] and he said \" Oh dear.\" Then he picked off a small twig and threw it into the water, saying \" If the water is deep here, the stick will sink.\"",
+      "sourcePage": "HA p. 88 · EN p. 266",
+      "sourceSpread": {
+        "ajamiImg": "scans/gizo-greedy-birds/hausa-folk-tales-p88.webp",
+        "textImg": "scans/gizo-greedy-birds/tremearne-p266.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 36, p. 88 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 36, p. 266 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/gizo-greedy-birds/08.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 15.527,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Da",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "suka",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "je,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "sai",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "gizo",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "faraka",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "daga",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "barci.",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Sai",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "gizo",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "da",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "zaya",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "tashi",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "sai",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ya",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ce",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "“A.”",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "Sai",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ya",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ɗauke",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ɗan",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "tsinke,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "sai",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ya",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "sa",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "a",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "ruwa,",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "sai",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "ya",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "ce",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "“En",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "de",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "da",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "ruwa",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "nan",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "da",
+          "t0": 14.4,
+          "t1": 14.7
+        },
+        {
+          "w": "zurifi",
+          "t0": 14.8,
+          "t1": 15.1
+        },
+        {
+          "w": "karan",
+          "t0": 15.1,
+          "t1": 15.2
+        },
+        {
+          "w": "ya",
+          "t0": 15.25,
+          "t1": 15.35
+        },
+        {
+          "w": "nutse.”",
+          "t0": 15.35,
+          "t1": 15.45
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 9,
+      "sceneId": "s5",
+      "artFocus": [
+        0.5,
+        0.55
+      ],
+      "artZoom": 1.1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Gizo sai ya jefa, sai kara sai ya taso sama. Sai gizo ya ce “Op, ashe, ruwan ba zurifi.” Sai ko gizo ya faɗa a cikin ruwa.",
+      "colonial1913": "Gizzo sai ya jefa, sai kara sai ya taso samma. Sai gizzo ya che “Op, ashe, ruwan ba zurifi.” Sai ko gizzo ya fada achikkin ruwa.",
+      "en": "But when he had thrown it down, it rose to the surface, so the Spider said \" Opp, the water is shallow,\" and jumped in.",
+      "sourcePage": "HA pp. 88-89 · EN p. 266",
+      "sourceSpread": {
+        "ajamiImg": "scans/gizo-greedy-birds/hausa-folk-tales-p88.webp",
+        "textImg": "scans/gizo-greedy-birds/tremearne-p266.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 36, pp. 88-89 (Hausa; the page turns inside this beat)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 36, p. 266 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/gizo-greedy-birds/09.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 11.087,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Gizo",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "sai",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "jefa,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "sai",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "kara",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "sai",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ya",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "taso",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "sama.",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Sai",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "gizo",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ya",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ce",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "“Op,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ashe,",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ruwan",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ba",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "zurifi.”",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "Sai",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ko",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "gizo",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ya",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "faɗa",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "a",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "cikin",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ruwa.",
+          "t0": 10.4,
+          "t1": 10.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 10,
+      "sceneId": "s5",
+      "artFocus": [
+        0.5,
+        0.55
+      ],
+      "artZoom": 1.05,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai da ya faɗa, ruwa kuwa da zurifi, ya nutse, ya mutu.",
+      "colonial1913": "Sai da ya fada, ruwa kuwa da zurifi, ya nutse, ya mutu.",
+      "en": "But the water was deep, and he sank, and was drowned.",
+      "sourcePage": "HA p. 89 · EN p. 266",
+      "sourceSpread": {
+        "ajamiImg": "scans/gizo-greedy-birds/hausa-folk-tales-p89.webp",
+        "textImg": "scans/gizo-greedy-birds/tremearne-p266.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 36, p. 89 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 36, p. 266 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/gizo-greedy-birds/10.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 7.167,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "da",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "faɗa,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ruwa",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "kuwa",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "da",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "zurifi,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ya",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "nutse,",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ya",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "mutu.",
+          "t0": 4.4,
+          "t1": 4.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    }
+  ],
+  "hikima": {
+    "ha": "Sai da ya faɗa, ruwa kuwa da zurifi, ya nutse, ya mutu.",
+    "en": "But the water was deep, and he sank, and was drowned.",
+    "provenance": "EN pp. 265-266 · HA pp. 88-89 (the closing beat of the telling, copied, not written)"
+  },
+  "prompts": []
+}

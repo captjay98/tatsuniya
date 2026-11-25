@@ -1,0 +1,4074 @@
+{
+  "schemaVersion": 2,
+  "id": "water-of-ladi",
+  "slug": "water-of-ladi",
+  "number": 23,
+  "shortId": "23",
+  "roman": "XXIII",
+  "night": 3,
+  "status": "retelling-draft",
+  "title": {
+    "ha": "Ruwan Ladi",
+    "en": "The Water of Ladi"
+  },
+  "source": {
+    "collection": "rattray-1913",
+    "work": "Hausa Folk-Lore, Customs, Proverbs, Etc. (1913)",
+    "author": "Malam Shaihu",
+    "collectorTranslator": "R. S. Rattray",
+    "year": 1913,
+    "volume": 2,
+    "story": 23,
+    "pages": "EN pp. 14-24 · HA pp. 14-24",
+    "hasAjami": true,
+    "scans": {
+      "primary": "https://archive.org/details/hausafolklorecus02rattuoft",
+      "hausa": "https://archive.org/details/hausafolklorecus02rattuoft"
+    },
+    "editorialNotes": [
+      "Print marks: the Hausa of this tale (Rattray, Hausa Folk-Lore, 1913, vol. 2, No. 23, pp. 14-24) marks long vowels with macrons, as the other Rattray tales do. Whether `colonial1913` carries them follows the owner's decision on the macron list in corpus/proofread/clean-file-fixes-2026-11-25.md (the domain steering file says Rattray's print macrons are kept in colonial1913 and normalised only in `ha`). The refrain lines as printed, with macrons and line breaks, are kept in the proofread proposals file, not here. The pages do not say whether the refrain ('Fātsimatan, Fātsimatan, Māgira ...') is sung; whether it is a chant (`isChant`) is for the tale compiler and the Hausa reader to decide. This note is ours, not part of the telling."
+    ]
+  },
+  "narrator": {
+    "name": "No narration yet",
+    "dialect": null,
+    "year": 1913
+  },
+  "review": {
+    "status": "retelling-draft",
+    "by": null,
+    "date": null,
+    "haSha256": "3a79d17b9bddde6e5d5db27c3ece054566e05be58f03fbadb7e59917679fd9b9",
+    "needsNativeReview": true,
+    "linguistToneReviewed": false,
+    "note": "Print transcript records: agent-checked (agent-vision). Agent-checked against the scan, not human-proofread. Modern Boko is a draft awaiting a native Hausa reviewer."
+  },
+  "contentNotes": [
+    "eating people",
+    "death"
+  ],
+  "fright": {
+    "level": "night",
+    "dread": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "silenceBefore": [],
+    "interactive": null,
+    "events": [],
+    "budget": {
+      "peakThreshold": 4,
+      "maxPeaks": 1,
+      "maxTotalScore": 8,
+      "minRecoverySeconds": 8,
+      "maxVibrationPulses": 2
+    }
+  },
+  "scenes": {
+    "s1": {
+      "id": "s1",
+      "label": "Plate pending",
+      "src": "art/water-of-ladi/s1.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/water-of-ladi.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "Plate not yet made."
+    }
+  },
+  "beats": [
+    {
+      "n": 1,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Wanan tatsuniar ruwan Ladi. che. Wani mahalbi 1 ya yi gida tsakar daji. Ya haifi diansa biyu.",
+      "colonial1913": "Wanan tātsuniar ruan Lādi. che. Wani mahalbi 1 ya yi gida tsakar dāji. Ya haifi diansa bīū.",
+      "en": "This story is about the water of Ladi. A certain hunter made a hut in the middle of the bush. He begat two children.",
+      "sourcePage": "HA p. 14 · EN p. 14",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p14.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p14.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 14 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 14 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Wanan",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "tatsuniar",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ruwan",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "Ladi.",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "che.",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "Wani",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "mahalbi",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "1",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ya",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "yi",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "gida",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "tsakar",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "daji.",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Ya",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "haifi",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "diansa",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "biyu.",
+          "t0": 6.4,
+          "t1": 6.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 2,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Ya mutu, ya bar su, da mace da namiji. Su-na nan, kulum namiji shi tafi farauta, shi bar kanwa tasa a-gida, shi ɗauki kaia, shi 2 toshe bakin ƙofa.",
+      "colonial1913": "Ya mutu, ya bar su, da mache da namiji. Su-na nan, kulum namiji shi tafi farauta, shi bar kanwa tasa a-gida, shi dauki kaia, shi 2 tōshe bākin kōfa.",
+      "en": "He died and left them, a girl and a boy. And so they lived ; and always the man (when) he went to hunt (and) left his sister in the house, took thorns, (and) shut up the entrance to the door.",
+      "sourcePage": "HA p. 14 · EN p. 14",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p14.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p14.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 14 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 14 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Ya",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "mutu,",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "bar",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "su,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "da",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "mace",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "da",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "namiji.",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Su-na",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "nan,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "kulum",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "namiji",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "shi",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "tafi",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "farauta,",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "shi",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "bar",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "kanwa",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "tasa",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "a-gida,",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "shi",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ɗauki",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "kaia,",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "shi",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "2",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "toshe",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "bakin",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "ƙofa.",
+          "t0": 11.2,
+          "t1": 11.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 3,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Idan ya tafo daga daji sai shi ce, ' Fatsimatan, Fatsimatan, Magira, bude mani ƙofa in shiga Magira, bude mani ƙofa in shiga, in fita, giwar gari.' Kulum idan ya fito daga daji, hakanan shi ke yi.",
+      "colonial1913": "Idan ya tafō daka dāji sai shi che, ' Fātsimatan, Fātsimatan, Māgira, būde mani kōfa in shiga Māgira, būde mani kofa in shiga, in fita, gīwar gari.' Kulum idan ya fitō daka dāji, hakanan shi ke yi.",
+      "en": "If he returned from the bush then he said, ' Fatsimata, Fatsimata, Magira, open the door for me to enter, Magira. Open the door for me to enter, to come out, the elephant of the town.' Always if he came from the bush he used to do this.",
+      "sourcePage": "HA p. 14 · EN p. 14",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p14.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p14.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 14 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 14 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Idan",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "tafo",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "daga",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "daji",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "sai",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "shi",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ce,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "'",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Fatsimatan,",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Fatsimatan,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "Magira,",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "bude",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "mani",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ƙofa",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "in",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "shiga",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "Magira,",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "bude",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "mani",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ƙofa",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "in",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "shiga,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "in",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "fita,",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "giwar",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "gari.'",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "Kulum",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "idan",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "ya",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "fito",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "daga",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "daji,",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "hakanan",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "shi",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "ke",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "yi.",
+          "t0": 14.4,
+          "t1": 14.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 4,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Ashe kura ta ji. Ranan ya tafi daji.",
+      "colonial1913": "Ashe kūra ta ji. Ranan ya tafi dāji.",
+      "en": "Now of a truth the hyena overheard (him). One day he went to the bush.",
+      "sourcePage": "HA p. 14 · EN p. 14",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p14.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p14.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 14 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 14 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Ashe",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "kura",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ta",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ji.",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "Ranan",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "tafi",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "daji.",
+          "t0": 2.8,
+          "t1": 3.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 5,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai 3 kura ta zo, ta ce, ' 4 Fajimata, Fajimata, Majia, buje mani ƙofa in shiga Majia, bude mani ƙofa in shiga, giwa gai.' Sai yarinya ta ce, ' Ai 5 na san ki",
+      "colonial1913": "Sai 3 kūra ta zō, ta che, ' 4 Fājimata, Fājimata, Majia, būje mani kōfa in shiga Mājia, būde mani kōfa in shiga, gīwa gai.' Sai yārinya ta che, ' Ai 5 nā san ki",
+      "en": "Then the hyena came and said, ' Fajimata, Fajimata, Majia, open je door for me that I may enter, Majia. Open de door for me to enter, the elephant of je town.' But the girl said, ' No, I have known you,",
+      "sourcePage": "HA p. 14 · EN p. 14",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p14.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p14.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 14 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 14 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "3",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "kura",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ta",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "zo,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ta",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ce,",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "'",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "4",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Fajimata,",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Fajimata,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "Majia,",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "buje",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "mani",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ƙofa",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "in",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "shiga",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "Majia,",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "bude",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "mani",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ƙofa",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "in",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "shiga,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "giwa",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "gai.'",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "Sai",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "yarinya",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "ta",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "ce,",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "'",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "Ai",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "5",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "na",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "san",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "ki",
+          "t0": 13.6,
+          "t1": 13.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 6,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "ke ce kura,' Sai kura ta koma, ta tafi wurin zaki, ta karbo magani wurin zaki, na 6 yamin baki, ta zo, ta ce, ' Fatsimatan, Fatsimatan, Magira, bude mani ƙofa in shiga Magira, bude mani ƙofa in shiga, in fita, giwar gari.' Sai yarinya ta bude ƙofa, sai kura ta kame ta, ta hadie.",
+      "colonial1913": "ke che kūra,' Sai kūra ta kōma, ta tafi wurin zāki, ta karbō māgani wurin zāki, na 6 yāmin bāki, ta zō, ta che, ' Fātsimatan, Fātsimatan, Māgira, būde mani kōfa in shiga Māgira, būde mani kōfa in shiga, in fita, gīwar gari.' Sai yārinya ta būde kōfa, sai kūra ta kāme ta, ta hadie.",
+      "en": "you are the hyena.' Then the hyena went off, (and) went to the lion. She received from the lion medicine for curing a lisp, and came back, (and) said, 'Fatsimata, Fatsimata, Magira, open the door that I may enter, Magira, open the door that I may enter, that I may come out, the elephant of the town.' So the maiden opened the door, and the hyena seized her, (and) swallowed her.",
+      "sourcePage": "HA p. 16 · EN p. 16",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p16.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p16.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 16 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 16 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "ke",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ce",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "kura,'",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "Sai",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "kura",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ta",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "koma,",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ta",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "tafi",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "wurin",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "zaki,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ta",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "karbo",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "magani",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "wurin",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "zaki,",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "na",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "6",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "yamin",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "baki,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ta",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "zo,",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ta",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ce,",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "'",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "Fatsimatan,",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "Fatsimatan,",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "Magira,",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "bude",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "mani",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "ƙofa",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "in",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "shiga",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "Magira,",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "bude",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "mani",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "ƙofa",
+          "t0": 14.4,
+          "t1": 14.7
+        },
+        {
+          "w": "in",
+          "t0": 14.8,
+          "t1": 15.1
+        },
+        {
+          "w": "shiga,",
+          "t0": 15.2,
+          "t1": 15.5
+        },
+        {
+          "w": "in",
+          "t0": 15.6,
+          "t1": 15.9
+        },
+        {
+          "w": "fita,",
+          "t0": 16,
+          "t1": 16.3
+        },
+        {
+          "w": "giwar",
+          "t0": 16.4,
+          "t1": 16.7
+        },
+        {
+          "w": "gari.'",
+          "t0": 16.8,
+          "t1": 17.1
+        },
+        {
+          "w": "Sai",
+          "t0": 17.2,
+          "t1": 17.5
+        },
+        {
+          "w": "yarinya",
+          "t0": 17.6,
+          "t1": 17.9
+        },
+        {
+          "w": "ta",
+          "t0": 18,
+          "t1": 18.3
+        },
+        {
+          "w": "bude",
+          "t0": 18.4,
+          "t1": 18.7
+        },
+        {
+          "w": "ƙofa,",
+          "t0": 18.8,
+          "t1": 19.1
+        },
+        {
+          "w": "sai",
+          "t0": 19.2,
+          "t1": 19.5
+        },
+        {
+          "w": "kura",
+          "t0": 19.6,
+          "t1": 19.9
+        },
+        {
+          "w": "ta",
+          "t0": 20,
+          "t1": 20.3
+        },
+        {
+          "w": "kame",
+          "t0": 20.4,
+          "t1": 20.7
+        },
+        {
+          "w": "ta,",
+          "t0": 20.8,
+          "t1": 21.1
+        },
+        {
+          "w": "ta",
+          "t0": 21.2,
+          "t1": 21.5
+        },
+        {
+          "w": "hadie.",
+          "t0": 21.6,
+          "t1": 21.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 7,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai wan yarinya ya komo daga daji, ya ce, ' Fatsimatan, Fatsimatan, Magira, bude mani ƙofa Magira, bude mani ƙofa in shiga, in fita, giwar gari.' Sai ya ji shiru ; ya kara, bai ji ta amsa ba,",
+      "colonial1913": "Sai wan yārinya ya kōmō daka dāji, ya che, ' Fātsimatan, Fātsimatan, Māgira, būde mani kōfa Māgira, būde mani kōfa in shiga, in fita, gīwar gari.' Sai ya ji shirū ; ya kāra, bai ji ta amsa ba,",
+      "en": "And the elder brother of the girl returned from the bush and said, ' Fatsimata, Fatsimata, Magira, open the door for me, Magira, open the door for me to enter, to come out, the elephant of the town.' Then he was silent ; he repeated it again ; he did not hear her answer,",
+      "sourcePage": "HA p. 16 · EN p. 16",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p16.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p16.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 16 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 16 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "wan",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "yarinya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ya",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "komo",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "daga",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "daji,",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ya",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ce,",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "'",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Fatsimatan,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "Fatsimatan,",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "Magira,",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "bude",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "mani",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ƙofa",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "Magira,",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "bude",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "mani",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ƙofa",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "in",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "shiga,",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "in",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "fita,",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "giwar",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "gari.'",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "Sai",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "ya",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "ji",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "shiru",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": ";",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "ya",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "kara,",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "bai",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "ji",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "ta",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "amsa",
+          "t0": 14.4,
+          "t1": 14.7
+        },
+        {
+          "w": "ba,",
+          "t0": 14.8,
+          "t1": 15.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 8,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "har sau uku, sai ya yi kokari, ya bude ƙofa. Ya shiga, bai gani yarinya ba.",
+      "colonial1913": "har sau uku, sai ya yi kōkari, ya būde kōfa. Ya shiga, bai gani yārinya ba.",
+      "en": "till (he repeated the words) three times, then he tried hard (and) opened the door. He entered, he did not see the maiden.",
+      "sourcePage": "HA p. 18 · EN p. 18",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p18.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p18.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 18 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 18 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "har",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "sau",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "uku,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "sai",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ya",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "yi",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "kokari,",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ya",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "bude",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ƙofa.",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Ya",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "shiga,",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "bai",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "gani",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "yarinya",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ba.",
+          "t0": 6,
+          "t1": 6.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 9,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ya fita, ya ɗauki goransa, shi-na-tafia har ya kai bakin ramen kura, ya gani 7 alagidigua da zanen yarinya, shi-na-kwanche bakin rame. Sai ya ce, ' Abin nan kura ta yi shi.' Sai ya wuce.",
+      "colonial1913": "Sai ya fita, ya dauki gōransa, shi-na-tafia har ya kai bākin rāmen kūra, ya gani 7 alāgidigūa dā zanen yārinya, shi-na-kwanche bākin rāme. Sai ya che, ' Abin nan kūra ta yi shi.' Sai ya wuche.",
+      "en": "Then he came out, lifted his calabash, and travelled until he reached the mouth of the hyena's den. He saw the girl's waist-beads and cloth lying at the mouth of the hole. And he said, ' This thing the hyena did,' and he passed on.",
+      "sourcePage": "HA p. 18 · EN p. 18",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p18.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p18.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 18 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 18 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "fita,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ya",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ɗauki",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "goransa,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "shi-na-tafia",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "har",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ya",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "kai",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "bakin",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ramen",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "kura,",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ya",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "gani",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "7",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "alagidigua",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "da",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "zanen",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "yarinya,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "shi-na-kwanche",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "bakin",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "rame.",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "Sai",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ya",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "ce,",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "'",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "Abin",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "nan",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "kura",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "ta",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "yi",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "shi.'",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "Sai",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "ya",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "wuce.",
+          "t0": 14,
+          "t1": 14.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 10,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Akwai wani tabki da namun daji duka nan 8 su-ke-shan ruwa. Sai ya je nan, babu wani ruwa kuma, ya ɗauki goransa na magani, ya kwalfe ruwa nan duka. Ya je, ya hau bisa itace, shi-na-zamne.",
+      "colonial1913": "Akwai wani tabki da nāmun dāji duka nan 8 su-ke-shan rua. Sai ya je nan, bābu wani rua kuma, ya dauki gōransa na māgani, ya kwālfe rua nan duka. Ya je, ya hau bisa itāche, shi-na-zamne.",
+      "en": "Now there was a certain pool where all the wild animals of the place were wont to drink water. And he went there, there was no other water but this. He lifted up his magic calabash and scooped up all the water there, (and) went and climbed up a tree and was sitting there.",
+      "sourcePage": "HA p. 18 · EN p. 18",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p18.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p18.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 18 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 18 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Akwai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "wani",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "tabki",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "da",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "namun",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "daji",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "duka",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "nan",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "8",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "su-ke-shan",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ruwa.",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "Sai",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ya",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "je",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "nan,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "babu",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "wani",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ruwa",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "kuma,",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ya",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ɗauki",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "goransa",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "na",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "magani,",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ya",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "kwalfe",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ruwa",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "nan",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "duka.",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "Ya",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "je,",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "ya",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "hau",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "bisa",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "itace,",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "shi-na-zamne.",
+          "t0": 14,
+          "t1": 14.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 11,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai garken giwa ya zo, 9 zaa su shan ruwa. Sai ya ce, ' Ke giwa ina zaa ki ? ' Ta ce, ' Zaa ni ruwan Ladi.' Sai ya ce, ' Ruwan Ladi 10 ya kafe.",
+      "colonial1913": "Sai garken gīwa ya zō, 9 zaa su shan rua. Sai ya che, ' Ke giwa ina zaa ki ? ' Ta che, ' Zaa ni ruan Lādi.' Sai ya che, ' Ruan Lādi 10 yā kafe.",
+      "en": "Then a herd of elephants came, (and) were going to drink the water, when he said (to one), 'You there, elephant, where are you going to ? ' She replied, ' I am going to the water of Ladi.' And he said, ' The water of Ladi has dried up.",
+      "sourcePage": "HA p. 18 · EN p. 18",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p18.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p18.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 18 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 18 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "garken",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "giwa",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ya",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "zo,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "9",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "zaa",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "su",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "shan",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ruwa.",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Sai",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ce,",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "'",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Ke",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "giwa",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ina",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "zaa",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ki",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "?",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "'",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "Ta",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ce,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "'",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "Zaa",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "ni",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ruwan",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "Ladi.'",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "Sai",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "ya",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "ce,",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "'",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "Ruwan",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "Ladi",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "10",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "ya",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "kafe.",
+          "t0": 14.4,
+          "t1": 14.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 12,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "11 Daa kin ba ni ma-ci kanwana, daa na ba ki ruwan Ladi.' Sai giwa ta yi amai chiawa da ta ci, ' Hab ! ka ga abinda na ci, hab ! abin chiki sai tunbi.' Sai giwa ta wuce, ta je, ta kwanta, ta na haki.",
+      "colonial1913": "11 Daa kin ba ni ma-chi kanwana, daa nā ba ki ruan Lādi.' Sai gīwa ta yi amai chīawa da ta chi, ' Hab ! kā gā abinda na chi, hab ! abin chiki sai tunbi.' Sai gīwa ta wuche, ta je, ta kwanta, ta na hāki.",
+      "en": "When you have given up to me the one who ate my sister, then I have given you back the water of Ladi.' So the elephant brought up the grass she had eaten, saying, ' Hab ! you have seen what I ate, what is inside me now is only my stomach.' And the elephant passed on and went, (and) lay down, she was panting.",
+      "sourcePage": "HA p. 20 · EN p. 20",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p20.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p20.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 20 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 20 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "11",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Daa",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "kin",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ba",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ni",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ma-ci",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "kanwana,",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "daa",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "na",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ba",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ki",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ruwan",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "Ladi.'",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Sai",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "giwa",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ta",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "yi",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "amai",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "chiawa",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "da",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ta",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ci,",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "'",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "Hab",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "!",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "ka",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ga",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "abinda",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "na",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "ci,",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "hab",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "!",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "abin",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "chiki",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "sai",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "tunbi.'",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "Sai",
+          "t0": 14.4,
+          "t1": 14.7
+        },
+        {
+          "w": "giwa",
+          "t0": 14.8,
+          "t1": 15.1
+        },
+        {
+          "w": "ta",
+          "t0": 15.2,
+          "t1": 15.5
+        },
+        {
+          "w": "wuce,",
+          "t0": 15.6,
+          "t1": 15.9
+        },
+        {
+          "w": "ta",
+          "t0": 16,
+          "t1": 16.3
+        },
+        {
+          "w": "je,",
+          "t0": 16.4,
+          "t1": 16.7
+        },
+        {
+          "w": "ta",
+          "t0": 16.8,
+          "t1": 17.1
+        },
+        {
+          "w": "kwanta,",
+          "t0": 17.2,
+          "t1": 17.5
+        },
+        {
+          "w": "ta",
+          "t0": 17.6,
+          "t1": 17.9
+        },
+        {
+          "w": "na",
+          "t0": 18,
+          "t1": 18.3
+        },
+        {
+          "w": "haki.",
+          "t0": 18.4,
+          "t1": 18.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 13,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Garken bauna ya tafo, sai yaro ya ce, ' Ke bauna ina zaa ki ? ' Ta ce, ' Zaa ni ruwan Ladi.' Ya ce, ' Ruwan Ladi ya kafe, daa kin ba ni ma-ci kanwana, daa na ba ki ruwan Ladi.' Sai bauna ta ce, ' Hab ! ka ga abinda na ci, abin chiki sai tunbi.' Kowane garken namun daji ya zo, hakanan shi ke tanbaya su, su kuma hakanan su ke amsa masa, saanan su wuce, su je bakin rafi, su kwanta, su-na-haki, har namun daji duka su-ka-wuce. Sauran",
+      "colonial1913": "Garken bauna ya tafō, sai yārō ya che, ' Ke bauna ina zaa ki ? ' Ta che, ' Zaa ni ruan Lādi.' Ya che, ' Ruan Lādi yā kafē, daa kin ba ni ma-chi kanwana, daa nā ba ki ruan Lādi.' Sai bauna ta che, ' Hab ! kā gā abinda na chi, abin chiki sai tunbi.' Kōwane garken nāmun dāji ya zō, hakanan shi ke tanbaya su, su kuma hakanan su ke amsa masa, saanan su wuche, su je bākin rāfi, su kwanta, su-na-hāki, har nāmun dāji duka su-ka-wuche. Sauran",
+      "en": "A herd of bush-cows came up, and the boy said (to one), ' You, bush-cow, where are you going ? ' And she said, ' I am going to the water of Ladi.' He said, ' The water of Ladi has dried. When you have given me him who has eaten my sister, then I have given you the water of Ladi.' Then the bush-cow said, ' Hab ! you have seen what I ate, what is inside is only my stomach.' Whatever herd of wild animals came it was so ; he used to ask them, (and) they too made answer so, and then passed on, (and) went to the edge of the pool, and lay down (and) were panting, until all the wild animals in the bush had passed. There remained",
+      "sourcePage": "HA p. 20 · EN p. 20",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p20.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p20.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 20 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 20 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Garken",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "bauna",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "tafo,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "sai",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "yaro",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ya",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ce,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "'",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Ke",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "bauna",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ina",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "zaa",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ki",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "?",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "'",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "Ta",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ce,",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "'",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "Zaa",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ni",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ruwan",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "Ladi.'",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "Ya",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ce,",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "'",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "Ruwan",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "Ladi",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "ya",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "kafe,",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "daa",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "kin",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "ba",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "ni",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "ma-ci",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "kanwana,",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "daa",
+          "t0": 14.4,
+          "t1": 14.7
+        },
+        {
+          "w": "na",
+          "t0": 14.8,
+          "t1": 15.1
+        },
+        {
+          "w": "ba",
+          "t0": 15.2,
+          "t1": 15.5
+        },
+        {
+          "w": "ki",
+          "t0": 15.6,
+          "t1": 15.9
+        },
+        {
+          "w": "ruwan",
+          "t0": 16,
+          "t1": 16.3
+        },
+        {
+          "w": "Ladi.'",
+          "t0": 16.4,
+          "t1": 16.7
+        },
+        {
+          "w": "Sai",
+          "t0": 16.8,
+          "t1": 17.1
+        },
+        {
+          "w": "bauna",
+          "t0": 17.2,
+          "t1": 17.5
+        },
+        {
+          "w": "ta",
+          "t0": 17.6,
+          "t1": 17.9
+        },
+        {
+          "w": "ce,",
+          "t0": 18,
+          "t1": 18.3
+        },
+        {
+          "w": "'",
+          "t0": 18.4,
+          "t1": 18.7
+        },
+        {
+          "w": "Hab",
+          "t0": 18.8,
+          "t1": 19.1
+        },
+        {
+          "w": "!",
+          "t0": 19.2,
+          "t1": 19.5
+        },
+        {
+          "w": "ka",
+          "t0": 19.6,
+          "t1": 19.9
+        },
+        {
+          "w": "ga",
+          "t0": 20,
+          "t1": 20.3
+        },
+        {
+          "w": "abinda",
+          "t0": 20.4,
+          "t1": 20.7
+        },
+        {
+          "w": "na",
+          "t0": 20.8,
+          "t1": 21.1
+        },
+        {
+          "w": "ci,",
+          "t0": 21.2,
+          "t1": 21.5
+        },
+        {
+          "w": "abin",
+          "t0": 21.6,
+          "t1": 21.9
+        },
+        {
+          "w": "chiki",
+          "t0": 22,
+          "t1": 22.3
+        },
+        {
+          "w": "sai",
+          "t0": 22.4,
+          "t1": 22.7
+        },
+        {
+          "w": "tunbi.'",
+          "t0": 22.8,
+          "t1": 23.1
+        },
+        {
+          "w": "Kowane",
+          "t0": 23.2,
+          "t1": 23.5
+        },
+        {
+          "w": "garken",
+          "t0": 23.6,
+          "t1": 23.9
+        },
+        {
+          "w": "namun",
+          "t0": 24,
+          "t1": 24.3
+        },
+        {
+          "w": "daji",
+          "t0": 24.4,
+          "t1": 24.7
+        },
+        {
+          "w": "ya",
+          "t0": 24.8,
+          "t1": 25.1
+        },
+        {
+          "w": "zo,",
+          "t0": 25.2,
+          "t1": 25.5
+        },
+        {
+          "w": "hakanan",
+          "t0": 25.6,
+          "t1": 25.9
+        },
+        {
+          "w": "shi",
+          "t0": 26,
+          "t1": 26.3
+        },
+        {
+          "w": "ke",
+          "t0": 26.4,
+          "t1": 26.7
+        },
+        {
+          "w": "tanbaya",
+          "t0": 26.8,
+          "t1": 27.1
+        },
+        {
+          "w": "su,",
+          "t0": 27.2,
+          "t1": 27.5
+        },
+        {
+          "w": "su",
+          "t0": 27.6,
+          "t1": 27.9
+        },
+        {
+          "w": "kuma",
+          "t0": 28,
+          "t1": 28.3
+        },
+        {
+          "w": "hakanan",
+          "t0": 28.4,
+          "t1": 28.7
+        },
+        {
+          "w": "su",
+          "t0": 28.8,
+          "t1": 29.1
+        },
+        {
+          "w": "ke",
+          "t0": 29.2,
+          "t1": 29.5
+        },
+        {
+          "w": "amsa",
+          "t0": 29.6,
+          "t1": 29.9
+        },
+        {
+          "w": "masa,",
+          "t0": 30,
+          "t1": 30.3
+        },
+        {
+          "w": "saanan",
+          "t0": 30.4,
+          "t1": 30.7
+        },
+        {
+          "w": "su",
+          "t0": 30.8,
+          "t1": 31.1
+        },
+        {
+          "w": "wuce,",
+          "t0": 31.2,
+          "t1": 31.5
+        },
+        {
+          "w": "su",
+          "t0": 31.6,
+          "t1": 31.9
+        },
+        {
+          "w": "je",
+          "t0": 32,
+          "t1": 32.3
+        },
+        {
+          "w": "bakin",
+          "t0": 32.4,
+          "t1": 32.7
+        },
+        {
+          "w": "rafi,",
+          "t0": 32.8,
+          "t1": 33.1
+        },
+        {
+          "w": "su",
+          "t0": 33.2,
+          "t1": 33.5
+        },
+        {
+          "w": "kwanta,",
+          "t0": 33.6,
+          "t1": 33.9
+        },
+        {
+          "w": "su-na-haki,",
+          "t0": 34,
+          "t1": 34.3
+        },
+        {
+          "w": "har",
+          "t0": 34.4,
+          "t1": 34.7
+        },
+        {
+          "w": "namun",
+          "t0": 34.8,
+          "t1": 35.1
+        },
+        {
+          "w": "daji",
+          "t0": 35.2,
+          "t1": 35.5
+        },
+        {
+          "w": "duka",
+          "t0": 35.6,
+          "t1": 35.9
+        },
+        {
+          "w": "su-ka-wuce.",
+          "t0": 36,
+          "t1": 36.3
+        },
+        {
+          "w": "Sauran",
+          "t0": 36.4,
+          "t1": 36.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 14,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "garken kura. Sai su-ka-tafo, kura wada ta ci kanwa tasa ta-na-gaba, ta-na-hamzari, ta je, ta sha ruwa.",
+      "colonial1913": "garken kūra. Sai su-ka-tafō, kūra wada ta chi kanwa tasa ta-na-gaba, ta-na-hamzari, ta je, ta sha rua.",
+      "en": "the house of the hyena. Then they came up ; the hyena which had eaten his sister was in front ; she was in great haste to come (and) drink water.",
+      "sourcePage": "HA p. 22 · EN p. 22",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p22.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p22.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 22 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 22 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "garken",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "kura.",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "Sai",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "su-ka-tafo,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "kura",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "wada",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ta",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ci",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "kanwa",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "tasa",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ta-na-gaba,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ta-na-hamzari,",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ta",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "je,",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ta",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "sha",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ruwa.",
+          "t0": 6.4,
+          "t1": 6.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 15,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ya ce, ' Ke kura ina zaa ki ? ' Ta ce, ' Zaa ni yuan Yadi.' Ya ce, ' Ruwan Ladi ya kafe, daa kin ba ni ma ci kanwata daa na ba ki ruwan Ladi.' Shiru ! har sau uku, ba ta tanka ba.",
+      "colonial1913": "Sai ya che, ' Ke kūra ina zaa ki ? ' Ta che, ' Zaa ni yuan Yādi.' Ya che, ' Ruan Lādi yā kafē, daa kin ba ni ma chi kanwata daa nā ba ki ruan Lādi.' Shirū ! har sau uku, ba ta tanka ba.",
+      "en": "And he said, ' You, hyena, where are you going ? ' And she said, ' I am going to the yater of Yadi.' He said, ' The water of Ladi is dried up. If you have given me the one who ate my sister then I have given you the water of Ladi.' Silence reigned until (he had repeated it) three times. She did not answer.",
+      "sourcePage": "HA p. 22 · EN p. 22",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p22.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p22.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 22 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 22 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ce,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "'",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "Ke",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "kura",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ina",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "zaa",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ki",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "?",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "'",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "Ta",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ce,",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "'",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Zaa",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ni",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "yuan",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "Yadi.'",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "Ya",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ce,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "'",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "Ruwan",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "Ladi",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ya",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "kafe,",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "daa",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "kin",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "ba",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "ni",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "ma",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "ci",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "kanwata",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "daa",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "na",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "ba",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "ki",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "ruwan",
+          "t0": 14.4,
+          "t1": 14.7
+        },
+        {
+          "w": "Ladi.'",
+          "t0": 14.8,
+          "t1": 15.1
+        },
+        {
+          "w": "Shiru",
+          "t0": 15.2,
+          "t1": 15.5
+        },
+        {
+          "w": "!",
+          "t0": 15.6,
+          "t1": 15.9
+        },
+        {
+          "w": "har",
+          "t0": 16,
+          "t1": 16.3
+        },
+        {
+          "w": "sau",
+          "t0": 16.4,
+          "t1": 16.7
+        },
+        {
+          "w": "uku,",
+          "t0": 16.8,
+          "t1": 17.1
+        },
+        {
+          "w": "ba",
+          "t0": 17.2,
+          "t1": 17.5
+        },
+        {
+          "w": "ta",
+          "t0": 17.6,
+          "t1": 17.9
+        },
+        {
+          "w": "tanka",
+          "t0": 18,
+          "t1": 18.3
+        },
+        {
+          "w": "ba.",
+          "t0": 18.4,
+          "t1": 18.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 16,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai zaki ya ji haushi, sai ya zaabura, ya kama ta, ya tsaga ta biyu, sai yarinya ta fito. Sai zaki ya ce, ' Ga kanwarka.' Shi kua ya 12 bulbule masu ruwa, domin da ya gani kanwa tasa da rai.",
+      "colonial1913": "Sai zāki ya ji haushi, sai ya zaabura, ya kāma ta, ya tsāga ta bīū, sai yārinya ta fitō. Sai zāki ya che, ' Gā kanwarka.' Shi kua ya 12 bulbule masu rua, dōmin da ya gani kanwa tasa da rai.",
+      "en": "But the lion got angry, and he sprang, (and) caught her, (and) tore her in two, and the maiden came forth. And the lion said, 'Behold your sister.' So he (the hunter) poured out the water for them because he had found his sister alive.",
+      "sourcePage": "HA p. 22 · EN p. 22",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p22.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p22.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 22 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 22 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "zaki",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ji",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "haushi,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "sai",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ya",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "zaabura,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ya",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "kama",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ta,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "tsaga",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ta",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "biyu,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "sai",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "yarinya",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ta",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "fito.",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "Sai",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "zaki",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ce,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "'",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "Ga",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "kanwarka.'",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "Shi",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "kua",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "ya",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "12",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "bulbule",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "masu",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "ruwa,",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "domin",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "da",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "ya",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "gani",
+          "t0": 14.4,
+          "t1": 14.7
+        },
+        {
+          "w": "kanwa",
+          "t0": 14.8,
+          "t1": 15.1
+        },
+        {
+          "w": "tasa",
+          "t0": 15.2,
+          "t1": 15.5
+        },
+        {
+          "w": "da",
+          "t0": 15.6,
+          "t1": 15.9
+        },
+        {
+          "w": "rai.",
+          "t0": 16,
+          "t1": 16.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 17,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai namun daji su-ka-rika 13 ribibi shan ruwa, mainya mainya su ka take kankanana, su-ka-mutu dayawa. Sai yaro ya sabko daga bisa, da su-ka-watse ;",
+      "colonial1913": "Sai nāmun dāji su-ka-rika 13 ribibi shan rua, mainya mainya su ka tākē kankanāna, su-ka-mutu dayawa. Sai yārō ya sabkō daka bisa, da su-ka-wātse ;",
+      "en": "Thereupon the wild beasts began to rush to the water to drink, the great ones trampled on the little ones, many died. And the boy got down from up above when they had dispersed ;",
+      "sourcePage": "HA p. 22 · EN p. 22",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p22.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p22.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 22 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 22 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "namun",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "daji",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "su-ka-rika",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "13",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ribibi",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "shan",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ruwa,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "mainya",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "mainya",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "su",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ka",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "take",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "kankanana,",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "su-ka-mutu",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "dayawa.",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "Sai",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "yaro",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ya",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "sabko",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "daga",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "bisa,",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "da",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "su-ka-watse",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": ";",
+          "t0": 9.6,
+          "t1": 9.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 18,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "ya yi 14 ta kwasa nama, har ya gaji. Ya tafi wani gari ya yi 15 gaya. Su ma su-ka-kwache nama, har su-ka-bar shi nan.",
+      "colonial1913": "ya yi 14 ta kwāsa nāma, har ya gaji. Ya tafi wani gari ya yi 15 gayā. Su ma su-ka-kwāche nāma, har su-ka-bar shi nan.",
+      "en": "he collected meat, till he was weary. He went to another town and summoned help. They too collected meat till they even left some there (there was so much).",
+      "sourcePage": "HA p. 24 · EN p. 24",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p24.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p24.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 24 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 24 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "ya",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "yi",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "14",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ta",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "kwasa",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "nama,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "har",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ya",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "gaji.",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Ya",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "tafi",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "wani",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "gari",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ya",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "yi",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "15",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "gaya.",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "Su",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ma",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "su-ka-kwache",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "nama,",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "har",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "su-ka-bar",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "shi",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "nan.",
+          "t0": 9.6,
+          "t1": 9.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 19,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Shi ke nan. 16 Kungurus kan kusu.",
+      "colonial1913": "Shi ke nan. 16 Kungurus kan kūsu.",
+      "en": "That is it. Off with the rat's head.",
+      "sourcePage": "HA p. 24 · EN p. 24",
+      "sourceSpread": {
+        "ajamiImg": "scans/water-of-ladi/rattray-v2-p24.webp",
+        "textImg": "scans/water-of-ladi/rattray-v2-p24.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 24 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 24 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": null,
+      "words": [
+        {
+          "w": "Shi",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ke",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "nan.",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "16",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "Kungurus",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "kan",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "kusu.",
+          "t0": 2.4,
+          "t1": 2.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    }
+  ],
+  "hikima": {
+    "ha": "Shi ke nan. 16 Kungurus kan kusu.",
+    "en": "That is it. Off with the rat's head.",
+    "provenance": "EN pp. 14-24 · HA pp. 14-24 (the closing beat of the telling, copied, not written)"
+  },
+  "prompts": []
+}

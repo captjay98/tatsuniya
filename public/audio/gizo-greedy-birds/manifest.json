@@ -1,0 +1,106 @@
+{
+  "label": "synthetic",
+  "note": "Synthetic voice (Gemini). Not human narration. Not a reviewed reading.",
+  "tale": "gizo-greedy-birds",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_zv4j2l3z45uf",
+  "speed": 1,
+  "format": "ogg_opus",
+  "style": "Warm, unhurried Northern Nigerian Hausa fireside storytelling, clear glottalized consonants (ɓ, ɗ, ƙ).",
+  "paidPack": false,
+  "haReview": "unreviewed (listening material)",
+  "entries": [
+    {
+      "n": 1,
+      "file": "01.synthetic.opus",
+      "key": "ce388fad883a3e667584a37b27bd53d4668be0b1780b9ec7b0675d0e8bb9a742",
+      "chars": 177,
+      "status": "generated",
+      "bytes": 61964,
+      "sha256": "847196ff484a0b238beb747ae07425e93e29db8cfa0a0655a995d7b1e00c898f"
+    },
+    {
+      "n": 2,
+      "file": "02.synthetic.opus",
+      "key": "b7e648e1bd48aca0e4a09ce6950b4dc61087760cec412d5668a96feb649076a6",
+      "chars": 99,
+      "status": "generated",
+      "bytes": 35418,
+      "sha256": "8b865cfd4d6c8b40d42a5288006ac4cedab8647463b87c97d817906407ae9d34"
+    },
+    {
+      "n": 3,
+      "file": "03.synthetic.opus",
+      "key": "e7b3aa86026e72a0bb2fde1ad17320a5749e955ae3d317dd007635f5ea77ba09",
+      "chars": 125,
+      "status": "generated",
+      "bytes": 39761,
+      "sha256": "2d7d6ce264b11abf6881420f998d5ab39a00559006344eacbe49330d905b038a"
+    },
+    {
+      "n": 4,
+      "file": "04.synthetic.opus",
+      "key": "23e660dc4afb3d16297514ba17d8a537ceee2b94bbe1786c9f835741713afb29",
+      "chars": 78,
+      "status": "generated",
+      "bytes": 28018,
+      "sha256": "6225d30dde62a4acf15c5c15f17404a8dc7f1a63a59bcb1d21bc1f1c5e7b1114"
+    },
+    {
+      "n": 5,
+      "file": "05.synthetic.opus",
+      "key": "42b002bd0e6a28bcee9c19b2dd08095f2f97878deeeb3a0d9fc6060c69eee373",
+      "chars": 178,
+      "status": "generated",
+      "bytes": 54027,
+      "sha256": "b2ec0e93beaf3592d3a6bff55eabe49e26beff1405e937a9866a53598444e8ab"
+    },
+    {
+      "n": 6,
+      "file": "06.synthetic.opus",
+      "key": "e0f72a02ad62183fdd03e8c22f32af513bd90dcf821b00253d9cee97665aceb8",
+      "chars": 159,
+      "status": "generated",
+      "bytes": 49778,
+      "sha256": "71e9463d6f931945aa5f64cc989dea2625e27e194a3ab9d42868d2df8a83d20e"
+    },
+    {
+      "n": 7,
+      "file": "07.synthetic.opus",
+      "key": "19d002a87d22e99219a7dfc6dae1779cd740c85067b09de60827adf7e125ad2c",
+      "chars": 133,
+      "status": "generated",
+      "bytes": 50725,
+      "sha256": "edb1385870536444dccafcbc25b0cd1a3f9c4e9833bcd9f42df896738cb7f8b7"
+    },
+    {
+      "n": 8,
+      "file": "08.synthetic.opus",
+      "key": "c00395cfe6a483bb74d6a911dd8474026ed9a6e6709164df8d60f35bfa0dc303",
+      "chars": 179,
+      "status": "generated",
+      "bytes": 53969,
+      "sha256": "7aef60967ad3aef7b2781f196737dd53062197155b398d24848d5ebe7157a4ee"
+    },
+    {
+      "n": 9,
+      "file": "09.synthetic.opus",
+      "key": "05f6ab0bd0e610747d920746d627b059dd71952b42d1e7dee10c73d318fe4149",
+      "chars": 122,
+      "status": "generated",
+      "bytes": 37662,
+      "sha256": "4d5d5526851e7b7303340de7f42bbc5428ede5cf0e3c6240001ddc16585a7447"
+    },
+    {
+      "n": 10,
+      "file": "10.synthetic.opus",
+      "key": "ab205c42f27f06607989df1727ac5250b1d79c4ef804dd2467c4b767cc9a9512",
+      "chars": 55,
+      "status": "generated",
+      "bytes": 24537,
+      "sha256": "474aa0a1cd6290f0dd057c6f6a1ae2cea9778d095afb3244633305984da499fc"
+    }
+  ],
+  "skipped": []
+}

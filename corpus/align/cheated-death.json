@@ -1,0 +1,102 @@
+{
+  "slug": "cheated-death",
+  "note": "Pairing of 1914 HA sentences with 1913 EN sentences (0-based, split by sentences() in src/lib/compile-tale.js) for a 50-beat plan; one beat per natural turn, indexes only, no sentence changed, at most 3 HA sentences per beat. Where the English has more sentences than the Hausa (a spoken line split at its question mark, e.g. paragraph 7 EN 1-2 'Where is Death ?' / 'he asked.') the English indexes ride with the Hausa line they translate. PAGE TURNS (read on the scans 25 Nov 2026, agent-checked, HA leaves 179-181 = pp. 164-166, EN leaves 492-497 = pp. 441-446): HA p. 164 to p. 165 turns inside paragraph 7 sentence 7 ('Suka daffa shi, suka | yi tuwo.'), so haPageBreak 7. HA p. 165 to p. 166 turns inside paragraph 16 sentence 1 ('Da ya | sallama'), so haPageBreak 1. EN turns, NOT yet set because the clean file labels those paragraphs as one EN page and the compiler refuses an enPageBreak then: paragraph 2 turns in EN sentence 1 (p. 441 to p. 442 after 'the King's Son said to the'), paragraph 6 turns in EN sentence 2 (p. 442 to p. 443 after 'it will | be useful to you.'), paragraph 10 turns in EN sentence 1 (p. 443 to p. 444 after 'I must | go and get the hoe'), paragraph 15 turns in EN sentence 0 (p. 444 to p. 445 after 'he | saluted'). Once the owner corrects those four labels in corpus/clean/cheated-death.json (EN pp. 441-442, EN pp. 442-443, EN pp. 443-444, EN pp. 444-445), add enPageBreak 1, 2, 1 and 0 to paragraphs 2, 6, 10 and 15 (shape: 'N': { 'enPageBreak': k, 'beats': [...] }). KNOWN LIMIT, paragraph 18: EN sentence 4 ('Then the Rich Man's Son said that he would, but as he was returning ... he and his Horse.') is one English sentence that translates four Hausa sentences (6 to 9); a beat takes at most 3 Hausa sentences, so HA 6 ('Ya che to, ya yi.' = 'Then the Rich Man's Son said that he would') rides in the beat of EN sentence 3 and the last beat holds HA 7-9 with EN 4. Splitting EN 4 in the clean file is not possible without changing the print; the owner can instead allow 4 Hausa sentences in one beat. Agent-drafted, not human-checked; for the owner to check against the scan.",
+  "paragraphs": {
+    "1": [
+      { "ha": [0, 1], "en": [0] },
+      { "ha": [2, 3], "en": [1] },
+      { "ha": [4, 5], "en": [2] },
+      { "ha": [6, 7], "en": [3] }
+    ],
+    "2": [
+      { "ha": [0, 1], "en": [0] },
+      { "ha": [2], "en": [1, 2] }
+    ],
+    "3": [
+      { "ha": [0, 1], "en": [0, 1] },
+      { "ha": [2], "en": [2] },
+      { "ha": [3, 4], "en": [3, 4] }
+    ],
+    "4": [
+      { "ha": [0, 1], "en": [0] },
+      { "ha": [2, 3, 4], "en": [1, 2, 3] }
+    ],
+    "5": [
+      { "ha": [0, 1], "en": [0] },
+      { "ha": [2, 3, 4], "en": [1, 2, 3] }
+    ],
+    "6": [
+      { "ha": [0, 1], "en": [0] },
+      { "ha": [2, 3, 4], "en": [1, 2, 3] }
+    ],
+    "7": {
+      "haPageBreak": 7,
+      "beats": [
+        { "ha": [0, 1], "en": [0] },
+        { "ha": [2, 3, 4], "en": [1, 2, 3] },
+        { "ha": [5, 6], "en": [4, 5] },
+        { "ha": [7, 8], "en": [6] }
+      ]
+    },
+    "8": [
+      { "ha": [0, 1], "en": [0] },
+      { "ha": [2, 3, 4], "en": [1, 2, 3, 4] }
+    ],
+    "9": [
+      { "ha": [0, 1], "en": [0] },
+      { "ha": [2, 3], "en": [1, 2] }
+    ],
+    "10": [
+      { "ha": [0, 1], "en": [0] },
+      { "ha": [2], "en": [1] }
+    ],
+    "11": [
+      { "ha": [0, 1, 2], "en": [0] },
+      { "ha": [3], "en": [1] }
+    ],
+    "12": [
+      { "ha": [0, 1], "en": [0] },
+      { "ha": [2], "en": [1] }
+    ],
+    "13": [
+      { "ha": [0], "en": [0] },
+      { "ha": [1], "en": [1, 2] },
+      { "ha": [2, 3], "en": [3] }
+    ],
+    "14": [
+      { "ha": [0], "en": [0, 1] },
+      { "ha": [1, 2], "en": [2, 3] }
+    ],
+    "15": [
+      { "ha": [0, 1], "en": [0, 1] },
+      { "ha": [2, 3], "en": [2] },
+      { "ha": [4, 5], "en": [3] }
+    ],
+    "16": {
+      "haPageBreak": 1,
+      "beats": [
+        { "ha": [0, 1, 2], "en": [0] },
+        { "ha": [3, 4], "en": [1, 2] },
+        { "ha": [5, 6, 7], "en": [3, 4, 5] },
+        { "ha": [8, 9], "en": [6, 7] }
+      ]
+    },
+    "17": [
+      { "ha": [0], "en": [0] },
+      { "ha": [1], "en": [1] }
+    ],
+    "18": [
+      { "ha": [0], "en": [0] },
+      { "ha": [1, 2], "en": [1] },
+      { "ha": [3], "en": [2] },
+      { "ha": [4, 5, 6], "en": [3] },
+      { "ha": [7, 8, 9], "en": [4] }
+    ],
+    "19": [
+      { "ha": [0], "en": [0] }
+    ],
+    "20": [
+      { "ha": [0], "en": [0] }
+    ]
+  }
+}

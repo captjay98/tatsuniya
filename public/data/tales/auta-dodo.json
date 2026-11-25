@@ -442,7 +442,7 @@
         "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
         "textImg": "scans/auta-dodo/tremearne-p408.webp",
         "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
-        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, pp. 408-409 (English)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, pp. 408-409 (English; the page turns inside this beat)",
         "ajamiBox": {
           "left": 10,
           "top": 10,
@@ -649,8 +649,8 @@
       "n": 3,
       "sceneId": "compound",
       "artFocus": [
-        0.62,
-        0.55
+        0.78,
+        0.49
       ],
       "artZoom": 1,
       "monster": true,
@@ -1578,7 +1578,7 @@
       "n": 9,
       "sceneId": "dawn",
       "artFocus": [
-        0.24,
+        0.2,
         0.62
       ],
       "artZoom": 1.1,
@@ -2063,8 +2063,8 @@
       "n": 11,
       "sceneId": "dawn",
       "artFocus": [
-        0.59,
-        0.56
+        0.7,
+        0.6
       ],
       "artZoom": 1.1,
       "monster": false,
@@ -2078,7 +2078,7 @@
         "ajamiImg": "scans/auta-dodo/hausa-folk-tales-p151.webp",
         "textImg": "scans/auta-dodo/tremearne-p409.webp",
         "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)",
-        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, pp. 409-410 (English)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 86, pp. 409-410 (English; the page turns inside this beat)",
         "ajamiBox": {
           "left": 10,
           "top": 10,
@@ -2314,8 +2314,8 @@
       "n": 12,
       "sceneId": "dawn",
       "artFocus": [
-        0.55,
-        0.55
+        0.7,
+        0.6
       ],
       "artZoom": 1,
       "monster": false,

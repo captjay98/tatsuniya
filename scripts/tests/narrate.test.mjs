@@ -186,6 +186,23 @@ test("a second run is served from the cache and calls the provider zero times", 
   assert.equal(called, 0);
 });
 
+test("the raw provider cache lives in .cache/audio/<slug>, never under public/ (N1)", async () => {
+  const root = makeRoot();
+  await run(["--tale", "auta-dodo", "--provider", "fake", "--include-unreviewed"], { root, env: {}, ...sink(), sleep: noSleep });
+  const dir = path.join(root, ".cache/audio/auta-dodo");
+  assert.equal(fs.readdirSync(dir).filter((f) => f.endsWith(".bin")).length, 3);
+  assert.ok(!fs.existsSync(path.join(root, "public/audio/.cache")));
+  assert.ok(!fs.existsSync(path.join(root, "build/narration-fake/.cache")));
+});
+
+test("the repo has no public/audio/.cache and narrate.mjs never puts a cache under public/ (N1)", () => {
+  const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+  assert.ok(!fs.existsSync(path.join(repo, "public/audio/.cache")), "public/audio/.cache would ship in dist/client");
+  const src = fs.readFileSync(path.join(repo, "scripts/narrate.mjs"), "utf8");
+  assert.doesNotMatch(src, /const cacheDir = [^\n]*(publicDir|outDir)/);
+  assert.match(src, /const cacheDir = path\.join\(root, "\.cache\/audio", slug\)/);
+});
+
 test("never overwrites a human-recorded file: the beat is skipped and the bytes are untouched", async () => {
   const root = makeRoot();
   const human = path.join(root, "public/audio/auta-dodo/02.opus");

@@ -258,7 +258,8 @@ export async function run(argv, ctx = {}) {
   const publicDir = path.join(root, "public/audio", slug);
   // The licence gate was removed by owner decision D10 (17 Nov 2026): real-provider audio goes to the shipped folder.
   const outDir = providerName === "fake" ? path.join(root, "build/narration-fake", slug) : publicDir;
-  const cacheDir = path.join(path.dirname(outDir), ".cache");
+  // Raw provider output must never sit under public/ (Vite copies it into dist). .cache/ is gitignored.
+  const cacheDir = path.join(root, ".cache/audio", slug);
 
   if (el.taleReason) { stderr(`narrate: ${slug}: ${el.taleReason}`); return 1; }
 

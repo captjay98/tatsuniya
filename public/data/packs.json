@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packs": {
     "auta-dodo": {
-      "bytes": 843806,
+      "bytes": 843867,
       "files": [
         {
           "url": "/art/auta-dodo/compound.avif",
@@ -48,7 +48,7 @@
         },
         {
           "url": "/data/tales/auta-dodo.json",
-          "bytes": 70792,
+          "bytes": 70853,
           "kind": "json",
           "lazy": false
         },
@@ -79,6 +79,249 @@
         {
           "url": "/scans/auta-dodo/tremearne-p410.webp",
           "bytes": 117064,
+          "kind": "scan",
+          "lazy": false
+        }
+      ]
+    },
+    "dodo-magic-door": {
+      "bytes": 714523,
+      "files": [
+        {
+          "url": "/art/dodo-magic-door/s1.avif",
+          "bytes": 32843,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/data/tales/dodo-magic-door.json",
+          "bytes": 59004,
+          "kind": "json",
+          "lazy": false
+        },
+        {
+          "url": "/scans/dodo-magic-door/hausa-folk-tales-p63.webp",
+          "bytes": 133946,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/dodo-magic-door/hausa-folk-tales-p64.webp",
+          "bytes": 127356,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/dodo-magic-door/tremearne-p209.webp",
+          "bytes": 112606,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/dodo-magic-door/tremearne-p210.webp",
+          "bytes": 118676,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/dodo-magic-door/tremearne-p211.webp",
+          "bytes": 130092,
+          "kind": "scan",
+          "lazy": false
+        }
+      ]
+    },
+    "gizo-greedy-birds": {
+      "bytes": 1243113,
+      "files": [
+        {
+          "url": "/art/gizo-greedy-birds/s1-creature.avif",
+          "bytes": 3198,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/gizo-greedy-birds/s1.avif",
+          "bytes": 57040,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/gizo-greedy-birds/s2-creature.avif",
+          "bytes": 4740,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/gizo-greedy-birds/s2.avif",
+          "bytes": 64196,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/gizo-greedy-birds/s3-creature.avif",
+          "bytes": 7321,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/gizo-greedy-birds/s3.avif",
+          "bytes": 57288,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/gizo-greedy-birds/s4-creature.avif",
+          "bytes": 4254,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/gizo-greedy-birds/s4.avif",
+          "bytes": 73160,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/gizo-greedy-birds/s5.avif",
+          "bytes": 46794,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/audio/gizo-greedy-birds/01.synthetic.opus",
+          "bytes": 61964,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/gizo-greedy-birds/02.synthetic.opus",
+          "bytes": 35418,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/gizo-greedy-birds/03.synthetic.opus",
+          "bytes": 39761,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/gizo-greedy-birds/04.synthetic.opus",
+          "bytes": 28018,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/gizo-greedy-birds/05.synthetic.opus",
+          "bytes": 54027,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/gizo-greedy-birds/06.synthetic.opus",
+          "bytes": 49778,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/gizo-greedy-birds/07.synthetic.opus",
+          "bytes": 50725,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/gizo-greedy-birds/08.synthetic.opus",
+          "bytes": 53969,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/gizo-greedy-birds/09.synthetic.opus",
+          "bytes": 37662,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/gizo-greedy-birds/10.synthetic.opus",
+          "bytes": 24537,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/data/tales/gizo-greedy-birds.json",
+          "bytes": 45645,
+          "kind": "json",
+          "lazy": false
+        },
+        {
+          "url": "/scans/gizo-greedy-birds/hausa-folk-tales-p88.webp",
+          "bytes": 119202,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/gizo-greedy-birds/hausa-folk-tales-p89.webp",
+          "bytes": 109666,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/gizo-greedy-birds/tremearne-p265.webp",
+          "bytes": 111024,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/gizo-greedy-birds/tremearne-p266.webp",
+          "bytes": 103726,
+          "kind": "scan",
+          "lazy": false
+        }
+      ]
+    },
+    "water-of-ladi": {
+      "bytes": 736495,
+      "files": [
+        {
+          "url": "/data/tales/water-of-ladi.json",
+          "bytes": 87231,
+          "kind": "json",
+          "lazy": false
+        },
+        {
+          "url": "/scans/water-of-ladi/rattray-v2-p14.webp",
+          "bytes": 119434,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/water-of-ladi/rattray-v2-p16.webp",
+          "bytes": 97142,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/water-of-ladi/rattray-v2-p18.webp",
+          "bytes": 123698,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/water-of-ladi/rattray-v2-p20.webp",
+          "bytes": 126202,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/water-of-ladi/rattray-v2-p22.webp",
+          "bytes": 121654,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/water-of-ladi/rattray-v2-p24.webp",
+          "bytes": 61134,
           "kind": "scan",
           "lazy": false
         }

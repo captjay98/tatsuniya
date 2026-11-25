@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 2,
+  "tales": [
+    {
+      "id": "auta-dodo",
+      "slug": "auta-dodo",
+      "number": 86,
+      "roman": "LXXXVI",
+      "night": 3,
+      "title": {
+        "ha": "Yadda Auta Ya Kashe Dodo",
+        "en": "How Auta Killed Dodo"
+      },
+      "source": {
+        "collection": "tremearne-1913-1914",
+        "story": 86
+      },
+      "frightLevel": "full-dark",
+      "status": "retelling-draft",
+      "audioBadge": "Text preview",
+      "provenanceLabel": "Modern Boko draft",
+      "launch": "locked",
+      "order": 1,
+      "free": true,
+      "minutes": 10,
+      "contentNotes": [
+        "killing",
+        "eating people",
+        "slavery",
+        "beating",
+        "marriage/wives",
+        "death"
+      ],
+      "packBytes": 901862
+    },
+    {
+      "id": "gizo-greedy-birds",
+      "slug": "gizo-greedy-birds",
+      "number": 36,
+      "roman": "XXXVI",
+      "night": 1,
+      "title": {
+        "ha": "Gizo da Tsuntsaye",
+        "en": "The Greedy Spider and the Birds"
+      },
+      "source": {
+        "collection": "tremearne-1913-1914",
+        "story": 36
+      },
+      "frightLevel": "gentle",
+      "status": "retelling-draft",
+      "audioBadge": "Text + synthetic audio (Gemini)",
+      "provenanceLabel": "Modern Boko draft",
+      "launch": "locked",
+      "order": 2,
+      "free": true,
+      "minutes": 3,
+      "contentNotes": [
+        "death"
+      ],
+      "packBytes": 484970
+    },
+    {
+      "id": "dodo-magic-door",
+      "slug": "dodo-magic-door",
+      "number": 14,
+      "roman": "XIV",
+      "night": 3,
+      "title": {
+        "ha": "Dodo da Ƙofar Sihiri",
+        "en": "Dodo, the Robber and the Magic Door"
+      },
+      "source": {
+        "collection": "tremearne-1913-1914",
+        "story": 14
+      },
+      "frightLevel": "full-dark",
+      "status": "retelling-draft",
+      "audioBadge": "Text preview",
+      "provenanceLabel": "Modern Boko draft",
+      "launch": "locked",
+      "order": 4,
+      "free": false,
+      "minutes": 6,
+      "contentNotes": [
+        "killing",
+        "eating people",
+        "marriage/wives"
+      ],
+      "packBytes": 706591
+    },
+    {
+      "id": "water-of-ladi",
+      "slug": "water-of-ladi",
+      "number": 23,
+      "roman": "XXIII",
+      "night": 3,
+      "title": {
+        "ha": "Ruwan Ladi",
+        "en": "The Water of Ladi"
+      },
+      "source": {
+        "collection": "rattray-1913",
+        "story": 23
+      },
+      "frightLevel": "night",
+      "status": "retelling-draft",
+      "audioBadge": "Text preview",
+      "provenanceLabel": "Modern Boko draft",
+      "launch": "locked",
+      "order": 5,
+      "free": false,
+      "minutes": 7,
+      "contentNotes": [
+        "eating people",
+        "death"
+      ],
+      "packBytes": 87231
+    },
+    {
+      "id": "goat-hyena",
+      "slug": "goat-hyena",
+      "number": 23,
+      "roman": "XXIII",
+      "night": 2,
+      "title": {
+        "ha": "Akuya da Kura",
+        "en": "The Goat Frightens the Hyena"
+      },
+      "source": {
+        "collection": "tremearne-1913-1914",
+        "story": 23
+      },
+      "frightLevel": "night",
+      "status": "retelling-draft",
+      "audioBadge": "Text preview",
+      "provenanceLabel": "Coming",
+      "launch": "stretch",
+      "order": 8,
+      "free": false,
+      "minutes": 4,
+      "contentNotes": [
+        "killing"
+      ],
+      "packBytes": 0
+    },
+    {
+      "id": "gizo-hyena-cubs",
+      "slug": "gizo-hyena-cubs",
+      "number": 18,
+      "roman": "XVIII",
+      "night": 2,
+      "title": {
+        "ha": "Gizo da Ƴaƴan Kura",
+        "en": "How the Spider Ate the Hyena-Cubs' Food"
+      },
+      "source": {
+        "collection": "tremearne-1913-1914",
+        "story": 18
+      },
+      "frightLevel": "gentle",
+      "status": "retelling-draft",
+      "audioBadge": "Text preview",
+      "provenanceLabel": "Coming",
+      "launch": "stretch",
+      "order": 9,
+      "free": false,
+      "minutes": 4,
+      "contentNotes": [],
+      "packBytes": 0
+    },
+    {
+      "id": "gizo-lion",
+      "slug": "gizo-lion",
+      "number": 27,
+      "roman": "XXVII",
+      "night": 2,
+      "title": {
+        "ha": "Gizo da Zaki",
+        "en": "The Spider and the Lion"
+      },
+      "source": {
+        "collection": "rattray-1913",
+        "story": 27
+      },
+      "frightLevel": "night",
+      "status": "retelling-draft",
+      "audioBadge": "Text preview",
+      "provenanceLabel": "Coming",
+      "launch": "stretch",
+      "order": 10,
+      "free": false,
+      "minutes": 9,
+      "contentNotes": [
+        "killing",
+        "beating",
+        "death"
+      ],
+      "packBytes": 0
+    }
+  ]
+}

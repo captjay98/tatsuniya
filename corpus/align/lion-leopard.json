@@ -1,0 +1,24 @@
+{
+  "slug": "lion-leopard",
+  "note": "Pairing of 1913 HA sentences with 1913 EN sentences (0-based, split by sentences() in src/lib/compile-tale.js) for a 10-beat plan: paragraph 1 = beats 1-5, paragraph 2 = beat 6, paragraph 3 (the chant) = beat 7, paragraph 4 = beats 8-10. Paragraph 1 has 11 HA sentences against 11 EN, but HA sentence 0 (title line plus the opening formula 'Gatanan, gatanan, ta je, ta komo') is four EN sentences (title, 'A story, a story.', 'Let it go.', 'Let it come.'), and the last EN sentence holds both the hyena passing and the bush fowl's speech, which is three HA sentences; the pairing is by content. Paragraph 4 has 5 HA sentences against 6 EN ('Shi ke nan. Kungurus kan kusu.' is HA sentence 4 and EN sentences 4 and 5). No page breaks: the clean file records paragraph 1 on p. 10 and paragraphs 2 to 4 on p. 12, so no paragraph turns a page and no enPageBreak or haPageBreak is set. Nothing is marked as sung: the print sets the chant (paragraph 3, p. 12) apart but the English says '(sang)' only in the lead-in to it. Agent-drafted from the clean file and corpus/proofread/lion-leopard.md; for the owner and the Hausa reader to check against the scan.",
+  "paragraphs": {
+    "1": [
+      { "ha": [0, 1], "en": [0, 1, 2, 3, 4] },
+      { "ha": [2, 3], "en": [5, 6] },
+      { "ha": [4, 5, 6], "en": [7, 8] },
+      { "ha": [7], "en": [9] },
+      { "ha": [8, 9, 10], "en": [10] }
+    ],
+    "2": [
+      { "ha": [0, 1], "en": [0, 1] }
+    ],
+    "3": [
+      { "ha": [0], "en": [0, 1] }
+    ],
+    "4": [
+      { "ha": [0, 1], "en": [0, 1] },
+      { "ha": [2, 3], "en": [2, 3] },
+      { "ha": [4], "en": [4, 5] }
+    ]
+  }
+}

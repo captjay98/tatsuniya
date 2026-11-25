@@ -11,7 +11,8 @@ const LAZY_KINDS = new Set(["sprite", "shader", "clip"]);
  * @param {string} root repo root
  * @returns {{ schemaVersion: 1, packs: Record<string, { bytes: number, files: { url: string, bytes: number, kind: string, lazy: boolean }[] }> }}
  */
-export function buildPacks(root) {
+export function buildPacks(root, opts = {}) {
+  const warn = opts.warn ?? ((m) => console.warn(m));
   const dir = path.join(root, "public/data/tales");
   const names = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json").sort() : [];
   /** @type {Record<string, any>} */
@@ -19,7 +20,16 @@ export function buildPacks(root) {
   for (const name of names) {
     const tale = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
     const slug = tale.slug ?? name.replace(/\.json$/, "");
-    const { files, missing } = listPackFiles({ ...tale, slug }, root);
+    const listed = listPackFiles({ ...tale, slug }, root);
+    const files = listed.files;
+    // An honestly pending scene (no file, alt "Plate not yet made.", no layers) is left out with a warning.
+    const pending = new Map();
+    for (const [id, s] of Object.entries(tale.scenes ?? {})) {
+      const noLayers = !Array.isArray(s?.layers) || s.layers.length === 0;
+      if (s?.src && /not yet made/i.test(s.alt ?? "") && noLayers && !fs.existsSync(path.join(root, "public", s.src))) pending.set(s.src, id);
+    }
+    const missing = listed.missing.filter((rel) => !pending.has(rel));
+    for (const [rel, id] of pending) if (listed.missing.includes(rel)) warn(`pack ${slug}: plate pending for ${id}`);
     if (missing.length) throw new Error(`pack ${slug}: named in the tale but not on disk: ${missing.join(", ")}`);
     // A clip counts at its declared size in the budget check before it is rendered, but a pack that lists it would always end partial.
     const absent = files.filter((f) => !fs.existsSync(path.join(root, f.path)));

@@ -1,0 +1,75 @@
+{
+  "slug": "baby-witch-town",
+  "note": "Pairing of 1913 HA sentences with 1913 EN sentences (0-based, split by sentences() in src/lib/compile-tale.js) for a 45-beat plan; one beat per natural turn, indexes only, no sentence changed, at most 3 HA sentences per beat. The clean file has one paragraph per printed page, and Rattray prints Hausa above English on the same page, so no paragraph turns a page and no haPageBreak or enPageBreak is set. The clean paragraphs break mid-sentence at each page foot (paragraph 1 ends 'Ya che, Idan', paragraph 2 starts 'samari su-ka zo'; likewise 2/3, 3/4 ... 11/12), so the first and last beat of a page can hold a fragment: that is the print's own page break, not an alignment fault. The English has more sentences than the Hausa on pages 1, 2, 5, 7, 9, 10 and 12 because the print's footnote digits (1 maya, 2 Gatanan ...) hide capitals from the splitter and a Hausa line can hold two English sentences ('This is a story about a witch. A story, a story. Let it go, let it come.' = HA 0); the English indexes ride with the Hausa they translate. VIOLENCE (never drawn; told through darkness and sound only, FRIGHT-R6.1): beats are cut so each killing or horror sits in its own beat with no scene change in it: paragraph 2 beat 4 (throat-cutting of the daughters), paragraph 3 beat 2 (daughters found with their throats cut, the old woman eats her hand), paragraph 5 beats 3 and 4 (the milk, the eyes fall out, the whirlwind), paragraph 6 (eyes handed to the child), paragraph 8 beats 2 and 4 (the girl pulled into the pit; boiling water poured in), paragraph 9 beats 1 to 3 (her death, the cut-up body in the pot, the meal), paragraph 11 beats 3 and 4 (the door shut, the house burnt, the witch burnt). Agent-drafted, not human-checked; for the owner to check against the scan.",
+  "paragraphs": {
+    "1": [
+      { "ha": [0, 1], "en": [0, 1, 2, 3] },
+      { "ha": [2, 3], "en": [4, 5] },
+      { "ha": [4, 5], "en": [6, 7] },
+      { "ha": [6, 7, 8], "en": [8, 9] },
+      { "ha": [9], "en": [10] }
+    ],
+    "2": [
+      { "ha": [0], "en": [0] },
+      { "ha": [1, 2], "en": [1, 2, 3] },
+      { "ha": [3, 4], "en": [4, 5] },
+      { "ha": [5], "en": [6] },
+      { "ha": [6, 7], "en": [7, 8] }
+    ],
+    "3": [
+      { "ha": [0, 1], "en": [0, 1] },
+      { "ha": [2, 3, 4], "en": [2, 3, 4] },
+      { "ha": [5, 6], "en": [5] },
+      { "ha": [7, 8, 9], "en": [6, 7, 8] }
+    ],
+    "4": [
+      { "ha": [0, 1, 2], "en": [0, 1, 2] },
+      { "ha": [3, 4], "en": [3, 4] },
+      { "ha": [5, 6, 7], "en": [5, 6, 7] }
+    ],
+    "5": [
+      { "ha": [0, 1, 2], "en": [0, 1, 2] },
+      { "ha": [3], "en": [3] },
+      { "ha": [4], "en": [4, 5] },
+      { "ha": [5, 6, 7], "en": [6, 7, 8] }
+    ],
+    "6": [
+      { "ha": [0], "en": [0] },
+      { "ha": [1], "en": [1] },
+      { "ha": [2], "en": [2] }
+    ],
+    "7": [
+      { "ha": [0, 1], "en": [0, 1] },
+      { "ha": [2], "en": [2] },
+      { "ha": [3, 4], "en": [3, 4, 5] },
+      { "ha": [5], "en": [6] }
+    ],
+    "8": [
+      { "ha": [0], "en": [0] },
+      { "ha": [1, 2, 3], "en": [1] },
+      { "ha": [4, 5], "en": [2, 3, 4] },
+      { "ha": [6], "en": [5] }
+    ],
+    "9": [
+      { "ha": [0, 1], "en": [0, 1] },
+      { "ha": [2], "en": [2] },
+      { "ha": [3, 4, 5], "en": [3, 4, 5, 6] }
+    ],
+    "10": [
+      { "ha": [0], "en": [0, 1] },
+      { "ha": [1, 2, 3], "en": [2, 3, 4] },
+      { "ha": [4, 5], "en": [5, 6] }
+    ],
+    "11": [
+      { "ha": [0, 1], "en": [0, 1] },
+      { "ha": [2, 3], "en": [2, 3] },
+      { "ha": [4], "en": [4] },
+      { "ha": [5, 6, 7], "en": [5, 6, 7] }
+    ],
+    "12": [
+      { "ha": [0], "en": [0, 1] },
+      { "ha": [1], "en": [2, 3] },
+      { "ha": [2], "en": [4, 5] }
+    ]
+  }
+}

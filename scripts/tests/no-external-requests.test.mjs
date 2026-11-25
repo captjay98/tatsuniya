@@ -94,12 +94,76 @@ test("the repository's own src and public carry no outbound request", () => {
   assert.equal(r.ok, true, JSON.stringify(r.faults));
 });
 
-test("the hook rule and this scanner name the same third-party hosts", () => {
+test("the scanner names every third-party host and the hook keeps no copy of its own", () => {
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
   const hook = fs.readFileSync(path.join(root, ".kiro/hooks/scripts/no-external-requests.mjs"), "utf8");
   const lib = fs.readFileSync(path.join(root, "scripts/lib/external-requests.mjs"), "utf8");
   for (const host of ["fonts.(?:googleapis|gstatic).com", "use.typekit.net", "cdn.jsdelivr.net", "unpkg.com", "esm.sh", "cdn.skypack.dev", "cdnjs.cloudflare.com"]) {
     const needle = host.replace(/\./g, "\\.");
-    assert.ok(hook.includes(needle) === lib.includes(needle), `${host}: hook and scanner differ`);
+    assert.ok(lib.includes(needle), `${host}: missing from the shared scanner`);
+    assert.ok(!hook.includes(needle), `${host}: the hook holds its own copy, which can drift`);
   }
+});
+
+// Review fixes B-3, B-4, S-6 (workflow wf_9263773e7dfe9a1f): drift and gaps.
+const rootDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
+
+test("the hook imports the shared scanner, so the rule cannot drift", () => {
+  const hook = fs.readFileSync(path.join(rootDir, ".kiro/hooks/scripts/no-external-requests.mjs"), "utf8");
+  assert.match(hook, /import\s*\{[^}]*findExternalRequests[^}]*\}\s*from\s*"[^"]*scripts\/lib\/external-requests\.mjs"/);
+  assert.equal((hook.match(/^import .*guard-scopes\.mjs";$/gm) ?? []).length, 1, "SCOPES imported once");
+});
+
+test("a remote URL that is not the first srcset entry is found", () => {
+  assert.deepEqual(kinds(`<img srcset="/a.png 1x, https://x.example/b.png 2x">`), ["<img>"]);
+});
+
+test("a form action that leaves the origin is found", () => {
+  assert.deepEqual(kinds(`<form method="post" action="https://x.example/join">`), ["<form>"]);
+  assert.deepEqual(kinds(`<form method="post" action="/api/waitlist">`), []);
+});
+
+test("a remote asset URL inside a .json file is found, an archive citation is not", () => {
+  assert.deepEqual(kinds(`{"image":"https://x.example/a.avif"}`, "public/data/x.json"), ["json asset"]);
+  assert.deepEqual(kinds(`{"sourceUrl":"https://archive.org/details/x"}`, "public/data/x.json"), []);
+});
+
+test("scanTree scans .json files, and its default scope includes mocks", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ext-"));
+  for (const d of ["src", "public", "mocks"]) fs.mkdirSync(path.join(root, d), { recursive: true });
+  fs.writeFileSync(path.join(root, "mocks", "page.html"), `<img src="https://x.example/a.png">`);
+  fs.writeFileSync(path.join(root, "public", "d.json"), `{"audio":"https://x.example/a.opus"}`);
+  const r = scanTree(root);
+  assert.deepEqual(r.faults.map((f) => f.file).sort(), ["mocks/page.html", "public/d.json"]);
+});
+
+test("the repository's mocks carry no outbound request", () => {
+  const r = scanTree(rootDir, ["mocks"]);
+  assert.equal(r.ok, true, JSON.stringify(r.faults));
+});
+
+test("a missing scanned directory is listed and scanTree strict mode fails it", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ext-"));
+  const r = scanTree(root, ["src"], { strict: true });
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.missing, ["src"]);
+});
+
+test("verify-tales runs the shared scanner and reports a fault as check 'external'", async () => {
+  const { checkExternalRequests } = await import("../lib/verify-tales.mjs");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ext-"));
+  for (const d of ["src", "public", "mocks"]) fs.mkdirSync(path.join(root, d), { recursive: true });
+  assert.deepEqual(checkExternalRequests(root), []);
+  fs.writeFileSync(path.join(root, "src", "bad.ts"), `fetch("https://api.example.com/x")`);
+  const f = checkExternalRequests(root);
+  assert.equal(f.length, 1);
+  assert.equal(f[0].check, "external");
+  assert.equal(f[0].file, "src/bad.ts");
+  const script = fs.readFileSync(path.join(rootDir, "scripts/verify-tales.mjs"), "utf8");
+  assert.match(script, /checkExternalRequests\(root\)/);
+});
+
+test("an e2e spec runs the same scanner", () => {
+  const spec = fs.readFileSync(path.join(rootDir, "tests/e2e/no-external-requests.spec.ts"), "utf8");
+  assert.match(spec, /scripts\/lib\/external-requests\.mjs/);
 });

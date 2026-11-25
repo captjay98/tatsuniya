@@ -1,0 +1,37 @@
+{
+  "slug": "water-of-ladi",
+  "note": "Pairing of 1913 Rattray HA sentences with EN sentences (0-based, split by sentences() in src/lib/compile-tale.js) for a 19-beat plan; one beat per natural turn, indexes only, no sentence changed. A paragraph here is one printed page's block (the print has no indents), so a beat never crosses a paragraph: where a sentence runs on to the next page it is split in the clean file (HA 'nā san ki / ke che kūra', 'Sauran / garken kūra') and each half sits in its own beat. In paragraph 4 the stub 'Sauran' (HA 2) and 'There remained' (EN 3) stay with the bush-cow beat so no beat is a bare fragment. The brother's call (paragraph 1 HA 5), the hyena's first call (paragraph 1 HA 8), the hyena's call after the medicine (paragraph 2 HA 0) and the brother's unanswered call (paragraph 2 HA 1) each sit whole in their own beat or their own sentence; the pool exchange sits in paragraph 3 HA 8 to paragraph 4 HA 0, paragraph 4 HA 1 and paragraph 5 HA 2. EN sentences are split mid-quotation by the sentence rule (for example EN 5 and 6 of paragraph 1 are one call), so they are kept together. No haPageBreak or enPageBreak: every clean paragraph records one HA page and one EN page, so none is needed. Paragraph 1 HA 0 ends with a stray 'che.' left as printed (open question 1 for the Hausa reader). Agent-drafted, not human-checked; for the owner to check against the scan.",
+  "paragraphs": {
+    "1": [
+      { "ha": [0, 1, 2], "en": [0, 1, 2] },
+      { "ha": [3, 4], "en": [3, 4] },
+      { "ha": [5], "en": [5, 6] },
+      { "ha": [6, 7], "en": [7, 8] },
+      { "ha": [8], "en": [9, 10] }
+    ],
+    "2": [
+      { "ha": [0], "en": [0, 1] },
+      { "ha": [1], "en": [2] }
+    ],
+    "3": [
+      { "ha": [0, 1], "en": [0, 1] },
+      { "ha": [2, 3], "en": [2, 3, 4] },
+      { "ha": [4, 5, 6], "en": [5, 6, 7] },
+      { "ha": [7, 8], "en": [8] }
+    ],
+    "4": [
+      { "ha": [0], "en": [0] },
+      { "ha": [1, 2], "en": [1, 2, 3] }
+    ],
+    "5": [
+      { "ha": [0, 1], "en": [0, 1] },
+      { "ha": [2], "en": [2, 3, 4] },
+      { "ha": [3, 4], "en": [5, 6] },
+      { "ha": [5, 6], "en": [7, 8] }
+    ],
+    "6": [
+      { "ha": [0, 1, 2], "en": [0, 1, 2] },
+      { "ha": [3], "en": [3, 4] }
+    ]
+  }
+}

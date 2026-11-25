@@ -370,6 +370,83 @@ test("alignment map: a bad enPageBreak exits 1 (single-page paragraph, out of ra
   }
 });
 
+// Owner task 25 Nov 2026 (gizo-greedy-birds): the clean files write a page range as "p. 88 to p. 89".
+const HA_TWO = structuredClone(MISMATCH);
+HA_TWO.paragraphs[0].page = "HA p. 151 to p. 152 \u00B7 EN p. 409";
+test("pageNumbers reads 'p. N to p. M' as well as 'pp. N-M': source.pages and hikima.provenance include the second page", () => {
+  const tr = structuredClone(HA_TWO);
+  tr.paragraphs[1].page = "HA p. 151 \u00B7 EN p. 410"; // only the "to" range can reach p. 152
+  const root = withAlign(ALIGN, tr);
+  const r = run(root, "--tale", "test-tale");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const t = JSON.parse(fs.readFileSync(out(root), "utf8"));
+  assert.match(t.source.pages, /HA pp\. 151-152/);
+  assert.match(t.hikima.provenance, /HA pp\. 151-152/);
+});
+
+test("alignment map: haPageBreak gives each beat its own HA pages; the break sentence spans both; spreads follow", () => {
+  const align = { slug: "test-tale", paragraphs: { 1: { haPageBreak: 2, beats: ALIGN.paragraphs[1] } } };
+  const root = withAlign(align, HA_TWO);
+  const r = run(root, "--tale", "test-tale");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const t = JSON.parse(fs.readFileSync(out(root), "utf8"));
+  assert.equal(t.beats[0].sourcePage, "HA pp. 151-152 \u00B7 EN p. 409");
+  assert.equal(t.beats[1].sourcePage, "HA p. 152 \u00B7 EN p. 409");
+  assert.equal(t.beats[2].sourcePage, "HA p. 152 \u00B7 EN p. 410");
+  // captions and images are generated from the page data
+  assert.match(t.beats[0].sourceSpread.leftCaption, /pp\. 151-152 \(Hausa; the page turns inside this beat\)/);
+  assert.equal(t.beats[0].sourceSpread.ajamiImg, "scans/test-tale/hausa-folk-tales-p151.webp"); // IFACE B-1: under the tale's own folder
+  assert.match(t.beats[1].sourceSpread.leftCaption, /p\. 152 \(Hausa\)$/);
+  assert.equal(t.beats[1].sourceSpread.ajamiImg, "scans/test-tale/hausa-folk-tales-p152.webp");
+});
+
+test("alignment map: haPageBreak and enPageBreak together; a stale hand-edited caption is regenerated, the boxes are kept", () => {
+  const tr = structuredClone(MISMATCH);
+  tr.paragraphs[0].page = "HA p. 151 to p. 152 \u00B7 EN p. 408 to p. 409";
+  const align = { slug: "test-tale", paragraphs: { 1: { haPageBreak: 2, enPageBreak: 1, beats: ALIGN.paragraphs[1] } } };
+  const root = withAlign(align, tr);
+  assert.equal(run(root, "--tale", "test-tale").status, 0);
+  const t = JSON.parse(fs.readFileSync(out(root), "utf8"));
+  assert.equal(t.beats[0].sourcePage, "HA pp. 151-152 \u00B7 EN pp. 408-409");
+  t.beats[0].sourceSpread.leftCaption = "hand edited";
+  t.beats[0].sourceSpread.ajamiBox = { left: 1, top: 2, width: 3, height: 4 };
+  fs.writeFileSync(out(root), JSON.stringify(t, null, 2));
+  assert.equal(run(root, "--tale", "test-tale", "--check").status, 1, "a hand-edited caption fails --check");
+  assert.equal(run(root, "--tale", "test-tale").status, 0);
+  const u = JSON.parse(fs.readFileSync(out(root), "utf8"));
+  assert.match(u.beats[0].sourceSpread.leftCaption, /pp\. 151-152/);
+  assert.deepEqual(u.beats[0].sourceSpread.ajamiBox, { left: 1, top: 2, width: 3, height: 4 });
+});
+
+test("alignment map: a bad haPageBreak exits 1 (single-page paragraph, out of range, not an integer)", () => {
+  const cases = [[1, MISMATCH], [9, HA_TWO], [1.5, HA_TWO], [-1, HA_TWO]];
+  for (const [k, tr] of cases) {
+    const r = run(withAlign({ slug: "test-tale", paragraphs: { 1: { haPageBreak: k, beats: ALIGN.paragraphs[1] } } }, tr), "--tale", "test-tale");
+    assert.equal(r.status, 1, `haPageBreak ${k}`);
+    assert.match(r.stdout + r.stderr, /alignment map/i);
+  }
+});
+
+test("the real gizo-greedy-birds map and clean file give source.pages, hikima and per-beat pages from the scans", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "compile-tales-gz-"));
+  cleanup.push(root);
+  fs.cpSync(path.join(repo, "config"), path.join(root, "config"), { recursive: true });
+  fs.mkdirSync(path.join(root, "corpus"), { recursive: true });
+  for (const d of ["clean", "align"]) fs.cpSync(path.join(repo, "corpus", d), path.join(root, "corpus", d), { recursive: true });
+  for (const f of ["candidates.json", "launch.json"]) fs.copyFileSync(path.join(repo, "corpus", f), path.join(root, "corpus", f));
+  const r = spawnSync("node", [script, "--tale", "gizo-greedy-birds", "--root", root], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const t = JSON.parse(fs.readFileSync(path.join(root, "public/data/tales/gizo-greedy-birds.json"), "utf8"));
+  assert.equal(t.source.pages, "EN pp. 265-266 \u00B7 HA pp. 88-89");
+  assert.match(t.hikima.provenance, /HA pp\. 88-89/);
+  assert.deepEqual(t.beats.map((b) => b.sourcePage), [
+    "HA p. 88 \u00B7 EN p. 265", "HA p. 88 \u00B7 EN p. 265", "HA p. 88 \u00B7 EN p. 265", "HA p. 88 \u00B7 EN pp. 265-266",
+    "HA p. 88 \u00B7 EN p. 266", "HA p. 88 \u00B7 EN p. 266", "HA p. 88 \u00B7 EN p. 266", "HA p. 88 \u00B7 EN p. 266",
+    "HA pp. 88-89 \u00B7 EN p. 266", "HA p. 89 \u00B7 EN p. 266",
+  ]);
+  assert.deepEqual(t.contentNotes.length > 0, true, "drowning is a content note");
+});
+
 test("enrichment is preserved on write and ignored by --check; compiler-owned fields still fail it", () => {
   const root = makeRoot();
   assert.equal(run(root, "--tale", "test-tale").status, 0);
@@ -393,4 +470,26 @@ test("enrichment is preserved on write and ignored by --check; compiler-owned fi
     fs.writeFileSync(out(root), `${JSON.stringify(c, null, 2)}\n`);
     assert.equal(run(root, "--tale", "test-tale", "--check").status, 1);
   }
+});
+
+// SP-5: a paragraph on two pages with no page break in the map: every beat's own pages span both, so the label is "pp. X-Y"
+// (never the paragraph's "p. 151 to p. 152" wording, which the plate-data lesson test rejects).
+test("no page break in the map: a beat whose pages span two gets the 'pp. X-Y' label, for HA and EN", () => {
+  const tr = structuredClone(MISMATCH);
+  tr.paragraphs[0].page = "HA p. 151 to p. 152 \u00B7 EN p. 408 to p. 409";
+  const root = withAlign(ALIGN, tr);
+  const r = run(root, "--tale", "test-tale");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const t = JSON.parse(fs.readFileSync(out(root), "utf8"));
+  for (const b of t.beats.slice(0, 2)) assert.equal(b.sourcePage.startsWith("HA pp. 151-152 \u00B7 EN pp. 408-409"), true, b.sourcePage);
+  assert.doesNotMatch(t.beats[0].sourcePage, / to p\. /);
+});
+
+// dodo-magic-door audit (b): a printed English paragraph break inside one clean paragraph ("floor.\n\nWhen Dodo") is a
+// sentence boundary, so the map can pair each side with its own Hausa sentence. Pieces still join with one space.
+import { sentences } from "../../src/lib/compile-tale.js";
+test("sentences: a blank line after a sentence end is a sentence boundary; a plain space still is; no text is lost", () => {
+  const s = "He spat on the floor.\n\nWhen Dodo returned, he called. Then he left.";
+  assert.deepEqual(sentences(s), ["He spat on the floor.", "When Dodo returned, he called.", "Then he left."]);
+  assert.equal(sentences("A went. B came.").length, 2);
 });

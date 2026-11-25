@@ -272,3 +272,13 @@ test("the mock tale and the repository as it stands verify clean", () => {
   const r = spawnSync("node", [script], { encoding: "utf8", cwd: repo });
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
+
+const withSynthetic = (patch) => makeTale(HA, (t) => { t.beats[0].audio = { src: "audio/test-tale/01.synthetic.opus", kind: "synthetic", durationSec: 2.5, voice: "voice_zv4j2l3z45uf", provider: "gemini", ...patch }; return t; });
+
+test("audio: a synthetic beat named <nn>.synthetic.opus passes, and a human name for it fails", () => {
+  const ok = run(makeRoot(withSynthetic({}), { audioFiles: { "audio/test-tale/01.synthetic.opus": 5000 } }));
+  assert.equal(ok.status, 0, ok.stdout);
+  const bad = run(makeRoot(withSynthetic({ src: "audio/test-tale/01.opus" }), { audioFiles: { "audio/test-tale/01.opus": 5000 } }));
+  assert.equal(bad.status, 1, bad.stdout);
+  assert.ok(failLines(bad, "audio").some((l) => l.includes("name")), bad.stdout);
+});

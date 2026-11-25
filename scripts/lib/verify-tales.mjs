@@ -8,6 +8,12 @@ import { haHash } from "../../src/lib/tale-core.js";
 import { checkBudget } from "../../src/stage/dread-budget.js";
 import { checkScenes } from "./scene-rules.mjs";
 import { checkPackBudget, listPackFiles } from "./pack-budget.mjs";
+import { scanTree } from "./external-requests.mjs";
+
+/** TATSU-R1.4, R6.6, P4 (task 1.5): the shared no-outbound-request scanner over src, public and mocks. */
+export function checkExternalRequests(root) {
+  return scanTree(root).faults.map((f) => ({ check: "external", file: f.file, path: f.kind, message: f.message }));
+}
 
 const pad2 = (n) => String(n).padStart(2, "0");
 const beatOf = (p) => {
@@ -77,7 +83,7 @@ export function verifyTale(tale, ctx) {
     if (!a || typeof a !== "object") return;
     const p = `beats.${i}.audio`;
     const n = b.n ?? i + 1;
-    const expected = `audio/${slug}/${pad2(n)}${a.kind === "spitch" ? ".spitch" : ""}.opus`;
+    const expected = `audio/${slug}/${pad2(n)}${a.kind === "spitch" ? ".spitch" : a.kind === "synthetic" ? ".synthetic" : ""}.opus`;
     if (a.src !== expected) {
       add("audio", `${p}.src`, `name ${JSON.stringify(a.src)} must be ${expected} for kind ${a.kind}${typeof a.src === "string" && !a.src.startsWith(`audio/${slug}/`) ? " (it belongs to another tale)" : ""}`);
     }
