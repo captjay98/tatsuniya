@@ -1,6 +1,5 @@
 import { SHELF_ENTRIES, landingFor } from "../shelf-data";
 import { SOURCE_ROWS } from "../sources/sources-data";
-import { launchCards, stretchCards } from "./tale-cards";
 import PREVIEW_DATA from "./tale-previews.json";
 
 // MKT 6.3 (MKT-R5.1 to R5.4, R17.3, R17.4; MKT-P16, P14, P38). What a tale page shows beyond the library's landing: the content notes,
@@ -59,24 +58,4 @@ export function TalePreview({ slug, withNotes = true }: { slug: string; withNote
   );
 }
 
-/** /tales without JavaScript: every tale as a link, launch tales in build order, then the three that are Coming (MKT-R5.1). */
-export function TalesList() {
-  return (
-    <section className="mkt-section" aria-labelledby="tales-list-h">
-      <h1 id="tales-list-h">The tales</h1>
-      <p>Seven tales, with more to come. Open the shelf to read.</p>
-      <ul className="mkt-list" aria-label="The launch tales">
-        {launchCards().map((c) => (
-          <li key={c.slug}><a href={c.href}>{c.title}</a> <span className="mkt-muted">{c.frightLabel}, {c.status}</span></li>
-        ))}
-      </ul>
-      <h2 className="mkt-sub">Coming</h2>
-      <ul className="mkt-list" aria-label="Tales that are coming">
-        {stretchCards().map((c) => (
-          <li key={c.slug}><a href={c.href}>{c.title}</a> <span className="mkt-muted">{c.frightLabel}, {c.status}</span></li>
-        ))}
-      </ul>
-      <a className="mkt-button" href="/shelf">Open the shelf</a>
-    </section>
-  );
-}
+export { TalesList } from "./TalesList";

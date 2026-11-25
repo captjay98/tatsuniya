@@ -6,7 +6,7 @@ import "../../styles/public-pages.css";
 import "../../styles/marketing.css";
 import { MarketingLayout } from "../../lib/marketing/MarketingLayout";
 import { seoHead } from "../../lib/marketing/seo";
-import { TalesList } from "../../lib/marketing/TalePreview";
+import { TalesList } from "../../lib/marketing/TalesList";
 
 // MKT 6.3 (MKT-R5.1; docs/interfaces.md 6.1: "/tales redirects to /shelf"). The prerendered page is a plain list of every tale, so
 // it reads with no JavaScript; when JavaScript runs, the browser moves on to the shelf.

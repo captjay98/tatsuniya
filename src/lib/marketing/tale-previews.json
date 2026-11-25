@@ -18,7 +18,13 @@
     }
   },
   "baby-witch-town": {
-    "plate": null,
+    "plate": {
+      "avif": "art/baby-witch-town/s1.avif",
+      "webp": "art/baby-witch-town/s1.webp",
+      "alt": "A small mud-walled compound with a thatched entrance hut stands alone among dry thorn scrub at night. Its doorway is dark with a faint glow inside, and a footpath runs back into the dark.",
+      "scene": "s1",
+      "brief": "art/briefs/baby-witch-town.md"
+    },
     "firstBeat": {
       "ha": "Wanan tatsuniar 1 maya ce. 2 Gatanan, gatanan, ta je, ta komo. Wata tsofua ta ke da yayanta, buduri tara, sai 3 ta je doka daji ta zamna.",
       "en": "This is a story about a witch. A story, a story. Let it go, let it come. A certain old woman had children, nine girls, and she went far into the bush and lived (there).",
@@ -30,7 +36,13 @@
     }
   },
   "cheated-death": {
-    "plate": null,
+    "plate": {
+      "avif": "art/cheated-death/s1.avif",
+      "webp": "art/cheated-death/s1.webp",
+      "alt": "A walled city at dusk under a dark sky with an amber band at the horizon. Flat-roofed mud-brick houses, a gateway at the right and a large tree at the left stand round a bare dusty open ground. A young man stands by a saddled horse under the tree.",
+      "scene": "s1",
+      "brief": "art/briefs/cheated-death.md"
+    },
     "firstBeat": {
       "ha": "Wani ke nan mai-kurdi da gaski, duk gari ya fi kowa dukiya. Yana da da.",
       "en": "There was once a very Rich Man, there was no other in the whole city so rich, and he had a Son.",
@@ -96,7 +108,13 @@
     }
   },
   "water-of-ladi": {
-    "plate": null,
+    "plate": {
+      "avif": "art/water-of-ladi/s1.avif",
+      "webp": "art/water-of-ladi/s1.webp",
+      "alt": "A round cracked-clay hut with a thatched roof stands among bare pale trees at night. Its low doorway is stopped with a heap of thorn branches, a small flame burns on the ground beside it, and a pale path runs off to the right. No one is in sight.",
+      "scene": "s1",
+      "brief": "art/briefs/water-of-ladi.md"
+    },
     "firstBeat": {
       "ha": "Wanan tatsuniar ruwan Ladi. che. Wani mahalbi 1 ya yi gida tsakar daji. Ya haifi diansa biyu.",
       "en": "This story is about the water of Ladi. A certain hunter made a hut in the middle of the bush. He begat two children.",
