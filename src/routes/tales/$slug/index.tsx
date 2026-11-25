@@ -1,4 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { seoHead, ldString } from "../../../lib/marketing/seo";
+import { taleSeo } from "../../../lib/marketing/seo-tales";
+import { creativeWorkLd } from "../../../lib/marketing/seo-tale-ld";
 import "../../../styles/fonts.css";
 import "../../../styles/tokens.css";
 import "../../../styles/shelf.css";
@@ -21,7 +24,10 @@ export const Route = createFileRoute("/tales/$slug/")({
   beforeLoad: ({ params }) => { if (!landingFor(params.slug)) throw notFound(); },
   component: Landing,
   notFoundComponent: NotFound,
-  head: ({ params }) => ({ meta: [{ title: `${landingFor(params.slug)?.title ?? "Tale"} · Tatsuniya` }] }),
+  head: ({ params }) => {
+    const page = taleSeo(params.slug);
+    return page ? seoHead(page, undefined, `/tales/${params.slug}`) : { meta: [{ title: "Tale · Tatsuniya" }] };
+  },
 });
 
 function NotFound() {
@@ -41,6 +47,7 @@ function Landing() {
   if (!t || !entry) return <NotFound />;
   const scans = scansFor(entry);
   const pages = SOURCE_ROWS.find((r) => r.slug === slug)?.pages ?? null;
+  const ld = creativeWorkLd(slug); // MKT 7.2: rendered in the page, so the head (in the entry chunk) stays small
   return (
     <div className="shelf" data-landing={t.slug}>
       <header className="shelf-head">
@@ -51,15 +58,18 @@ function Landing() {
         </div>
       </header>
       <main>
+        {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldString(ld) }} />}
         <h1>{t.title}</h1>
+        {t.readHref && <p className="shelf-source" data-draft-label><strong>{t.status}</strong></p>}
         <p className="shelf-source">{t.credit} · {t.minutes} min</p>
-        {pages && <p className="shelf-source" data-source-pages>Source pages (agent-checked): {pages}</p>}
+        {pages && <p className="shelf-source" data-source-pages>Source pages: {pages}</p>}
         <ul className="shelf-badges">
           <li className="shelf-badge" data-fright-badge>{t.frightLabel}</li>
-          <li className={`shelf-badge${t.readHref ? "" : " is-coming"}`} data-status-badge>{t.status}</li>
+          {!t.readHref && <li className="shelf-badge is-coming" data-status-badge>{t.status}</li>}
           <li className="shelf-badge" data-audio-badge>{t.audioBadge}</li>
         </ul>
-        <p className="shelf-lede" data-fright-meaning>{t.frightLabel}: {t.frightMeaning}</p>
+        {t.readHref && <a className="shelf-read is-primary" href={t.readHref}>Read</a>}
+        <p className="shelf-lede" data-fright-meaning style={{ marginTop: 12 }}>{t.frightLabel}: {t.frightMeaning}</p>
         {t.toldInDark && (
           <section className="shelf-dark-notice" data-dark-notice aria-label="Told in the dark">
             <h2>This tale is told in the dark</h2>
@@ -68,7 +78,7 @@ function Landing() {
         )}
         {!t.toldInDark && t.contentNotes.length > 0 && <p data-content-notes>Content notes: {t.contentNotes.join(", ")}.</p>}
         <TalePreview slug={t.slug} withNotes={false} />
-        {t.readHref ? <a className="shelf-read is-primary" href={t.readHref}>Read</a> : <p>This tale is not built yet.</p>}
+        {!t.readHref && <p>This tale is not built yet.</p>}
         {t.readHref && <PackControls slug={t.slug} />}
         <p className="shelf-note">
           {scans.map((s) => (<span key={s.href}><a href={s.href} rel="noopener noreferrer">{s.label}</a>{" "}</span>))}

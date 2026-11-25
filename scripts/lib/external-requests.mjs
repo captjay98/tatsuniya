@@ -8,7 +8,7 @@ import path from "node:path";
 const REMOTE = String.raw`(?:https?:)?//(?!www\.w3\.org/)`;
 const SERVER_OK = /(?:^|\/)src\/server\//;
 const SERVER_HOSTS = /^(?:https?:)?\/\/(?:generativelanguage\.googleapis\.com|api\.spitch\.app)\b/;
-const SCANNED = /\.(?:css|scss|html|js|mjs|ts|tsx|jsx|svelte|vue|webmanifest)$/;
+const SCANNED = /\.(?:css|scss|html|js|mjs|ts|tsx|jsx|svelte|vue|webmanifest|json)$/;
 
 export function findExternalRequests(text, { target = "" } = {}) {
   const out = [];
@@ -22,6 +22,18 @@ export function findExternalRequests(text, { target = "" } = {}) {
   };
   const all = (re, f) => { for (const m of text.matchAll(new RegExp(re, "gi"))) f(m); };
   all(String.raw`<(script|img|iframe|source|audio|video|embed|object|track|input)\b[^>]*?\s(?:src|srcset|poster|data)\s*=\s*["']?(${REMOTE}[^"'\s>]+)`, (m) => add(`<${m[1].toLowerCase()}>`, m[2]));
+  // A srcset lists several candidates; any remote one is a request.
+  all(String.raw`<(img|source)\b[^>]*?\ssrcset\s*=\s*["']([^"']*)["']`, (m) => {
+    for (const cand of (m[2] ?? "").split(",")) {
+      const u = cand.trim().split(/\s+/)[0] ?? "";
+      if (new RegExp(`^${REMOTE}`, "i").test(u)) add(`<${(m[1] ?? "").toLowerCase()}>`, u);
+    }
+  });
+  all(String.raw`<form\b[^>]*?\saction\s*=\s*["']?(${REMOTE}[^"'\s>]+)`, (m) => add("<form>", m[1] ?? ""));
+  // JSON: only asset-typed keys; archive citations (sourceUrl and the like) are links, not requests.
+  if (/\.json$/i.test(target)) {
+    all(String.raw`"(?:src|srcset|poster|image|img|audio|font|script|stylesheet)"\s*:\s*"(${REMOTE}[^"\s]+)"`, (m) => add("json asset", m[1] ?? ""));
+  }
   all(String.raw`<link\b[^>]*?\shref\s*=\s*["']?(${REMOTE}[^"'\s>]+)`, (m) => add("<link>", m[1]));
   all(String.raw`url\(\s*["']?(${REMOTE}[^"')\s]+)`, (m) => add("css url()", m[1]));
   all(String.raw`@import\s+(?:url\(\s*)?["']?(${REMOTE}[^"')\s;]+)`, (m) => add("@import", m[1]));
@@ -42,7 +54,7 @@ function* walk(dir) {
 
 // Scan the listed directories under root. A directory that does not exist is reported in `missing`, never
 // silently counted as clean evidence.
-export function scanTree(root, dirs = ["src", "public"]) {
+export function scanTree(root, dirs = ["src", "public", "mocks"], { strict = false } = {}) {
   const faults = [];
   const missing = [];
   for (const d of dirs) {
@@ -53,7 +65,7 @@ export function scanTree(root, dirs = ["src", "public"]) {
       for (const v of findExternalRequests(fs.readFileSync(file, "utf8"), { target: rel })) faults.push({ file: rel, ...v });
     }
   }
-  const res = { ok: faults.length === 0, faults };
+  const res = { ok: faults.length === 0 && !(strict && missing.length), faults };
   if (missing.length) res.missing = missing;
   return res;
 }
