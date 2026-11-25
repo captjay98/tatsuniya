@@ -42,10 +42,19 @@ describe("SHELF_ENTRIES", () => {
   it("claims no more than the build has: only auta-dodo has a reader, and no entry is Complete or reviewed", () => {
     for (const e of SHELF_ENTRIES) {
       expect(["Modern Boko draft", "Coming"]).toContain(e.provenanceLabel);
-      expect(e.audioBadge).toBe("Text preview");
+      expect(e.audioBadge).toBe(e.slug === "gizo-greedy-birds" ? "synthetic voice (Gemini)" : "Text preview");
       expect(e.packBytes).toBe(0);
     }
-    expect(SHELF_ENTRIES.filter((e) => e.provenanceLabel !== "Coming").map((e) => e.slug)).toEqual(["auta-dodo"]);
+    expect(SHELF_ENTRIES.filter((e) => e.provenanceLabel !== "Coming").map((e) => e.slug)).toEqual(["auta-dodo", "gizo-greedy-birds"]);
+  });
+
+  it("gizo-greedy-birds has a reader (round r1): a Read link, Modern Boko draft, and the provider-named voice from its own beats", () => {
+    const l = landingFor("gizo-greedy-birds")!;
+    expect(l.readHref).toBe("/tales/gizo-greedy-birds/read");
+    expect(l.status).toBe("Modern Boko draft");
+    expect(l.audioBadge).toBe("synthetic voice (Gemini)");
+    const tale = JSON.parse(fs.readFileSync("public/data/tales/gizo-greedy-birds.json", "utf8")) as { beats: { audio?: { kind: string; provider: string } }[] };
+    expect(tale.beats.every((b) => b.audio?.kind === "synthetic" && b.audio.provider === "gemini")).toBe(true);
   });
 
   it("carries no Hausa title until a reviewed one can be shown (label guard, MKT 1.3)", () => {

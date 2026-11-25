@@ -1,6 +1,7 @@
 // MKT 6.1, 6.2 (MKT-R2.7, R4.1 to R4.4; MKT-P8, MKT-P14, MKT-P15). The home page after the hero, in a real browser.
 import { test, expect } from "@playwright/test";
 import { checkHtml } from "../../src/content/marketing/lib/label-guard";
+import { HAS_READER, SHELF_ENTRIES } from "../../src/lib/shelf-data";
 
 const SIZES = [{ width: 360, height: 800 }, { width: 390, height: 844 }, { width: 1440, height: 900 }];
 
@@ -35,8 +36,14 @@ test("the tales: seven launch cards in build order, three Coming, Ready only whe
   expect(slugs).toEqual(["auta-dodo", "gizo-greedy-birds", "lion-leopard", "dodo-magic-door", "water-of-ladi", "cheated-death", "baby-witch-town", "goat-hyena", "gizo-hyena-cubs", "gizo-lion"]);
   await expect(page.locator('#tales [data-launch="locked"]')).toHaveCount(7);
   await expect(page.locator('#tales [data-launch="stretch"]')).toHaveCount(3);
-  await expect(page.locator('#tales [data-status="Ready"]')).toHaveCount(1);
-  await expect(page.locator('#tales [data-tale-card="auta-dodo"] [data-provenance]')).toHaveText("Modern Boko draft");
+  // Ready is derived from the shelf reader gate (HAS_READER), never a hard-coded slug (PR-9); auta-dodo must stay in it.
+  const readable = SHELF_ENTRIES.filter((e) => e.launch === "locked" && HAS_READER.has(e.slug)).map((e) => e.slug);
+  expect(readable).toContain("auta-dodo");
+  await expect(page.locator('#tales [data-status="Ready"]')).toHaveCount(readable.length);
+  for (const s of readable) {
+    await expect(page.locator(`#tales [data-tale-card="${s}"]`)).toHaveAttribute("data-status", "Ready");
+    await expect(page.locator(`#tales [data-tale-card="${s}"] [data-provenance]`)).toHaveText("Modern Boko draft");
+  }
   for (const s of ["goat-hyena", "gizo-hyena-cubs", "gizo-lion"]) await expect(page.locator(`#tales [data-tale-card="${s}"] [data-status]`).last()).toHaveText("Coming");
   await expect(page.locator("#tales")).toContainText("Seven tales, with more to come");
   expect(await page.locator("main").innerText()).not.toMatch(/\bten tales\b/i);

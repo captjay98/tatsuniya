@@ -1,6 +1,7 @@
 // MKT 6.4 (MKT-R6.1 to R6.7; MKT-P17). /how-its-made is built from the catalogue and the review fields, prints the required statements,
 // and says "not recorded" for anything with no source. It links /sources (MKT-R10.1) and claims no review that is not on file.
 import { describe, expect, it } from "vitest";
+import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import { HowItsMadePage, howItsMadeModel } from "../../src/lib/marketing/HowItsMadePage";
@@ -67,7 +68,13 @@ describe("MKT-R6.7 and MKT-P17: derived from the catalogue and the review fields
     expect(m.rows.map((r) => r.slug)).toEqual(SHELF_ENTRIES.map((e) => e.slug));
   });
   it("a tale with no compiled text says 'not recorded' for pages, reviewer and brief", () => {
-    const r = m.rows.find((x) => x.slug === "gizo-greedy-birds")!;
+    // The set is derived from the compiled files: every catalogue tale with no file in public/data/tales is Coming; every compiled one is not.
+    const compiled = fs.readdirSync("public/data/tales").filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.replace(/\.json$/, ""));
+    const without = m.rows.filter((x) => !compiled.includes(x.slug));
+    expect(without.length).toBeGreaterThan(0);
+    for (const x of m.rows.filter((x) => compiled.includes(x.slug))) expect(x.text).not.toBe("Coming");
+    for (const x of without) expect(x.text).toBe("Coming");
+    const r = without.find((x) => x.slug === "lion-leopard")!;
     expect(r.pages).toBe("not recorded");
     expect(r.reviewer).toBe("not recorded");
     expect(r.brief).toBe("not recorded");

@@ -157,7 +157,66 @@ describe("DEPLOY-P13 exactly two writes, nothing read while reading a tale", () 
   it("no reader route or stage file calls a server function, directly or through an import (DEPLOY-R7.7)", () => {
     const entries = ["src/stage", "src/routes/tales/$slug/read"].flatMap((d) => walk(path.join(ROOT, d)));
     expect(entries.length).toBeGreaterThan(5);
-    expect(serverHits(entries)).toEqual([]);
+    expect(serverHitsAllowingReport(entries)).toEqual([]);
+  });
+
+  // Conductor ruling (25 Nov 2026, docs/decisions.md D40, owner confirms at S10): PACK-R5.3 lets the reader send one mistake report on
+  // the reader's own Send. The reading route may import exactly the `submitMistakeReport` function, once, lazily; nothing else.
+  const REPORT_IMPORT = /const\s*\{\s*submitMistakeReport\s*\}\s*=\s*await\s+import\(\s*["'](?:\.\.\/)+server\/functions["']\s*\)\s*;?/g;
+  const isReadRoute = (f: string) => /[\\/]read[\\/]index\.tsx$/.test(f);
+  /** True when the file's only server reference is the single allowed lazy import of submitMistakeReport. */
+  const onlyReportSend = (f: string): boolean => {
+    const text = fs.readFileSync(f, "utf8");
+    if ((text.match(REPORT_IMPORT) ?? []).length !== 1) return false;
+    const rest = text.replace(REPORT_IMPORT, "").replace(/submitMistakeReport/g, "");
+    return !SERVER_CALL.test(rest);
+  };
+  const serverHitsAllowingReport = (entries: string[]): string[] => {
+    const seen = new Set<string>();
+    const queue = entries.filter((f) => /\.(tsx?|jsx?|mjs)$/.test(f));
+    while (queue.length) {
+      const f = queue.pop()!;
+      if (seen.has(f)) continue;
+      seen.add(f);
+      const allowed = isReadRoute(f) && onlyReportSend(f);
+      for (const m of fs.readFileSync(f, "utf8").matchAll(/(?:from|import)\s*\(?\s*["'](\.{1,2}\/[^"']*)["']/g)) {
+        if (allowed && /server\/functions$/.test(m[1] ?? "")) continue; // the one allowed edge
+        const r = resolveImport(f, m[1] ?? "");
+        if (r && /\.(tsx?|jsx?|mjs)$/.test(r)) queue.push(r);
+      }
+    }
+    return [...seen].filter((f) => !(isReadRoute(f) && onlyReportSend(f)) && SERVER_CALL.test(fs.readFileSync(f, "utf8"))).map((f) => path.relative(ROOT, f));
+  };
+  const inTemp = (files: Record<string, string>, entry: string, run: (entry: string) => void) => {
+    const dir = fs.mkdtempSync(path.join(ROOT, "node_modules", ".r77-"));
+    try {
+      for (const [name, body] of Object.entries(files)) {
+        fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+        fs.writeFileSync(path.join(dir, name), body);
+      }
+      run(path.join(dir, entry));
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  };
+  const ONE = 'export async function send(b: unknown) {\n  const { submitMistakeReport } = await import("../../server/functions");\n  return submitMistakeReport({ data: b });\n}\n';
+  it("the one allowed lazy import of submitMistakeReport in the read route is accepted", () => {
+    inTemp({ "read/index.tsx": ONE }, "read/index.tsx", (e) => expect(serverHitsAllowingReport([e])).toEqual([]));
+  });
+  it("a second server import in the read route fails (submitWaitlist)", () => {
+    const two = ONE + 'export async function w(b: unknown) {\n  const { submitWaitlist } = await import("../../server/functions");\n  return submitWaitlist({ data: b });\n}\n';
+    inTemp({ "read/index.tsx": two }, "read/index.tsx", (e) => expect(serverHitsAllowingReport([e]).length).toBeGreaterThan(0));
+  });
+  it("importing both functions in one statement fails", () => {
+    const both = 'export async function send(b: unknown) {\n  const { submitMistakeReport, submitWaitlist } = await import("../../server/functions");\n  return [submitMistakeReport, submitWaitlist];\n}\n';
+    inTemp({ "read/index.tsx": both }, "read/index.tsx", (e) => expect(serverHitsAllowingReport([e]).length).toBeGreaterThan(0));
+  });
+  it("the waitlist wrapper imported from the read route fails", () => {
+    inTemp({ "read/index.tsx": ONE + 'import { waitlistSend } from "./waitlist-send";\nexport const x = waitlistSend;\n', "read/waitlist-send.ts": "export const waitlistSend = 1;\n" }, "read/index.tsx", (e) => expect(serverHitsAllowingReport([e]).length).toBeGreaterThan(0));
+  });
+  it("the same import in a stage file or any file that is not the read route is still a hit", () => {
+    inTemp({ "stage/engine.js": ONE.replace(/: unknown/g, "") }, "stage/engine.js", (e) => expect(serverHitsAllowingReport([e]).length).toBeGreaterThan(0));
+    inTemp({ "other/index.tsx": ONE }, "other/index.tsx", (e) => expect(serverHitsAllowingReport([e]).length).toBeGreaterThan(0));
   });
   it("the walker follows a wrapper: a file that imports a file that calls submitWaitlist is a hit", () => {
     const dir = fs.mkdtempSync(path.join(ROOT, "node_modules", ".r77-"));

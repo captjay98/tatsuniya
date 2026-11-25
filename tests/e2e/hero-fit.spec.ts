@@ -10,6 +10,8 @@ for (const vp of [{ width: 360, height: 640 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(vp);
     const problems = watch(page, baseURL);
     await page.goto("/");
+    // Review F-1: the hero island replaces the Calm markup once, after its code loads; measure the live hero (data-island="live").
+    await expect(page.locator(".mkt-hero")).toHaveAttribute("data-island", "live");
     await expect(page.locator("#hero-stage")).toBeVisible();
     const hero = (await page.locator(".mkt-hero").boundingBox())!;
     expect(hero.y + hero.height, "the hero ends inside the viewport").toBeLessThanOrEqual(vp.height + 1);

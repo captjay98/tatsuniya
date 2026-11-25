@@ -35,8 +35,8 @@ describe("READ-P16 captions follow the layers", () => {
 
   it("READ-R9.3 a beat without audio says Text preview", () => {
     expect(badgeFor({ audio: null })).toBe("Text preview");
-    expect(badgeFor({ audio: "/audio/auta-dodo/01.synthetic.opus" })).toBe("Synthetic voice");
-    expect(badgeFor({ audio: "/audio/auta-dodo/01.spitch.opus" })).toBe("Synthetic voice");
+    expect(badgeFor({ audio: "/audio/auta-dodo/01.synthetic.opus" })).toBe("synthetic voice");
+    expect(badgeFor({ audio: "/audio/auta-dodo/01.spitch.opus" })).toBe("synthetic voice");
     expect(badgeFor({ audio: "/audio/auta-dodo/01.opus" })).toBe("Human narration");
   });
 

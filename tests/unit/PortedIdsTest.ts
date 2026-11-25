@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { SHELF_ENTRIES } from "../../src/lib/shelf-data";
 
 const root = path.resolve(__dirname, "../..");
 const read = (p: string) => fs.readFileSync(path.join(root, p), "utf8");
@@ -56,7 +57,25 @@ describe("LIB-P24 built pages carry every ported id", () => {
 
   it("the tale landing page carries pack controls where a reader exists", () => {
     expect(builtPage("tales/auta-dodo")).toContain('data-pack-controls="auta-dodo"');
-    expect(builtPage("tales/gizo-greedy-birds")).not.toContain("data-pack-controls");
+    // Conductor ruling, option (b), 25 Nov 2026 (owner confirms at S10): a tale is readable only after its compile audit PASSes.
+    // src/lib/shelf-data.ts HAS_READER is that explicit gate. It is not exported, so the set is read from SHELF_ENTRIES:
+    // provenanceLabel is "Modern Boko draft" exactly for HAS_READER members (see `card` in shelf-data.ts).
+    const withReader = SHELF_ENTRIES.filter((e) => e.provenanceLabel === "Modern Boko draft").map((e) => e.slug);
+    expect(withReader).toContain("auta-dodo");
+    expect(withReader).toContain("gizo-greedy-birds");
+    const packs = Object.keys((JSON.parse(read("public/data/packs.json")) as { packs: Record<string, unknown> }).packs);
+    for (const slug of withReader) {
+      expect(fs.existsSync(path.join(root, "public/data/tales", `${slug}.json`)), `${slug} compiled`).toBe(true);
+      expect(packs, `${slug} has a pack`).toContain(slug);
+    }
+    for (const slug of withReader) expect(builtPage(`tales/${slug}`), slug).toContain(`data-pack-controls="${slug}"`);
+    // Every other built tale page (catalogue tale without a compiled reader) must have none.
+    const talesDir = path.join(root, "dist/client/tales");
+    const others = fs
+      .readdirSync(talesDir)
+      .filter((d) => fs.existsSync(path.join(talesDir, d, "index.html")) && !withReader.includes(d));
+    expect(others.length).toBeGreaterThan(0);
+    for (const slug of others) expect(builtPage(`tales/${slug}`), slug).not.toContain("data-pack-controls");
   });
 });
 

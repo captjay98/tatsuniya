@@ -24,12 +24,32 @@ describe("the preview data is the compiled tale (drift check)", () => {
     expect(p.firstBeat.ha).toBe(tale.beats[0].ha);
     expect(p.firstBeat.en).toBe(tale.beats[0].en);
     expect(p.firstBeat.page).toBe(tale.beats[0].sourcePage);
-    expect(p.plate.alt).toBe(tale.scenes[tale.beats[0].sceneId].alt);
-    expect(p.plate.avif).toBe(tale.scenes[tale.beats[0].sceneId].src);
+    expect(p.plate!.alt).toBe(tale.scenes[tale.beats[0].sceneId].alt);
+    expect(p.plate!.avif).toBe(tale.scenes[tale.beats[0].sceneId].src);
   });
-  it("only compiled tales have a preview", () => {
-    expect(Object.keys(PREVIEWS)).toEqual(["auta-dodo"]);
+  it("only compiled tales have a preview (the set is the files in public/data/tales)", () => {
+    const compiled = fs.readdirSync("public/data/tales").filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.replace(/\.json$/, "")).sort();
+    expect(Object.keys(PREVIEWS).sort()).toEqual(compiled);
+    expect(compiled).toContain("auta-dodo");
   });
+});
+
+// Compiled tales are the files in public/data/tales (not index.json). A plate and the "AI-assisted art" label show ONLY when the
+// plate file exists under public/art/<slug>/ (PL-9, UI-3, honesty): a pending plate is never drawn as a real one.
+const COMPILED: string[] = fs.readdirSync("public/data/tales").filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.replace(/\.json$/, ""));
+const plateExists = (slug: string): boolean => fs.existsSync(`public/art/${slug}`) && fs.readdirSync(`public/art/${slug}`).some((f) => /\.(avif|webp)$/.test(f));
+
+describe("a plate and its AI-assisted label only when the plate file exists", () => {
+  for (const slug of COMPILED) {
+    it(`${slug}: plate block and art label are present iff public/art/${slug}/ holds a plate file`, () => {
+      const html = render(slug);
+      const has = plateExists(slug);
+      expect(html.includes('data-mkt-media="plate"')).toBe(has);
+      expect(text(html).includes("AI-assisted art")).toBe(has);
+      if (!has) expect(html).not.toMatch(/Plate not yet made/i);
+      expect(PREVIEWS[slug]?.plate != null).toBe(has);
+    });
+  }
 });
 
 describe("MKT-R5.1, R5.2: a tale with text", () => {
@@ -61,6 +81,10 @@ describe("MKT-R5.1, R5.2: a tale with text", () => {
 });
 
 describe("MKT-R5.3: the dark-tale sentence", () => {
+  it("the landing page (withNotes false) shows no 'Summary: not recorded' placeholder (review gizo-r1)", () => {
+    const h = renderToStaticMarkup(createElement(TalePreview, { slug: "gizo-greedy-birds", withNotes: false }));
+    expect(text(h)).not.toMatch(/Summary: not recorded/);
+  });
   it("baby-witch-town says the worst is told through darkness and sound and is never drawn, and names Gentle", () => {
     const s = darkSentence("baby-witch-town")!;
     expect(s).toMatch(/told through darkness and sound/);
@@ -82,7 +106,13 @@ describe("MKT-R5.3: the dark-tale sentence", () => {
 });
 
 describe("MKT-R5.4: a tale with no text is Coming", () => {
-  for (const slug of ["gizo-greedy-birds", "baby-witch-town", "gizo-lion"]) {
+  const uncompiled = SHELF_ENTRIES.map((e) => e.slug).filter((s) => !COMPILED.includes(s));
+  it("the Coming set is every catalogue tale without a compiled file, and includes the heaviest tale and a stretch tale", () => {
+    expect(uncompiled).toContain("baby-witch-town");
+    expect(uncompiled).toContain("gizo-lion");
+    for (const s of COMPILED) expect(uncompiled).not.toContain(s);
+  });
+  for (const slug of uncompiled) {
     it(`${slug}: Coming, a waitlist link, no Read, no plate, no Hausa`, () => {
       const html = render(slug);
       expect(text(html)).toContain("Coming");

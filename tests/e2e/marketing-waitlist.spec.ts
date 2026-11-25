@@ -6,7 +6,7 @@ test("the home footer has the compact form, with the collected-fields and no-cha
   const form = page.locator("footer.mkt-foot #waitlist-compact");
   await expect(form).toBeVisible();
   await expect(form.locator("input")).toHaveCount(1);
-  await expect(form).toContainText("We keep your email and nothing else");
+  await expect(form).toContainText("We keep your email, the edition you asked about and the date you sent it, and nothing else");
   await expect(form).toContainText("Nothing is charged");
   await expect(form.locator('button[type="submit"]')).toBeEnabled();
 });

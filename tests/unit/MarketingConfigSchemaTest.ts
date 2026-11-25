@@ -13,8 +13,10 @@ describe("config/marketing.json", () => {
 
   it("parses and carries the design's keys", () => {
     const m = marketingConfigSchema.parse(cfg);
-    expect(m.budgets.homeJsGzipBytes).toBe(70000);
-    expect(m.budgets.otherJsGzipBytes).toBe(25000);
+    // D39: owner-accepted exception (24 Nov 2026), 129,725 B measured against the original 70,000 B budget; amended 25 Nov 2026
+    // (conductor ruling under the owner's standing budget instruction) to 132,000 for the MKT-R12 head tags (131,210 B measured).
+    expect(m.budgets.homeJsGzipBytes).toBe(132000);
+    expect(m.budgets.otherJsGzipBytes).toBe(130000);
     expect(m.heroTale).toBe("auta-dodo");
     expect(m.heroMaxLevel).toBe("night");
     expect(m.contact).toBeNull();

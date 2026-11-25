@@ -15,7 +15,7 @@ type Tale = { id: string; scenes: Record<string, Scene>; beats: Beat[]; source?:
 const root = path.resolve(__dirname, "../..");
 const pub = (p: string) => path.join(root, "public", p);
 // public/demo/auta-dodo.json is the stage-harness mock (scenes have no src), so only the compiled tales are checked.
-const taleFiles = readdirSync(pub("data/tales")).filter((f) => f.endsWith(".json")).map((f) => `data/tales/${f}`);
+const taleFiles = readdirSync(pub("data/tales")).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => `data/tales/${f}`);
 const load = (f: string): Tale => JSON.parse(readFileSync(pub(f), "utf8"));
 
 // A scene is "creature-bearing" when a `<scene>-creature.*` file ships beside its plate.
@@ -23,6 +23,10 @@ export function plateFaults(tale: Tale, exists: (p: string) => boolean = (p) => 
   const out: string[] = [];
   for (const [key, s] of Object.entries(tale.scenes)) {
     const alt = (s.alt ?? "").trim();
+    // A pending plate (no file, and the honest placeholder alt) is not a rendered plate: PL-9 applies to rendered plates only.
+    // A file with a placeholder alt, or a real alt with no file, is still a fault.
+    const pending = !!s.src && !exists(s.src) && /not yet made/i.test(alt) && (s.layers ?? []).length === 0;
+    if (pending) continue;
     if (alt.length < 20 || /not yet made/i.test(alt)) out.push(`${key}: placeholder or empty alt "${alt}"`);
     if (!s.src || !exists(s.src)) out.push(`${key}: plate file missing (${s.src})`);
     if (s.aiAssisted !== true) out.push(`${key}: aiAssisted is not true (UI-3)`);

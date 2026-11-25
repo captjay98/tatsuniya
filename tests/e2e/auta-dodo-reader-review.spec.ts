@@ -2,6 +2,7 @@
 // V-5, V-5b, V-6, V-8 and V-10, each as a browser check.
 import { test, expect, type Page } from "@playwright/test";
 import { openReader, setFright, useDemoFixture, watch } from "./reader-helpers";
+import { HAS_READER, SHELF_ENTRIES } from "../../src/lib/shelf-data";
 
 const box = async (page: Page, sel: string) => {
   const b = await page.locator(sel).first().boundingBox();
@@ -125,6 +126,10 @@ test.describe("V-10: the shelf", () => {
       return span.left - r.getBoundingClientRect().right;
     });
     expect(gap).toBeGreaterThanOrEqual(2);
-    await expect(page.locator("[data-tale='gizo-greedy-birds'] [data-audio-badge]")).toHaveCount(0);
+    // Derived from the shelf reader gate (PR-9): a tale with no reader claims no audio state; one with a reader shows its badge.
+    const unbuilt = SHELF_ENTRIES.filter((e) => !HAS_READER.has(e.slug));
+    expect(unbuilt.length).toBeGreaterThan(0);
+    for (const e of unbuilt) await expect(page.locator(`[data-tale='${e.slug}'] [data-audio-badge]`)).toHaveCount(0);
+    for (const e of SHELF_ENTRIES.filter((x) => HAS_READER.has(x.slug))) await expect(page.locator(`[data-tale='${e.slug}'] [data-audio-badge]`)).toHaveCount(1);
   });
 });

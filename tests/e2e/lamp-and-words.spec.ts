@@ -12,6 +12,11 @@ async function serveLampEvent(page: Page) {
     await route.fulfill({ response: res, json: tale });
   });
 }
+
+// IFACE S-6: a route.fetch still in flight when a test ends must not outlive it.
+test.afterEach(async ({ page }) => {
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+});
 const goBeat = (page: Page, i: number) => page.evaluate((n) => document.querySelectorAll<HTMLElement>(".step-dot")[n]?.click(), i);
 const lamp = (page: Page) => page.evaluate(() => document.documentElement.dataset.lamp);
 

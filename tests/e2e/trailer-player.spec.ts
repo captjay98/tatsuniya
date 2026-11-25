@@ -195,6 +195,9 @@ test("the Calm control turns the Calm cut on and off and is kept in local storag
 test("360x640: no horizontal scroll and every control is at least 44 px", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto("/");
+  // Review F-1: the trailer island replaces the poster markup once, after its code loads. Read the boxes only once the live island is
+  // mounted (data-island="live"), or a box can belong to a detached node under a loaded machine.
+  await expect(page.locator("#trailer")).toHaveAttribute("data-island", "live");
   await page.locator("#trailer").scrollIntoViewIfNeeded();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   for (const b of await page.locator("#trailer button, #trailer summary").all()) {

@@ -2,6 +2,7 @@
 // No warm reload: the first visit must leave the reader chunks cached, then offline the shell opens, and the single
 // prerendered reader shell must hydrate as the tale in the URL, not as auta-dodo.
 import { test, expect } from "@playwright/test";
+import { HAS_READER, SHELF_ENTRIES } from "../../src/lib/shelf-data";
 
 test.use({ serviceWorkers: "allow" });
 
@@ -30,10 +31,19 @@ test("the built worker is stamped, precaches the built assets, and a first visit
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
 
-  await page.goto("/tales/gizo-greedy-birds/read");
-  // Only auta-dodo has a reader today, so gizo must hydrate as "not ready", never as the auta-dodo stage the cached shell was built for.
+  // A tale with no reader (derived from the shelf gate, PR-9) must hydrate as "not ready", never as the auta-dodo stage the cached shell was built for.
+  const unbuilt = SHELF_ENTRIES.find((e) => e.launch === "locked" && !HAS_READER.has(e.slug));
+  expect(unbuilt, "at least one launch tale has no reader yet").toBeTruthy();
+  await page.goto(`/tales/${unbuilt!.slug}/read`);
   await expect(page.locator("#reader-root")).toHaveAttribute("data-status", "missing", { timeout: 15_000 });
   await expect(page.getByText("This tale is not ready to read yet.")).toBeVisible();
   await expect(page.locator("#theater-shell")).toHaveCount(0);
+  // A tale with a reader whose pack was never downloaded says so offline; it is not the auta-dodo stage either.
+  const notDownloaded = SHELF_ENTRIES.find((e) => e.launch === "locked" && HAS_READER.has(e.slug) && e.slug !== "auta-dodo");
+  if (notDownloaded) {
+    await page.goto(`/tales/${notDownloaded.slug}/read`);
+    await expect(page.locator("#reader-root")).toHaveAttribute("data-status", "not-downloaded", { timeout: 15_000 });
+    await expect(page.locator("#theater-shell")).toHaveCount(0);
+  }
   await context.setOffline(false);
 });

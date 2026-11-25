@@ -44,3 +44,12 @@ test("the in-app Reduced Motion switch also stops the reveal", async ({ page }) 
   expect(s.name).toBe("none");
   expect(s.mask).toBe("none");
 });
+
+// Review N-f: Gentle widens the lamp and removes creeping motion (fright-and-safety), so the reveal is off in Gentle too.
+test("Gentle (html[data-fright=gentle]) also stops the reveal", async ({ page }) => {
+  await page.goto("/tales/auta-dodo");
+  await page.evaluate(() => document.documentElement.setAttribute("data-fright", "gentle"));
+  const s = await page.locator(pic).evaluate((e) => { const c = getComputedStyle(e); return { name: c.animationName, mask: c.maskImage || (c as any).webkitMaskImage }; });
+  expect(s.name).toBe("none");
+  expect(s.mask).toBe("none");
+});
