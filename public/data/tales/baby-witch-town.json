@@ -48,16 +48,92 @@
   ],
   "fright": {
     "level": "full-dark",
-    "dread": [0.05,0.1,0.15,0.2,0.25,0.2,0.3,0.5,0.8,0.6,0.4,0.7,0.55,0.5,0.35,0.3,0.45,0.25,0.4,0.9,0.75,0.45,0.65,0.6,0.55,0.6,0.7,0.6,0.55,0.75,0.7,0.85,0.85,0.7,0.95,0.65,0.5,0.85,0.7,0.75,0.45,0.15,0.1,0.1,0.05],
-    "silenceBefore": [9, 20, 33, 35, 38],
+    "dread": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.2,
+      0.3,
+      0.5,
+      0.8,
+      0.6,
+      0.4,
+      0.7,
+      0.55,
+      0.5,
+      0.35,
+      0.3,
+      0.45,
+      0.25,
+      0.4,
+      0.9,
+      0.75,
+      0.45,
+      0.65,
+      0.6,
+      0.55,
+      0.6,
+      0.7,
+      0.6,
+      0.55,
+      0.75,
+      0.7,
+      0.85,
+      0.85,
+      0.7,
+      0.95,
+      0.65,
+      0.5,
+      0.85,
+      0.7,
+      0.75,
+      0.45,
+      0.15,
+      0.1,
+      0.1,
+      0.05
+    ],
+    "silenceBefore": [
+      9,
+      20,
+      33,
+      35,
+      38
+    ],
     "interactive": null,
     "events": [
-      { "beat": 9, "kind": "lamp", "score": 3 },
-      { "beat": 12, "kind": "sound", "score": 2 },
-      { "beat": 20, "kind": "sound", "score": 4 },
-      { "beat": 33, "kind": "sound", "score": 2 },
-      { "beat": 35, "kind": "lamp", "score": 4 },
-      { "beat": 38, "kind": "sound", "score": 2 }
+      {
+        "beat": 9,
+        "kind": "lamp",
+        "score": 3
+      },
+      {
+        "beat": 12,
+        "kind": "sound",
+        "score": 2
+      },
+      {
+        "beat": 20,
+        "kind": "sound",
+        "score": 4
+      },
+      {
+        "beat": 33,
+        "kind": "sound",
+        "score": 2
+      },
+      {
+        "beat": 35,
+        "kind": "lamp",
+        "score": 4
+      },
+      {
+        "beat": 38,
+        "kind": "sound",
+        "score": 2
+      }
     ],
     "budget": {
       "peakThreshold": 4,
@@ -70,7 +146,7 @@
   "scenes": {
     "s1": {
       "id": "s1",
-      "label": "Plate pending",
+      "label": "Scene 1 · The compound in the bush",
       "src": "art/baby-witch-town/s1.avif",
       "artSize": {
         "w": 1376,
@@ -80,7 +156,91 @@
       "brief": "art/briefs/baby-witch-town.md",
       "aiAssisted": true,
       "layers": [],
-      "alt": "Plate not yet made."
+      "alt": "A small mud-walled compound with a thatched entrance hut stands alone among dry thorn scrub at night. Its doorway is dark with a faint glow inside, and a footpath runs back into the dark."
+    },
+    "s2": {
+      "id": "s2",
+      "label": "Scene 2 · The dark house",
+      "src": "art/baby-witch-town/s2.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "dread-shift",
+      "brief": "art/briefs/baby-witch-town.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "A dark mud room seen from its doorway at night. Low raised mud benches with rolled reed mats stand along the left wall, timber beams run overhead, a patch of lamplight lies on the floor and a low hole opens at the foot of the far wall. The room is empty."
+    },
+    "s3": {
+      "id": "s3",
+      "label": "Scene 3 · The tree and the cow",
+      "src": "art/baby-witch-town/s3.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/baby-witch-town.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "One large bare tree with twisted roots stands on open dry ground under a grey sky, with a band of amber at the horizon. Far off at the right edge of the light, the small dark shape of a cow."
+    },
+    "s4": {
+      "id": "s4",
+      "label": "Scene 4 · The edge of the town",
+      "src": "art/baby-witch-town/s4.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/baby-witch-town.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "The edge of a town at dusk. Plastered mud houses with zigzag bands and flat roofs stand beside an empty dusty road, with upturned calabashes along the wall tops. Far down the road a column of dust turns under a dark sky."
+    },
+    "s5": {
+      "id": "s5",
+      "label": "Scene 5 · The witch's house",
+      "src": "art/baby-witch-town/s5.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "dread-shift",
+      "brief": "art/briefs/baby-witch-town.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "The inside of a smoke-darkened mud house at night. A cold hearth of three stones and grey ash lies on the floor, an empty water-pot lies tipped by the dark doorway, a woven board rests on the ground and one small lamp burns in a wall niche."
+    },
+    "s6": {
+      "id": "s6",
+      "label": "Scene 6 · The roof beams",
+      "src": "art/baby-witch-town/s6.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "dread-shift",
+      "brief": "art/briefs/baby-witch-town.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "Heavy rough timber beams under a flat roof of laid poles and mud, in a dark house. A narrow door at the bottom of the plate shows a thin line of grey light. The room is empty."
+    },
+    "s7": {
+      "id": "s7",
+      "label": "Scene 7 · The first walled town",
+      "src": "art/baby-witch-town/s7.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "reveal",
+      "brief": "art/briefs/baby-witch-town.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "A town at first light. A long new mud wall with lashed scaffold poles stands along its edge, with a gate opening in it, and stacks of folded cloaks and cloths lie on the ground in the foreground under a pale sky with an amber line at the horizon."
     }
   },
   "beats": [
@@ -88,7 +248,7 @@
       "n": 1,
       "sceneId": "s1",
       "artFocus": [
-        0.5,
+        0.6,
         0.5
       ],
       "artZoom": 1,
@@ -267,7 +427,7 @@
       "n": 2,
       "sceneId": "s1",
       "artFocus": [
-        0.5,
+        0.6,
         0.5
       ],
       "artZoom": 1,
@@ -381,10 +541,10 @@
       "n": 3,
       "sceneId": "s1",
       "artFocus": [
-        0.5,
+        0.6,
         0.5
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -550,10 +710,10 @@
       "n": 4,
       "sceneId": "s1",
       "artFocus": [
-        0.5,
+        0.6,
         0.5
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -719,10 +879,10 @@
       "n": 5,
       "sceneId": "s1",
       "artFocus": [
-        0.5,
+        0.6,
         0.5
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -871,10 +1031,10 @@
     },
     {
       "n": 6,
-      "sceneId": "s1",
+      "sceneId": "s2",
       "artFocus": [
         0.5,
-        0.5
+        0.62
       ],
       "artZoom": 1,
       "monster": false,
@@ -1075,10 +1235,10 @@
     },
     {
       "n": 7,
-      "sceneId": "s1",
+      "sceneId": "s2",
       "artFocus": [
         0.5,
-        0.5
+        0.62
       ],
       "artZoom": 1,
       "monster": false,
@@ -1309,10 +1469,10 @@
     },
     {
       "n": 8,
-      "sceneId": "s1",
+      "sceneId": "s2",
       "artFocus": [
         0.5,
-        0.5
+        0.62
       ],
       "artZoom": 1,
       "monster": false,
@@ -1423,10 +1583,10 @@
     },
     {
       "n": 9,
-      "sceneId": "s1",
+      "sceneId": "s2",
       "artFocus": [
         0.5,
-        0.5
+        0.62
       ],
       "artZoom": 1,
       "monster": false,
@@ -1527,12 +1687,12 @@
     },
     {
       "n": 10,
-      "sceneId": "s1",
+      "sceneId": "s2",
       "artFocus": [
-        0.5,
-        0.5
+        0.63,
+        0.63
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -1626,12 +1786,12 @@
     },
     {
       "n": 11,
-      "sceneId": "s1",
+      "sceneId": "s2",
       "artFocus": [
-        0.5,
-        0.5
+        0.63,
+        0.63
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -1760,10 +1920,10 @@
     },
     {
       "n": 12,
-      "sceneId": "s1",
+      "sceneId": "s2",
       "artFocus": [
         0.5,
-        0.5
+        0.62
       ],
       "artZoom": 1,
       "monster": false,
@@ -1949,10 +2109,10 @@
     },
     {
       "n": 13,
-      "sceneId": "s1",
+      "sceneId": "s3",
       "artFocus": [
-        0.5,
-        0.5
+        0.33,
+        0.45
       ],
       "artZoom": 1,
       "monster": false,
@@ -2158,12 +2318,12 @@
     },
     {
       "n": 14,
-      "sceneId": "s1",
+      "sceneId": "s3",
       "artFocus": [
-        0.5,
-        0.5
+        0.33,
+        0.45
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -2392,12 +2552,12 @@
     },
     {
       "n": 15,
-      "sceneId": "s1",
+      "sceneId": "s3",
       "artFocus": [
-        0.5,
-        0.5
+        0.8,
+        0.55
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -2656,12 +2816,12 @@
     },
     {
       "n": 16,
-      "sceneId": "s1",
+      "sceneId": "s4",
       "artFocus": [
-        0.5,
-        0.5
+        0.75,
+        0.3
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -2870,9 +3030,9 @@
     },
     {
       "n": 17,
-      "sceneId": "s1",
+      "sceneId": "s4",
       "artFocus": [
-        0.5,
+        0.3,
         0.5
       ],
       "artZoom": 1,
@@ -3059,9 +3219,9 @@
     },
     {
       "n": 18,
-      "sceneId": "s1",
+      "sceneId": "s4",
       "artFocus": [
-        0.5,
+        0.3,
         0.5
       ],
       "artZoom": 1,
@@ -3283,12 +3443,12 @@
     },
     {
       "n": 19,
-      "sceneId": "s1",
+      "sceneId": "s4",
       "artFocus": [
-        0.5,
-        0.5
+        0.3,
+        0.42
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -3417,12 +3577,12 @@
     },
     {
       "n": 20,
-      "sceneId": "s1",
+      "sceneId": "s4",
       "artFocus": [
-        0.5,
-        0.5
+        0.3,
+        0.42
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -3541,12 +3701,12 @@
     },
     {
       "n": 21,
-      "sceneId": "s1",
+      "sceneId": "s4",
       "artFocus": [
-        0.5,
-        0.5
+        0.3,
+        0.42
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -3785,10 +3945,10 @@
     },
     {
       "n": 22,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
         0.5,
-        0.5
+        0.62
       ],
       "artZoom": 1,
       "monster": false,
@@ -3894,10 +4054,10 @@
     },
     {
       "n": 23,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
         0.5,
-        0.5
+        0.62
       ],
       "artZoom": 1,
       "monster": false,
@@ -4433,10 +4593,10 @@
     },
     {
       "n": 24,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
         0.5,
-        0.5
+        0.62
       ],
       "artZoom": 1,
       "monster": false,
@@ -4582,10 +4742,10 @@
     },
     {
       "n": 25,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
-        0.5,
-        0.5
+        0.2,
+        0.6
       ],
       "artZoom": 1,
       "monster": false,
@@ -4801,10 +4961,10 @@
     },
     {
       "n": 26,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
-        0.5,
-        0.5
+        0.2,
+        0.6
       ],
       "artZoom": 1,
       "monster": false,
@@ -5090,10 +5250,10 @@
     },
     {
       "n": 27,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
         0.5,
-        0.5
+        0.62
       ],
       "artZoom": 1,
       "monster": false,
@@ -5264,10 +5424,10 @@
     },
     {
       "n": 28,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
         0.5,
-        0.5
+        0.62
       ],
       "artZoom": 1,
       "monster": false,
@@ -5363,10 +5523,10 @@
     },
     {
       "n": 29,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
         0.5,
-        0.5
+        0.62
       ],
       "artZoom": 1,
       "monster": false,
@@ -5422,12 +5582,12 @@
     },
     {
       "n": 30,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
-        0.5,
-        0.5
+        0.55,
+        0.68
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -5731,12 +5891,12 @@
     },
     {
       "n": 31,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
-        0.5,
-        0.5
+        0.55,
+        0.68
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -5890,12 +6050,12 @@
     },
     {
       "n": 32,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
-        0.5,
-        0.5
+        0.55,
+        0.68
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -6164,12 +6324,12 @@
     },
     {
       "n": 33,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
-        0.5,
-        0.5
+        0.55,
+        0.68
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -6368,12 +6528,12 @@
     },
     {
       "n": 34,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
-        0.5,
-        0.5
+        0.55,
+        0.68
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -6457,12 +6617,12 @@
     },
     {
       "n": 35,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
-        0.5,
-        0.5
+        0.55,
+        0.68
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -6926,12 +7086,12 @@
     },
     {
       "n": 36,
-      "sceneId": "s1",
+      "sceneId": "s5",
       "artFocus": [
-        0.5,
-        0.5
+        0.55,
+        0.68
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -7235,12 +7395,12 @@
     },
     {
       "n": 37,
-      "sceneId": "s1",
+      "sceneId": "s6",
       "artFocus": [
         0.5,
-        0.5
+        0.4
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -7504,12 +7664,12 @@
     },
     {
       "n": 38,
-      "sceneId": "s1",
+      "sceneId": "s6",
       "artFocus": [
         0.5,
-        0.5
+        0.4
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -7748,12 +7908,12 @@
     },
     {
       "n": 39,
-      "sceneId": "s1",
+      "sceneId": "s6",
       "artFocus": [
         0.5,
-        0.5
+        0.4
       ],
-      "artZoom": 1,
+      "artZoom": 1.1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -7882,10 +8042,10 @@
     },
     {
       "n": 40,
-      "sceneId": "s1",
+      "sceneId": "s6",
       "artFocus": [
         0.5,
-        0.5
+        0.8
       ],
       "artZoom": 1,
       "monster": false,
@@ -8131,10 +8291,10 @@
     },
     {
       "n": 41,
-      "sceneId": "s1",
+      "sceneId": "s6",
       "artFocus": [
         0.5,
-        0.5
+        0.8
       ],
       "artZoom": 1,
       "monster": false,
@@ -8185,10 +8345,10 @@
     },
     {
       "n": 42,
-      "sceneId": "s1",
+      "sceneId": "s7",
       "artFocus": [
-        0.5,
-        0.5
+        0.55,
+        0.55
       ],
       "artZoom": 1,
       "monster": false,
@@ -8479,10 +8639,10 @@
     },
     {
       "n": 43,
-      "sceneId": "s1",
+      "sceneId": "s7",
       "artFocus": [
-        0.5,
-        0.5
+        0.55,
+        0.55
       ],
       "artZoom": 1,
       "monster": false,
@@ -8648,7 +8808,7 @@
     },
     {
       "n": 44,
-      "sceneId": "s1",
+      "sceneId": "s7",
       "artFocus": [
         0.5,
         0.5
@@ -8972,7 +9132,7 @@
     },
     {
       "n": 45,
-      "sceneId": "s1",
+      "sceneId": "s7",
       "artFocus": [
         0.5,
         0.5

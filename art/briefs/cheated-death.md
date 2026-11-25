@@ -18,7 +18,9 @@ Audit: the audit step ended VERDICT: PASS for this tale (agent-checked, not revi
 1. An EMPTY plate: setting, lamp and soot palette only; no figure, no text. Objects the print names (a tree, an axe, a heap of wood, a door) are allowed.
 2. A figure CUTOUT: transparent background (generate on flat chroma green and key it, PL-5), flat dark silhouettes. The engine draws it at 0,0 over the whole plate (PL-2), so lay the figures out in plate coordinates inside the 1376x768 canvas, composite and check the bounding box (PL-3), and fix position by `magick` rescale and move, not a re-render (PL-4).
 
-Style for every plate: hand-painted gouache or woodcut warmth, ember amber on near-black soot, 16:9 (1376x768), lower third dark and quiet for the caption. Not photoreal, glossy or cartoon. The lamp (`--lx`, `--ly`) is the light that shrinks as the road goes toward Death; it reveals, the painting does not. Setting: Hausa walled city and savanna, mud-brick compounds with flat roofs and rounded corners, thorn and acacia trees, red-brown earth. No gore in any image.
+Style for every plate (updated to D41, 25 Nov 2026; earlier drafts said gouache warmth, now superseded): dark scratchboard woodcut engraving in the lineage of Goya's Black Paintings, abyssal void #030304, cracked soot-stained clay, cold ash bone #e2dcd2 highlights, dried blood-ember #a61e17 only as a faint accent (never a wound), dying tallow #c87d32 for the lamp. 16:9 (1376x768), lower quarter pitch-dark and quiet for the caption. No cozy warmth, not photoreal, glossy or cartoon.
+
+Cutouts (D41): not flat grey paper blobs. Death is a tall, stooping woman's shape with gnarled, sinewy texture in the cloth and limbs, long crooked fingers on the door frame, her face swallowed in deep hollow shadow, with two tiny pale-ash eye points at most. This is a texture and scale change only: the print gives no face, creature, skull or weapon beyond the axe, and none is added; no gore. The "flat solid-black silhouette, like cut paper" wording in the cutout prompts below means a solid dark figure, and is to be read with this D41 texture note. The lamp (`--lx`, `--ly`) is the light that shrinks as the road goes toward Death; it reveals, the painting does not. Setting: Hausa walled city and savanna, mud-brick compounds with flat roofs and rounded corners, thorn and acacia trees, red-brown earth. No gore in any image.
 
 Shared negative prompt (plates): gore, blood, wound, corpse, skull, skeleton, grim reaper, scythe, hood and cloak, European stock monster, any person, any face, text, lettering, watermark, logo, modern objects, plastic, caricature, cartoon eyes, anime, photoreal, glossy 3D, mosque front, Southwest adobe, castle, European cottage, snow, pine forest, palm jungle.
 
@@ -33,7 +35,7 @@ Beat 5 (EN pp. 441-442): "Now there was a certain town where Death lived, with h
 Beat 7 (EN p. 442): "Then the Rich Man's Son told his Father, and said "Listen to what the King's Son said to me when we were at the games (1)..."" (beats 1 to 9: the two sons, the dare, the father's offer, the saddled horse).
 
 **Empty plate**
-- **Prompt:** Hand-painted gouache with woodcut warmth. A Hausa walled city at dusk seen from an open space inside the wall: flat-roofed mud-brick compounds, a wide entrance gate in the middle distance, a large shade tree, a bare dusty ground where games and a saddled horse could stand. Warm lamp-amber low in the sky, near-black soot above. No people, no animals. 16:9.
+- **Prompt:** Dark scratchboard woodcut engraving, Goya Black Paintings chiaroscuro (D41), abyssal #030304 void, cracked soot clay, dried blood-ember #a61e17 used sparingly, dying tallow #c87d32 light. A Hausa walled city at dusk seen from an open space inside the wall: flat-roofed mud-brick compounds, a wide entrance gate in the middle distance, a large shade tree, a bare dusty ground where games and a saddled horse could stand. Warm lamp-amber low in the sky, near-black soot above. No people, no animals. 16:9.
 - **Negative prompt:** shared plate list, plus a mosque minaret as the main feature, a crowd.
 - **Composition:** gate at about (0.65, 0.45); open ground in the centre (0.4, 0.58) for a horse and rider; tree left (0.15, 0.4). Lamp wide and warm at lower left (`--lx` 0.3, `--ly` 0.62); this is the start, so the dark is not yet close. Lower third dark earth, empty.
 - **Camera:** beats 1 to 4 `artFocus` [0.5, 0.5], `artZoom` 1.0 (wide on the city); beat 5 and 6 [0.65, 0.45], 1.15 (toward the gate); beats 7 to 9 [0.4, 0.58], 1.25 (the horse being saddled).
@@ -53,7 +55,7 @@ Beat 12 (EN p. 442): "He travelled on, and on, and on, until he came upon a Blac
 Beat 14 (EN pp. 442-443): "...until he came upon a Woman who was collecting firewood..." and the bundle of wood. "So he took it, and he put all of them behind him on his Horse."
 
 **Empty plate**
-- **Prompt:** Hand-painted gouache. A long red-brown track across open savanna, dry grass and a few thorn trees, with a low mud-brick workshop yard (a roof of thatch on poles, a rough bench) to the left and a bare tree with dry branches to the right. Amber light fading low in the west, soot sky. No people, no animals. 16:9.
+- **Prompt:** Dark scratchboard woodcut engraving, Goya Black Paintings chiaroscuro (D41), abyssal #030304 void, cracked soot clay, dying tallow #c87d32 light. A long red-brown track across open savanna, dry grass and a few thorn trees, with a low mud-brick workshop yard (a roof of thatch on poles, a rough bench) to the left and a bare tree with dry branches to the right. Amber light fading low in the west, soot sky. No people, no animals. 16:9.
 - **Negative prompt:** shared plate list, plus a finished stool, a hammer, a bundle of wood already shown (the cutout carries them).
 - **Composition:** the track runs from the lower left (0.2, 0.7) to the distance (0.8, 0.5), so the rider reads as small and going away. Lamp at lower left, a little narrower than s1. Lower third dark earth, empty.
 - **Camera:** beat 10 `artFocus` [0.3, 0.5], `artZoom` 1.2; beat 12 [0.5, 0.5], 1.1; beat 14 [0.7, 0.5], 1.2 (each moves along the track).
@@ -73,7 +75,7 @@ Beat 18 (EN p. 443): "...Then Death came out, and said "Ah! Rich Man's Son, welc
 Beat 20 (EN p. 443): "Now when the Children had given the Rich Man's Son the food, and he had eaten, and was filled, he threw the remains into his haversack, and then he [remounted his Horse, and] spurred it, and galloped off."
 
 **Empty plate**
-- **Prompt:** Hand-painted gouache with woodcut warmth. A compound of mud-brick houses at the edge of farmland on a dark evening: hoed furrows in the foreground, a low wall, a doorway of a round house standing open into black, a cooking fire's glow far inside. Very little light; the sky near-black soot, a thin amber line at the horizon. No people, no animals. 16:9.
+- **Prompt:** Dark scratchboard woodcut engraving, Goya Black Paintings chiaroscuro (D41), abyssal #030304 void, cracked soot clay, dried blood-ember #a61e17 used sparingly, dying tallow #c87d32 light. A compound of mud-brick houses at the edge of farmland on a dark evening: hoed furrows in the foreground, a low wall, a doorway of a round house standing open into black, a cooking fire's glow far inside. Very little light; the sky near-black soot, a thin amber line at the horizon. No people, no animals. 16:9.
 - **Negative prompt:** shared plate list, plus a skull over the door, bones, graves, a gallows, a witch's cauldron.
 - **Composition:** open doorway at about (0.62, 0.48), black inside with a faint amber glow; farmland rows left (0.3, 0.6). Lamp at lower left but narrowed (`--lx` 0.28, `--ly` 0.64). This is the heart of the tale, so the dark is closest here. Lower third dark earth, empty.
 - **Camera:** beat 16 `artFocus` [0.35, 0.58], `artZoom` 1.1 (the farm); beat 18 [0.62, 0.48], 1.3 (the door); beat 20 [0.5, 0.5], 1.0 (wide for the gallop).
@@ -94,7 +96,7 @@ Beat 26 (EN p. 444): "...the Rich Man's Son let the bundle of wood fall, and it 
 Beat 28 (EN p. 444): "...the Rich Man's Son had reached the gate of his own city..." and beat 29: "...you will not die until God Himself kills you..."
 
 **Empty plate**
-- **Prompt:** Hand-painted gouache with woodcut warmth. A narrow red-brown road at night across savanna, hemmed in dark on both sides, with a single huge tree standing across the road in the middle distance, its roots and branches filling the track; a low mound of earth in the far distance. A thin amber band at the horizon, otherwise near-black soot. No people, no animals. 16:9.
+- **Prompt:** Dark scratchboard woodcut engraving, Goya Black Paintings chiaroscuro (D41), abyssal #030304 void, cracked soot clay, dried blood-ember #a61e17 used sparingly, dying tallow #c87d32 light. A narrow red-brown road at night across savanna, hemmed in dark on both sides, with a single huge tree standing across the road in the middle distance, its roots and branches filling the track; a low mound of earth in the far distance. A thin amber band at the horizon, otherwise near-black soot. No people, no animals. 16:9.
 - **Negative prompt:** shared plate list, plus a face in the bark, a haunted tree with eyes, a hand, a burning tree.
 - **Composition:** the great tree at about (0.55, 0.42), the road going to a point behind it at (0.75, 0.6); clear road on the left (0.25, 0.65) for the rider and the chaser. Lamp small and low at lower left (`--lx` 0.25, `--ly` 0.66); a plate for the dark, for the whole length of the chase. Lower third dark earth, empty.
 - **Camera:** beat 22 `artFocus` [0.4, 0.58], `artZoom` 1.2; beats 23 to 27 [0.55, 0.45], 1.3 (the closed road); beat 28 [0.7, 0.5], 1.0; beat 29 [0.3, 0.6], 1.15 (Death left standing).
@@ -114,7 +116,7 @@ Beat 31 to 32: the King's Son says "That is a lie!" and sends him to the Rago's 
 Beat 33 (EN p. 444): "So the Rich Man's Son went and told his Father..."
 
 **Empty plate**
-- **Prompt:** Hand-painted gouache. The entrance court of a Hausa palace or great compound at evening: a plain flat-roofed mud-brick entrance hall with a rounded doorway, a swept earthen yard, a simple bench of mud along the wall, a low lamp-glow inside. Warm amber, soot sky. No people. 16:9.
+- **Prompt:** Dark scratchboard woodcut engraving, Goya Black Paintings chiaroscuro (D41), abyssal #030304 void, cracked soot clay, dying tallow #c87d32 light. The entrance court of a Hausa palace or great compound at evening: a plain flat-roofed mud-brick entrance hall with a rounded doorway, a swept earthen yard, a simple bench of mud along the wall, a low lamp-glow inside. Warm amber, soot sky. No people. 16:9.
 - **Negative prompt:** shared plate list, plus a mosque front, a throne, a European castle.
 - **Composition:** doorway at about (0.5, 0.48), a bench at (0.25, 0.6), open yard in the centre; two figures can stand either side of the doorway. Lamp wide and warm at lower left again (home is safe), but the shadows at the edges are deeper than in s1. Lower third dark earth, empty.
 - **Camera:** beat 30 `artFocus` [0.5, 0.5], `artZoom` 1.1; beats 31 to 32 [0.5, 0.48], 1.25; beats 33 to 34 [0.3, 0.6], 1.15 (to the bench: the son talks to his father).
@@ -136,7 +138,7 @@ Beat 40 (EN p. 445): "...he ran after him, calling out "O Rich Man's Son stop.""
 Beat 41 (EN p. 445): "...you will not die until God kills you."
 
 **Empty plate**
-- **Prompt:** Hand-painted gouache with woodcut warmth. The courtyard of a large mud-brick house at night, seen from the front: a wide entrance hall with a rounded doorway on one side, a back door on the far side standing open onto the dark, a few round houses, a thin amber lamp-glow far inside. A long, empty path leads out through the back door into the savanna. Very little light. No people, no animals. 16:9.
+- **Prompt:** Dark scratchboard woodcut engraving, Goya Black Paintings chiaroscuro (D41), abyssal #030304 void, cracked soot clay, dried blood-ember #a61e17 used sparingly, dying tallow #c87d32 light. The courtyard of a large mud-brick house at night, seen from the front: a wide entrance hall with a rounded doorway on one side, a back door on the far side standing open onto the dark, a few round houses, a thin amber lamp-glow far inside. A long, empty path leads out through the back door into the savanna. Very little light. No people, no animals. 16:9.
 - **Negative prompt:** shared plate list, plus bones, a pot with a body, a table laid for a feast, blood on the ground, chains.
 - **Composition:** entrance hall left (0.25, 0.45), back door right (0.78, 0.5) open onto a far path; the empty courtyard between (0.5, 0.58). Lamp narrow and low at lower left (`--lx` 0.28, `--ly` 0.66). Lower third dark earth, empty.
 - **Camera:** beat 35 `artFocus` [0.25, 0.5], `artZoom` 1.2 (the hall and the greeting); beats 36 to 37 [0.5, 0.55], 1.0 (wide, nothing shown); beat 37 ends [0.78, 0.5], 1.3 (the open back door); beats 38 to 41 follow the path out to the right, 1.1 to 1.0.
@@ -158,7 +160,7 @@ Beat 48 (EN p. 446): "...his Horse neighed, and, when it had finished neighing, 
 Beat 50 (EN p. 446): "So the King mourned the loss of his Son."
 
 **Empty plate**
-- **Prompt:** Hand-painted gouache with woodcut warmth. An open dusty square in front of the great door of a Hausa council compound in the morning, very early, with flat-roofed mud-brick walls around and a large carved wooden door at the back. A pale warm amber sky at the edge of dawn above a still near-black soot sky, an empty cleared ground in front with a faint pale mark of hooves. No people, no horses. 16:9.
+- **Prompt:** Dark scratchboard woodcut engraving, Goya Black Paintings chiaroscuro (D41), abyssal #030304 void, cracked soot clay, dried blood-ember #a61e17 used sparingly, dying tallow #c87d32 light. An open dusty square in front of the great door of a Hausa council compound in the morning, very early, with flat-roofed mud-brick walls around and a large carved wooden door at the back. A pale warm amber sky at the edge of dawn above a still near-black soot sky, an empty cleared ground in front with a faint pale mark of hooves. No people, no horses. 16:9.
 - **Negative prompt:** shared plate list, plus a crowd, a crown, a throne, a flag, a dead horse.
 - **Composition:** great door at (0.7, 0.42); open ground centre (0.4, 0.6); hoof-marks drift to the left (0.2, 0.62), ending in plain empty ground. Lamp at lower left is small but the dawn band begins to grow (use `--dawn` for the quiet close). Lower third dark earth, empty.
 - **Camera:** beat 42 `artFocus` [0.5, 0.5], `artZoom` 1.0; beats 44 to 47 [0.55, 0.55], 1.2 (the ground); beat 48 [0.2, 0.62], 1.35 (the empty ground at left); beats 49 and 50 [0.5, 0.5], 1.0 (wide, still, quiet close).
@@ -196,3 +198,57 @@ Beat 50 (EN p. 446): "So the King mourned the loss of his Son."
 - Check each cutout face: a threat shows no brow, muzzle, ear or mouth, only two ember points (PL-1).
 
 Not reviewed by a Hausa reader.
+
+## Render log (25 Nov 2026, `date`: Wed Nov 25 18:40 WAT 2026; plate-renderer, agent-checked, not reviewed)
+
+Tool: `scripts/render-plate.mjs`, `gemini-nano-banana-2.1`, direct Gemini Image API (probe HTTP 200). Orca: `orca status --json` answered, but no owner-started plate terminals were read; every image was rendered one at a time. Budget used: `config/pack.json` `plateTargetBytes` 250000 per image (all under); pack total 1,590,202 bytes of 8,000,000 `maxBytes` for 28 files. Scratch: `build/art-scratch/cheated-death/<scene>/`. Output: `public/art/cheated-death/<scene>.avif|webp` and `<scene>-creature.avif|webp`, all 1376x768 (sips). Cutouts keep alpha (webp `Alpha: 1`; avif alpha mean 0.14 to 0.34 per file, below 1, so transparent areas exist). Terms for every image: AI-assisted art (Gemini Nano Banana 2.1); commercial-use terms NOT confirmed by the owner; needs the Hausa reader's review (D11, D29).
+
+Prompt prefix for all (D41): "Dark scratchboard woodcut engraving, Goya Black Paintings chiaroscuro, abyssal #030304 void, cracked soot clay, dried blood-ember #a61e17 used sparingly, dying tallow #c87d32 light." Then the scene text of the brief's Prompt line (plates) or Figure line (cutouts), with the shared negative lists (passed as `--negative`). The renderer appends its own "no creature / flat #00FF00 backdrop" suffix. Exact per-image prompt is the brief's Prompt text above plus this prefix, except where noted below.
+
+| Image | Attempts | webp bytes | avif bytes | sha256 (avif, first 12) |
+|---|---|---|---|---|
+| s1 plate | 1 | 108006 | 44737 | b05b875217c0 |
+| s1 cutout (young man and horse) | 1 | 36906 | 22916 | 440f30d67f7a |
+| s2 plate | 1 | 96354 | 42159 | 6a62d1bb4a60 |
+| s2 cutout (rider, three gifts) | 1 | 30784 | 22055 | 09209aba3299 |
+| s3 plate | 1 | 174530 | 67336 | 3ea995029949 |
+| s3 cutout (Death at door, farmers) | 3 | 40518 | 21427 | 3affac4585bd |
+| s4 plate | 1 | 104232 | 44038 | 5362a585b47a |
+| s4 cutout (rider, Death with axe) | 1 | 56956 | 33622 | c9487c410eb8 |
+| s5 plate | 1 | 153678 | 61848 | ea3f5a4cca4d |
+| s5 cutout (two sons) | 2 | 57268 | 30936 | 1164c107b3ba |
+| s6 plate | 1 | 102728 | 43766 | 1dade3225abe |
+| s6 cutout (rider, the Rago) | 2 | 28978 | 19595 | ab7453ec6c7b |
+| s7 plate | 1 | 70922 | 34021 | ec1afed41a0a |
+| s7 cutout (two riders) | 1 | 22400 | 17486 | fbc74ff87752 |
+
+Notes and open flags (for visual-reviewer and the Hausa reader):
+- s3 cutout: attempt 1 drew a door frame, wall slab and a visible face (rejected); attempt 2 drew a hooded reaper figure (rejected, brief forbids hood/reaper); attempt 3 prompt was changed to "tied head-wrap, not a hood", so it departs from the brief wording. The shipped figure is a stooping woman in a wrapper and head-wrap, face in shadow with two pale eye points, but a faint nose/lip profile edge is still visible (PL-1: open flag). Figure is large; rescale and move with `magick` to the doorway at (0.62, 0.46) (PL-2, PL-4); not done.
+- s4 cutout: the backdrop came back dark grey-teal, not green; keyed with `magick -fuzz 5% -transparent rgb(64,68,68)`. Unkeyed original kept as `s4-creature-unkeyed.png` in scratch. A few small holes in the cloth hatching. Death's face is in shadow; she carries the axe over her shoulder (as the print says).
+- s5 cutout: attempt 1 showed Western shirts and trousers and a gift box with a bow (rejected); attempt 2 prompt asked for Hausa robes and caps and a cloth bundle, a departure from the brief wording.
+- s6 cutout: attempt 1 returned a textured dark backdrop that could not be keyed (rejected); attempt 2 asked for a plain bright green backdrop. s6 plate has reddish wall-base stains that may read as blood; the reviewer should check (no-gore rule).
+- s7 plate: the track marks read as human footprints, not hooves; reviewer to check.
+- s1 cutout: the young man's face is partly seen in profile (he is not a threat).
+- PL-2/PL-3: no cutout has been composited over its plate or repositioned; bounding boxes are not yet checked against the placement in each scene section. PL-5 green-fringe count: not run. PL-7 architecture: not judged; Hausa reader to review (s5 and s7 gates carry geometric relief that looks Hausa-like, unverified).
+- The tale JSON still has one scene; none of these images is wired in (needs the compiler's 7-scene split). `node scripts/make-tale-previews.mjs`: not run (PR-6, no build lane check done).
+
+### Retry round 1 (Wed Nov 25 18:54:54 WAT 2026; plate-renderer, agent-checked, not reviewed)
+Answers the first review (docs/evidence/visual/plates-cheated-death.md). Tool: `scripts/render-plate.mjs`, gemini-nano-banana-2.1, probe HTTP 200. Terms for every image below: AI-assisted art (Gemini Nano Banana 2.1 / agy); commercial-use terms NOT confirmed by the owner; needs the Hausa reader's review (D11, D29). Budget: pack.plateTargetBytes 250000 per image, all under; folder total  1567163 bytes for       30 files (maxBytes 8,000,000). Scratch: build/art-scratch/cheated-death/<scene>/ (fixed composites in .../fix/).
+
+Method (PL-4): s1, s4, s6 cutouts were NOT re-rendered; they were trimmed, rescaled and moved with magick in plate coordinates (1376x768, bottoms all above y=576). s6 Rago also lifted with gamma 1.5 for contrast on the wall. s4 and s6 plates: red pixels (r>1.3g, r>1.3b, g<0.62r, lower half) desaturated with a blurred mask (s4 road now reads as a dark track, s6 wall-base stains gone). s2, s3, s5 cutouts and the s7 plate were re-rendered; extra s7 one-rider cutout rendered for beat 48.
+
+| Image | Attempts this round | Prompt (shared prefix + key text) | bbox on 1376x768 | webp bytes | avif bytes | sha256 avif (12) |
+|---|---|---|---|---|---|---|
+| s1-creature | 0 | magick rescale 37% to (0.4,0.52) | 276x249+412+275 | 15616 | 8638 | 42bea891625e |
+| s2-creature | 2 | chroma-green first prompt: one rider from behind, exactly one stool, one hammer, one bundle; magick 28% to (0.5,0.54). First attempt came back on a dark backdrop that could not be keyed (rejected) | 91x168+642+331 | 6990 | 3502 | c09641340e7d |
+| s3-creature | 2 | chroma-green first: stooping woman, back three-quarter, head turned away, no nose/lips/chin; far farmers with hoes; split and placed (0.62,0.42) and (0.25,0.6). First attempt had a dark unkeyable backdrop (rejected) | 719x334+212+174 | 18478 | 10690 | bab133868c9d |
+| s4-creature | 0 | magick split and rescale 45%: Death (0.12,0.5), rider (0.32,0.5) | 500x301+75+234 | 40680 | 22766 | 2c06cae082f7 |
+| s5-creature | 2 | chroma-green first: two Hausa men in babban riga and caps, full length, small, wide margin; magick 45% to (0.5,0.52). First attempt dark backdrop (rejected) | 407x305+484+247 | 21152 | 9715 | 894a8b54a58e |
+| s6-creature | 0 | magick split: Rago 48% at (0.25,0.48), rider 70% at (0.5,0.5), gamma 1.5 | 479x330+278+204 | 18440 | 10311 | 63952ab620ab |
+| s7-creature | 0 | magick rescale 60% to (0.4,0.5), two riders for beats 44 to 47 | 373x300+364+234 | 17514 | 10777 | 63129bfc9727 |
+| s7-creature-one | 2 | chroma-green first: one young rider on one horse from the side, robe and turban, no face; magick 42% to (0.5,0.5), for beat 48. Face area is a blank pale oval (faceless) after render | 242x261+567+254 | 14838 | 7229 | ccc95bb7249f |
+| s4 | 0 | recolour of the s4 plate (red road desaturated) | - | 149174 | 43330 | a3dba8861bac |
+| s6 | 0 | recolour of the s6 plate (wall-base red removed) | - | 146708 | 43412 | d819a41ffd92 |
+| s7 | 1 | new plate: open dusty square before a carved council door, dawn band, ground smooth, bare, no marks, no prints, no tracks; the hoof-mark line the brief asks for was dropped on purpose because the first render drew footprints | - | 161268 | 37287 | c548211d2260 |
+
+Green fringe (opaque g>0.4 and g>1.3r,b): 0 in all eight cutouts (PL-5). Flags: s3 Death is a bust (waist up) from behind with a bowed head-wrap, not full length; the compiler or reviewer should confirm it reads at the doorway. s7-creature-one is an extra file for beat 48; the compiler wires it. Hotspots must be re-derived from the shipped plates and these new boxes (PL-6). Not run: reader check at 360/390/1440, Hausa-reader review, commercial-use terms.

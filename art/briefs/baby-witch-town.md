@@ -95,6 +95,12 @@ Scene count is 7 (guideline 5 to 9; monster tale). Fractions are of the plate, o
 - Alt text: "A town at first light with a new mud wall rising along its edge, scaffold poles against it, a gap for a gate and stacks of folded cloth in the foreground."
 - Hotspots: (0.50, 0.50, 0.08) "The gate gap"; (0.22, 0.70, 0.07) "Stacked cloths and cloaks"; (0.70, 0.40, 0.07) "The new wall".
 
+## Empty plate and cutout split (updated for the render-plates step)
+
+- Every scene s1 to s7 above is an EMPTY plate brief: setting, lamp and soot palette (D41), no creature, no text, no figure in an act. Render each as a plate only.
+- Creature cutout briefs: NONE for any scene. The `witch` has no cutout (see "Creature `witch`"); violence is never drawn, silhouetted or hotspotted, darkness and sound only (FRIGHT-R6.1). A cutout request for this tale is a BLOCKED item for the owner, not a render.
+- State of the compiled tale (checked 25 Nov 2026 in `public/data/tales/baby-witch-town.json`): `scenes` holds only `s1` ("Plate pending", `art/baby-witch-town/s1.avif`) and every beat points at `s1`. Scenes s2 to s7 are this brief's plan; the compiler must add them and re-derive beat `sceneId`, `artFocus` and hotspots (PL-9) before they render.
+
 ## Cultural and architecture notes for the reviewer
 - Compound shape, roof, zaure entrance, mat and platform forms, calabash and water-pot forms and the town wall must fit a Hausa compound or town of the 1910s (PL-7): mud walls, flat or domed mud roofs, no mosque front or Southwest adobe. Flag any doubtful form for the Hausa reader.
 - Magaria is a tree named in the print; I give it an ordinary savannah tree shape and have not checked which species the reader would recognise.
@@ -109,3 +115,48 @@ Scene count is 7 (guideline 5 to 9; monster tale). Fractions are of the plate, o
 - Not run: render-plates (owner hold), any image, any alt-text visual check, any hotspot measurement (hotspots are suggestions, to be re-derived from the shipped plate, PL-6).
 
 Not reviewed by a Hausa reader.
+
+## Render log (plate-renderer, Wed Nov 25 19:18 WAT 2026; agent-checked, not reviewed)
+
+Tool: `node scripts/render-plate.mjs`, gemini-nano-banana-2.1 (probe HTTP 200), kind plate, one image at a time, one attempt each. Prompt for every image: the D41 style block above + the scene prompt in its section (compacted, "No people, no creature." appended) + the common negative prompt. Orca: `orca status --json` ok, but no owner terminals were read; sequential path used. Budget: config/pack.json plateTargetBytes 250000, all files under. Scratch: build/art-scratch/baby-witch-town/<scene>/<scene>-plate.png (1376x768). Terms for every image: AI-assisted art (Gemini Nano Banana 2.1 / agy); commercial-use terms NOT confirmed by the owner; needs the Hausa reader's review (D11, D29).
+
+| Scene | webp bytes | avif bytes | sha256 avif (12) | path |
+|---|---|---|---|---|
+| s1 | 120908 | 56513 | 697e626f84af | public/art/baby-witch-town/s1.{avif,webp} |
+| s2 | 75528 | 39140 | 395db9a65afe | .../s2 |
+| s3 | 172438 | 72757 | 6829d076236d | .../s3 |
+| s4 | 129168 | 56363 | d40a5aa076e6 | .../s4 |
+| s5 | 74146 | 40404 | 5f264a88e98c | .../s5 |
+| s6 | 106912 | 49883 | c405f6125f5f | .../s6 |
+| s7 | 88828 | 44231 | 70426d78c778 | .../s7 |
+
+Cutouts: not run for any scene (the brief has none; the witch is never drawn, FRIGHT-R6.1). No creature appears in any plate.
+
+Flags for visual-reviewer and the Hausa reader (none checked by a human):
+- s2: sleeping platforms read as European bed frames with a rolled mat, not Hausa gado; the wall hole is present, no bodies.
+- s3: a thin red line at the horizon (sunset), not blood; cow is a tiny silhouette.
+- s4: house forms and brick parapet look somewhat Southwest adobe (PL-7); calabashes read as bowls, upturned and empty; dust whirl is pale and far.
+- s5: three stones, ash, empty tipped pot, a woven board on the floor; a small oil lamp in a wall niche (not in the brief). Wall patterns look Hausa-like, unverified.
+- s6: only the beams variant rendered; a small lantern sits on the beam (modern-looking, not in the brief; may be removed or masked); the fire/glow variant is not rendered.
+- s7: sky is pale and bright, lower quarter is not fully dark; far silhouettes include tower forms that may read as a mosque (PL-7); scaffold poles, cloaks and cloths present, no people.
+- Hotspots not re-derived from the shipped plates (PL-6). Beat/scene wiring: tale JSON still one scene, compiler to add s2 to s7. `node scripts/make-tale-previews.mjs`: not run.
+
+## Render log, retry round 1 (plate-renderer, Wed Nov 25 2026, date from `date`; agent-checked, not reviewed)
+
+Tool: `node scripts/render-plate.mjs`, gemini-nano-banana-2.1 (probe HTTP 200), kind plate, one attempt each, only the three scenes rejected in the first review (s2, s4, s6). Same D41 style block; the scene prompt was rewritten to answer the reviewer; the negative prompt was extended. Budget: plateTargetBytes 250000, all under. Scratch: build/art-scratch/baby-witch-town/<scene>/<scene>-plate-r2.png. Terms for every image: AI-assisted art (Gemini Nano Banana 2.1 / agy); commercial-use terms NOT confirmed by the owner; needs the Hausa reader's review (D11, D29). No cutouts (none in the brief).
+
+- s2 (reviewer: European bed frames). Prompt change: low raised mud benches with plain rolled reed mats, smooth plastered walls, timber joists under flat mud, no pillows, bed frames or posts; negative adds bedstead, pillow, headboard. Result looked at: mud benches, rolled mats, wall hole, lamp wedge, no bodies. Ceiling planking still reads somewhat timber (Hausa reader to confirm). public/art/baby-witch-town/s2.webp 144144 B, s2.avif 68908 B (sha256 avif 9295b8f3db1c), 1376x768, 1 attempt.
+- s4 (reviewer: open calabashes, coursed blocks). Prompt change: smooth hand-plastered rounded walls with relief bands, all calabash halves upturned round side up; negative adds coursed bricks, stone blocks, masonry. Result looked at: calabashes all upturned, plastered walls, zigzag relief, dust whirl and empty road. Hausa reader to confirm the house form (somewhat Sahel-cube). s4.webp 169348 B, s4.avif 75763 B (sha256 avif a1896160fb2d), 1376x768, 1 attempt.
+- s6 (reviewer: lantern, European truss). Prompt change: rough-hewn timber beams carrying a flat mud roof with laid poles, nothing on the beams, door-line of grey light; negative adds lantern, lamp, glass, truss, rafters, purlins. Result looked at: no lantern, flat pole-and-mud roof, door line at the bottom. s6.webp 127458 B, s6.avif 60295 B (sha256 avif 00a95e5ff9c6), 1376x768, 1 attempt.
+
+Not run: `node scripts/make-tale-previews.mjs`; any browser capture; any Hausa-reader review. Tale JSON wiring (alt text, s2 to s7) is the compiler's.
+
+### s4 calabash fix (PL-4, magick only, no re-render) - Wed Nov 25 2026, 19:40 WAT
+- Why: visual-reviewer retry review rejected s4 because two calabashes on the near house wall top (about x 893-952, y 172-202 and x 953-1005, y 159-190 in the 1376x768 plate) sat open side up.
+- Method: `magick` only. (1) Painted the two bowls out with sky texture shifted down 60 px from the same plate, through a feathered polygon mask that stops 2 px above the wall-top line. (2) Cloned one of the plate's own upturned dome calabashes (68x46 at +1006+140, half-ellipse mask) onto the wall top twice (full size at +888+158, 78% at +952+160). No new figure, no new object type; palette and hatching come from the plate itself. Nothing violent.
+- Source for the fix: build/art-scratch/baby-witch-town/s4/s4-plate-r2.png (the retry render, sha256 d55904a49e4002a3b4a860dfa1bdce701e7fb1d88c7da95f5df68c6eff2c590a).
+- Fixed master: build/art-scratch/baby-witch-town/s4/s4-plate-r3-fixed.png, sha256 b5aef5ac86b056dc1b4c515a0d694964861a0580655971d7ef8fc52ee8e5cf25.
+- Shipped: public/art/baby-witch-town/s4.avif 100032 B, sha256 1f6e7a5f386dc9428833d9743f54cedb3c8df5c5c479aebcc6d99b906f115af7; public/art/baby-witch-town/s4.webp 202534 B, sha256 776cd1cce4fd586dcc2ba3af1bcec6d4ebd7298d41b393d428df6b826c5ce7a4; both 1376x768 (avif checked with sips), under plateTargetBytes 250000.
+- Pre-fix files kept in build/art-scratch/baby-witch-town/s4/prefix/ (s4.avif sha256 a1896160fb2d2eafba71de1672452c2151f2765de90fbe08b79b0a0080baaf1b, s4.webp sha256 24d2c11d5c01efab864bec68f2abc0972a0bd7889d05fd2734ddc07ba0f29c67).
+- Looked at: composite-full.png (1376 px) and composite-360.png (360 px wide), plus a 250% crop of the wall top. The near house now shows only upturned domes. The smaller calabashes on the middle house are distant and read as domes or tilted at full size (crop checked); left as they are. Agent-checked only; needs a visual-reviewer re-review and the Hausa reader. 
+- Terms: AI-assisted art (Gemini Nano Banana 2.1 / agy) with a magick edit; commercial-use terms NOT confirmed by the owner; needs the Hausa reader's review (D11, D29).

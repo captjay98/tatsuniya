@@ -85,11 +85,53 @@
       ]
     },
     "baby-witch-town": {
-      "bytes": 1679109,
+      "bytes": 2126375,
       "files": [
         {
+          "url": "/art/baby-witch-town/s1.avif",
+          "bytes": 56513,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/baby-witch-town/s2.avif",
+          "bytes": 68908,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/baby-witch-town/s3.avif",
+          "bytes": 72757,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/baby-witch-town/s4.avif",
+          "bytes": 100032,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/baby-witch-town/s5.avif",
+          "bytes": 40404,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/baby-witch-town/s6.avif",
+          "bytes": 60295,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/baby-witch-town/s7.avif",
+          "bytes": 44231,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
           "url": "/data/tales/baby-witch-town.json",
-          "bytes": 195319,
+          "bytes": 199445,
           "kind": "json",
           "lazy": false
         },
@@ -168,8 +210,74 @@
       ]
     },
     "cheated-death": {
-      "bytes": 3295466,
+      "bytes": 3684810,
       "files": [
+        {
+          "url": "/art/cheated-death/s1-creature.avif",
+          "bytes": 8638,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/cheated-death/s1.avif",
+          "bytes": 44737,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/cheated-death/s2-creature.avif",
+          "bytes": 3502,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/cheated-death/s2.avif",
+          "bytes": 42159,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/cheated-death/s3.avif",
+          "bytes": 67336,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/cheated-death/s4-creature.avif",
+          "bytes": 22766,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/cheated-death/s4.avif",
+          "bytes": 43330,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/cheated-death/s5-creature.avif",
+          "bytes": 9715,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/cheated-death/s5.avif",
+          "bytes": 61848,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/cheated-death/s6.avif",
+          "bytes": 43412,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/cheated-death/s7.avif",
+          "bytes": 37287,
+          "kind": "plate",
+          "lazy": false
+        },
         {
           "url": "/audio/cheated-death/01.synthetic.opus",
           "bytes": 32362,
@@ -472,7 +580,7 @@
         },
         {
           "url": "/data/tales/cheated-death.json",
-          "bytes": 190720,
+          "bytes": 195334,
           "kind": "json",
           "lazy": false
         },
@@ -968,8 +1076,56 @@
       ]
     },
     "water-of-ladi": {
-      "bytes": 1959040,
+      "bytes": 2564176,
       "files": [
+        {
+          "url": "/art/water-of-ladi/s1.avif",
+          "bytes": 94901,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/water-of-ladi/s3-creature.avif",
+          "bytes": 3609,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/water-of-ladi/s3.avif",
+          "bytes": 131584,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/water-of-ladi/s4.avif",
+          "bytes": 158031,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/water-of-ladi/s5-creature.avif",
+          "bytes": 18738,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/water-of-ladi/s5.avif",
+          "bytes": 106447,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/water-of-ladi/s6-creature.avif",
+          "bytes": 17383,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/water-of-ladi/s6.avif",
+          "bytes": 71401,
+          "kind": "plate",
+          "lazy": false
+        },
         {
           "url": "/audio/water-of-ladi/01.synthetic.opus",
           "bytes": 41934,
@@ -1086,7 +1242,7 @@
         },
         {
           "url": "/data/tales/water-of-ladi.json",
-          "bytes": 90820,
+          "bytes": 93862,
           "kind": "json",
           "lazy": false
         },
