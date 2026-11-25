@@ -22,7 +22,7 @@ function builtRoutes() {
     .map((m) => ({ url: m[1].trim(), src: m[2], kind: m[3], status: m[4] }))
     .filter((r) => r.status === "built");
 }
-const fileFor = (url) => (url === "/offline.html" ? "offline.html" : url === "/" ? "index.html" : `${url.replace(/^\//, "")}/index.html`);
+const fileFor = (url) => (url === "/offline.html" ? "offline.html" : url === "404" ? "404.html" : url === "/" ? "index.html" : `${url.replace(/^\//, "")}/index.html`);
 
 test("the route pin lists built routes (the test below is not looping over nothing)", () => {
   assert.ok(builtRoutes().length >= 8, `found ${builtRoutes().length}`);

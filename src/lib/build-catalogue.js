@@ -26,12 +26,14 @@ function sourceOfCandidate(c) {
  *   tales: Record<string, any>,
  *   packBytes?: Record<string, number>,
  *   release?: boolean,
+ *   done?: string[],
  * }} input
  * `tales` holds the compiled tales by slug (a slug with no compiled file is absent); `packBytes` is the pack size of
  * each built tale (interfaces 7.2); `release: true` makes a locked tale with no compiled file an error (CORP-R1.7).
  * @returns {{ index: { schemaVersion: 2, tales: any[] }, missing: string[] }} `missing` lists locked slugs left out of a working build
  */
-export function buildIndex({ candidates, launch, tales, packBytes = {}, release = false }) {
+export function buildIndex({ candidates, launch, tales, packBytes = {}, release = false, done = [] }) {
+  const doneSet = new Set(done);
   const locked = candidates.filter((c) => c.launch === "locked").map((c) => c.id);
   const stretch = candidates.filter((c) => c.launch === "stretch").map((c) => c.id);
   if (locked.length !== LOCKED_COUNT) throw new Error(`the locked set has ${locked.length} tale(s) (${locked.join(", ")}); it must be exactly ${LOCKED_COUNT}`);
@@ -51,7 +53,10 @@ export function buildIndex({ candidates, launch, tales, packBytes = {}, release 
     const lt = launch.tales[id];
     const { level, contentNotes } = levelReplacesAge(c, lt);
     const order = i + 1;
-    if (!tale) {
+    // CORP 9.11: a stretch tale is a "Coming" entry with no Read pack until its checklist is done (`done` lists those slugs),
+    // even when a compiled file already exists. It is never counted in the launch set.
+    const comingStretch = kind === "stretch" && !doneSet.has(id);
+    if (!tale || comingStretch) {
       if (kind === "locked") {
         if (release) throw new Error(`${id}: locked tale has no compiled file public/data/tales/${id}.json (CORP-R1.7); a launch tale is never replaced by a stub`);
         missing.push(id);

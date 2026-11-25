@@ -80,13 +80,13 @@ test("every one of the block's rows is covered by a usage run or a named DRIFT t
 
 test("the scripts the block marks `exists` or `new` are all present except the one named in the DRIFT test (gate.mjs is built, TATSU 2.1)", () => {
   const missing = rows.filter((r) => !fs.existsSync(path.join(root, r.script))).map((r) => r.script).sort();
-  assert.deepEqual(missing, ["scripts/check-tale-done.mjs"]);
+  assert.deepEqual(missing, []);
 });
 
-test("DRIFT IFACE 8.2: check-tale-done.mjs is in the block but not written; gate.mjs exists, is marked `exists` and the row pins exit 0 / 1 / 2", () => {
-  assert.equal(fs.existsSync(path.join(root, "scripts/check-tale-done.mjs")), false);
+test("IFACE 8.2 drift closed: check-tale-done.mjs (CORP 9.0) is written and in the block; gate.mjs exists, is marked `exists` and the row pins exit 0 / 1 / 2", () => {
+  assert.equal(fs.existsSync(path.join(root, "scripts/check-tale-done.mjs")), true);
   assert.equal(fs.existsSync(path.join(root, "scripts/gate.mjs")), true);
-  assert.ok(rows.filter((r) => /check-tale-done/.test(r.script)).every((r) => r.status === "new"), "check-tale-done is marked new in the block");
+  assert.ok(rows.some((r) => /check-tale-done/.test(r.script)), "check-tale-done is a row in the block");
   assert.equal(rows.find((r) => r.script === "scripts/gate.mjs")?.status, "exists");
   assert.match(block, /scripts\/gate\.mjs\s+exists\s+node scripts\/gate\.mjs \[--steps <json file>\] \[--out <file>\]\s+0 \/ 1 \/ 2/);
   const r = run("scripts/gate.mjs", "--bogus");

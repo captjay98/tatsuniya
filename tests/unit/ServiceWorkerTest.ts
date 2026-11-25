@@ -84,7 +84,7 @@ const TRAILER_FILES = [...new Set(TRAILER_SHOTS.flatMap((s) => [
   ...(s.creature ? [`/art/${s.creature}.avif`, `/art/${s.creature}.webp`] : []),
   ...(s.capture ? [`/${s.capture}`] : []),
 ]))];
-const FILES = [...new Set(["/offline.html", "/manifest.webmanifest", "/data/tales/index.json", "/data/packs.json", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-192.png", "/icons/icon-maskable-512.png",
+const FILES = [...new Set(["/offline.html", "/404.html", "/manifest.webmanifest", "/data/tales/index.json", "/data/packs.json", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-192.png", "/icons/icon-maskable-512.png",
   // The home hero's plate and creature (marketing 4.3, review S-3): the home page is in the shell, so its art is too.
   "/art/auta-dodo/lair.avif", "/art/auta-dodo/lair.webp", "/art/auta-dodo/lair-creature.avif", "/art/auta-dodo/lair-creature.webp",
   ...TRAILER_FILES])];

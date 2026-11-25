@@ -26,6 +26,8 @@ function verifyRoot(tale, patchConfig = (c) => c) {
   fs.writeFileSync(cfgPath, JSON.stringify(patchConfig(JSON.parse(fs.readFileSync(cfgPath, "utf8"))), null, 2));
   fs.mkdirSync(path.join(root, "public/data/tales"), { recursive: true });
   fs.writeFileSync(path.join(root, "public/data/tales/dread-fixture.json"), JSON.stringify(tale, null, 2));
+  fs.mkdirSync(path.join(root, "art/briefs"), { recursive: true }); // CORP 8.2: a compiled tale's scene brief must exist
+  fs.writeFileSync(path.join(root, "art/briefs/dread-fixture.md"), "# Plate brief: dread-fixture\n");
   fs.mkdirSync(path.join(root, "src"), { recursive: true });
   fs.symlinkSync(path.join(repo, "src/styles"), path.join(root, "src/styles"));
   fs.symlinkSync(path.join(repo, "public/fonts"), path.join(root, "public/fonts"));

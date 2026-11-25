@@ -9,6 +9,8 @@ import { checkBudget } from "../../src/stage/dread-budget.js";
 import { checkScenes } from "./scene-rules.mjs";
 import { checkPackBudget, listPackFiles } from "./pack-budget.mjs";
 import { scanTree } from "./external-requests.mjs";
+import { checkAnimationAssets, checkBabyWitchAssets, checkFlashRates } from "./animation-assets.mjs";
+import { checkBriefs } from "./art-briefs.mjs";
 
 /** TATSU-R1.4, R6.6, P4 (task 1.5): the shared no-outbound-request scanner over src, public and mocks. */
 export function checkExternalRequests(root) {
@@ -119,6 +121,10 @@ export function verifyTale(tale, ctx) {
     const scenes = checkScenes(tale, { paragraphCount });
     for (const x of scenes.faults) add("scene", x.path, x.message);
     if (Array.isArray(ctx.warnings)) for (const x of scenes.warnings) ctx.warnings.push({ file: ctx.file, path: x.path, message: x.message });
+    // CORP-R10 animation assets, CORP-R10.5 flash rates and baby-witch stills, CORP-R13 briefs and provenance.
+    for (const x of checkAnimationAssets(tale, { root: ctx.root, pack: ctx.pack })) add("animation", x.path, x.message);
+    for (const x of [...checkBabyWitchAssets(tale), ...checkFlashRates(tale)]) add("animation", x.path, x.message);
+    for (const x of checkBriefs(tale, ctx.root)) add("provenance", x.path, x.message);
     if (ctx.pack) {
       for (const x of checkPackBudget(listPackFiles(tale, ctx.root).files, ctx.pack)) add("pack", x.key, x.message);
     }

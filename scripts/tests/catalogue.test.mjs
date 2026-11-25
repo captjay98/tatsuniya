@@ -92,3 +92,63 @@ test("traceability --check exits 0", () => {
   const r = spawnSync(process.execPath, [path.join(root, "scripts/traceability.mjs"), "--check"], { encoding: "utf8" });
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
+
+// CORP 9.11 (CORP-R1.1, R1.4, R1.7; CORP-P1, CORP-P22): a stretch tale is a labelled "Coming" entry, with no Read pack
+// until its checklist is done, listed after the seven in stretch order and never counted in the launch set.
+const { buildIndex } = await import("../../src/lib/build-catalogue.js");
+const launchJson = JSON.parse(fs.readFileSync(path.join(root, "corpus/launch.json"), "utf8"));
+const builtIndex = JSON.parse(fs.readFileSync(path.join(root, "public/data/tales/index.json"), "utf8"));
+const taleOf = (id) => {
+  const e = builtIndex.tales.find((t) => t.id === id);
+  return {
+    slug: id, number: e.number, roman: e.roman, night: e.night, title: { ...e.title }, source: { ...e.source },
+    fright: { level: e.frightLevel }, review: { status: "retelling-draft", needsNativeReview: true }, status: "retelling-draft",
+    contentNotes: [...e.contentNotes], beats: [{ n: 1, ha: "x", audio: null }],
+  };
+};
+const buildWith = (extra = {}) => {
+  const tales = Object.fromEntries(LAUNCH_ORDER.map((id) => [id, taleOf(id)]));
+  tales["goat-hyena"] = taleOf("goat-hyena");
+  const packBytes = Object.fromEntries(Object.keys(tales).map((id) => [id, 123456]));
+  return buildIndex({ candidates, launch: launchJson, tales, packBytes, release: true, ...extra }).index.tales;
+};
+
+test("catalogue builder: a compiled stretch tale with no finished checklist stays a Coming entry with no Read pack", () => {
+  const e = buildWith().find((t) => t.id === "goat-hyena");
+  assert.equal(e.launch, "stretch");
+  assert.equal(e.provenanceLabel, "Coming");
+  assert.equal(e.packBytes, 0);
+  assert.equal(e.audioBadge, "Text preview");
+  assert.equal(e.free, false);
+});
+
+test("catalogue builder: a stretch tale whose checklist is done gets its pack and its honest label, and still counts as stretch", () => {
+  const e = buildWith({ done: ["goat-hyena"] }).find((t) => t.id === "goat-hyena");
+  assert.equal(e.launch, "stretch");
+  assert.equal(e.packBytes, 123456);
+  assert.equal(e.provenanceLabel, "Modern Boko draft");
+});
+
+test("catalogue builder: seven launch entries in build order, then the stretch entries in stretch order, never counted as launch", () => {
+  const entries = buildWith();
+  assert.deepEqual(entries.map((t) => t.id), [...LAUNCH_ORDER, ...STRETCH_ORDER]);
+  assert.deepEqual(entries.map((t) => t.order), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(entries.filter((t) => t.launch === "locked").length, 7);
+  assert.equal(entries.filter((t) => t.launch === "stretch").length, 3);
+  assert.deepEqual(entries.filter((t) => t.launch === "locked").map((t) => t.id), LAUNCH_ORDER);
+});
+
+test("catalogue builder: only launch tales are free, exactly the free tier", () => {
+  const entries = buildWith({ done: STRETCH_ORDER });
+  assert.deepEqual(entries.filter((t) => t.free).map((t) => t.id), FREE_TIER);
+  for (const t of entries.filter((x) => x.launch === "stretch")) assert.equal(t.free, false);
+});
+
+test("the built index.json lists the stretch tales as Coming with no pack", () => {
+  for (const id of STRETCH_ORDER) {
+    const e = builtIndex.tales.find((t) => t.id === id);
+    assert.equal(e.launch, "stretch");
+    assert.equal(e.packBytes, 0, id);
+    assert.equal(e.provenanceLabel, "Coming", id);
+  }
+});

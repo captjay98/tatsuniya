@@ -94,10 +94,10 @@ describe("iface:service-worker pin: shell list", () => {
     }
   });
 
-  it("DRIFT SF-2: the block lists 'the 404 page' in the shell; sw.js has no 404 entry because the route is task 6.9", () => {
+  it("SF-2 closed by MKT 6.9: the block lists 'the 404 page' in the shell, and sw.js precaches /404.html, the file the splat route prerenders", () => {
     expect(block).toMatch(/the 404 page/);
-    expect(SRC).not.toMatch(/404\.html|"\/404"/);
-    expect(fs.existsSync(path.join(ROOT, "src/routes/$.tsx"))).toBe(false);
+    expect(SRC).toMatch(/"\/404\.html"/);
+    expect(fs.existsSync(path.join(ROOT, "src/routes/$.tsx"))).toBe(true);
     expect(ISSUES).toMatch(/IFACE 6\.1 DRIFT SF-2/);
   });
 });

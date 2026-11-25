@@ -31,9 +31,9 @@ function rows(text) {
 const table = rows(block);
 const routeRows = table.filter((r) => r.file.startsWith("src/routes/") && !r.file.endsWith("__root.tsx"));
 
-test("the block parses to twelve rows with five columns each", () => {
-  assert.equal(table.length, 12);
-  assert.deepEqual(table.map((r) => r.urlPath), ["/", "/shelf", "/tales", "/tales/:slug", "/tales/:slug/read", "/judges", "/sources", "/pricing", "/how-its-made", "/faq", "(root layout)", "Offline fallback"]);
+test("the block parses to fourteen rows with five columns each", () => {
+  assert.equal(table.length, 14);
+  assert.deepEqual(table.map((r) => r.urlPath), ["/", "/shelf", "/tales", "/tales/:slug", "/tales/:slug/read", "/judges", "/sources", "/pricing", "/how-its-made", "/faq", "/press", "/$", "(root layout)", "Offline fallback"]);
 });
 
 test("the generated route tree's full paths are exactly the block's route paths", () => {
@@ -64,7 +64,9 @@ test("offline column: only the reader route says 'pack cache'; every other route
 test("shell cache rows are in the service worker's route list; the reader is served from the cached reader shell", () => {
   const routes = /const ROUTES = \[([^\]]*)\]/.exec(sw)?.[1] ?? "";
   const listed = [...routes.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-  for (const r of routeRows.filter((x) => x.offline === "shell cache" && !x.urlPath.includes(":"))) assert.ok(listed.includes(r.urlPath), `${r.urlPath} in sw.js ROUTES`);
+  for (const r of routeRows.filter((x) => x.offline === "shell cache" && !x.urlPath.includes(":") && x.urlPath !== "/$")) assert.ok(listed.includes(r.urlPath), `${r.urlPath} in sw.js ROUTES`);
+  // The splat 404 route has no path of its own: its shell copy is the prerendered /404.html, in FILES (marketing 6.9).
+  assert.match(sw, /FILES = \[\s*OFFLINE_URL, "\/404\.html"/);
   assert.match(sw, /SLUGS\.map\(function \(s\) \{ return "\/tales\/" \+ s; \}\)/); // /tales/:slug is the per-slug list
   assert.match(sw, /const OFFLINE_URL = "\/offline\.html"/);
   assert.match(sw, /const READER_SHELL = "\/tales\/auta-dodo\/read"/);
@@ -77,6 +79,11 @@ test("owner column: every owner is one of the named specs, in the block's order 
 
 test("each route file declares its own path (directory routes only, index.tsx for a page)", () => {
   for (const r of routeRows) {
+    if (r.urlPath === "/$") { // the splat 404 route: one file at the routes root, declared without a trailing slash (marketing 6.9)
+      assert.equal(r.file, "src/routes/$.tsx");
+      assert.ok(read(r.file).includes('createFileRoute("/$")'), `${r.file} declares /$`);
+      continue;
+    }
     const id = r.urlPath.replace(/:(\w+)/g, "$$$1") + (r.urlPath === "/" ? "" : "/");
     assert.ok(read(r.file).includes(`createFileRoute("${id}")`), `${r.file} declares ${id}`);
     assert.equal(path.basename(r.file), "index.tsx", r.file);

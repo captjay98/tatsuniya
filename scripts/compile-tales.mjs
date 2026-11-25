@@ -14,6 +14,7 @@ import { buildIndex } from "../src/lib/build-catalogue.js";
 import { readCatalogue } from "./lib/catalogue.mjs";
 import { loadPackConfig } from "./lib/pack-config.mjs";
 import { checkPackBudget, listPackFiles } from "./lib/pack-budget.mjs";
+import { checkTaleDone } from "./lib/tale-done.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const usage = (msg) => { process.stderr.write(`compile-tales: ${msg}\nUsage: node scripts/compile-tales.mjs --tale <slug> [--check] [--root <dir>]\n`); process.exit(2); };
@@ -77,8 +78,10 @@ function buildCatalogueIndex() {
     tales[id] = readJson(rel);
     packBytes[id] = fs.statSync(path.join(root, rel)).size + dirBytes(`public/audio/${id}`);
   }
+  // CORP 9.11: a stretch tale gets its Read pack in the index only once check-tale-done says it is done.
+  const done = (launch.stretchOrder ?? []).filter((id) => tales[id] && checkTaleDone(root, id).ok);
   let built;
-  try { built = buildIndex({ candidates, launch, tales, packBytes, release }); } catch (e) { fail(e instanceof Error ? e.message : String(e)); }
+  try { built = buildIndex({ candidates, launch, tales, packBytes, release, done }); } catch (e) { fail(e instanceof Error ? e.message : String(e)); }
   const rel = "public/data/tales/index.json";
   const text = `${JSON.stringify(built.index, null, 2)}\n`;
   if (check) {

@@ -71,6 +71,8 @@ function makeRoot(tale, { audioFiles = {} } = {}) {
   fs.mkdirSync(path.join(root, "public/data/tales"), { recursive: true });
   fs.mkdirSync(path.join(root, "public/data/tales"), { recursive: true });
   fs.writeFileSync(path.join(root, "public/data/tales/test-tale.json"), JSON.stringify(tale, null, 2));
+  fs.mkdirSync(path.join(root, "art/briefs"), { recursive: true }); // CORP 8.2: a compiled tale's scene brief must exist
+  fs.writeFileSync(path.join(root, "art/briefs/test-tale.md"), "# Plate brief: test-tale\n");
   fs.writeFileSync(path.join(root, "public/data/tales/index.json"), "not a tale, must be skipped");
   fs.mkdirSync(path.join(root, "src"), { recursive: true });
   fs.symlinkSync(path.join(repo, "src/styles"), path.join(root, "src/styles"));

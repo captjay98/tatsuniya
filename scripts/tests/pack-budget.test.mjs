@@ -129,6 +129,8 @@ function makeRoot({ pack = {}, plateBytes = 0 } = {}) {
   w("corpus/launch.json", LAUNCH);
   w("corpus/clean/test-tale.json", TRANSCRIPT);
   w("corpus/clean/test-tale.boko.md", BOKO);
+  fs.mkdirSync(path.join(root, "art/briefs"), { recursive: true }); // CORP 8.2: a compiled tale's scene brief must exist
+  w("art/briefs/test-tale.md", "# Plate brief: test-tale\n");
   fs.mkdirSync(path.join(root, "src"), { recursive: true });
   fs.mkdirSync(path.join(root, "public"), { recursive: true });
   fs.symlinkSync(path.join(repo, "src/styles"), path.join(root, "src/styles"));

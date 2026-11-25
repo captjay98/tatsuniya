@@ -790,7 +790,7 @@
       ]
     },
     "gizo-greedy-birds": {
-      "bytes": 1243113,
+      "bytes": 1247743,
       "files": [
         {
           "url": "/art/gizo-greedy-birds/s1-creature.avif",
@@ -838,6 +838,12 @@
           "url": "/art/gizo-greedy-birds/s4.avif",
           "bytes": 73160,
           "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/gizo-greedy-birds/s5-creature.avif",
+          "bytes": 4425,
+          "kind": "layer",
           "lazy": false
         },
         {
@@ -908,7 +914,7 @@
         },
         {
           "url": "/data/tales/gizo-greedy-birds.json",
-          "bytes": 45645,
+          "bytes": 45850,
           "kind": "json",
           "lazy": false
         },

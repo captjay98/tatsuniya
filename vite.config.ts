@@ -25,7 +25,14 @@ export default defineConfig({
   build: { cssTarget: "chrome91", cssMinify: false },
   plugins: [
     tanstackStart({
-      prerender: { enabled: true, crawlLinks: true, failOnError: true },
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+        failOnError: true,
+        // MKT 6.7: the press page links files (SVG, JPEG, text). The crawler would fetch and rewrite them as text, which corrupts a
+        // JPEG in dist; public/ already copies them byte for byte, so only pages (no file extension, or .html) are prerendered.
+        filter: (page: { path: string }) => { const p = page.path.split(/[?#]/)[0] ?? ""; return !/\.[a-z0-9]+$/i.test(p) || p.endsWith(".html"); },
+      },
       pages: [
         { path: "/" },
         { path: "/shelf" },
@@ -35,6 +42,9 @@ export default defineConfig({
         { path: "/pricing" },
         { path: "/how-its-made" },
         { path: "/faq" },
+        { path: "/press" },
+        // MKT 6.9: the splat route answers /404 with 200 for the prerenderer only; the file is the static host's 404 page.
+        { path: "/404", prerender: { outputPath: "/404.html", autoSubfolderIndex: false } },
         ...taleSlugs.map((slug) => ({ path: `/tales/${slug}` })),
       ],
     }),

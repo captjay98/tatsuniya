@@ -34,6 +34,8 @@ export function listPackFiles(tale, root, opts = {}) {
     add(s?.src, "plate");
     for (const l of Array.isArray(s?.layers) ? s.layers : []) add(l?.src, "layer");
     add(s?.atlas?.src, "sprite");
+    // An effect ref that is a path names a lazy module file (kind "shader"); a built-in ref (fog) names none.
+    for (const e of Array.isArray(s?.effects) ? s.effects : []) if (typeof e?.ref === "string" && e.ref.includes("/")) add(e.ref, "shader");
     for (const c of Array.isArray(s?.clips) ? s.clips : []) {
       add(c?.src, "clip", c?.bytes);
       add(c?.poster, "poster");

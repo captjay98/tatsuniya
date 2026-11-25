@@ -21,7 +21,13 @@ export function provenanceLabel(tale) {
   if (!r || r.needsNativeReview !== false) return DRAFT_LABEL;
   if (!named(r.by) || !dated(r.date)) return DRAFT_LABEL;
   if (/^\s*agent/i.test(r.by)) return DRAFT_LABEL; // an agent check is never a human review
-  if (r.status === "complete") return "Complete";
+  // TATSU-R2.8: "Complete" also needs a source page on every beat. A tale object that carries no beats array at all
+  // (a bare review block) is judged on its review alone; a real tale always carries its beats.
+  if (r.status === "complete") {
+    const beats = tale?.beats;
+    if (Array.isArray(beats) && (beats.length === 0 || !beats.every((b) => typeof b?.sourcePage === "string" && b.sourcePage.trim() !== ""))) return DRAFT_LABEL;
+    return "Complete";
+  }
   if (r.status === "reviewed") return "Modern Boko";
   return DRAFT_LABEL;
 }

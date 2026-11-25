@@ -32,9 +32,9 @@ function walk(dir) {
 
 const routeRows = () => tableRows().filter((r) => r.file.startsWith("src/routes/"));
 
-test("the table parses to the 11 route files and the offline fallback", () => {
+test("the table parses to the 13 route files and the offline fallback", () => {
   const rows = tableRows();
-  assert.equal(rows.length, 12); // 10 until marketing 6.4 and 6.6 moved /how-its-made and /faq in (docs/spec-issues.md, 24 Nov 2026)
+  assert.equal(rows.length, 14); // 10 until marketing 6.4 and 6.6 moved /how-its-made and /faq in; 12 until 6.7 and 6.9 moved /press and the 404 splat route in (docs/spec-issues.md)
   assert.ok(rows.some((r) => r.file === "public/offline.html"));
 });
 
@@ -54,7 +54,8 @@ test("no flat dot-named route file (R5.1, R5.2, P9)", () => {
   for (const f of walk("src/routes")) {
     const base = path.basename(f).replace(/\.(tsx|ts)$/, "");
     assert.ok(!base.includes(".") || base === "__root", `dot-named route file: ${f}`);
-    assert.ok(["index", "route", "__root"].includes(base), `not index/route/__root: ${f}`);
+    // `$` is the one splat route, the 404 route the table pins at src/routes/$.tsx (marketing 6.9); it is not a dot-named page.
+    assert.ok(["index", "route", "__root"].includes(base) || f === "src/routes/$.tsx", `not index/route/__root: ${f}`);
   }
 });
 
@@ -76,7 +77,7 @@ test("render modes: only the reader route is client-only (R5.4)", () => {
 
 test("each route file declares the path the table gives (R5.3)", () => {
   for (const r of routeRows().filter((x) => !x.file.endsWith("__root.tsx"))) {
-    const id = r.urlPath.replace(/:(\w+)/g, "$$$1") + (r.urlPath === "/" ? "" : "/");
+    const id = r.urlPath.replace(/:(\w+)/g, "$$$1") + (r.urlPath === "/" || r.urlPath === "/$" ? "" : "/");
     assert.ok(read(r.file).includes(`createFileRoute("${id}")`), `${r.file} should declare ${id}`);
   }
 });

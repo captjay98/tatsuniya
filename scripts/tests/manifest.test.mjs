@@ -21,8 +21,8 @@ test("P13: the manifest has the required members and the soot colours", () => {
   assert.ok(typeof m.short_name === "string" && m.short_name.length > 0 && m.short_name.length <= 12);
   assert.equal(m.start_url, "/shelf"); // D18 MKT-OP1: never "/"
   assert.equal(m.display, "standalone");
-  assert.equal(m.theme_color, "#09070a");
-  assert.equal(m.background_color, "#09070a");
+  assert.equal(m.theme_color, "#030304");
+  assert.equal(m.background_color, "#030304");
   assert.ok(m.scope === undefined || m.scope === "/");
   assert.ok(typeof m.description === "string" && m.description.length > 0);
 });
