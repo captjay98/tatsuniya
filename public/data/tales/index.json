@@ -31,7 +31,7 @@
         "marriage/wives",
         "death"
       ],
-      "packBytes": 901862
+      "packBytes": 901995
     },
     {
       "id": "gizo-greedy-birds",
@@ -61,6 +61,33 @@
       "packBytes": 484970
     },
     {
+      "id": "lion-leopard",
+      "slug": "lion-leopard",
+      "number": 22,
+      "roman": "XXII",
+      "night": 1,
+      "title": {
+        "ha": "Zaki da Damisa",
+        "en": "The Lion and the Leopard"
+      },
+      "source": {
+        "collection": "rattray-1913",
+        "story": 22
+      },
+      "frightLevel": "gentle",
+      "status": "retelling-draft",
+      "audioBadge": "Text + synthetic audio (Gemini)",
+      "provenanceLabel": "Modern Boko draft",
+      "launch": "locked",
+      "order": 3,
+      "free": true,
+      "minutes": 2,
+      "contentNotes": [
+        "killing"
+      ],
+      "packBytes": 507901
+    },
+    {
       "id": "dodo-magic-door",
       "slug": "dodo-magic-door",
       "number": 14,
@@ -76,7 +103,7 @@
       },
       "frightLevel": "full-dark",
       "status": "retelling-draft",
-      "audioBadge": "Text preview",
+      "audioBadge": "Text + synthetic audio (Gemini)",
       "provenanceLabel": "Modern Boko draft",
       "launch": "locked",
       "order": 4,
@@ -87,7 +114,7 @@
         "eating people",
         "marriage/wives"
       ],
-      "packBytes": 706591
+      "packBytes": 709738
     },
     {
       "id": "water-of-ladi",
@@ -105,7 +132,7 @@
       },
       "frightLevel": "night",
       "status": "retelling-draft",
-      "audioBadge": "Text preview",
+      "audioBadge": "Text + synthetic audio (Gemini)",
       "provenanceLabel": "Modern Boko draft",
       "launch": "locked",
       "order": 5,
@@ -115,7 +142,67 @@
         "eating people",
         "death"
       ],
-      "packBytes": 87231
+      "packBytes": 1316369
+    },
+    {
+      "id": "cheated-death",
+      "slug": "cheated-death",
+      "number": 96,
+      "roman": "XCVI",
+      "night": 3,
+      "title": {
+        "ha": "Ɗan Mai Kuɗi da Ɗan Sarki",
+        "en": "The Boy Who Cheated Death"
+      },
+      "source": {
+        "collection": "tremearne-1913-1914",
+        "story": 96
+      },
+      "frightLevel": "full-dark",
+      "status": "retelling-draft",
+      "audioBadge": "Text + synthetic audio (Gemini)",
+      "provenanceLabel": "Modern Boko draft",
+      "launch": "locked",
+      "order": 6,
+      "free": false,
+      "minutes": 14,
+      "contentNotes": [
+        "killing",
+        "eating people",
+        "slavery",
+        "marriage/wives",
+        "death"
+      ],
+      "packBytes": 2184392
+    },
+    {
+      "id": "baby-witch-town",
+      "slug": "baby-witch-town",
+      "number": 8,
+      "roman": "VIII",
+      "night": 3,
+      "title": {
+        "ha": "Tatsuniyar Maya",
+        "en": "The Baby Who Outwitted the Witch and Built the First Walled Town"
+      },
+      "source": {
+        "collection": "rattray-1913",
+        "story": 8
+      },
+      "frightLevel": "full-dark",
+      "status": "retelling-draft",
+      "audioBadge": "Text preview",
+      "provenanceLabel": "Modern Boko draft",
+      "launch": "locked",
+      "order": 7,
+      "free": false,
+      "minutes": 17,
+      "contentNotes": [
+        "killing",
+        "beating",
+        "death"
+      ],
+      "packBytes": 761652
     },
     {
       "id": "goat-hyena",

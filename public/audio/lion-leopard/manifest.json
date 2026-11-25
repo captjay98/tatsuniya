@@ -1,0 +1,106 @@
+{
+  "label": "synthetic",
+  "note": "Synthetic voice (Gemini). Not human narration. Not a reviewed reading.",
+  "tale": "lion-leopard",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_qeanv3czt2hb",
+  "speed": 1,
+  "format": "ogg_opus",
+  "style": "Warm, unhurried Northern Nigerian Hausa fireside storytelling, clear glottalized consonants (ɓ, ɗ, ƙ).",
+  "paidPack": false,
+  "haReview": "unreviewed (listening material)",
+  "entries": [
+    {
+      "n": 1,
+      "file": "01.synthetic.opus",
+      "key": "be04462d79ab892a1efdfb259675f68ad19b01a7d67f4fcaa82f64a262b24579",
+      "chars": 121,
+      "status": "generated",
+      "bytes": 63105,
+      "sha256": "7b983495e06312d33a790add54f0b45bf2239ff88f1a4c473404ae63abe43099"
+    },
+    {
+      "n": 2,
+      "file": "02.synthetic.opus",
+      "key": "053944fbdbd41a1b7ebfb7487c394d958d107d57e3252a6190f48af5fcae17b8",
+      "chars": 101,
+      "status": "generated",
+      "bytes": 45752,
+      "sha256": "0a32b4736bf61516f1a970dfca86f37b378edca71ddbe930df9ad31f33754a33"
+    },
+    {
+      "n": 3,
+      "file": "03.synthetic.opus",
+      "key": "f24da8de773b5c60fcfe0408c1d98fd13e8e4f4be0c5bbebe06374bd7d9f611e",
+      "chars": 103,
+      "status": "generated",
+      "bytes": 41371,
+      "sha256": "f793fadc87449ccf1b48f1f2ebf81631cd4f9e6094756ddbf30d1e678f5e075f"
+    },
+    {
+      "n": 4,
+      "file": "04.synthetic.opus",
+      "key": "7609d5f22c4912ebcf2f81720ca0c655fc3e8822e7e1f0404372807ec4fdd4c5",
+      "chars": 38,
+      "status": "generated",
+      "bytes": 23825,
+      "sha256": "7d768ac9ab5dee519187fdf9afdfe9f2860c98f473816d43e14317787f7f2853"
+    },
+    {
+      "n": 5,
+      "file": "05.synthetic.opus",
+      "key": "33e4aca7191e66f435b413c4b8e44e9d59a155f7ab7047abcdf79d8c6f7f34e1",
+      "chars": 178,
+      "status": "generated",
+      "bytes": 69463,
+      "sha256": "2d6ff58bcdaadcf39088fec68fb3a545f6da5d9668da7000bbe1becbae8d247b"
+    },
+    {
+      "n": 6,
+      "file": "06.synthetic.opus",
+      "key": "3df3c91ff1f5a733fcaf96ff99c4e0608d6d0d70d30c4e3b66df2d75cf475075",
+      "chars": 110,
+      "status": "generated",
+      "bytes": 98688,
+      "sha256": "fcf2371c6aad57faee3d6ba00ba7ca4f8a74f0b8d4b78a7f9bca11c89862b6d8"
+    },
+    {
+      "n": 7,
+      "file": "07.synthetic.opus",
+      "key": "f61e9b145c1bc9ed361cd2140982d91671c8c5ded2f40e6065ada325d6fe3f4f",
+      "chars": 89,
+      "status": "generated",
+      "bytes": 37007,
+      "sha256": "e93f3cf9f08d744b3d5612bd8fa6b983661b754400ead4ddcc632ea7067ae779"
+    },
+    {
+      "n": 8,
+      "file": "08.synthetic.opus",
+      "key": "c322cbd0c60312431c88ea892dfc88f357b8a6b4e46ae4536deac055048884e0",
+      "chars": 120,
+      "status": "generated",
+      "bytes": 49338,
+      "sha256": "bf2d1ff1389765d45d56226b95e7df1f974c2db85c0e2dde7f94493afdcc3526"
+    },
+    {
+      "n": 9,
+      "file": "09.synthetic.opus",
+      "key": "e5c8022da3fb83b4e0c4c0afbc402435fa9a22456b68fed1ee195fabc2ce471c",
+      "chars": 39,
+      "status": "generated",
+      "bytes": 15804,
+      "sha256": "fec07ba8ae67267b879a161fd4042482d42a6b78411d3fb9d5d3be3746e55584"
+    },
+    {
+      "n": 10,
+      "file": "10.synthetic.opus",
+      "key": "e930d6bdc0e40a6dee47b4910eb5fe1a33600753bad67ae9d24dfd9cf3518130",
+      "chars": 32,
+      "status": "generated",
+      "bytes": 24336,
+      "sha256": "f3ba1b7786d99e763a602a5accca4cb3239c539892faf383af2c99fc128267d0"
+    }
+  ],
+  "skipped": []
+}

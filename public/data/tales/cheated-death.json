@@ -1,0 +1,8653 @@
+{
+  "schemaVersion": 2,
+  "id": "cheated-death",
+  "slug": "cheated-death",
+  "number": 96,
+  "shortId": "96",
+  "roman": "XCVI",
+  "night": 3,
+  "status": "retelling-draft",
+  "title": {
+    "ha": "Ɗan Mai Kuɗi da Ɗan Sarki",
+    "en": "The Boy Who Cheated Death"
+  },
+  "source": {
+    "collection": "tremearne-1913-1914",
+    "work": "Hausa Superstitions and Customs (1913) & Hausa Folk-Tales (1914)",
+    "author": "Hausa oral tradition (recorded in Northern Nigeria)",
+    "collectorTranslator": "A. J. N. Tremearne",
+    "year": 1913,
+    "hausaYear": 1914,
+    "story": 96,
+    "pages": "EN pp. 441-446 · HA pp. 164-166",
+    "hasAjami": false,
+    "scans": {
+      "primary": "https://archive.org/details/cu31924026472278",
+      "hausa": "https://archive.org/details/cu31924026919518"
+    },
+    "editorialNotes": [
+      "Comparative note by A. J. N. Tremearne, Hausa Superstitions and Customs (1913), p. 446, lines 25-35, printed after the end of the tale. It is the editor's note, not part of the telling, and is shown as an attributed note. Printed text: 'In a Sierra Leone story (Cronise and Ward, page 292) a Girl and her Dog go with the Ghosts to their country—which was far away on the other side of a big, big valley—and the Ghosts disappear one by one, until she is left alone with the one whom she has followed, and his house is furthest away. The Ghosts come and try to kill her, but she is saved by her Dog—which can see \" dem die pusson \"—on condition that she never calls him \" Dog \" again. All goes well for a time after their return, but one day she uses the word in a fit of anger, and falls dead.' Reading notes (agent-checked, not reviewed): the dashes are printed unspaced; a stray mark before 'which' is a speck; the running head 'THE CANNIBAL KING 447' that follows in the OCR is the head of p. 447 and is not text. The Sierra Leone dialect ('dem die pusson') is the print's own; it is quoted, not our wording."
+    ]
+  },
+  "narrator": {
+    "name": "No narration yet",
+    "dialect": null,
+    "year": 1914
+  },
+  "review": {
+    "status": "retelling-draft",
+    "by": null,
+    "date": null,
+    "haSha256": "1ee46341b9a7bb47dcef450141cc51e5ba7e75d726aa6a9ef27afb1094e82e41",
+    "needsNativeReview": true,
+    "linguistToneReviewed": false,
+    "note": "Print transcript records: agent-checked (agent-vision). Agent-checked against the scan, not human-proofread. Modern Boko is a draft awaiting a native Hausa reviewer."
+  },
+  "contentNotes": [
+    "killing",
+    "eating people",
+    "slavery",
+    "marriage/wives",
+    "death"
+  ],
+  "fright": {
+    "level": "full-dark",
+    "dread": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.1,
+      0.12,
+      0.15,
+      0.18,
+      0.2,
+      0.2,
+      0.24,
+      0.28,
+      0.3,
+      0.33,
+      0.35,
+      0.45,
+      0.52,
+      0.6,
+      0.62,
+      0.68,
+      0.75,
+      0.9,
+      0.8,
+      0.7,
+      0.55,
+      0.6,
+      0.5,
+      0.8,
+      0.4,
+      0.2,
+      0.15,
+      0.3,
+      0.2,
+      0.2,
+      0.35,
+      0.6,
+      0.7,
+      0.6,
+      0.6,
+      0.9,
+      0.3,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.12,
+      0.3,
+      0.9,
+      0.2,
+      0
+    ],
+    "silenceBefore": [
+      22,
+      36,
+      40,
+      48
+    ],
+    "interactive": null,
+    "events": [
+      {
+        "beat": 21,
+        "kind": "sound",
+        "score": 3
+      },
+      {
+        "beat": 22,
+        "kind": "sound",
+        "score": 4
+      },
+      {
+        "beat": 28,
+        "kind": "sound",
+        "score": 2
+      },
+      {
+        "beat": 36,
+        "kind": "sound",
+        "score": 1
+      },
+      {
+        "beat": 40,
+        "kind": "sound",
+        "score": 4
+      },
+      {
+        "beat": 48,
+        "kind": "lamp",
+        "score": 4
+      }
+    ],
+    "budget": {
+      "peakThreshold": 4,
+      "maxPeaks": 3,
+      "maxTotalScore": 18,
+      "minRecoverySeconds": 8,
+      "maxVibrationPulses": 2
+    }
+  },
+  "scenes": {
+    "s1": {
+      "id": "s1",
+      "label": "Plate pending",
+      "src": "art/cheated-death/s1.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/cheated-death.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "Plate not yet made."
+    }
+  },
+  "beats": [
+    {
+      "n": 1,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Wani ke nan mai-kurdi da gaski, duk gari ya fi kowa dukiya. Yana da da.",
+      "colonial1913": "Wanni ke nan mai-kurdi da gaski, duk gari ya fi kowa dukiya. Yana da da.",
+      "en": "There was once a very Rich Man, there was no other in the whole city so rich, and he had a Son.",
+      "sourcePage": "HA p. 164 · EN p. 441",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p441.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 441 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/01.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 9.487,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Wani",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ke",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "nan",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "mai-kurdi",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "da",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "gaski,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "duk",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "gari",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ya",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "fi",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "kowa",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "dukiya.",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "Yana",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "da",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "da.",
+          "t0": 5.6,
+          "t1": 5.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 2,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sarikin gari kuwa yana da da. Sai Dan Sariki ya ce yana son Dan Mai-Kurdin nan aboki.",
+      "colonial1913": "Sarikin gari kuwa yana da da. Sai Dan Sariki ya che yana son Dan Mai-Kurdin nan aboki.",
+      "en": "The King of the city also had a Son, and the latter said that he wanted the Rich Man's Son to be his Friend.",
+      "sourcePage": "HA p. 164 · EN p. 441",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p441.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 441 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/02.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 7.537,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sarikin",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "gari",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "kuwa",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "yana",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "da",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "da.",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "Sai",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "Dan",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "Sariki",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ya",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ce",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "yana",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "son",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Dan",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Mai-Kurdin",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "nan",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "aboki.",
+          "t0": 6.4,
+          "t1": 6.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 3,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "To, abokin nan da su ke yi kuwa, Dan Sariki ba ya chikka son Dan Mai-Kurdin. Shi kuwa, Dan Mai-Dukiya ba ya chikka son Dan Sariki.",
+      "colonial1913": "To, abokin nan da su ke yi kuwa, Dan Sariki ba ya chikka son Dan Mai-Kurdin. Shi kuwa, Dan Mai-Dukiya ba ya chikka son Dan Sariki.",
+      "en": "But as for any real friendship [there was none, for] the King's Son did not really like the Rich Man's Son very much, and he, the Rich Man's Son, did not really like the King's Son very much.",
+      "sourcePage": "HA p. 164 · EN p. 441",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p441.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 441 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/03.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 11.397,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "To,",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "abokin",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "nan",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "da",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "su",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ke",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "yi",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "kuwa,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "Dan",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Sariki",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ba",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "chikka",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "son",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Dan",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "Mai-Kurdin.",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "Shi",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "kuwa,",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "Dan",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "Mai-Dukiya",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ba",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "chikka",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "son",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "Dan",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "Sariki.",
+          "t0": 10,
+          "t1": 10.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 4,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Shi, Dan Sariki shina son abuta da shi saboda dukiyan ubanshi. Shi kuma, Dan Mai-Kurdi, yana abuta da shi saboda shi dan sarikin garinsu.",
+      "colonial1913": "Shi, Dan Sariki shina son abuta da shi saboda dukiyan ubanshi. Shi kuma, Dan Mai-Kurdi, yana abuta da shi saboda shi dan sarikin garinsu.",
+      "en": "The King's Son was friendly to him on account of his Father's riches; and the Rich Man's Son was friendly to the other because he was the Son of the King of the city.",
+      "sourcePage": "HA p. 164 · EN p. 441",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p441.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 441 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/04.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 12.127,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Shi,",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Dan",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "Sariki",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "shina",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "son",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "abuta",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "da",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "shi",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "saboda",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "dukiyan",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ubanshi.",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "Shi",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "kuma,",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Dan",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Mai-Kurdi,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "yana",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "abuta",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "da",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "shi",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "saboda",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "shi",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "dan",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "sarikin",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "garinsu.",
+          "t0": 9.2,
+          "t1": 9.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 5,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Akwai wani gari Mutuwa tana nan duk da yayanta. Kowa ya tafi gidan ba ya komowa.",
+      "colonial1913": "Akwai wanni gari Mutuwa tana nan duk da yayanta. Kowa ya taffi gidan ba ya komowa.",
+      "en": "Now there was a certain town where Death lived, with her Children, and whosoever went there never returned.",
+      "sourcePage": "HA p. 164 · EN p. 441",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p441.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 441 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/05.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 9.907,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Akwai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "wani",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "gari",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "Mutuwa",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "tana",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "nan",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "duk",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "da",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "yayanta.",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Kowa",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ya",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "tafi",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "gidan",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ba",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ya",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "komowa.",
+          "t0": 6,
+          "t1": 6.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 6,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Shi Dan Sariki ya ce ma Dan Mai-Kurdin nan “To, kana alfarma ubanka yana da kurdi,” ya ce “To, ka je gidan Mutuwa ka ci tuwonta ka kawo mani saura.”",
+      "colonial1913": "Shi Dan Sariki ya che ma Dan Mai-Kurdin nan “To, kana alfarma ubanka yana da kurdi,” ya che “ To, ka je gidan Mutuwa ka chi tuwonta ka kawo mani saura.”",
+      "en": "And one day the King's Son said to the Rich Man's Son \" Look here, you are very proud of yourself because your Father is rich.\" And he continued \" [If you are as fine a Man as you think), go to Death's house, eat her food, and bring me the remains.\"",
+      "sourcePage": "HA p. 164 · EN pp. 441-442",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p441.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, pp. 441-442 (English; the page turns inside this beat)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/06.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 10.457,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Shi",
+          "t0": 0,
+          "t1": 0.264
+        },
+        {
+          "w": "Dan",
+          "t0": 0.351,
+          "t1": 0.615
+        },
+        {
+          "w": "Sariki",
+          "t0": 0.703,
+          "t1": 0.967
+        },
+        {
+          "w": "ya",
+          "t0": 1.054,
+          "t1": 1.318
+        },
+        {
+          "w": "ce",
+          "t0": 1.406,
+          "t1": 1.67
+        },
+        {
+          "w": "ma",
+          "t0": 1.757,
+          "t1": 2.021
+        },
+        {
+          "w": "Dan",
+          "t0": 2.109,
+          "t1": 2.373
+        },
+        {
+          "w": "Mai-Kurdin",
+          "t0": 2.46,
+          "t1": 2.724
+        },
+        {
+          "w": "nan",
+          "t0": 2.812,
+          "t1": 3.076
+        },
+        {
+          "w": "“To,",
+          "t0": 3.163,
+          "t1": 3.427
+        },
+        {
+          "w": "kana",
+          "t0": 3.515,
+          "t1": 3.779
+        },
+        {
+          "w": "alfarma",
+          "t0": 3.866,
+          "t1": 4.13
+        },
+        {
+          "w": "ubanka",
+          "t0": 4.218,
+          "t1": 4.482
+        },
+        {
+          "w": "yana",
+          "t0": 4.569,
+          "t1": 4.833
+        },
+        {
+          "w": "da",
+          "t0": 4.921,
+          "t1": 5.185
+        },
+        {
+          "w": "kurdi,”",
+          "t0": 5.272,
+          "t1": 5.536
+        },
+        {
+          "w": "ya",
+          "t0": 5.624,
+          "t1": 5.888
+        },
+        {
+          "w": "ce",
+          "t0": 5.975,
+          "t1": 6.239
+        },
+        {
+          "w": "“To,",
+          "t0": 6.327,
+          "t1": 6.591
+        },
+        {
+          "w": "ka",
+          "t0": 6.678,
+          "t1": 6.942
+        },
+        {
+          "w": "je",
+          "t0": 7.03,
+          "t1": 7.294
+        },
+        {
+          "w": "gidan",
+          "t0": 7.381,
+          "t1": 7.645
+        },
+        {
+          "w": "Mutuwa",
+          "t0": 7.733,
+          "t1": 7.997
+        },
+        {
+          "w": "ka",
+          "t0": 8.084,
+          "t1": 8.348
+        },
+        {
+          "w": "ci",
+          "t0": 8.436,
+          "t1": 8.7
+        },
+        {
+          "w": "tuwonta",
+          "t0": 8.787,
+          "t1": 9.051
+        },
+        {
+          "w": "ka",
+          "t0": 9.139,
+          "t1": 9.403
+        },
+        {
+          "w": "kawo",
+          "t0": 9.49,
+          "t1": 9.754
+        },
+        {
+          "w": "mani",
+          "t0": 9.842,
+          "t1": 10.106
+        },
+        {
+          "w": "saura.”",
+          "t0": 10.193,
+          "t1": 10.457
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 7,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai Dan Mai-Kurdi ya gaya ma ubanshi, ya ce “To, ka ga abinda Dan Sariki, ya gaya mani muna achikkin wasa, gabban mata, gabban mutane. Ya ce ubana yana da kurdi sai en je en ci tuwon Mutuwa en kawo masa saura.”",
+      "colonial1913": "Sai Dan Mai-Kurdi ya gaya ma ubanshi, ya che “ To, ka ga abinda Dan Sariki, ya gaya mani muna achikkin wasa, gabban mata, gabban mutane. Ya che ubana yana da kurdi sai en je en chi tuwon Mutuwa en kawo masa saura.”",
+      "en": "Then the Rich Man's Son told his Father, and said \" Listen to what the King's Son said to me when we were at the games (1), in front of the Women, before all the People (2). He said that my Father is rich, let me go and eat Death's food, and bring him the remains.\"",
+      "sourcePage": "HA p. 164 · EN p. 442",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p442.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 442 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/07.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 15.737,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.283
+        },
+        {
+          "w": "Dan",
+          "t0": 0.377,
+          "t1": 0.66
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 0.754,
+          "t1": 1.037
+        },
+        {
+          "w": "ya",
+          "t0": 1.131,
+          "t1": 1.414
+        },
+        {
+          "w": "gaya",
+          "t0": 1.508,
+          "t1": 1.79
+        },
+        {
+          "w": "ma",
+          "t0": 1.885,
+          "t1": 2.167
+        },
+        {
+          "w": "ubanshi,",
+          "t0": 2.262,
+          "t1": 2.544
+        },
+        {
+          "w": "ya",
+          "t0": 2.639,
+          "t1": 2.921
+        },
+        {
+          "w": "ce",
+          "t0": 3.015,
+          "t1": 3.298
+        },
+        {
+          "w": "“To,",
+          "t0": 3.392,
+          "t1": 3.675
+        },
+        {
+          "w": "ka",
+          "t0": 3.769,
+          "t1": 4.052
+        },
+        {
+          "w": "ga",
+          "t0": 4.146,
+          "t1": 4.429
+        },
+        {
+          "w": "abinda",
+          "t0": 4.523,
+          "t1": 4.806
+        },
+        {
+          "w": "Dan",
+          "t0": 4.9,
+          "t1": 5.183
+        },
+        {
+          "w": "Sariki,",
+          "t0": 5.277,
+          "t1": 5.56
+        },
+        {
+          "w": "ya",
+          "t0": 5.654,
+          "t1": 5.937
+        },
+        {
+          "w": "gaya",
+          "t0": 6.031,
+          "t1": 6.314
+        },
+        {
+          "w": "mani",
+          "t0": 6.408,
+          "t1": 6.691
+        },
+        {
+          "w": "muna",
+          "t0": 6.785,
+          "t1": 7.068
+        },
+        {
+          "w": "achikkin",
+          "t0": 7.162,
+          "t1": 7.444
+        },
+        {
+          "w": "wasa,",
+          "t0": 7.539,
+          "t1": 7.821
+        },
+        {
+          "w": "gabban",
+          "t0": 7.916,
+          "t1": 8.198
+        },
+        {
+          "w": "mata,",
+          "t0": 8.293,
+          "t1": 8.575
+        },
+        {
+          "w": "gabban",
+          "t0": 8.669,
+          "t1": 8.952
+        },
+        {
+          "w": "mutane.",
+          "t0": 9.046,
+          "t1": 9.329
+        },
+        {
+          "w": "Ya",
+          "t0": 9.423,
+          "t1": 9.706
+        },
+        {
+          "w": "ce",
+          "t0": 9.8,
+          "t1": 10.083
+        },
+        {
+          "w": "ubana",
+          "t0": 10.177,
+          "t1": 10.46
+        },
+        {
+          "w": "yana",
+          "t0": 10.554,
+          "t1": 10.837
+        },
+        {
+          "w": "da",
+          "t0": 10.931,
+          "t1": 11.214
+        },
+        {
+          "w": "kurdi",
+          "t0": 11.308,
+          "t1": 11.591
+        },
+        {
+          "w": "sai",
+          "t0": 11.685,
+          "t1": 11.968
+        },
+        {
+          "w": "en",
+          "t0": 12.062,
+          "t1": 12.345
+        },
+        {
+          "w": "je",
+          "t0": 12.439,
+          "t1": 12.722
+        },
+        {
+          "w": "en",
+          "t0": 12.816,
+          "t1": 13.098
+        },
+        {
+          "w": "ci",
+          "t0": 13.193,
+          "t1": 13.475
+        },
+        {
+          "w": "tuwon",
+          "t0": 13.57,
+          "t1": 13.852
+        },
+        {
+          "w": "Mutuwa",
+          "t0": 13.947,
+          "t1": 14.229
+        },
+        {
+          "w": "en",
+          "t0": 14.323,
+          "t1": 14.606
+        },
+        {
+          "w": "kawo",
+          "t0": 14.7,
+          "t1": 14.983
+        },
+        {
+          "w": "masa",
+          "t0": 15.077,
+          "t1": 15.36
+        },
+        {
+          "w": "saura.”",
+          "t0": 15.454,
+          "t1": 15.737
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 8,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai uban ya ce “To, em ba ka bawa goma sha biyu ka tafi da su, kafin ta kashe su ka gudu ka tsere.”",
+      "colonial1913": "Sai uban ya che “To, em ba ka bawa goma sha biyu ka taffi da su, kafin ta kasshe su ka gudu ka tsere.”",
+      "en": "Then the Father said \" Well, look here, I will give you twelve Slaves to take with you, and while she is killing them, you can get away, and escape.\"",
+      "sourcePage": "HA p. 164 · EN p. 442",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p442.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 442 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/08.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 9.597,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "uban",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ce",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "“To,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "em",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ba",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ka",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "bawa",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "goma",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "sha",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "biyu",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ka",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "tafi",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "da",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "su,",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "kafin",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ta",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "kashe",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "su",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ka",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "gudu",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ka",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "tsere.”",
+          "t0": 9.2,
+          "t1": 9.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 9,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ya ce “A, a, ni ma, adaura mani sirdi a dokina en tafi.” Sai akadaura mashi sirdi a doki, sai ya tafi.",
+      "colonial1913": "Sai ya che “A, a, ni ma, adaura mani sirdi a dokina en taffi.” Sai akadaura mashi sirdi a doki, sai ya taffi.",
+      "en": "But the Son replied \" No, no, I am not afraid, let my Horse be saddled, and I will go.\" So his Horse was saddled, and off he started.",
+      "sourcePage": "HA p. 164 · EN p. 442",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p442.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 442 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/09.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 10.407,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ce",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "“A,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "a,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ni",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ma,",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "adaura",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "mani",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "sirdi",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "a",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "dokina",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "en",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "tafi.”",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Sai",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "akadaura",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "mashi",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "sirdi",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "a",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "doki,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "sai",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "tafi.",
+          "t0": 8.8,
+          "t1": 9.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 10,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Yana tafiya, yana tafiya, yana tafiya, sai ya iske wani yana sasaka kujira. Sai ya ce “Dan Mai-Kurdi, enna za ka?”",
+      "colonial1913": "Yana taffiya, yana taffiya, yana taffiya, sai ya iske wanni yana sasaka kujira. Sai ya che “ Dan Mai-Kurdi, enna zaka?”",
+      "en": "He went on, and on, and on, and after a time he came upon a certain Man who was carving out stools (3), and the latter said \"O Rich Man's Son, where are you going?\"",
+      "sourcePage": "HA p. 164 · EN p. 442",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p442.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 442 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/10.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 12.957,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Yana",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "tafiya,",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "yana",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "tafiya,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "yana",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "tafiya,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "sai",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ya",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "iske",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "wani",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "yana",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "sasaka",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "kujira.",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Sai",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ya",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ce",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "“Dan",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "Mai-Kurdi,",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "enna",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "za",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ka?”",
+          "t0": 8,
+          "t1": 8.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 11,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Ya ce “Za ni gidan Mutuwa ne.” Ya ce “Bari em ba ka kujira guda ɗaya ta yi maka rana.” Sai ya karba, ya tafi.",
+      "colonial1913": "Ya che “ Zani gidan Mutuwa ne.” Ya che “ Barri em ba ka kujira guda daya ta yi maka rana.” Sai ya karba, ya taffi.",
+      "en": "\"I am going to Death's house,\" he replied. \"Then let me give you a stool,\" the Man said, \" it will be useful to you.\" So he took it, and started again.",
+      "sourcePage": "HA p. 164 · EN p. 442",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p442.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 442 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/11.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 10.417,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Ya",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ce",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "“Za",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ni",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "gidan",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "Mutuwa",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ne.”",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "Ya",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ce",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "“Bari",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "em",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ba",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ka",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "kujira",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "guda",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ɗaya",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ta",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "yi",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "maka",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "rana.”",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "Sai",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "karba,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ya",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "tafi.",
+          "t0": 9.6,
+          "t1": 9.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 12,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Yana tafiya, yana tafiya, yana tafiya, sai ya iske makeri. Sai ya ce “Dan Mai-Kurdi, enna za ka?”",
+      "colonial1913": "Yana taffiya, yana taffiya, yana taffiya, sai ya iske makeri. Sai ya che “ Dan Mai-Kurdi, enna zaka?”",
+      "en": "He travelled on, and on, and on, until he came upon a Blacksmith, who said \"O Rich Man's Son, where are you going?\"",
+      "sourcePage": "HA p. 164 · EN p. 442",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p442.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 442 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/12.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 11.487,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Yana",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "tafiya,",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "yana",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "tafiya,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "yana",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "tafiya,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "sai",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ya",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "iske",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "makeri.",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Sai",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ce",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "“Dan",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Mai-Kurdi,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "enna",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "za",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ka?”",
+          "t0": 6.8,
+          "t1": 7.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 13,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Ya ce “Za ni gidan Mutuwa ne.” Ya ce “Bari em ba ka masaba ta yi maka rana.” Sa ya karba, ya tafi.",
+      "colonial1913": "Ya che “ Zani gidan Mutuwa ne.” Ya che “Barri em ba ka masaba ta yi maka rana.” Sa ya karba, ya taffi.",
+      "en": "\"I am going to Death's house,\" was the reply. \" Then let me give you this hammer,\" the Blacksmith said, \" It will be useful to you.\" So he took it, and started again.",
+      "sourcePage": "HA p. 164 · EN p. 442",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p442.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 442 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/13.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 9.187,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Ya",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ce",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "“Za",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ni",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "gidan",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "Mutuwa",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ne.”",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "Ya",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ce",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "“Bari",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "em",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ba",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ka",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "masaba",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ta",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "yi",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "maka",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "rana.”",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "Sa",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ya",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "karba,",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "tafi.",
+          "t0": 8.8,
+          "t1": 9.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 14,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Yanna tafiya, yana tafiya, yana tafiya, sai ya iske mata tana itache. Sai ta ce “Dan Mai-Kurdi, enna za ka?”",
+      "colonial1913": "Yanna taffiya, yana taffiya, yana taffiya, sai ya iske mata tana itache. Sai ta che “ Dan Mai-Kurdi, enna zaka?”",
+      "en": "He travelled on, and on, and on, until he came upon a Woman who was collecting firewood, and she said \"O Rich Man's Son, where are you going?\"",
+      "sourcePage": "HA p. 164 · EN p. 442",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p442.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 442 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/14.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 13.747,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Yanna",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "tafiya,",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "yana",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "tafiya,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "yana",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "tafiya,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "sai",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ya",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "iske",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "mata",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "tana",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "itache.",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "Sai",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ta",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ce",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "“Dan",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "Mai-Kurdi,",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "enna",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "za",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ka?”",
+          "t0": 7.6,
+          "t1": 7.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 15,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ya ce “Za ni gidan Mutuwa ne.” Sai ta ce “Bari em ba ka kayan itache guda ɗaya, ya yi maka rana.” Sai ya karba, duka ya sa bayan doki.",
+      "colonial1913": "Sai ya che “ Zani gidan Mutuwa ne.” Sai ta che “Barri em ba ka kayan itache guda daya, ya yi maka rana.” Sai ya karba, duka ya sa bayan doki.",
+      "en": "\" I am going to Death's house,\" was the reply. \" Then let me give you a bundle of wood,\" she said, \" it will be useful to you.\" So he took it, and he put all of them behind him on his Horse.",
+      "sourcePage": "HA p. 164 · EN pp. 442-443",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p442.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, pp. 442-443 (English; the page turns inside this beat)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/15.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 12.107,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.295
+        },
+        {
+          "w": "ya",
+          "t0": 0.394,
+          "t1": 0.689
+        },
+        {
+          "w": "ce",
+          "t0": 0.787,
+          "t1": 1.083
+        },
+        {
+          "w": "“Za",
+          "t0": 1.181,
+          "t1": 1.476
+        },
+        {
+          "w": "ni",
+          "t0": 1.575,
+          "t1": 1.87
+        },
+        {
+          "w": "gidan",
+          "t0": 1.969,
+          "t1": 2.264
+        },
+        {
+          "w": "Mutuwa",
+          "t0": 2.362,
+          "t1": 2.658
+        },
+        {
+          "w": "ne.”",
+          "t0": 2.756,
+          "t1": 3.051
+        },
+        {
+          "w": "Sai",
+          "t0": 3.15,
+          "t1": 3.445
+        },
+        {
+          "w": "ta",
+          "t0": 3.544,
+          "t1": 3.839
+        },
+        {
+          "w": "ce",
+          "t0": 3.937,
+          "t1": 4.233
+        },
+        {
+          "w": "“Bari",
+          "t0": 4.331,
+          "t1": 4.626
+        },
+        {
+          "w": "em",
+          "t0": 4.725,
+          "t1": 5.02
+        },
+        {
+          "w": "ba",
+          "t0": 5.118,
+          "t1": 5.414
+        },
+        {
+          "w": "ka",
+          "t0": 5.512,
+          "t1": 5.807
+        },
+        {
+          "w": "kayan",
+          "t0": 5.906,
+          "t1": 6.201
+        },
+        {
+          "w": "itache",
+          "t0": 6.3,
+          "t1": 6.595
+        },
+        {
+          "w": "guda",
+          "t0": 6.693,
+          "t1": 6.989
+        },
+        {
+          "w": "ɗaya,",
+          "t0": 7.087,
+          "t1": 7.382
+        },
+        {
+          "w": "ya",
+          "t0": 7.481,
+          "t1": 7.776
+        },
+        {
+          "w": "yi",
+          "t0": 7.874,
+          "t1": 8.17
+        },
+        {
+          "w": "maka",
+          "t0": 8.268,
+          "t1": 8.563
+        },
+        {
+          "w": "rana.”",
+          "t0": 8.662,
+          "t1": 8.957
+        },
+        {
+          "w": "Sai",
+          "t0": 9.056,
+          "t1": 9.351
+        },
+        {
+          "w": "ya",
+          "t0": 9.449,
+          "t1": 9.745
+        },
+        {
+          "w": "karba,",
+          "t0": 9.843,
+          "t1": 10.138
+        },
+        {
+          "w": "duka",
+          "t0": 10.237,
+          "t1": 10.532
+        },
+        {
+          "w": "ya",
+          "t0": 10.631,
+          "t1": 10.926
+        },
+        {
+          "w": "sa",
+          "t0": 11.024,
+          "t1": 11.32
+        },
+        {
+          "w": "bayan",
+          "t0": 11.418,
+          "t1": 11.713
+        },
+        {
+          "w": "doki.",
+          "t0": 11.812,
+          "t1": 12.107
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 16,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ya je ya iske yayan Mutuwa suna noma. Sai suka ce “A Dan Mai-Kurdi, marhaba, marhaba.”",
+      "colonial1913": "Sai ya je ya iske yayan Mutuwa suna noma. Sai suka che “A Dan Mai-Kurdi, marhaba, marhaba.”",
+      "en": "Soon afterwards he arrived, and came upon the Children of Death, who were farming, and they said \"O Rich Man's Son, welcome, welcome.\"",
+      "sourcePage": "HA p. 164 · EN p. 443",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p443.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 443 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/16.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 9.847,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "je",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ya",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "iske",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "yayan",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "Mutuwa",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "suna",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "noma.",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Sai",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "suka",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ce",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "“A",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Dan",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Mai-Kurdi,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "marhaba,",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "marhaba.”",
+          "t0": 6.4,
+          "t1": 6.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 17,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ya ce “Enna Mutuwa?” Sai suka ce “Ai, tana gida.” Sai ya zo, ya sallama.",
+      "colonial1913": "Sai ya che “ Enna Mutuwa?” Sai suka che “ Ai, tana gida.” Sai ya zo, ya sallama.",
+      "en": "\"Where is Death ? \" he asked. \" She is at home,\" they replied, so he came up, and saluted.",
+      "sourcePage": "HA p. 164 · EN p. 443",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p443.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 443 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/17.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 7.287,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ce",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "“Enna",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "Mutuwa?”",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "Sai",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "suka",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ce",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "“Ai,",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "tana",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "gida.”",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "Sai",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ya",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "zo,",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ya",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "sallama.",
+          "t0": 6,
+          "t1": 6.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 18,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Da ya sallama, Mutuwa ta fito, ta ce “A Dan Mai-Kurdi, marhaba.” Sai ta ce ma yayanta “Ku dafa ma Dan Mai-Kurdi shinkafa, ku yi mashi tuwo.”",
+      "colonial1913": "Da ya sallama, Mutuwa ta fitto, ta che “A Dan Mai-Kurdi, marhaba.” Sai ta che ma yayanta “Ku daffa ma Dan Mai-Kurdi shinkafa, ku yi mashi tuwo.”",
+      "en": "Then Death came out, and said \"Ah! Rich Man's Son, welcome,\" and she said to her Children \" Cook rice for the Rich Man's Son, prepare a meal for him.\"",
+      "sourcePage": "HA p. 164 · EN p. 443",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p443.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 443 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/18.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 15.927,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Da",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "sallama,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "Mutuwa",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ta",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "fito,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ta",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ce",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "“A",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Dan",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Mai-Kurdi,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "marhaba.”",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "Sai",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ta",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ce",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ma",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "yayanta",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "“Ku",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "dafa",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ma",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "Dan",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "shinkafa,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ku",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "yi",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "mashi",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "tuwo.”",
+          "t0": 10.4,
+          "t1": 10.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 19,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Suka dafa shi, suka yi tuwo. Sai ta ce “To, ku ba shi ya ci, za ni rafi wurin mijina.”",
+      "colonial1913": "Suka daffa shi, suka yi tuwo. Sai ta che “To, ku ba shi ya chi, zani rafi wurin mijina.”",
+      "en": "When they had cooked it, and had got it quite ready, she said \" Good, give it to him to eat, I am going to the stream to find my Husband.\"",
+      "sourcePage": "HA pp. 164-165 · EN p. 443",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "textImg": "scans/cheated-death/tremearne-p443.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, pp. 164-165 (Hausa; the page turns inside this beat)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 443 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/19.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 8.447,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Suka",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "dafa",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "shi,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "suka",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "yi",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "tuwo.",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "Sai",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ta",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ce",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "“To,",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ku",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ba",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "shi",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ya",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ci,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "za",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ni",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "rafi",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "wurin",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "mijina.”",
+          "t0": 7.6,
+          "t1": 7.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 20,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Da yaran suka ba Dan Mai-Kurdi tuwo, da ya ci ya koshi, sauran ya zuba a zabira. Sai ya sa dokinshi kaimi, ya gudu.",
+      "colonial1913": "Da yaran suka ba Dan Mai-Kurdi tuwo, da ya chi ya koshi, sauran ya zuba a zabira. Sai ya sa dokinshi kaimi, ya gudu.",
+      "en": "Now when the Children had given the Rich Man's Son the food, and he had eaten, and was filled, he threw the remains into his haversack, and then he [remounted his Horse, and] spurred it, and galloped off.",
+      "sourcePage": "HA p. 165 · EN p. 443",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p443.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 443 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/20.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 10.807,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Da",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "yaran",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "suka",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ba",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "Dan",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "tuwo,",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "da",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ya",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ci",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ya",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "koshi,",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "sauran",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ya",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "zuba",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "a",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "zabira.",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "Sai",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ya",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "sa",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "dokinshi",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "kaimi,",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ya",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "gudu.",
+          "t0": 9.2,
+          "t1": 9.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 21,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai Mutuwa ta zo, ta tambaya yayan “Enna Dan Mai-Kurdi ya ke?” Sai suka ce “A, ya tafi ko.” Ta ce “Kariya ne, wanda ya zo gidana ya koma?”",
+      "colonial1913": "Sai Mutuwa ta zo, ta tambaya yayan “Enna Dan Mai-Kurdi ya ke?” Sai suka che “A, ya taffi ko.” Ta che “ Kariya ne, wanda ya zo gidana ya koma?”",
+      "en": "And when Death returned, and asked the Children where the Rich Man's Son was, they said \" Oh! he has gone.\" But she exclaimed \" It cannot be true ! Does he who comes to my house ever return ? \"",
+      "sourcePage": "HA p. 165 · EN p. 443",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p443.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 443 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/21.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 13.377,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Mutuwa",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ta",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "zo,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ta",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "tambaya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "yayan",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "“Enna",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "Dan",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ya",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ke?”",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "Sai",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "suka",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ce",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "“A,",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ya",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "tafi",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ko.”",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "Ta",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ce",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "“Kariya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ne,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "wanda",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ya",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "zo",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "gidana",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "ya",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "koma?”",
+          "t0": 11.2,
+          "t1": 11.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 22,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ta bi shi da gudu, ta bi shi da gudu, ta bi shi da gudu. Da ta yi kusa za ta kama wuchiyan doki, sai ya sake kujira, ta zama baban itache ta kare hanya.",
+      "colonial1913": "Sai ta bi shi da gudu, ta bi shi da gudu, ta bi shi da gudu. Da ta yi kussa zata kama wuchiyan doki, sai ya sake kujira, ta zamma baban itache ta kare hainya.",
+      "en": "Then she pursued him, she ran on, and on, but just as she had come up close, and was about to seize the Horse's tail, he let the stool fall, and immediately it became a great tree, and it closed the road.",
+      "sourcePage": "HA p. 165 · EN p. 443",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p443.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 443 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/22.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 14.537,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ta",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "bi",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "shi",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "da",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "gudu,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ta",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "bi",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "shi",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "da",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "gudu,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ta",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "bi",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "shi",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "da",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "gudu.",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "Da",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ta",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "yi",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "kusa",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "za",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ta",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "kama",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "wuchiyan",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "doki,",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "sai",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ya",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "sake",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "kujira,",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "ta",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "zama",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "baban",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "itache",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "ta",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "kare",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "hanya.",
+          "t0": 14,
+          "t1": 14.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 23,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ta koma gida ta ɗauke gatari, ta zo ta yi ta sara, ta yi ta sara, ta yi ta sara. Kafin ta sare Dan Mai-Kurdi ya yi nesa.",
+      "colonial1913": "Sai ta koma gida ta dauke gatari, ta zo ta yi ta sara, ta yi ta sara, ta yi ta sara. Kafin ta sare Dan Mai-Kurdi ya yi nesa.",
+      "en": "So she returned to her house, and got an axe, and came again, and started chopping. She chopped, and chopped, and, while she was doing so, the Rich Man's Son was getting further away.",
+      "sourcePage": "HA p. 165 · EN p. 443",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p443.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 443 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/23.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 14.427,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ta",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "koma",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "gida",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ta",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ɗauke",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "gatari,",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ta",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "zo",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ta",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "yi",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ta",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "sara,",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ta",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "yi",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ta",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "sara,",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ta",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "yi",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ta",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "sara.",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "Kafin",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ta",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "sare",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "Dan",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ya",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "yi",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "nesa.",
+          "t0": 11.2,
+          "t1": 11.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 24,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Da ta sare, sai ta yarda gatari awurin, sai ta gudu, ta bi Dan Mai-Kurdi. Da ta kusa kaman wuchiya, sai ya sake masaba, ya kare hanya.",
+      "colonial1913": "Da ta sare, sai ta yarda gatari awurin, sai ta gudu, ta bi Dan Mai-Kurdi. Da ta kussa kaman wuchiya, sai ya sake masaba, ya kare hainya.",
+      "en": "When she had chopped through the tree, she threw down the axe, and ran on, following the Rich Man's Son, but just as she had come up close, and was about to seize the Horse's tail, he let the hammer fall, and closed the road.",
+      "sourcePage": "HA p. 165 · EN p. 443",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p443.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 443 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/24.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 13.877,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Da",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ta",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "sare,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "sai",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ta",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "yarda",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "gatari",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "awurin,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "sai",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ta",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "gudu,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ta",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "bi",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Dan",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Mai-Kurdi.",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "Da",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ta",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "kusa",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "kaman",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "wuchiya,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "sai",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ya",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "sake",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "masaba,",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ya",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "kare",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "hanya.",
+          "t0": 10.4,
+          "t1": 10.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 25,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Mutuwa ta ce “To, bari en ɗauko dundurusu en gina, en tuge, en yas.”",
+      "colonial1913": "Mutuwa ta che “To, barri en dauko dundurusu en gina, en tuge, en yas.”",
+      "en": "Then Death said \" Bother it, I must go and get the hoe, and dig under the hammer, and loosen it and throw it aside.\"",
+      "sourcePage": "HA p. 165 · EN pp. 443-444",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p443.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, pp. 443-444 (English; the page turns inside this beat)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/25.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 7.507,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Mutuwa",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ta",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ce",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "“To,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "bari",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "en",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ɗauko",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "dundurusu",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "en",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "gina,",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "en",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "tuge,",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "en",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "yas.”",
+          "t0": 5.2,
+          "t1": 5.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 26,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai da ta tuge, Dan Mai-Kurdi ya yi nesa. Sai ta gudu, ta bi shi. Da za ta kama wuchiyan doki sai ya sake itache, ya kare hanya.",
+      "colonial1913": "Sai da ta tuge, Dan Mai-Kurdi ya yi nesa. Sai ta gudu, ta bi shi. Da zata kama wuchiyan doki sai ya sake itache, ya kare hainya.",
+      "en": "By the time that Death had loosened it, the Rich Man's Son was a long way ahead, so she ran after him again, but just as she was about to seize the Horse's tail, the Rich Man's Son let the bundle of wood fall, and it closed the road.",
+      "sourcePage": "HA p. 165 · EN p. 444",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p444.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 444 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/26.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 15.407,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "da",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ta",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "tuge,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "Dan",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ya",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "yi",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "nesa.",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Sai",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ta",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "gudu,",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ta",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "bi",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "shi.",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "Da",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "za",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ta",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "kama",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "wuchiyan",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "doki",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "sai",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ya",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "sake",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "itache,",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "ya",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "kare",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "hanya.",
+          "t0": 10.8,
+          "t1": 11.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 27,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ta ce “To, bari en koma wurinda na yarda gatari.”",
+      "colonial1913": "Sai ta che “To, barri en koma wurinda na yarda gatari.”",
+      "en": "Then Death exclaimed \" Bother it, I must return to the place where I left the axe.\"",
+      "sourcePage": "HA p. 165 · EN p. 444",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p444.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 444 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/27.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 4.687,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ta",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ce",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "“To,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "bari",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "en",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "koma",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "wurinda",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "na",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "yarda",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "gatari.”",
+          "t0": 4,
+          "t1": 4.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 28,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Kafin ta koma, ta sare, Dan Mai-Kurdi ya kai ƙofan garinsu. Da ta sare, ta yi gudu, ta zo ta kussa iske shi.",
+      "colonial1913": "Kafin ta koma, ta sare, Dan Mai-Kurdi ya kai kofan garinsu. Da ta sare, ta yi gudu, ta zo ta kussa iske shi.",
+      "en": "By the time she had chopped it through (4), the Rich Man's Son had reached the gate of his own city, but she ran on, and almost caught him.",
+      "sourcePage": "HA p. 165 · EN p. 444",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p444.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 444 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/28.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 10.557,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Kafin",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ta",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "koma,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ta",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "sare,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "Dan",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ya",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "kai",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ƙofan",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "garinsu.",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "Da",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ta",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "sare,",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ta",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "yi",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "gudu,",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ta",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "zo",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ta",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "kussa",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "iske",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "shi.",
+          "t0": 8.8,
+          "t1": 9.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 29,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Ta tsaya, ta ce “Dan Mai-Kurdi kana da arziki, ba za ka mutu ba sai Allah ya kashe ka tun da ka zo gidana ka koma.”",
+      "colonial1913": "Ta tsaya, ta che “Dan Mai-Kurdi kana da arziki, ba zaka mutu ba sai Allah ya kasshe ka tun da ka zo gidana ka koma.”",
+      "en": "Then [when he had escaped] she stopped, and called out \" O Rich Man's Son, you are very lucky; you will not die until God Himself kills you, for you have come to my house, and have returned alive.\"",
+      "sourcePage": "HA p. 165 · EN p. 444",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p444.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 444 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/29.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 13.017,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Ta",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "tsaya,",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ta",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ce",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "“Dan",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "kana",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "da",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "arziki,",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ba",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "za",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ka",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "mutu",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ba",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "sai",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "Allah",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ya",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "kashe",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ka",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "tun",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "da",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ka",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "zo",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "gidana",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ka",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "koma.”",
+          "t0": 10,
+          "t1": 10.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 30,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Dan Mai-Kurdi da ya koma, ya je wurin Dan Sariki, ya ce “Ga tuwon Mutuwa na rage maka.”",
+      "colonial1913": "Dan Mai-Kurdi da ya koma, ya je wurin Dan Sariki, ya che “Ga tuwon Mutuwa na rage maka.”",
+      "en": "When the Rich Man's Son had entered the city, he went to the King's Son, and said \" Here is Death's food which I have saved for you.\"",
+      "sourcePage": "HA p. 165 · EN p. 444",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p444.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 444 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/30.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 7.537,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Dan",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "da",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ya",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "koma,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "je",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "wurin",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "Dan",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Sariki,",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ya",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ce",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "“Ga",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "tuwon",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Mutuwa",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "na",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "rage",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "maka.”",
+          "t0": 6.8,
+          "t1": 7.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 31,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai Dan Sariki ya ce “A, kariya ne, ka yi mata wayo, en gaskiya ne sai ka zo ka je gidan rago.”",
+      "colonial1913": "Sai Dan Sariki ya che “A, kariya ne, ka yi mata wayo, en gaskiya ne sai ka zo ka je gidan rago.”",
+      "en": "But the King's Son replied \" That is a lie ! You must have played a trick upon her; if you are not afraid, go to the house of the Rago \"(5).",
+      "sourcePage": "HA p. 165 · EN p. 444",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p444.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 444 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/31.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 10.177,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Dan",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "Sariki",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ya",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ce",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "“A,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "kariya",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ne,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ka",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "yi",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "mata",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "wayo,",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "en",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "gaskiya",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ne",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "sai",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ka",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "zo",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ka",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "je",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "gidan",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "rago.”",
+          "t0": 8.4,
+          "t1": 8.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 32,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Achikkin gidan rago, wanda ya zo yau akan yanke masa wanda ya zo jiya. Shi kuwa za’ayanke saboda mai-zuwa gobe.",
+      "colonial1913": "Achikkin gidan rago, wanda ya zo yau akan yanke masa wanda ya zo jiya. Shi kuwa za’ayanke saboda mai-zuwa gobe.",
+      "en": "At the Rago's house, for him who arrived one day would be killed the Guest who had come the day before, and the New Arrival would be slaughtered for the morrow's Visitor.",
+      "sourcePage": "HA p. 165 · EN p. 444",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p444.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 444 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/32.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 9.957,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Achikkin",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "gidan",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "rago,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "wanda",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ya",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "zo",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "yau",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "akan",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "yanke",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "masa",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "wanda",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "zo",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "jiya.",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Shi",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "kuwa",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "za’ayanke",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "saboda",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "mai-zuwa",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "gobe.",
+          "t0": 7.6,
+          "t1": 7.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 33,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai Dan Mai-Kurdi ya je, ya gaya ma ubanshi, ya ce “Ka ji abinda Dan Sariki ya ce, ya ce en je gidan rago.”",
+      "colonial1913": "Sai Dan Mai-Kurdi ya je, ya gaya ma ubanshi, ya che “ Ka ji abinda Dan Sariki ya che, ya che en je gidan rago.”",
+      "en": "So the Rich Man's Son went and told his Father, and said \" Listen to what the King's Son said to me. He dared me to go to the house of the Rago.\"",
+      "sourcePage": "HA p. 165 · EN p. 444",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p444.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 444 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/33.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 8.166,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.258
+        },
+        {
+          "w": "Dan",
+          "t0": 0.344,
+          "t1": 0.602
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 0.688,
+          "t1": 0.946
+        },
+        {
+          "w": "ya",
+          "t0": 1.031,
+          "t1": 1.289
+        },
+        {
+          "w": "je,",
+          "t0": 1.375,
+          "t1": 1.633
+        },
+        {
+          "w": "ya",
+          "t0": 1.719,
+          "t1": 1.977
+        },
+        {
+          "w": "gaya",
+          "t0": 2.063,
+          "t1": 2.321
+        },
+        {
+          "w": "ma",
+          "t0": 2.407,
+          "t1": 2.665
+        },
+        {
+          "w": "ubanshi,",
+          "t0": 2.751,
+          "t1": 3.009
+        },
+        {
+          "w": "ya",
+          "t0": 3.094,
+          "t1": 3.352
+        },
+        {
+          "w": "ce",
+          "t0": 3.438,
+          "t1": 3.696
+        },
+        {
+          "w": "“Ka",
+          "t0": 3.782,
+          "t1": 4.04
+        },
+        {
+          "w": "ji",
+          "t0": 4.126,
+          "t1": 4.384
+        },
+        {
+          "w": "abinda",
+          "t0": 4.47,
+          "t1": 4.728
+        },
+        {
+          "w": "Dan",
+          "t0": 4.814,
+          "t1": 5.072
+        },
+        {
+          "w": "Sariki",
+          "t0": 5.157,
+          "t1": 5.415
+        },
+        {
+          "w": "ya",
+          "t0": 5.501,
+          "t1": 5.759
+        },
+        {
+          "w": "ce,",
+          "t0": 5.845,
+          "t1": 6.103
+        },
+        {
+          "w": "ya",
+          "t0": 6.189,
+          "t1": 6.447
+        },
+        {
+          "w": "ce",
+          "t0": 6.533,
+          "t1": 6.791
+        },
+        {
+          "w": "en",
+          "t0": 6.877,
+          "t1": 7.135
+        },
+        {
+          "w": "je",
+          "t0": 7.22,
+          "t1": 7.478
+        },
+        {
+          "w": "gidan",
+          "t0": 7.564,
+          "t1": 7.822
+        },
+        {
+          "w": "rago.”",
+          "t0": 7.908,
+          "t1": 8.166
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 34,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai uban ya ce “To, bari em ba ka bawa goma sha biyu ka tafi da su, kafin rago ya ci su ka gudu ka tsere.” Sai ya ce “A, a, ni ma, adaura mani sirdi a dokina en tafi.”",
+      "colonial1913": "Sai uban ya che “ To, barri em ba ka bawa goma sha biyu ka taffi da su, kafin rago ya chi su ka gudu ka tsere.” Sai ya che “ A, a, ni ma, adaura mani sirdi a dokina en taffi.”",
+      "en": "Then the Father said \"Well, look here, I will give you twelve Slaves to take with you, and while the Rago is eating them, you can get away, and escape.\" But the Son replied \" No, no, I am not afraid, let my Horse be saddled, and I will go.\"",
+      "sourcePage": "HA p. 165 · EN p. 444",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p444.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 444 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/34.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 14.757,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.278
+        },
+        {
+          "w": "uban",
+          "t0": 0.371,
+          "t1": 0.65
+        },
+        {
+          "w": "ya",
+          "t0": 0.742,
+          "t1": 1.021
+        },
+        {
+          "w": "ce",
+          "t0": 1.114,
+          "t1": 1.392
+        },
+        {
+          "w": "“To,",
+          "t0": 1.485,
+          "t1": 1.763
+        },
+        {
+          "w": "bari",
+          "t0": 1.856,
+          "t1": 2.135
+        },
+        {
+          "w": "em",
+          "t0": 2.227,
+          "t1": 2.506
+        },
+        {
+          "w": "ba",
+          "t0": 2.599,
+          "t1": 2.877
+        },
+        {
+          "w": "ka",
+          "t0": 2.97,
+          "t1": 3.248
+        },
+        {
+          "w": "bawa",
+          "t0": 3.341,
+          "t1": 3.62
+        },
+        {
+          "w": "goma",
+          "t0": 3.712,
+          "t1": 3.991
+        },
+        {
+          "w": "sha",
+          "t0": 4.084,
+          "t1": 4.362
+        },
+        {
+          "w": "biyu",
+          "t0": 4.455,
+          "t1": 4.733
+        },
+        {
+          "w": "ka",
+          "t0": 4.826,
+          "t1": 5.105
+        },
+        {
+          "w": "tafi",
+          "t0": 5.197,
+          "t1": 5.476
+        },
+        {
+          "w": "da",
+          "t0": 5.569,
+          "t1": 5.847
+        },
+        {
+          "w": "su,",
+          "t0": 5.94,
+          "t1": 6.218
+        },
+        {
+          "w": "kafin",
+          "t0": 6.311,
+          "t1": 6.59
+        },
+        {
+          "w": "rago",
+          "t0": 6.682,
+          "t1": 6.961
+        },
+        {
+          "w": "ya",
+          "t0": 7.054,
+          "t1": 7.332
+        },
+        {
+          "w": "ci",
+          "t0": 7.425,
+          "t1": 7.703
+        },
+        {
+          "w": "su",
+          "t0": 7.796,
+          "t1": 8.075
+        },
+        {
+          "w": "ka",
+          "t0": 8.167,
+          "t1": 8.446
+        },
+        {
+          "w": "gudu",
+          "t0": 8.539,
+          "t1": 8.817
+        },
+        {
+          "w": "ka",
+          "t0": 8.91,
+          "t1": 9.188
+        },
+        {
+          "w": "tsere.”",
+          "t0": 9.281,
+          "t1": 9.56
+        },
+        {
+          "w": "Sai",
+          "t0": 9.652,
+          "t1": 9.931
+        },
+        {
+          "w": "ya",
+          "t0": 10.024,
+          "t1": 10.302
+        },
+        {
+          "w": "ce",
+          "t0": 10.395,
+          "t1": 10.673
+        },
+        {
+          "w": "“A,",
+          "t0": 10.766,
+          "t1": 11.045
+        },
+        {
+          "w": "a,",
+          "t0": 11.137,
+          "t1": 11.416
+        },
+        {
+          "w": "ni",
+          "t0": 11.509,
+          "t1": 11.787
+        },
+        {
+          "w": "ma,",
+          "t0": 11.88,
+          "t1": 12.158
+        },
+        {
+          "w": "adaura",
+          "t0": 12.251,
+          "t1": 12.53
+        },
+        {
+          "w": "mani",
+          "t0": 12.622,
+          "t1": 12.901
+        },
+        {
+          "w": "sirdi",
+          "t0": 12.994,
+          "t1": 13.272
+        },
+        {
+          "w": "a",
+          "t0": 13.365,
+          "t1": 13.643
+        },
+        {
+          "w": "dokina",
+          "t0": 13.736,
+          "t1": 14.015
+        },
+        {
+          "w": "en",
+          "t0": 14.107,
+          "t1": 14.386
+        },
+        {
+          "w": "tafi.”",
+          "t0": 14.479,
+          "t1": 14.757
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 35,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ya tafi gidan rago, sai ya sallama. Sai rago ya ce “A Dan Mai-Kurdi, marhaba.”",
+      "colonial1913": "Sai ya taffi gidan rago, sai ya sallama. Sai rago ya che “A Dan Mai-Kurdi, marhaba.”",
+      "en": "When he had arrived at the Rago's house, he saluted, and the Rago said \"Ah! Rich Man's Son, welcome.\"",
+      "sourcePage": "HA p. 165 · EN pp. 444-445",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p444.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, pp. 444-445 (English; the page turns inside this beat)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/35.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 8.257,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "tafi",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "gidan",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "rago,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "sai",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ya",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "sallama.",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "Sai",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "rago",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ya",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ce",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "“A",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Dan",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Mai-Kurdi,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "marhaba.”",
+          "t0": 6,
+          "t1": 6.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 36,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Dan Mai-Kurdi ya sauka, sai akayanka bako wanda ya zo jiya. Da akayanka, akayi miya, Dan Mai-Kurdi da dokinshi suna chikkin gidan rago.",
+      "colonial1913": "Dan Mai-Kurdi ya sauka, sai akayanka bako wanda ya zo jiya. Da akayanka, akayi miya, Dan Mai-Kurdi da dokinshi suna chikkin gidan rago.",
+      "en": "So the Rich Man's Son dismounted, and there was killed for him the Stranger who had come the previous day, and by the time he had been killed, and soup had been made, the Rich Man's Son and his Horse had gone inside the Rago's house.",
+      "sourcePage": "HA p. 165 · EN p. 445",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p445.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 445 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/36.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 13.067,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Dan",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "sauka,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "sai",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "akayanka",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "bako",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "wanda",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ya",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "zo",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "jiya.",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "Da",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "akayanka,",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "akayi",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "miya,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "Dan",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "da",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "dokinshi",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "suna",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "chikkin",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "gidan",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "rago.",
+          "t0": 8.8,
+          "t1": 9.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 37,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Da akagamma tuwo, akachi, sai matan rago ta bude masa ƙofan bayan gida, sai ya gudu abinshi. Rago kuma yana zaure, ba ya san Dan Mai-Kurdi ya gudu.",
+      "colonial1913": "Da akagamma tuwo, akachi, sai matan rago ta bude masa kofan bayan gida, sai ya gudu abinshi. Rago kuma yana zaure, ba ya san Dan Mai-Kurdi ya gudu.",
+      "en": "Now when the meal had been served and eaten, the Rago's Wife opened the door at the back of the house, and the Rich Man's Son galloped off, but the Rago was in the entrance-hall (6), and did not know that they had escaped.",
+      "sourcePage": "HA p. 165 · EN p. 445",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p445.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 165 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 445 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/37.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 13.497,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Da",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "akagamma",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "tuwo,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "akachi,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "sai",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "matan",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "rago",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ta",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "bude",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "masa",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ƙofan",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "bayan",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "gida,",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "sai",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ya",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "gudu",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "abinshi.",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "Rago",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "kuma",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "yana",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "zaure,",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ba",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ya",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "san",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "Dan",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ya",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "gudu.",
+          "t0": 10.8,
+          "t1": 11.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 38,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Lokachin nan kuma wanni ya zo, ya sallama. Da ya sallama, ya ce “Marhaba, marhaba.” Da ya yi mashi marhaba, ya shiga gida, ya ce “Enna Dan Mai-Kurdi?”",
+      "colonial1913": "Lokachin nan kuma wanni ya zo, ya sallama. Da ya sallama, ya che “Marhaba, marhaba.” Da ya yi mashi marhaba, ya shiga gida, ya che “ Enna Dan Mai-Kurdi?”",
+      "en": "Just then another Stranger arrived, and saluted, and when he had done so, the Rago said \" Welcome, welcome,\" and, when he had welcomed the New-Comer, he entered the house, and said \" Where is the Rich Man's Son?\"",
+      "sourcePage": "HA pp. 165-166 · EN p. 445",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p165.webp",
+        "textImg": "scans/cheated-death/tremearne-p445.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, pp. 165-166 (Hausa; the page turns inside this beat)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 445 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/38.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 11.877,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Lokachin",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "nan",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "kuma",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "wanni",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ya",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "zo,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ya",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "sallama.",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "Da",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ya",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "sallama,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ce",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "“Marhaba,",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "marhaba.”",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "Da",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ya",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "yi",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "mashi",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "marhaba,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ya",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "shiga",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "gida,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ya",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ce",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "“Enna",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "Dan",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "Mai-Kurdi?”",
+          "t0": 10.8,
+          "t1": 11.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 39,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Yana so ya yanka shi ya ba bako. Sai mata suka ce “Op, mu, ba mun ga Dan Mai-Kurdi ba, ya gudu.”",
+      "colonial1913": "Yana so ya yanka shi ya ba bako. Sai mata suka che “Op, mu, ba mun ga Dan Mai-Kurdi ba, ya gudu.”",
+      "en": "He wanted to kill him for the Stranger. Then the Wives said \" Oh, none of us have seen him, he must have run away.\"",
+      "sourcePage": "HA p. 166 · EN p. 445",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
+        "textImg": "scans/cheated-death/tremearne-p445.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 166 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 445 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/39.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 8.797,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Yana",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "so",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "yanka",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "shi",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ba",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "bako.",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "Sai",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "mata",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "suka",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ce",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "“Op,",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "mu,",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ba",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "mun",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ga",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "Dan",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ba,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ya",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "gudu.”",
+          "t0": 8.4,
+          "t1": 8.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 40,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ya ce “Kariya ne, zan bi shi.” Sai ya bi shi, yana ce “Dan Mai-Kurdi tsaya nan.” Sai ya ce “A, a, ni ba zan tsaya ba, ka zo da gudu en ka iya ka kama ni.”",
+      "colonial1913": "Sai ya che “ Kariya ne, zan bi shi.” Sai ya bi shi, yana che “ Dan Mai-Kurdi tsaya nan.” Sai ya che “ A, a, ni ba zan tsaya ba, ka zo da gudu en ka iya ka kama ni.”",
+      "en": "But the Rago exclaimed \" It cannot be true. I shall follow him,\" and he ran after him, calling out \" O Rich Man's Son stop.\" Then the Rich Man's Son replied \" Oh ! no, I will not stop; why do you not run and catch me if you can?",
+      "sourcePage": "HA p. 166 · EN p. 445",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
+        "textImg": "scans/cheated-death/tremearne-p445.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 166 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 445 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/40.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 13.997,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.278
+        },
+        {
+          "w": "ya",
+          "t0": 0.371,
+          "t1": 0.649
+        },
+        {
+          "w": "ce",
+          "t0": 0.742,
+          "t1": 1.02
+        },
+        {
+          "w": "“Kariya",
+          "t0": 1.112,
+          "t1": 1.39
+        },
+        {
+          "w": "ne,",
+          "t0": 1.483,
+          "t1": 1.761
+        },
+        {
+          "w": "zan",
+          "t0": 1.854,
+          "t1": 2.132
+        },
+        {
+          "w": "bi",
+          "t0": 2.225,
+          "t1": 2.503
+        },
+        {
+          "w": "shi.”",
+          "t0": 2.595,
+          "t1": 2.874
+        },
+        {
+          "w": "Sai",
+          "t0": 2.966,
+          "t1": 3.244
+        },
+        {
+          "w": "ya",
+          "t0": 3.337,
+          "t1": 3.615
+        },
+        {
+          "w": "bi",
+          "t0": 3.708,
+          "t1": 3.986
+        },
+        {
+          "w": "shi,",
+          "t0": 4.079,
+          "t1": 4.357
+        },
+        {
+          "w": "yana",
+          "t0": 4.449,
+          "t1": 4.727
+        },
+        {
+          "w": "ce",
+          "t0": 4.82,
+          "t1": 5.098
+        },
+        {
+          "w": "“Dan",
+          "t0": 5.191,
+          "t1": 5.469
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 5.562,
+          "t1": 5.84
+        },
+        {
+          "w": "tsaya",
+          "t0": 5.933,
+          "t1": 6.211
+        },
+        {
+          "w": "nan.”",
+          "t0": 6.303,
+          "t1": 6.581
+        },
+        {
+          "w": "Sai",
+          "t0": 6.674,
+          "t1": 6.952
+        },
+        {
+          "w": "ya",
+          "t0": 7.045,
+          "t1": 7.323
+        },
+        {
+          "w": "ce",
+          "t0": 7.416,
+          "t1": 7.694
+        },
+        {
+          "w": "“A,",
+          "t0": 7.786,
+          "t1": 8.064
+        },
+        {
+          "w": "a,",
+          "t0": 8.157,
+          "t1": 8.435
+        },
+        {
+          "w": "ni",
+          "t0": 8.528,
+          "t1": 8.806
+        },
+        {
+          "w": "ba",
+          "t0": 8.899,
+          "t1": 9.177
+        },
+        {
+          "w": "zan",
+          "t0": 9.27,
+          "t1": 9.548
+        },
+        {
+          "w": "tsaya",
+          "t0": 9.64,
+          "t1": 9.918
+        },
+        {
+          "w": "ba,",
+          "t0": 10.011,
+          "t1": 10.289
+        },
+        {
+          "w": "ka",
+          "t0": 10.382,
+          "t1": 10.66
+        },
+        {
+          "w": "zo",
+          "t0": 10.753,
+          "t1": 11.031
+        },
+        {
+          "w": "da",
+          "t0": 11.123,
+          "t1": 11.402
+        },
+        {
+          "w": "gudu",
+          "t0": 11.494,
+          "t1": 11.772
+        },
+        {
+          "w": "en",
+          "t0": 11.865,
+          "t1": 12.143
+        },
+        {
+          "w": "ka",
+          "t0": 12.236,
+          "t1": 12.514
+        },
+        {
+          "w": "iya",
+          "t0": 12.607,
+          "t1": 12.885
+        },
+        {
+          "w": "ka",
+          "t0": 12.977,
+          "t1": 13.255
+        },
+        {
+          "w": "kama",
+          "t0": 13.348,
+          "t1": 13.626
+        },
+        {
+          "w": "ni.”",
+          "t0": 13.719,
+          "t1": 13.997
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 41,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ya bi shi, yana gudu, yana gudu, sai Dan Mai-Kurdi ya tsira. Da ya tsira ya zo ƙofan gidansa, sai Rago ya ce “Dan Mai-Kurdi kana da arziki, ba za ka mutu ba sai Allah ya kashe ka.”",
+      "colonial1913": "Sai ya bi shi, yana gudu, yana gudu, sai Dan Mai-Kurdi ya tsira. Da ya tsira ya zo kofan gidansa, sai Rago ya che “ Dan Mai-Kurdi kana da arziki, ba zaka mutu ba sai Allah ya kasshe ka.”",
+      "en": "\" So the Rago followed him, and ran on, and on, and on, but the Rich Man's Son escaped. When he had got right away, and had reached the door of his house, the Rago said \" O Rich Man's Son, you are indeed lucky, you will not die until God kills you.\"",
+      "sourcePage": "HA p. 166 · EN p. 445",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
+        "textImg": "scans/cheated-death/tremearne-p445.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 166 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 445 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/41.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 15.957,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "bi",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "shi,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "yana",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "gudu,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "yana",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "gudu,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "sai",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Dan",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "tsira.",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Da",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ya",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "tsira",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ya",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "zo",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ƙofan",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "gidansa,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "sai",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "Rago",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ya",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ce",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "“Dan",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "kana",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "da",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "arziki,",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "ba",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "za",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "ka",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "mutu",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "ba",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "sai",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "Allah",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "ya",
+          "t0": 14.4,
+          "t1": 14.7
+        },
+        {
+          "w": "kashe",
+          "t0": 14.8,
+          "t1": 15.1
+        },
+        {
+          "w": "ka.”",
+          "t0": 15.2,
+          "t1": 15.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 42,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Da ya shiga garin ya je wurin Dan Sariki, ya ce “To, na tafi gidan Rago.”",
+      "colonial1913": "Da ya shiga garin ya je wurin Dan Sariki, ya che “To, na taffi gidan Rago.”",
+      "en": "Now when the Rich Man's Son had returned, he went to the King's Son, and said \" I have been to the house of the Rago.\"",
+      "sourcePage": "HA p. 166 · EN p. 445",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
+        "textImg": "scans/cheated-death/tremearne-p445.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 166 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 445 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/42.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 6.257,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Da",
+          "t0": 0,
+          "t1": 0.298
+        },
+        {
+          "w": "ya",
+          "t0": 0.397,
+          "t1": 0.695
+        },
+        {
+          "w": "shiga",
+          "t0": 0.795,
+          "t1": 1.092
+        },
+        {
+          "w": "garin",
+          "t0": 1.192,
+          "t1": 1.49
+        },
+        {
+          "w": "ya",
+          "t0": 1.589,
+          "t1": 1.887
+        },
+        {
+          "w": "je",
+          "t0": 1.986,
+          "t1": 2.284
+        },
+        {
+          "w": "wurin",
+          "t0": 2.384,
+          "t1": 2.682
+        },
+        {
+          "w": "Dan",
+          "t0": 2.781,
+          "t1": 3.079
+        },
+        {
+          "w": "Sariki,",
+          "t0": 3.178,
+          "t1": 3.476
+        },
+        {
+          "w": "ya",
+          "t0": 3.575,
+          "t1": 3.873
+        },
+        {
+          "w": "ce",
+          "t0": 3.973,
+          "t1": 4.271
+        },
+        {
+          "w": "“To,",
+          "t0": 4.37,
+          "t1": 4.668
+        },
+        {
+          "w": "na",
+          "t0": 4.767,
+          "t1": 5.065
+        },
+        {
+          "w": "tafi",
+          "t0": 5.165,
+          "t1": 5.462
+        },
+        {
+          "w": "gidan",
+          "t0": 5.562,
+          "t1": 5.86
+        },
+        {
+          "w": "Rago.”",
+          "t0": 5.959,
+          "t1": 6.257
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 43,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai Dan Sariki ya ce “Kariya ne, gobe ka hau doki da ka ke so, ni kuma zan hau doki da ni ke so, muwa yi sukuwa a ƙofar Fada, ƙofan ubana.”",
+      "colonial1913": "Sai Dan Sariki ya che “ Kariya ne, gobe ka hau doki da ka ke so, ni kuma zan hau doki da ni ke so, muwa yi sukuwa a kofar Fada, kofan ubana.”",
+      "en": "But the King's Son replied \" It is a lie, to-morrow you must mount your favourite Horse, I also shall mount my favourite Horse, and we will gallop before the door of the council chamber, my Father's door (7).",
+      "sourcePage": "HA p. 166 · EN p. 445",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
+        "textImg": "scans/cheated-death/tremearne-p445.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 166 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 445 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/43.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 13.527,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Dan",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "Sariki",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ya",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ce",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "“Kariya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ne,",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "gobe",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ka",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "hau",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "doki",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "da",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ka",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ke",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "so,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ni",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "kuma",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "zan",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "hau",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "doki",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "da",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ni",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ke",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "so,",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "muwa",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "yi",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "sukuwa",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "a",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "ƙofar",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "Fada,",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "ƙofan",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "ubana.”",
+          "t0": 12.4,
+          "t1": 12.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 44,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Da gari ya waye, sai Dan Mai-Kurdi ya ce ma uban “Ka ji abinda Dan Sariki ya ce, ya ce gobe en hau doki da ni ke so, shi kuwa ya hau doki da ya ke so, mu yi sukuwa a ƙofar Fada, ƙofan ubanshi.”",
+      "colonial1913": "Da gari ya waye, sai Dan Mai-Kurdi ya che ma uban “ Ka ji abinda Dan Sariki ya che, ya che gobe en hau doki da ni ke so, shi kuwa ya hau doki da ya ke so, mu yi sukuwa a kofar Fada, kofan ubanshi.”",
+      "en": "So next morning, the Rich Man's Son said to his Father \" Listen to what the King's Son said to me, he said that I must mount my favourite Horse, and that he would mount his favourite Horse, and that we must gallop before the door of the council chamber, his Father's door.\"",
+      "sourcePage": "HA p. 166 · EN p. 446",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
+        "textImg": "scans/cheated-death/tremearne-p446.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 166 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 446 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/44.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 17.857,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Da",
+          "t0": 0,
+          "t1": 0.299
+        },
+        {
+          "w": "gari",
+          "t0": 0.399,
+          "t1": 0.698
+        },
+        {
+          "w": "ya",
+          "t0": 0.798,
+          "t1": 1.097
+        },
+        {
+          "w": "waye,",
+          "t0": 1.197,
+          "t1": 1.496
+        },
+        {
+          "w": "sai",
+          "t0": 1.596,
+          "t1": 1.895
+        },
+        {
+          "w": "Dan",
+          "t0": 1.995,
+          "t1": 2.294
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 2.394,
+          "t1": 2.694
+        },
+        {
+          "w": "ya",
+          "t0": 2.793,
+          "t1": 3.093
+        },
+        {
+          "w": "ce",
+          "t0": 3.192,
+          "t1": 3.492
+        },
+        {
+          "w": "ma",
+          "t0": 3.591,
+          "t1": 3.891
+        },
+        {
+          "w": "uban",
+          "t0": 3.99,
+          "t1": 4.29
+        },
+        {
+          "w": "“Ka",
+          "t0": 4.389,
+          "t1": 4.689
+        },
+        {
+          "w": "ji",
+          "t0": 4.788,
+          "t1": 5.088
+        },
+        {
+          "w": "abinda",
+          "t0": 5.188,
+          "t1": 5.487
+        },
+        {
+          "w": "Dan",
+          "t0": 5.587,
+          "t1": 5.886
+        },
+        {
+          "w": "Sariki",
+          "t0": 5.986,
+          "t1": 6.285
+        },
+        {
+          "w": "ya",
+          "t0": 6.385,
+          "t1": 6.684
+        },
+        {
+          "w": "ce,",
+          "t0": 6.784,
+          "t1": 7.083
+        },
+        {
+          "w": "ya",
+          "t0": 7.183,
+          "t1": 7.482
+        },
+        {
+          "w": "ce",
+          "t0": 7.582,
+          "t1": 7.881
+        },
+        {
+          "w": "gobe",
+          "t0": 7.981,
+          "t1": 8.28
+        },
+        {
+          "w": "en",
+          "t0": 8.38,
+          "t1": 8.679
+        },
+        {
+          "w": "hau",
+          "t0": 8.779,
+          "t1": 9.078
+        },
+        {
+          "w": "doki",
+          "t0": 9.178,
+          "t1": 9.477
+        },
+        {
+          "w": "da",
+          "t0": 9.577,
+          "t1": 9.876
+        },
+        {
+          "w": "ni",
+          "t0": 9.976,
+          "t1": 10.275
+        },
+        {
+          "w": "ke",
+          "t0": 10.375,
+          "t1": 10.674
+        },
+        {
+          "w": "so,",
+          "t0": 10.774,
+          "t1": 11.073
+        },
+        {
+          "w": "shi",
+          "t0": 11.173,
+          "t1": 11.472
+        },
+        {
+          "w": "kuwa",
+          "t0": 11.572,
+          "t1": 11.871
+        },
+        {
+          "w": "ya",
+          "t0": 11.971,
+          "t1": 12.27
+        },
+        {
+          "w": "hau",
+          "t0": 12.37,
+          "t1": 12.669
+        },
+        {
+          "w": "doki",
+          "t0": 12.769,
+          "t1": 13.069
+        },
+        {
+          "w": "da",
+          "t0": 13.168,
+          "t1": 13.468
+        },
+        {
+          "w": "ya",
+          "t0": 13.567,
+          "t1": 13.867
+        },
+        {
+          "w": "ke",
+          "t0": 13.966,
+          "t1": 14.266
+        },
+        {
+          "w": "so,",
+          "t0": 14.365,
+          "t1": 14.665
+        },
+        {
+          "w": "mu",
+          "t0": 14.764,
+          "t1": 15.064
+        },
+        {
+          "w": "yi",
+          "t0": 15.163,
+          "t1": 15.463
+        },
+        {
+          "w": "sukuwa",
+          "t0": 15.563,
+          "t1": 15.862
+        },
+        {
+          "w": "a",
+          "t0": 15.962,
+          "t1": 16.261
+        },
+        {
+          "w": "ƙofar",
+          "t0": 16.361,
+          "t1": 16.66
+        },
+        {
+          "w": "Fada,",
+          "t0": 16.76,
+          "t1": 17.059
+        },
+        {
+          "w": "ƙofan",
+          "t0": 17.159,
+          "t1": 17.458
+        },
+        {
+          "w": "ubanshi.”",
+          "t0": 17.558,
+          "t1": 17.857
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 45,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai Dan Sariki ya hau doki na bawa goma, Dan Mai-Kurdi ya hau doki na bawa ashirin. Da suka je fage, a ƙofar Fada, sai Dan Sariki ya ce “Dan Mai-Kurdi ka fara yin sukuwa.”",
+      "colonial1913": "Sai Dan Sariki ya hau doki na bawa goma, Dan Mai-Kurdi ya hau doki na bawa ashirin. Da suka je fage, a kofar Fada, sai Dan Sariki ya che “ Dan Mai-Kurdi ka fara yin sukuwa.”",
+      "en": "So the King's Son rode a Horse worth ten Slaves, the Rich Man's Son rode one worth twenty, and when they had come to the open space at the entrance of the council chamber (8), the King's Son said \" O Rich Man's Son, you gallop first.\"",
+      "sourcePage": "HA p. 166 · EN p. 446",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
+        "textImg": "scans/cheated-death/tremearne-p446.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 166 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 446 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/45.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 16.067,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Dan",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "Sariki",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ya",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "hau",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "doki",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "na",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "bawa",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "goma,",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Dan",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "hau",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "doki",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "na",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "bawa",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ashirin.",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "Da",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "suka",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "je",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "fage,",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "a",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ƙofar",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "Fada,",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "sai",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "Dan",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "Sariki",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "ya",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "ce",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "“Dan",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "ka",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "fara",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "yin",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "sukuwa.”",
+          "t0": 13.6,
+          "t1": 13.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 46,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Dan Mai-Kurdi ya ce “A, a, kai ka fara yi, ai ƙofan ubanka ne.”",
+      "colonial1913": "Dan Mai-Kurdi ya che “ A, a, kai ka fara yi, ai kofan ubanka ne.”",
+      "en": "But the Rich Man's Son replied \" No, no, you must go first, this is your Father's door \" (9).",
+      "sourcePage": "HA p. 166 · EN p. 446",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
+        "textImg": "scans/cheated-death/tremearne-p446.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 166 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 446 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/46.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 5.827,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Dan",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ce",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "“A,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "a,",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "kai",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ka",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "fara",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "yi,",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ai",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ƙofan",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ubanka",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ne.”",
+          "t0": 5.2,
+          "t1": 5.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 47,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai Dan Sariki ya fara yin sukuwa. Da ya yi sukuwa, ya komo da dokinshi, ya ce “To, na yi, kuma ka yi.” Ya ce to, ya yi.",
+      "colonial1913": "Sai Dan Sariki ya fara yin sukuwa. Da ya yi sukuwa, ya komo da dokinshi, ya che “ To, na yi, kuma ka yi.” Ya che to, ya yi.",
+      "en": "So the King's Son galloped off, and when he had come back, he said \" There you are, now you go.\"",
+      "sourcePage": "HA p. 166 · EN p. 446",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
+        "textImg": "scans/cheated-death/tremearne-p446.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 166 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 446 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/47.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 12.767,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Dan",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "Sariki",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ya",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "fara",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "yin",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "sukuwa.",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "Da",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ya",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "yi",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "sukuwa,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "komo",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "da",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "dokinshi,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ya",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ce",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "“To,",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "na",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "yi,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "kuma",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "ka",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "yi.”",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "Ya",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "ce",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "to,",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ya",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "yi.",
+          "t0": 10.8,
+          "t1": 11.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 48,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Da ya komo, yana komowa wurin Dan Sariki, sai dokin Dan Mai-Kurdi ya yi haniniya. Da ya yi haniniya kuwa Dan Sariki da dokinsa sun bata, haniniya ta tafi da su. Ba wanda ya sani wurinda suka tafi, da shi da dokinshi.",
+      "colonial1913": "Da ya komo, yana komowa wurin Dan Sariki, sai dokin Dan Mai-Kurdi ya yi haniniya. Da ya yi haniniya kuwa Dan Sariki da dokinsa sun bata, haniniya ta taffi da su. Ba wanda ya sani wurinda suka taffi, da shi da dokinshi.",
+      "en": "Then the Rich Man's Son said that he would, but as he was returning to where the King's Son was waiting, his Horse neighed, and, when it had finished neighing, the King's Son and his Horse had disappeared, the neighing had carried them off, there was no one who knew where they had gone, he and his Horse.",
+      "sourcePage": "HA p. 166 · EN p. 446",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
+        "textImg": "scans/cheated-death/tremearne-p446.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 166 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 446 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/48.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 17.617,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Da",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ya",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "komo,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "yana",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "komowa",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "wurin",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "Dan",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "Sariki,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "sai",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "dokin",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "Dan",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "ya",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "yi",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "haniniya.",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "Da",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ya",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "yi",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "haniniya",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "kuwa",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "Dan",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "Sariki",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "da",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "dokinsa",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "sun",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "bata,",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "haniniya",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "ta",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "tafi",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "da",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "su.",
+          "t0": 12,
+          "t1": 12.3
+        },
+        {
+          "w": "Ba",
+          "t0": 12.4,
+          "t1": 12.7
+        },
+        {
+          "w": "wanda",
+          "t0": 12.8,
+          "t1": 13.1
+        },
+        {
+          "w": "ya",
+          "t0": 13.2,
+          "t1": 13.5
+        },
+        {
+          "w": "sani",
+          "t0": 13.6,
+          "t1": 13.9
+        },
+        {
+          "w": "wurinda",
+          "t0": 14,
+          "t1": 14.3
+        },
+        {
+          "w": "suka",
+          "t0": 14.4,
+          "t1": 14.7
+        },
+        {
+          "w": "tafi,",
+          "t0": 14.8,
+          "t1": 15.1
+        },
+        {
+          "w": "da",
+          "t0": 15.2,
+          "t1": 15.5
+        },
+        {
+          "w": "shi",
+          "t0": 15.6,
+          "t1": 15.9
+        },
+        {
+          "w": "da",
+          "t0": 16,
+          "t1": 16.3
+        },
+        {
+          "w": "dokinshi.",
+          "t0": 16.4,
+          "t1": 16.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 49,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai Dan Mai-Kurdi ya je wurin ubanshi, ya ce “To, mun yi sukuwa da Dan Sariki, amma ya bata, ni ban gan shi ba.”",
+      "colonial1913": "Sai Dan Mai-Kurdi ya je wurin ubanshi, ya che “ To, mun yi sukuwa da Dan Sariki, amma ya bata, ni ban gan shi ba.”",
+      "en": "Then the Rich Man's Son went to his Father, and said \" See, I galloped with the King's Son, but he has disappeared, I have not seen him since.\"",
+      "sourcePage": "HA p. 166 · EN p. 446",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
+        "textImg": "scans/cheated-death/tremearne-p446.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 166 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 446 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/49.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 8.767,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.277
+        },
+        {
+          "w": "Dan",
+          "t0": 0.369,
+          "t1": 0.646
+        },
+        {
+          "w": "Mai-Kurdi",
+          "t0": 0.738,
+          "t1": 1.015
+        },
+        {
+          "w": "ya",
+          "t0": 1.107,
+          "t1": 1.384
+        },
+        {
+          "w": "je",
+          "t0": 1.477,
+          "t1": 1.753
+        },
+        {
+          "w": "wurin",
+          "t0": 1.846,
+          "t1": 2.123
+        },
+        {
+          "w": "ubanshi,",
+          "t0": 2.215,
+          "t1": 2.492
+        },
+        {
+          "w": "ya",
+          "t0": 2.584,
+          "t1": 2.861
+        },
+        {
+          "w": "ce",
+          "t0": 2.953,
+          "t1": 3.23
+        },
+        {
+          "w": "“To,",
+          "t0": 3.322,
+          "t1": 3.599
+        },
+        {
+          "w": "mun",
+          "t0": 3.691,
+          "t1": 3.968
+        },
+        {
+          "w": "yi",
+          "t0": 4.061,
+          "t1": 4.337
+        },
+        {
+          "w": "sukuwa",
+          "t0": 4.43,
+          "t1": 4.706
+        },
+        {
+          "w": "da",
+          "t0": 4.799,
+          "t1": 5.076
+        },
+        {
+          "w": "Dan",
+          "t0": 5.168,
+          "t1": 5.445
+        },
+        {
+          "w": "Sariki,",
+          "t0": 5.537,
+          "t1": 5.814
+        },
+        {
+          "w": "amma",
+          "t0": 5.906,
+          "t1": 6.183
+        },
+        {
+          "w": "ya",
+          "t0": 6.275,
+          "t1": 6.552
+        },
+        {
+          "w": "bata,",
+          "t0": 6.644,
+          "t1": 6.921
+        },
+        {
+          "w": "ni",
+          "t0": 7.014,
+          "t1": 7.29
+        },
+        {
+          "w": "ban",
+          "t0": 7.383,
+          "t1": 7.66
+        },
+        {
+          "w": "gan",
+          "t0": 7.752,
+          "t1": 8.029
+        },
+        {
+          "w": "shi",
+          "t0": 8.121,
+          "t1": 8.398
+        },
+        {
+          "w": "ba.”",
+          "t0": 8.49,
+          "t1": 8.767
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 50,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai Sariki ya yi ta kuka danshi ya bata.",
+      "colonial1913": "Sai Sariki ya yi ta kuka danshi ya bata.",
+      "en": "So the King mourned the loss of his Son.",
+      "sourcePage": "HA p. 166 · EN p. 446",
+      "sourceSpread": {
+        "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
+        "textImg": "scans/cheated-death/tremearne-p446.webp",
+        "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 166 (Hausa)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 446 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/cheated-death/50.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 5.277,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Sariki",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "yi",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ta",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "kuka",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "danshi",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ya",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "bata.",
+          "t0": 3.2,
+          "t1": 3.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    }
+  ],
+  "hikima": {
+    "ha": "Sai Sariki ya yi ta kuka danshi ya bata.",
+    "en": "So the King mourned the loss of his Son.",
+    "provenance": "EN pp. 441-446 · HA pp. 164-166 (the closing beat of the telling, copied, not written)"
+  },
+  "prompts": []
+}

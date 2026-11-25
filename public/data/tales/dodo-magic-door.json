@@ -110,7 +110,7 @@
       "ha": "Dodo ke nan, shina nan, shina yawo, shina neman mutane a dauji.",
       "colonial1913": "Dodo ke nan, shina nan, shina yawo, shina neman mutane a dauji.",
       "en": "This is about Dodo, he lived in the forest, and was always wandering about looking for People to eat.",
-      "sourcePage": "HA p. 63 · EN pp. 209-210",
+      "sourcePage": "HA p. 63 · EN p. 209",
       "sourceSpread": {
         "ajamiImg": "scans/dodo-magic-door/hausa-folk-tales-p63.webp",
         "textImg": "scans/dodo-magic-door/tremearne-p209.webp",
@@ -129,7 +129,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/01.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 6.767,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Dodo",
@@ -214,7 +220,7 @@
         "ajamiImg": "scans/dodo-magic-door/hausa-folk-tales-p63.webp",
         "textImg": "scans/dodo-magic-door/tremearne-p209.webp",
         "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 14, p. 63 (Hausa)",
-        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 14, p. 209 (English)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 14, pp. 209-210 (English; the page turns inside this beat)",
         "ajamiBox": {
           "left": 10,
           "top": 10,
@@ -228,7 +234,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/02.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 6.207,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Ya",
@@ -337,7 +349,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/03.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 11.917,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -506,7 +524,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/04.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 13.897,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -681,12 +705,12 @@
         {
           "w": "ni",
           "t0": 13.6,
-          "t1": 13.9
+          "t1": 13.7
         },
         {
           "w": "wurinki.”",
-          "t0": 14,
-          "t1": 14.3
+          "t0": 13.75,
+          "t1": 13.9
         }
       ],
       "notes": [],
@@ -725,7 +749,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/05.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 11.047,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Ta",
@@ -865,7 +895,7 @@
         {
           "w": "auduga.",
           "t0": 10.8,
-          "t1": 11.1
+          "t1": 11
         }
       ],
       "notes": [],
@@ -904,7 +934,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/06.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 12.057,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -1088,7 +1124,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/07.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 10.517,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -1238,7 +1280,7 @@
       "ha": "Kwana bakwai ta yi, kanuwan ta komo, Dodo yana dauji, suka kwana. Sai gari ya waye sai suka daura kaya, suka tafi, suka haye kogi, da za su fita sai Ambashira ta yi kashi a ɗaki.",
       "colonial1913": "Kwana bakwai ta yi, kanuwan ta komo, Dodo yana dauji, suka kwana. Sai gari ya waye sai suka daura kaya, suka taffi, suka haye kogi, da zasu fitta sai Ambashira ta yi kashi a daki.",
       "en": "When the seven days had passed, the Younger Sister returned, and as Dodo had gone to the forest, they slept together, and next morning at dawn they tied up their bundles and went off, and they got across the river. But as they were leaving the house, Ambashira spat* (3) on the floor.",
-      "sourcePage": "HA p. 63 · EN pp. 210-211",
+      "sourcePage": "HA p. 63 · EN p. 210",
       "sourceSpread": {
         "ajamiImg": "scans/dodo-magic-door/hausa-folk-tales-p63.webp",
         "textImg": "scans/dodo-magic-door/tremearne-p210.webp",
@@ -1257,7 +1299,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/08.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 19.747,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Kwana",
@@ -1457,7 +1505,7 @@
       "ha": "Dodo ya komo dauji, ya ce “Ambashira.” Sai kashi ya amsa. Sai Dodo ya shiga ɗaki, ya tafi ba ya ga kowa ba sai kashi.",
       "colonial1913": "Dodo ya komo dauji, ya che “ Ambashira.” Sai kashi ya amsa. Sai Dodo ya shiga daki, ya taffi ba ya ga kowa ba sai kashi.",
       "en": "When Dodo returned from the forest, he called \" Ambashira,\" and the Spit answered, but when Dodo entered the hut he could see no one, there was only the Spit.",
-      "sourcePage": "HA p. 63 · EN pp. 210-211",
+      "sourcePage": "HA p. 63 · EN p. 210",
       "sourceSpread": {
         "ajamiImg": "scans/dodo-magic-door/hausa-folk-tales-p63.webp",
         "textImg": "scans/dodo-magic-door/tremearne-p210.webp",
@@ -1476,7 +1524,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/09.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 13.247,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Dodo",
@@ -1626,7 +1680,7 @@
         "ajamiImg": "scans/dodo-magic-door/hausa-folk-tales-p63.webp",
         "textImg": "scans/dodo-magic-door/tremearne-p210.webp",
         "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 14, p. 63 (Hausa)",
-        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 14, p. 210 (English)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 14, pp. 210-211 (English; the page turns inside this beat)",
         "ajamiBox": {
           "left": 10,
           "top": 10,
@@ -1640,7 +1694,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/10.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 14.287,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -1804,7 +1864,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/11.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 5.897,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -1878,18 +1944,18 @@
         },
         {
           "w": "a",
-          "t0": 5.6,
-          "t1": 5.9
+          "t0": 5.55,
+          "t1": 5.65
         },
         {
           "w": "gidan",
-          "t0": 6,
-          "t1": 6.3
+          "t0": 5.7,
+          "t1": 5.8
         },
         {
           "w": "Dodo.",
-          "t0": 6.4,
-          "t1": 6.7
+          "t0": 5.85,
+          "t1": 5.94
         }
       ],
       "notes": [],
@@ -1928,7 +1994,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/12.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 19.447,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -2157,7 +2229,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/13.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 13.247,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Da",
@@ -2317,7 +2395,7 @@
         "ajamiImg": "scans/dodo-magic-door/hausa-folk-tales-p64.webp",
         "textImg": "scans/dodo-magic-door/tremearne-p211.webp",
         "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 14, p. 64 (Hausa)",
-        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 14, p. 211 (English)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 14, pp. 211-212 (English; the page turns inside this beat)",
         "ajamiBox": {
           "left": 10,
           "top": 10,
@@ -2331,7 +2409,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/14.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 11.057,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -2481,12 +2565,12 @@
       "ha": "Dodo ya tafi, ya samu barawo a ɗaki, ya kashe, ya kiyafe namanshi.",
       "colonial1913": "Dodo ya taffi, ya samu barawo a daki, ya kasshe, ya kiyafe namanshi.",
       "en": "So Dodo when he returned caught the Robber in his house, and he killed him, and stuck his body on a spit.",
-      "sourcePage": "HA p. 64 · EN pp. 211-212",
+      "sourcePage": "HA p. 64 · EN p. 212",
       "sourceSpread": {
         "ajamiImg": "scans/dodo-magic-door/hausa-folk-tales-p64.webp",
-        "textImg": "scans/dodo-magic-door/tremearne-p211.webp",
+        "textImg": "scans/dodo-magic-door/tremearne-p212.webp",
         "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 14, p. 64 (Hausa)",
-        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 14, p. 211 (English)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 14, p. 212 (English)",
         "ajamiBox": {
           "left": 10,
           "top": 10,
@@ -2500,7 +2584,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/15.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 9.497,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Dodo",
@@ -2585,12 +2675,12 @@
       "ha": "Sai naman ya kiyafu, sai ya zo ya ci.",
       "colonial1913": "Sai naman ya kiyafu, sai ya zo ya chi.",
       "en": "Soon the flesh was cooked, and then Dodo ate it.",
-      "sourcePage": "HA p. 64 · EN pp. 211-212",
+      "sourcePage": "HA p. 64 · EN p. 212",
       "sourceSpread": {
         "ajamiImg": "scans/dodo-magic-door/hausa-folk-tales-p64.webp",
-        "textImg": "scans/dodo-magic-door/tremearne-p211.webp",
+        "textImg": "scans/dodo-magic-door/tremearne-p212.webp",
         "leftCaption": "Tremearne · Hausa Folk-Tales (1914) · No. 14, p. 64 (Hausa)",
-        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 14, p. 211 (English)",
+        "rightCaption": "Tremearne · Hausa Superstitions (1913) · No. 14, p. 212 (English)",
         "ajamiBox": {
           "left": 10,
           "top": 10,
@@ -2604,7 +2694,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/dodo-magic-door/16.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 4.967,
+        "voice": "voice_zv4j2l3z45uf",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",

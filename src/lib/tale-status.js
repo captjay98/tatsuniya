@@ -46,6 +46,29 @@ export function audioBadge(tale) {
   return BADGE_PREVIEW;
 }
 
+const SHELF_PROVIDERS = { gemini: "Gemini", spitch: "Spitch" };
+
+/**
+ * The shelf's audio badge, from the beats only, worded as the reader's badge is (src/stage/player.js):
+ * all human -> "Human narration"; all synthetic -> "synthetic voice (<Provider>)" when every beat names one known provider,
+ * else "synthetic voice"; anything else (none, mixed) -> "Text preview". PR-9: the shelf never keeps its own list.
+ * @param {{ beats?: { audio?: { kind?: string, provider?: string } | null }[] } | null | undefined} tale
+ * @returns {string}
+ */
+export function shelfAudioBadge(tale) {
+  const beats = tale?.beats;
+  if (!Array.isArray(beats) || beats.length === 0) return BADGE_PREVIEW;
+  const kinds = beats.map((b) => (b && typeof b.audio === "object" && b.audio !== null ? b.audio.kind : undefined));
+  if (kinds.every((k) => k === "human")) return BADGE_HUMAN;
+  if (kinds.every(isSynthetic)) {
+    const names = new Set(beats.map((b) => (b?.audio?.kind === "spitch" ? "spitch" : (b?.audio?.provider ?? ""))));
+    const only = names.size === 1 ? [...names][0] : undefined;
+    const label = only ? SHELF_PROVIDERS[only] : undefined;
+    return label ? `synthetic voice (${label})` : "synthetic voice";
+  }
+  return BADGE_PREVIEW;
+}
+
 const TAIL = 0.35;
 const NO_WORDS_SECONDS = 4.5;
 

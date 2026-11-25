@@ -131,7 +131,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/01.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 11.677,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Wanan",
@@ -255,7 +261,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/02.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 16.107,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Ya",
@@ -439,7 +451,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/03.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 24.597,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Idan",
@@ -663,7 +681,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/04.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 4.607,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Ashe",
@@ -742,7 +766,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/05.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 18.857,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -956,7 +986,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/06.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 36.187,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "ke",
@@ -1270,7 +1306,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/07.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 23.427,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -1499,7 +1541,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/08.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 10.847,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "har",
@@ -1618,7 +1666,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/09.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 23.867,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -1837,7 +1891,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/10.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 21.547,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Akwai",
@@ -2056,7 +2116,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/11.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 16.517,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -2280,7 +2346,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/12.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 30.777,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "11",
@@ -2554,7 +2626,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/13.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 42.617,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Garken",
@@ -3053,7 +3131,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/14.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 12.007,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "garken",
@@ -3177,7 +3261,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/15.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 21.257,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -3451,7 +3541,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/16.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 20.467,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -3695,7 +3791,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/17.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 18.947,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Sai",
@@ -3859,7 +3961,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/18.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 15.817,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "ya",
@@ -4023,7 +4131,13 @@
           "height": 20
         }
       },
-      "audio": null,
+      "audio": {
+        "src": "audio/water-of-ladi/19.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 5.707,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
       "words": [
         {
           "w": "Shi",

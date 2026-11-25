@@ -1,7 +1,7 @@
 // JUDGE 2.2 review round 2, SF-3 and SF-4. What /sources shows for one compiled tale, read from that tale's own data:
 // its source block (pages, scans; docs/interfaces.md section 1, `source`) and the kind of audio its beats carry.
 // Plain JS with no Node imports, so the page and scripts/sources-facts.mjs share it.
-import { BADGE_HUMAN, BADGE_SYNTHETIC, audioBadge } from "../tale-status.js";
+import { BADGE_HUMAN, BADGE_SYNTHETIC, audioBadge, shelfAudioBadge } from "../tale-status.js";
 import VOICES from "../../../config/voices.json" with { type: "json" };
 
 export const NARRATION_NONE = "No narration: text only";
@@ -34,7 +34,7 @@ const archive = (u) => {
 
 /**
  * @param {any} tale a compiled tale (schema v2)
- * @returns {{ pages: string | null, scans: { label: string, href: string }[], audio: string }}
+ * @returns {{ pages: string | null, scans: { label: string, href: string }[], audio: string, shelfBadge: string }}
  */
 export function taleSourceFacts(tale) {
   const src = tale?.source ?? {};
@@ -49,5 +49,6 @@ export function taleSourceFacts(tale) {
     pages: pages === null ? null : signed ? pages : `${pages} (agent-checked)`,
     scans,
     audio: narrationLine(audioBadge(tale)),
+    shelfBadge: shelfAudioBadge(tale),
   };
 }

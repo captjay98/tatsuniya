@@ -3,7 +3,7 @@
     "plate": {
       "avif": "art/auta-dodo/town.avif",
       "webp": "art/auta-dodo/town.webp",
-      "alt": "A walled Hausa town at night. Doors are shut, round mud grain bins stand in the yards, and a small ember glow shows at the left. Beyond the last wall the dark is empty.",
+      "alt": "A lane through a walled Hausa town at night. Wooden gates are shut, thatched round mud grain bins stand behind the walls, bare thorn trees rise over them, and one wall torch burns at the left. The lane bends away into empty dark on the right.",
       "scene": "town",
       "brief": "art/briefs/auta-dodo.md"
     },
@@ -11,6 +11,30 @@
       "ha": "Wani Dodo ya zo gari, yana kuka, yana cewa “A garin nan wane ni?” Duk gari sun ɓuya. Sai dare ya yi kuma, su duk sun ɓuya a cikin rafoniya.",
       "en": "A certain Dodo came to the town, and began calling out “In this town who is able to fight with me ?” And the whole of the People hid, and at night they even lay in the grain-binns (1).",
       "page": "HA p. 151 · EN p. 408"
+    },
+    "review": {
+      "status": "retelling-draft",
+      "by": null
+    }
+  },
+  "baby-witch-town": {
+    "plate": null,
+    "firstBeat": {
+      "ha": "Wanan tatsuniar 1 maya ce. 2 Gatanan, gatanan, ta je, ta komo. Wata tsofua ta ke da yayanta, buduri tara, sai 3 ta je doka daji ta zamna.",
+      "en": "This is a story about a witch. A story, a story. Let it go, let it come. A certain old woman had children, nine girls, and she went far into the bush and lived (there).",
+      "page": "HA p. 162 · EN p. 162"
+    },
+    "review": {
+      "status": "retelling-draft",
+      "by": null
+    }
+  },
+  "cheated-death": {
+    "plate": null,
+    "firstBeat": {
+      "ha": "Wani ke nan mai-kurdi da gaski, duk gari ya fi kowa dukiya. Yana da da.",
+      "en": "There was once a very Rich Man, there was no other in the whole city so rich, and he had a Son.",
+      "page": "HA p. 164 · EN p. 441"
     },
     "review": {
       "status": "retelling-draft",
@@ -28,7 +52,7 @@
     "firstBeat": {
       "ha": "Dodo ke nan, shina nan, shina yawo, shina neman mutane a dauji.",
       "en": "This is about Dodo, he lived in the forest, and was always wandering about looking for People to eat.",
-      "page": "HA p. 63 · EN pp. 209-210"
+      "page": "HA p. 63 · EN p. 209"
     },
     "review": {
       "status": "retelling-draft",
@@ -47,6 +71,24 @@
       "ha": "Waddanan tsuntsaye ne, su hankaki. Shi ke nan, sai suna tafiya tsakkan kogi, sai suna zuwa sai suna samu abinci a cikin tabo, ɗan kadainiya. Shi ke nan, kullum kullum suna zuwa.",
       "en": "This story is about certain Birds, Magpies. They used to go to the middle of a lake where they could get food in the mud, the fruit of a small kadainya (1) like mangoes.",
       "page": "HA p. 88 · EN p. 265"
+    },
+    "review": {
+      "status": "retelling-draft",
+      "by": null
+    }
+  },
+  "lion-leopard": {
+    "plate": {
+      "avif": "art/lion-leopard/s1.avif",
+      "webp": "art/lion-leopard/s1.webp",
+      "alt": "Open savanna at dusk under an amber horizon, with flat-topped thorn trees and a bare patch of ground. A dark maned lion walks to the left across the grass; a low leopard with its head bowed stands to the right.",
+      "scene": "s1",
+      "brief": "art/briefs/lion-leopard.md"
+    },
+    "firstBeat": {
+      "ha": "Wanan tatsuniar zaki ce da damisa. 1 Gatanan, gatanan, ta je, ta komo. Zaki, da shi, da damisa, su-ka-gamu wurin farauta.",
+      "en": "This story is about a lion and a leopard. A story, a story. Let it go. Let it come. A lion and a leopard met (when) out hunting.",
+      "page": "HA p. 10 · EN p. 10"
     },
     "review": {
       "status": "retelling-draft",

@@ -11,7 +11,34 @@
         "href": "https://archive.org/details/cu31924026919518"
       }
     ],
-    "audio": "No narration: text only"
+    "audio": "No narration: text only",
+    "shelfBadge": "Text preview"
+  },
+  "baby-witch-town": {
+    "pages": "EN pp. 162-184 · HA pp. 162-184 (agent-checked)",
+    "scans": [
+      {
+        "label": "Scan of the printed book (Internet Archive)",
+        "href": "https://archive.org/details/hausafolklorecus01rattuoft"
+      }
+    ],
+    "audio": "No narration: text only",
+    "shelfBadge": "Text preview"
+  },
+  "cheated-death": {
+    "pages": "EN pp. 441-446 · HA pp. 164-166 (agent-checked)",
+    "scans": [
+      {
+        "label": "Scan of the printed book (Internet Archive)",
+        "href": "https://archive.org/details/cu31924026472278"
+      },
+      {
+        "label": "Scan of the Hausa text (Internet Archive)",
+        "href": "https://archive.org/details/cu31924026919518"
+      }
+    ],
+    "audio": "No narration: text only",
+    "shelfBadge": "synthetic voice (Gemini)"
   },
   "dodo-magic-door": {
     "pages": "EN pp. 209-212 · HA pp. 63-64 (agent-checked)",
@@ -25,7 +52,8 @@
         "href": "https://archive.org/details/cu31924026919518"
       }
     ],
-    "audio": "No narration: text only"
+    "audio": "No narration: text only",
+    "shelfBadge": "synthetic voice (Gemini)"
   },
   "gizo-greedy-birds": {
     "pages": "EN pp. 265-266 · HA pp. 88-89 (agent-checked)",
@@ -39,7 +67,19 @@
         "href": "https://archive.org/details/cu31924026919518"
       }
     ],
-    "audio": "No narration: text only"
+    "audio": "No narration: text only",
+    "shelfBadge": "synthetic voice (Gemini)"
+  },
+  "lion-leopard": {
+    "pages": "EN pp. 10-12 · HA pp. 10-12 (agent-checked)",
+    "scans": [
+      {
+        "label": "Scan of the printed book (Internet Archive)",
+        "href": "https://archive.org/details/hausafolklorecus02rattuoft"
+      }
+    ],
+    "audio": "No narration: text only",
+    "shelfBadge": "synthetic voice (Gemini)"
   },
   "water-of-ladi": {
     "pages": "EN pp. 14-24 · HA pp. 14-24 (agent-checked)",
@@ -49,6 +89,7 @@
         "href": "https://archive.org/details/hausafolklorecus02rattuoft"
       }
     ],
-    "audio": "No narration: text only"
+    "audio": "No narration: text only",
+    "shelfBadge": "synthetic voice (Gemini)"
   }
 }

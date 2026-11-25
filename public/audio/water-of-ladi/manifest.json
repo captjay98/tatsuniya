@@ -1,0 +1,190 @@
+{
+  "label": "synthetic",
+  "note": "Synthetic voice (Gemini). Not human narration. Not a reviewed reading.",
+  "tale": "water-of-ladi",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_qeanv3czt2hb",
+  "speed": 1,
+  "format": "ogg_opus",
+  "style": "Warm, unhurried Northern Nigerian Hausa fireside storytelling, clear glottalized consonants (ɓ, ɗ, ƙ).",
+  "paidPack": false,
+  "haReview": "unreviewed (listening material)",
+  "entries": [
+    {
+      "n": 1,
+      "file": "01.synthetic.opus",
+      "key": "a26660fae9dc8a8dc5427605cabfab2ddc934114f85faae51e4c4707c23d7d01",
+      "chars": 93,
+      "status": "cached",
+      "bytes": 41934,
+      "sha256": "c721c37a14e5c87a5d9eb3c33efff8a93e473d1ea86d2285ab9746776c739143"
+    },
+    {
+      "n": 2,
+      "file": "02.synthetic.opus",
+      "key": "ef01ae0b2ec0e52026bb26759fff45c8e47bed512295f59e7261d20b487b4c58",
+      "chars": 147,
+      "status": "cached",
+      "bytes": 56316,
+      "sha256": "4bb981aefe62e447319322982bd0c89aa7231363bc3434c1688c28d42d993c3f"
+    },
+    {
+      "n": 3,
+      "file": "03.synthetic.opus",
+      "key": "e2785775ff7e3cc03a1b5a3783a872cc421ea33ac170be60bc232e8c89ab9c55",
+      "chars": 196,
+      "status": "cached",
+      "bytes": 85125,
+      "sha256": "1caaf9c62e66475f81f2850a4b22857bc14c92b8cf0723d39f8705c6ca4949a3"
+    },
+    {
+      "n": 4,
+      "file": "04.synthetic.opus",
+      "key": "a0037b12eff7d7b28e2d2aa1050fe2b3c806ea4e12c2c8b4c80ea6c255aa8c7f",
+      "chars": 36,
+      "status": "cached",
+      "bytes": 15997,
+      "sha256": "fc8e6cfb79dacffc05029b841c0f618fc8b755dfdd0a8edeb043446c59f2d787"
+    },
+    {
+      "n": 5,
+      "file": "05.synthetic.opus",
+      "key": "00c0dc3d3fb3040b1ee844238a73f26b19a04350664d0c5c3233390d614835bf",
+      "chars": 158,
+      "status": "cached",
+      "bytes": 67033,
+      "sha256": "72a4932d30d0b98578d5f5e242872d312a6fde74ba75f6c09a1242284d28e49e"
+    },
+    {
+      "n": 6,
+      "file": "06.synthetic.opus",
+      "key": "e80934c6e5f9e6600f6de36db39162282dd927846c2dc486f257c867f1895c02",
+      "chars": 279,
+      "status": "cached",
+      "bytes": 99880,
+      "sha256": "bc47a523b6bf8ecb9f304fd231bfc6c2184d63082f11d75be10bd9b5759502dd",
+      "note": "re-encoded 2026-11-25 from the 126380 B original at 22k (ffmpeg libopus, mono); duration unchanged; original in .cache/audio/water-of-ladi/originals/"
+    },
+    {
+      "n": 7,
+      "file": "07.synthetic.opus",
+      "key": "e0700e8e8ddaf13d7e946c0e66ba5da5854d617f8d6d9e47a49d0b00ce3d614b",
+      "chars": 191,
+      "status": "cached",
+      "bytes": 80877,
+      "sha256": "3f7acfc67f9d4e36261da84c858e7a38bc0ccab8eb973fac1eb4adcf2e21974f"
+    },
+    {
+      "n": 8,
+      "file": "08.synthetic.opus",
+      "key": "cb674ae23556000e498562a7ca868fa31abdf608626e1d59f6247792578e04fd",
+      "chars": 75,
+      "status": "cached",
+      "bytes": 36308,
+      "sha256": "769a8c5f550973c34336a1d612756ba5cb3ec37d0aa025e009d3e9f6d1cc8615"
+    },
+    {
+      "n": 9,
+      "file": "09.synthetic.opus",
+      "key": "8f3a08ca1f2f293a8f64dc0c9e7ac575708db95071ebc32d41607c58181238e6",
+      "chars": 190,
+      "status": "cached",
+      "bytes": 85144,
+      "sha256": "38ad37f72aad2bdd99f5ffd91721776bf7023883fdd1e5a756efc6e7983d278f"
+    },
+    {
+      "n": 10,
+      "file": "10.synthetic.opus",
+      "key": "c0f71344daeb768d10772e190204d8231bbb3813c51e6246168ff5002c252398",
+      "chars": 187,
+      "status": "cached",
+      "bytes": 76194,
+      "sha256": "b940b17528c2e015738b1454729e85a42f26ee944512107326f4d6c7224c934e"
+    },
+    {
+      "n": 11,
+      "file": "11.synthetic.opus",
+      "key": "3eb3bebaf6f706eb5d86d2a5e382556af2d05af22ce2c93b4bab971908a78f6d",
+      "chars": 143,
+      "status": "cached",
+      "bytes": 57209,
+      "sha256": "ea527f537fbcd7bd0e6f31035bb38706b02fa68ee199c2b8abdc2487dfce3464"
+    },
+    {
+      "n": 12,
+      "file": "12.synthetic.opus",
+      "key": "d5bcbc6597a3ed5c0f441310c674063442bd653b1ea021ea4dc9af4b02185448",
+      "chars": 199,
+      "status": "cached",
+      "bytes": 86738,
+      "sha256": "e0feff76604dafa74fe7d35c9b478a2f9ed34094a757f9c73bf6af25cc99948f",
+      "note": "re-encoded 2026-11-25 from the 109232 B original at 22k (ffmpeg libopus, mono); duration unchanged; original in .cache/audio/water-of-ladi/originals/"
+    },
+    {
+      "n": 13,
+      "file": "13.synthetic.opus",
+      "key": "a00898849d8e979b17241938caeb63b0fb728a628e61444d69ad875380c74a62",
+      "chars": 432,
+      "status": "cached",
+      "bytes": 98461,
+      "sha256": "fb6ef380452285da38531e07da1fde7de04279acafa3acd2682b97cd1fdbd0aa",
+      "note": "re-encoded 2026-11-25 from the 150427 B original at 18k (ffmpeg libopus, mono); duration unchanged; original in .cache/audio/water-of-ladi/originals/"
+    },
+    {
+      "n": 14,
+      "file": "14.synthetic.opus",
+      "key": "61c995479dad6bed73453f75db8a0c19059fc98e2f97817dcc5b26b939082768",
+      "chars": 102,
+      "status": "cached",
+      "bytes": 41068,
+      "sha256": "bdec6e0a45528c754315b0e43b2b872974d6f960ad02602f61c9095ece512fde"
+    },
+    {
+      "n": 15,
+      "file": "15.synthetic.opus",
+      "key": "6683a885b0d01905a39d52daf7a4ff26cffb3d41eaf82a832017dce47317013e",
+      "chars": 183,
+      "status": "generated",
+      "bytes": 75757,
+      "sha256": "8378628c89a8a317a243b379d51f02c2cb082669d6a558676bf0ed0791e5097c"
+    },
+    {
+      "n": 16,
+      "file": "16.synthetic.opus",
+      "key": "f0fb5d716fb7bb39e86c78008606f0cc038952783b82f358a727bd832d470592",
+      "chars": 190,
+      "status": "generated",
+      "bytes": 71260,
+      "sha256": "0abbb26a254ee3cc95aab720b2481eac73730327fa27a70c9e331dec83ab68fc"
+    },
+    {
+      "n": 17,
+      "file": "17.synthetic.opus",
+      "key": "7815781f319e73b5a646cd45a04c22e51c96d44183cd8836cceddee18bed83ae",
+      "chars": 147,
+      "status": "cached",
+      "bytes": 67733,
+      "sha256": "13ad789e23ce2ad202da0a63fa19a5f64212f8555a7a479af4387892d1aa168c"
+    },
+    {
+      "n": 18,
+      "file": "18.synthetic.opus",
+      "key": "c5a1d01db303bbd7422dec5f080d289d5a040b45c2e132bc794971cffc6fba3d",
+      "chars": 117,
+      "status": "cached",
+      "bytes": 56340,
+      "sha256": "b4c571235370cc20b22c2d003dded6d77b3c6dbe7988f05adb43132e43feee94"
+    },
+    {
+      "n": 19,
+      "file": "19.synthetic.opus",
+      "key": "8e54a446fa01e6df98138d2acb18511d6d3740dfebf966eda623e3a3fe4f37fa",
+      "chars": 33,
+      "status": "cached",
+      "bytes": 19582,
+      "sha256": "4b91bff07c261d14f7738952088334311a58f2c7913a42bca1d2ee91b62aeb82"
+    }
+  ],
+  "skipped": []
+}

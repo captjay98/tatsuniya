@@ -2,53 +2,53 @@
   "schemaVersion": 1,
   "packs": {
     "auta-dodo": {
-      "bytes": 843867,
+      "bytes": 911188,
       "files": [
         {
           "url": "/art/auta-dodo/compound.avif",
-          "bytes": 35046,
+          "bytes": 58055,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/auta-dodo/court.avif",
-          "bytes": 27331,
+          "bytes": 49582,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/auta-dodo/dawn-creature.avif",
-          "bytes": 7487,
+          "bytes": 10331,
           "kind": "layer",
           "lazy": false
         },
         {
           "url": "/art/auta-dodo/dawn.avif",
-          "bytes": 50123,
+          "bytes": 73659,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/auta-dodo/lair-creature.avif",
-          "bytes": 6574,
+          "bytes": 11504,
           "kind": "layer",
           "lazy": false
         },
         {
           "url": "/art/auta-dodo/lair.avif",
-          "bytes": 40914,
+          "bytes": 39332,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/auta-dodo/town.avif",
-          "bytes": 60763,
+          "bytes": 52967,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/data/tales/auta-dodo.json",
-          "bytes": 70853,
+          "bytes": 70982,
           "kind": "json",
           "lazy": false
         },
@@ -84,18 +84,562 @@
         }
       ]
     },
+    "baby-witch-town": {
+      "bytes": 1679109,
+      "files": [
+        {
+          "url": "/data/tales/baby-witch-town.json",
+          "bytes": 195319,
+          "kind": "json",
+          "lazy": false
+        },
+        {
+          "url": "/scans/baby-witch-town/rattray-v1-p162.webp",
+          "bytes": 118980,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/baby-witch-town/rattray-v1-p164.webp",
+          "bytes": 127060,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/baby-witch-town/rattray-v1-p166.webp",
+          "bytes": 130330,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/baby-witch-town/rattray-v1-p168.webp",
+          "bytes": 115016,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/baby-witch-town/rattray-v1-p170.webp",
+          "bytes": 117148,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/baby-witch-town/rattray-v1-p172.webp",
+          "bytes": 130432,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/baby-witch-town/rattray-v1-p174.webp",
+          "bytes": 127800,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/baby-witch-town/rattray-v1-p176.webp",
+          "bytes": 124606,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/baby-witch-town/rattray-v1-p178.webp",
+          "bytes": 127594,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/baby-witch-town/rattray-v1-p180.webp",
+          "bytes": 138596,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/baby-witch-town/rattray-v1-p182.webp",
+          "bytes": 119620,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/baby-witch-town/rattray-v1-p184.webp",
+          "bytes": 106608,
+          "kind": "scan",
+          "lazy": false
+        }
+      ]
+    },
+    "cheated-death": {
+      "bytes": 3295466,
+      "files": [
+        {
+          "url": "/audio/cheated-death/01.synthetic.opus",
+          "bytes": 32362,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/02.synthetic.opus",
+          "bytes": 27028,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/03.synthetic.opus",
+          "bytes": 40086,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/04.synthetic.opus",
+          "bytes": 43324,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/05.synthetic.opus",
+          "bytes": 35047,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/06.synthetic.opus",
+          "bytes": 36746,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/07.synthetic.opus",
+          "bytes": 55257,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/08.synthetic.opus",
+          "bytes": 33128,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/09.synthetic.opus",
+          "bytes": 36027,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/10.synthetic.opus",
+          "bytes": 45531,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/11.synthetic.opus",
+          "bytes": 35971,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/12.synthetic.opus",
+          "bytes": 40326,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/13.synthetic.opus",
+          "bytes": 31995,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/14.synthetic.opus",
+          "bytes": 49213,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/15.synthetic.opus",
+          "bytes": 42990,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/16.synthetic.opus",
+          "bytes": 34362,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/17.synthetic.opus",
+          "bytes": 25100,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/18.synthetic.opus",
+          "bytes": 55061,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/19.synthetic.opus",
+          "bytes": 28960,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/20.synthetic.opus",
+          "bytes": 38636,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/21.synthetic.opus",
+          "bytes": 45771,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/22.synthetic.opus",
+          "bytes": 51151,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/23.synthetic.opus",
+          "bytes": 50616,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/24.synthetic.opus",
+          "bytes": 47719,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/25.synthetic.opus",
+          "bytes": 26064,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/26.synthetic.opus",
+          "bytes": 52609,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/27.synthetic.opus",
+          "bytes": 16423,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/28.synthetic.opus",
+          "bytes": 35922,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/29.synthetic.opus",
+          "bytes": 44513,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/30.synthetic.opus",
+          "bytes": 27342,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/31.synthetic.opus",
+          "bytes": 35222,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/32.synthetic.opus",
+          "bytes": 35277,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/33.synthetic.opus",
+          "bytes": 28930,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/34.synthetic.opus",
+          "bytes": 50587,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/35.synthetic.opus",
+          "bytes": 28305,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/36.synthetic.opus",
+          "bytes": 45497,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/37.synthetic.opus",
+          "bytes": 46375,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/38.synthetic.opus",
+          "bytes": 41721,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/39.synthetic.opus",
+          "bytes": 30791,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/40.synthetic.opus",
+          "bytes": 49192,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/41.synthetic.opus",
+          "bytes": 55200,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/42.synthetic.opus",
+          "bytes": 22003,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/43.synthetic.opus",
+          "bytes": 47359,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/44.synthetic.opus",
+          "bytes": 62303,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/45.synthetic.opus",
+          "bytes": 57437,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/46.synthetic.opus",
+          "bytes": 22058,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/47.synthetic.opus",
+          "bytes": 43117,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/48.synthetic.opus",
+          "bytes": 61931,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/49.synthetic.opus",
+          "bytes": 31034,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/cheated-death/50.synthetic.opus",
+          "bytes": 18803,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/data/tales/cheated-death.json",
+          "bytes": 190720,
+          "kind": "json",
+          "lazy": false
+        },
+        {
+          "url": "/scans/cheated-death/hausa-folk-tales-p164.webp",
+          "bytes": 136922,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/cheated-death/hausa-folk-tales-p165.webp",
+          "bytes": 137858,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/cheated-death/hausa-folk-tales-p166.webp",
+          "bytes": 138262,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/cheated-death/tremearne-p441.webp",
+          "bytes": 111250,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/cheated-death/tremearne-p442.webp",
+          "bytes": 116702,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/cheated-death/tremearne-p443.webp",
+          "bytes": 120472,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/cheated-death/tremearne-p444.webp",
+          "bytes": 115642,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/cheated-death/tremearne-p445.webp",
+          "bytes": 123078,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/cheated-death/tremearne-p446.webp",
+          "bytes": 126138,
+          "kind": "scan",
+          "lazy": false
+        }
+      ]
+    },
     "dodo-magic-door": {
-      "bytes": 714523,
+      "bytes": 1496249,
       "files": [
         {
           "url": "/art/dodo-magic-door/s1.avif",
-          "bytes": 32843,
+          "bytes": 54511,
           "kind": "plate",
           "lazy": false
         },
         {
+          "url": "/audio/dodo-magic-door/01.synthetic.opus",
+          "bytes": 23851,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/02.synthetic.opus",
+          "bytes": 21653,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/03.synthetic.opus",
+          "bytes": 42859,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/04.synthetic.opus",
+          "bytes": 49560,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/05.synthetic.opus",
+          "bytes": 38429,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/06.synthetic.opus",
+          "bytes": 41762,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/07.synthetic.opus",
+          "bytes": 36955,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/08.synthetic.opus",
+          "bytes": 67738,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/09.synthetic.opus",
+          "bytes": 47353,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/10.synthetic.opus",
+          "bytes": 48947,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/11.synthetic.opus",
+          "bytes": 21382,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/12.synthetic.opus",
+          "bytes": 65975,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/13.synthetic.opus",
+          "bytes": 45835,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/14.synthetic.opus",
+          "bytes": 40325,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/15.synthetic.opus",
+          "bytes": 32788,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/dodo-magic-door/16.synthetic.opus",
+          "bytes": 16967,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
           "url": "/data/tales/dodo-magic-door.json",
-          "bytes": 59004,
+          "bytes": 62151,
           "kind": "json",
           "lazy": false
         },
@@ -126,6 +670,12 @@
         {
           "url": "/scans/dodo-magic-door/tremearne-p211.webp",
           "bytes": 130092,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/dodo-magic-door/tremearne-p212.webp",
+          "bytes": 114532,
           "kind": "scan",
           "lazy": false
         }
@@ -280,12 +830,263 @@
         }
       ]
     },
-    "water-of-ladi": {
-      "bytes": 736495,
+    "lion-leopard": {
+      "bytes": 1079136,
       "files": [
         {
+          "url": "/art/lion-leopard/s1-creature.avif",
+          "bytes": 12644,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/lion-leopard/s1.avif",
+          "bytes": 56475,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/lion-leopard/s2.avif",
+          "bytes": 76765,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/lion-leopard/s3-creature.avif",
+          "bytes": 8457,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/lion-leopard/s3.avif",
+          "bytes": 66716,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/lion-leopard/s4-creature.avif",
+          "bytes": 14291,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/lion-leopard/s4.avif",
+          "bytes": 78575,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/lion-leopard/s5-creature.avif",
+          "bytes": 10509,
+          "kind": "layer",
+          "lazy": false
+        },
+        {
+          "url": "/art/lion-leopard/s5.avif",
+          "bytes": 51757,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/audio/lion-leopard/01.synthetic.opus",
+          "bytes": 63105,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/lion-leopard/02.synthetic.opus",
+          "bytes": 45752,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/lion-leopard/03.synthetic.opus",
+          "bytes": 41371,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/lion-leopard/04.synthetic.opus",
+          "bytes": 23825,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/lion-leopard/05.synthetic.opus",
+          "bytes": 69463,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/lion-leopard/06.synthetic.opus",
+          "bytes": 98688,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/lion-leopard/07.synthetic.opus",
+          "bytes": 37007,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/lion-leopard/08.synthetic.opus",
+          "bytes": 49338,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/lion-leopard/09.synthetic.opus",
+          "bytes": 15804,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/lion-leopard/10.synthetic.opus",
+          "bytes": 24336,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/data/tales/lion-leopard.json",
+          "bytes": 35752,
+          "kind": "json",
+          "lazy": false
+        },
+        {
+          "url": "/scans/lion-leopard/rattray-v2-p10.webp",
+          "bytes": 109492,
+          "kind": "scan",
+          "lazy": false
+        },
+        {
+          "url": "/scans/lion-leopard/rattray-v2-p12.webp",
+          "bytes": 89014,
+          "kind": "scan",
+          "lazy": false
+        }
+      ]
+    },
+    "water-of-ladi": {
+      "bytes": 1959040,
+      "files": [
+        {
+          "url": "/audio/water-of-ladi/01.synthetic.opus",
+          "bytes": 41934,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/02.synthetic.opus",
+          "bytes": 56316,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/03.synthetic.opus",
+          "bytes": 85125,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/04.synthetic.opus",
+          "bytes": 15997,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/05.synthetic.opus",
+          "bytes": 67033,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/06.synthetic.opus",
+          "bytes": 99880,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/07.synthetic.opus",
+          "bytes": 80877,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/08.synthetic.opus",
+          "bytes": 36308,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/09.synthetic.opus",
+          "bytes": 85144,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/10.synthetic.opus",
+          "bytes": 76194,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/11.synthetic.opus",
+          "bytes": 57209,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/12.synthetic.opus",
+          "bytes": 86738,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/13.synthetic.opus",
+          "bytes": 98461,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/14.synthetic.opus",
+          "bytes": 41068,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/15.synthetic.opus",
+          "bytes": 75757,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/16.synthetic.opus",
+          "bytes": 71260,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/17.synthetic.opus",
+          "bytes": 67733,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/18.synthetic.opus",
+          "bytes": 56340,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/water-of-ladi/19.synthetic.opus",
+          "bytes": 19582,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
           "url": "/data/tales/water-of-ladi.json",
-          "bytes": 87231,
+          "bytes": 90820,
           "kind": "json",
           "lazy": false
         },

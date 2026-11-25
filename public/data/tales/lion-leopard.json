@@ -1,0 +1,1555 @@
+{
+  "schemaVersion": 2,
+  "id": "lion-leopard",
+  "slug": "lion-leopard",
+  "number": 22,
+  "shortId": "22",
+  "roman": "XXII",
+  "night": 1,
+  "status": "retelling-draft",
+  "title": {
+    "ha": "Zaki da Damisa",
+    "en": "The Lion and the Leopard"
+  },
+  "source": {
+    "collection": "rattray-1913",
+    "work": "Hausa Folk-Lore, Customs, Proverbs, Etc. (1913)",
+    "author": "Malam Shaihu",
+    "collectorTranslator": "R. S. Rattray",
+    "year": 1913,
+    "volume": 2,
+    "story": 22,
+    "pages": "EN pp. 10-12 · HA pp. 10-12",
+    "hasAjami": true,
+    "scans": {
+      "primary": "https://archive.org/details/hausafolklorecus02rattuoft",
+      "hausa": "https://archive.org/details/hausafolklorecus02rattuoft"
+    },
+    "editorialNotes": []
+  },
+  "narrator": {
+    "name": "No narration yet",
+    "dialect": null,
+    "year": 1913
+  },
+  "review": {
+    "status": "retelling-draft",
+    "by": null,
+    "date": null,
+    "haSha256": "93788ad2622ac3f0c284cdf781f6f9c176bd87adc5a8b92d8dcb887345408c92",
+    "needsNativeReview": true,
+    "linguistToneReviewed": false,
+    "note": "Print transcript records: agent-checked (agent-vision). Agent-checked against the scan, not human-proofread. Modern Boko is a draft awaiting a native Hausa reviewer."
+  },
+  "contentNotes": [
+    "killing"
+  ],
+  "fright": {
+    "level": "gentle",
+    "dread": [
+      0.05,
+      0.1,
+      0.1,
+      0.15,
+      0.2,
+      0.2,
+      0.25,
+      0.1,
+      0.1,
+      0.05
+    ],
+    "silenceBefore": [],
+    "interactive": null,
+    "events": [],
+    "budget": {
+      "peakThreshold": 4,
+      "maxPeaks": 1,
+      "maxTotalScore": 8,
+      "minRecoverySeconds": 8,
+      "maxVibrationPulses": 2
+    }
+  },
+  "scenes": {
+    "s1": {
+      "id": "s1",
+      "label": "Scene 1 · The hunting ground",
+      "src": "art/lion-leopard/s1.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/lion-leopard.md",
+      "aiAssisted": true,
+      "layers": [
+        {
+          "role": "mid",
+          "src": "art/lion-leopard/s1-creature.avif",
+          "id": "lion-leopard-s1",
+          "depth": 0.75
+        }
+      ],
+      "alt": "Open savanna at dusk under an amber horizon, with flat-topped thorn trees and a bare patch of ground. A dark maned lion walks to the left across the grass; a low leopard with its head bowed stands to the right."
+    },
+    "s2": {
+      "id": "s2",
+      "label": "Scene 2 · The struggle on the bare ground",
+      "src": "art/lion-leopard/s2.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/lion-leopard.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "A patch of bare, dusty ground in the savanna at dusk, with dry grass around it, a soft haze of dust and a tangled thorn bush at the left edge. No figure is visible."
+    },
+    "s3": {
+      "id": "s3",
+      "label": "Scene 3 · The track and the acacia",
+      "src": "art/lion-leopard/s3.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/lion-leopard.md",
+      "aiAssisted": true,
+      "layers": [
+        {
+          "role": "mid",
+          "src": "art/lion-leopard/s3-creature.avif",
+          "id": "hyena-bush-fowl-s3",
+          "depth": 0.75
+        }
+      ],
+      "alt": "A tall acacia against an amber sky above a savanna track, with a faint cloud of dust far off. A small bush fowl sits on top of the tree, looking down at a hyena trotting left along the track."
+    },
+    "s4": {
+      "id": "s4",
+      "label": "Scene 4 · The clearing",
+      "src": "art/lion-leopard/s4.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "location",
+      "brief": "art/briefs/lion-leopard.md",
+      "aiAssisted": true,
+      "layers": [
+        {
+          "role": "mid",
+          "src": "art/lion-leopard/s4-creature.avif",
+          "id": "lion-leopard-hyena-s4",
+          "depth": 0.75
+        }
+      ],
+      "alt": "A wide clearing of trampled earth at dusk with a bare thorn tree at the right edge. A maned lion and a leopard stand close together with their mouths closed, facing a hyena on the right."
+    },
+    "s5": {
+      "id": "s5",
+      "label": "Scene 5 · The dance and the distance",
+      "src": "art/lion-leopard/s5.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "dread-shift",
+      "brief": "art/briefs/lion-leopard.md",
+      "aiAssisted": true,
+      "layers": [
+        {
+          "role": "mid",
+          "src": "art/lion-leopard/s5-creature.avif",
+          "id": "lion-leopard-hyena-s5",
+          "depth": 0.75
+        }
+      ],
+      "alt": "A long stretch of savanna at last light, with a winding track and a line of small trees along the horizon under a purple-to-amber sky. A lion and a leopard walk away along the horizon; a hyena runs off to the left."
+    }
+  },
+  "beats": [
+    {
+      "n": 1,
+      "sceneId": "s1",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Wanan tatsuniar zaki ce da damisa. 1 Gatanan, gatanan, ta je, ta komo. Zaki, da shi, da damisa, su-ka-gamu wurin farauta.",
+      "colonial1913": "Wanan tātsunīar zāki che da dāmisa. 1 Gātanan, gātanan, ta je, ta kōmō. Zāki, da shi, da dāmisa, su-ka-gamu wurin farauta.",
+      "en": "This story is about a lion and a leopard. A story, a story. Let it go. Let it come. A lion and a leopard met (when) out hunting.",
+      "sourcePage": "HA p. 10 · EN p. 10",
+      "sourceSpread": {
+        "ajamiImg": "scans/lion-leopard/rattray-v2-p10.webp",
+        "textImg": "scans/lion-leopard/rattray-v2-p10.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 10 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 10 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/lion-leopard/01.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 18.437,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Wanan",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "tatsuniar",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "zaki",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ce",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "da",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "damisa.",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "1",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "Gatanan,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "gatanan,",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ta",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "je,",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ta",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "komo.",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "Zaki,",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "da",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "shi,",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "da",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "damisa,",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "su-ka-gamu",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "wurin",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "farauta.",
+          "t0": 8,
+          "t1": 8.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 2,
+      "sceneId": "s1",
+      "artFocus": [
+        0.55,
+        0.55
+      ],
+      "artZoom": 1.25,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Zaki 2 ya kashe nama, ya aje, ya tafi shi-na-bidan wani. Sai damisa ya tafo, ya ishe nama, babu kowa.",
+      "colonial1913": "Zāki 2 ya kashe nāma, ya aje, ya tafi shi-na-bidan wani. Sai dāmisa ya tafō, ya ishe nāma, bābu kōwa.",
+      "en": "The lion killed some game, put it away, (and) went off to look for some more. And the leopard came (and) found the meat, with no one near it.",
+      "sourcePage": "HA p. 10 · EN p. 10",
+      "sourceSpread": {
+        "ajamiImg": "scans/lion-leopard/rattray-v2-p10.webp",
+        "textImg": "scans/lion-leopard/rattray-v2-p10.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 10 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 10 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/lion-leopard/02.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 13.257,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Zaki",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "2",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "kashe",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "nama,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ya",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "aje,",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "ya",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "tafi",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "shi-na-bidan",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "wani.",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "Sai",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "damisa",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ya",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "tafo,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ya",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "ishe",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "nama,",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "babu",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "kowa.",
+          "t0": 7.6,
+          "t1": 7.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 3,
+      "sceneId": "s2",
+      "artFocus": [
+        0.5,
+        0.55
+      ],
+      "artZoom": 1.2,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Shi kua ya ji yunwa, sai ya tsuguna, shi-na-ci. Sai zaki ya tarda shi, shi-na-ci. Sai zaki ya kama shi.",
+      "colonial1913": "Shi kūa yā ji yunwa, sai ya tsuguna, shi-na-chi. Sai zāki ya tarda shi, shi-na-chi. Sai zāki ya kāma shi.",
+      "en": "Now he felt hungry, so he squatted down and was eating (it). And the lion came across him as he was eating; and the lion seized him.",
+      "sourcePage": "HA p. 10 · EN p. 10",
+      "sourceSpread": {
+        "ajamiImg": "scans/lion-leopard/rattray-v2-p10.webp",
+        "textImg": "scans/lion-leopard/rattray-v2-p10.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 10 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 10 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/lion-leopard/03.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 12.087,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Shi",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "kua",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ji",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "yunwa,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "sai",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ya",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "tsuguna,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "shi-na-ci.",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Sai",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "zaki",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ya",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "tarda",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "shi,",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "shi-na-ci.",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "Sai",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "zaki",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ya",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "kama",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "shi.",
+          "t0": 7.6,
+          "t1": 7.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 4,
+      "sceneId": "s2",
+      "artFocus": [
+        0.55,
+        0.55
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Da kokua, su-na-kokua, sai kura ta zo.",
+      "colonial1913": "Da kōkūa, su-na-kōkūa, sai kūra ta zō.",
+      "en": "They were struggling and wrestling, when a hyena came up.",
+      "sourcePage": "HA p. 10 · EN p. 10",
+      "sourceSpread": {
+        "ajamiImg": "scans/lion-leopard/rattray-v2-p10.webp",
+        "textImg": "scans/lion-leopard/rattray-v2-p10.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 10 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 10 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/lion-leopard/04.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 6.677,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Da",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "kokua,",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "su-na-kokua,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "sai",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "kura",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ta",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "zo.",
+          "t0": 2.4,
+          "t1": 2.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 5,
+      "sceneId": "s3",
+      "artFocus": [
+        0.35,
+        0.35
+      ],
+      "artZoom": 1.2,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Ta-na-wucewa da hamzari. Ba ta ce masu komi ba. Ashe fakara ta-na bisa itace, 3 ta-na-ganin kura, sai ta ce, ' Ke kura ki-na-gani mainya su-na-fada, ki-na-wucewa, ba ki raba su.'",
+      "colonial1913": "Ta-na-wuchewa da hamzari. Ba ta che masu kōmi ba. Ashe fakara ta-na bisa itāche, 3 ta-na-ganin kūra, sai ta che, ' Ke kūra ki-na-gani mainya su-na-fada, ki-na-wuchewa, ba ki raba su.'",
+      "en": "He was scuttling past, and did not say anything to them ; but a bush fowl was up above on a tree, (and) she saw the hyena, (and) she said, ' You, hyena, you see the great ones quarrelling, (and) you pass on (and) do not separate them.'",
+      "sourcePage": "HA p. 10 · EN p. 10",
+      "sourceSpread": {
+        "ajamiImg": "scans/lion-leopard/rattray-v2-p10.webp",
+        "textImg": "scans/lion-leopard/rattray-v2-p10.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 10 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 10 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/lion-leopard/05.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 19.667,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Ta-na-wucewa",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "da",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "hamzari.",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "Ba",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ta",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "ce",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "masu",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "komi",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ba.",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "Ashe",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "fakara",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "ta-na",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "bisa",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "itace,",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "3",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "ta-na-ganin",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "kura,",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "sai",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ta",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "ce,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "'",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "Ke",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "kura",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ki-na-gani",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "mainya",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "su-na-fada,",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "ki-na-wucewa,",
+          "t0": 10.4,
+          "t1": 10.7
+        },
+        {
+          "w": "ba",
+          "t0": 10.8,
+          "t1": 11.1
+        },
+        {
+          "w": "ki",
+          "t0": 11.2,
+          "t1": 11.5
+        },
+        {
+          "w": "raba",
+          "t0": 11.6,
+          "t1": 11.9
+        },
+        {
+          "w": "su.'",
+          "t0": 12,
+          "t1": 12.3
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 6,
+      "sceneId": "s4",
+      "artFocus": [
+        0.45,
+        0.55
+      ],
+      "artZoom": 1.1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai ta 4 kyale, ta-na-5 tafia tata. Sai zaki ya daka mata tsawa, ya ce, ' Ke, kura, komo.' Sai ta komo, ta ce,",
+      "colonial1913": "Sai ta 4 kyale, ta-na-5 tafia tata. Sai zāki ya daka mata tsāwa, ya che, ' Ke, kūra, kōmō.' Sai ta kōmō, ta che,",
+      "en": "But she paid no attention, (and) was going off her own way. But the lion roared out at her (and) said, ' You, hyena, come back.' So she returned and said, (sang)",
+      "sourcePage": "HA p. 12 · EN p. 12",
+      "sourceSpread": {
+        "ajamiImg": "scans/lion-leopard/rattray-v2-p12.webp",
+        "textImg": "scans/lion-leopard/rattray-v2-p12.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 12 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 12 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/lion-leopard/06.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 28.717,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ta",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "4",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "kyale,",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ta-na-5",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "tafia",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "tata.",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "Sai",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "zaki",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "ya",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "daka",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "mata",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "tsawa,",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "ya",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "ce,",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "'",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "Ke,",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "kura,",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "komo.'",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "Sai",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ta",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "komo,",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "ta",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ce,",
+          "t0": 9.2,
+          "t1": 9.5
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 7,
+      "sceneId": "s4",
+      "artFocus": [
+        0.65,
+        0.55
+      ],
+      "artZoom": 1.3,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "' Zaki bari, damisa bari, fadanku na mainya, wa shi ke shiga, sai wawa, sai mahaukaci ? '",
+      "colonial1913": "' Zāki bari, dāmisa bari, fadanku na mainya, wa shi ke shiga, sai wāwa, sai mahaukachi ? '",
+      "en": "' Lion, leave off! leopard, leave off! Your fighting is the quarrelling of the mighty ones, Who is going to mix himself up in it Except a fool, except a madman ? '",
+      "sourcePage": "HA p. 12 · EN p. 12",
+      "sourceSpread": {
+        "ajamiImg": "scans/lion-leopard/rattray-v2-p12.webp",
+        "textImg": "scans/lion-leopard/rattray-v2-p12.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 12 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 12 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/lion-leopard/07.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 10.557,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "'",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "Zaki",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "bari,",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "damisa",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "bari,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "fadanku",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "na",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "mainya,",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "wa",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "shi",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ke",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "shiga,",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "sai",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "wawa,",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "sai",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "mahaukaci",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "?",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "'",
+          "t0": 6.8,
+          "t1": 7.1
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 8,
+      "sceneId": "s5",
+      "artFocus": [
+        0.6,
+        0.55
+      ],
+      "artZoom": 1.15,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Sai zaki ya ji dadi, sai ya 6 kwashi rawa, ya tafi da nisa. Damisa shi kuma ya ji dadi, ya kwashi rawa, ya tafi da nisa.",
+      "colonial1913": "Sai zāki ya ji dādi, sai ya 6 kwāshi rawa, ya tafi da nīsa. Dāmisa shi kuma ya ji dādi, ya kwāshi rawa, ya tafi da nīsa.",
+      "en": "Now the lion felt tickled (by the tune) and danced off to it and went far away. The leopard too was pleased (with the song) (and) he commenced to dance, (and) went far away.",
+      "sourcePage": "HA p. 12 · EN p. 12",
+      "sourceSpread": {
+        "ajamiImg": "scans/lion-leopard/rattray-v2-p12.webp",
+        "textImg": "scans/lion-leopard/rattray-v2-p12.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 12 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 12 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/lion-leopard/08.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 14.077,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Sai",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "zaki",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "ya",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "ji",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "dadi,",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "sai",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "ya",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "6",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "kwashi",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "rawa,",
+          "t0": 3.6,
+          "t1": 3.9
+        },
+        {
+          "w": "ya",
+          "t0": 4,
+          "t1": 4.3
+        },
+        {
+          "w": "tafi",
+          "t0": 4.4,
+          "t1": 4.7
+        },
+        {
+          "w": "da",
+          "t0": 4.8,
+          "t1": 5.1
+        },
+        {
+          "w": "nisa.",
+          "t0": 5.2,
+          "t1": 5.5
+        },
+        {
+          "w": "Damisa",
+          "t0": 5.6,
+          "t1": 5.9
+        },
+        {
+          "w": "shi",
+          "t0": 6,
+          "t1": 6.3
+        },
+        {
+          "w": "kuma",
+          "t0": 6.4,
+          "t1": 6.7
+        },
+        {
+          "w": "ya",
+          "t0": 6.8,
+          "t1": 7.1
+        },
+        {
+          "w": "ji",
+          "t0": 7.2,
+          "t1": 7.5
+        },
+        {
+          "w": "dadi,",
+          "t0": 7.6,
+          "t1": 7.9
+        },
+        {
+          "w": "ya",
+          "t0": 8,
+          "t1": 8.3
+        },
+        {
+          "w": "kwashi",
+          "t0": 8.4,
+          "t1": 8.7
+        },
+        {
+          "w": "rawa,",
+          "t0": 8.8,
+          "t1": 9.1
+        },
+        {
+          "w": "ya",
+          "t0": 9.2,
+          "t1": 9.5
+        },
+        {
+          "w": "tafi",
+          "t0": 9.6,
+          "t1": 9.9
+        },
+        {
+          "w": "da",
+          "t0": 10,
+          "t1": 10.3
+        },
+        {
+          "w": "nisa.",
+          "t0": 10.4,
+          "t1": 10.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 9,
+      "sceneId": "s5",
+      "artFocus": [
+        0.4,
+        0.55
+      ],
+      "artZoom": 1.1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Ba su komo maza ba. Sai 7 kura ta gudu.",
+      "colonial1913": "Ba su kōmō maza ba. Sai 7 kūra ta gudu.",
+      "en": "They did not soon return. And the hyena ran off.",
+      "sourcePage": "HA p. 12 · EN p. 12",
+      "sourceSpread": {
+        "ajamiImg": "scans/lion-leopard/rattray-v2-p12.webp",
+        "textImg": "scans/lion-leopard/rattray-v2-p12.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 12 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 12 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/lion-leopard/09.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 4.397,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Ba",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "su",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "komo",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "maza",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "ba.",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "Sai",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "7",
+          "t0": 2.4,
+          "t1": 2.7
+        },
+        {
+          "w": "kura",
+          "t0": 2.8,
+          "t1": 3.1
+        },
+        {
+          "w": "ta",
+          "t0": 3.2,
+          "t1": 3.5
+        },
+        {
+          "w": "gudu.",
+          "t0": 3.6,
+          "t1": 3.9
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    },
+    {
+      "n": 10,
+      "sceneId": "s5",
+      "artFocus": [
+        0.5,
+        0.5
+      ],
+      "artZoom": 1,
+      "monster": false,
+      "isChant": false,
+      "isHikima": false,
+      "ha": "Shi ke nan. 8 Kungurus kan kusu.",
+      "colonial1913": "Shi ke nan. 8 Kungurus kan kūsu.",
+      "en": "That is all. Off with the rat's head.",
+      "sourcePage": "HA p. 12 · EN p. 12",
+      "sourceSpread": {
+        "ajamiImg": "scans/lion-leopard/rattray-v2-p12.webp",
+        "textImg": "scans/lion-leopard/rattray-v2-p12.webp",
+        "leftCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 12 (Hausa)",
+        "rightCaption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 12 (English)",
+        "ajamiBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        },
+        "textBox": {
+          "left": 10,
+          "top": 10,
+          "width": 80,
+          "height": 20
+        }
+      },
+      "audio": {
+        "src": "audio/lion-leopard/10.synthetic.opus",
+        "kind": "synthetic",
+        "durationSec": 6.917,
+        "voice": "voice_qeanv3czt2hb",
+        "provider": "gemini"
+      },
+      "words": [
+        {
+          "w": "Shi",
+          "t0": 0,
+          "t1": 0.3
+        },
+        {
+          "w": "ke",
+          "t0": 0.4,
+          "t1": 0.7
+        },
+        {
+          "w": "nan.",
+          "t0": 0.8,
+          "t1": 1.1
+        },
+        {
+          "w": "8",
+          "t0": 1.2,
+          "t1": 1.5
+        },
+        {
+          "w": "Kungurus",
+          "t0": 1.6,
+          "t1": 1.9
+        },
+        {
+          "w": "kan",
+          "t0": 2,
+          "t1": 2.3
+        },
+        {
+          "w": "kusu.",
+          "t0": 2.4,
+          "t1": 2.7
+        }
+      ],
+      "notes": [],
+      "hotspots": []
+    }
+  ],
+  "hikima": {
+    "ha": "Shi ke nan. 8 Kungurus kan kusu.",
+    "en": "That is all. Off with the rat's head.",
+    "provenance": "EN pp. 10-12 · HA pp. 10-12 (the closing beat of the telling, copied, not written)"
+  },
+  "prompts": []
+}
