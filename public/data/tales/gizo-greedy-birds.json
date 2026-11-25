@@ -167,8 +167,15 @@
       "reason": "dread-shift",
       "brief": "art/briefs/gizo-greedy-birds.md",
       "aiAssisted": true,
-      "layers": [],
-      "alt": "Dark still water of a wide lake at first light, with an acacia branch framing the upper left and an ember band on the horizon. A small twig floats on the surface with faint rings around it. No figure is visible."
+      "layers": [
+        {
+          "role": "mid",
+          "src": "art/gizo-greedy-birds/s5-creature.avif",
+          "id": "spider-s5",
+          "depth": 0.75
+        }
+      ],
+      "alt": "Dark still water of a wide lake at first light, with an acacia branch framing the upper left and an ember band on the horizon. A small black spider sits on the branch. A small twig floats on the surface with faint rings around it. No drowning is shown."
     }
   },
   "beats": [
