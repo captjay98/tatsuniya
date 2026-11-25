@@ -1,0 +1,78 @@
+{
+  "generatedBy": "scripts/make-press.mjs",
+  "stack": [
+    {
+      "name": "TanStack Start",
+      "package": "@tanstack/react-start",
+      "version": "1.169.7"
+    },
+    {
+      "name": "React",
+      "package": "react",
+      "version": "19.3.1"
+    },
+    {
+      "name": "Vite",
+      "package": "vite",
+      "version": "8.3.8"
+    },
+    {
+      "name": "Zod",
+      "package": "zod",
+      "version": "4.6.7"
+    },
+    {
+      "name": "TypeScript",
+      "package": "typescript",
+      "version": "7.0.2"
+    },
+    {
+      "name": "Wrangler",
+      "package": "wrangler",
+      "version": "4.166.0"
+    }
+  ],
+  "files": [
+    {
+      "id": "logo",
+      "href": "/press/tatsuniya-logo.svg",
+      "bytes": 796,
+      "width": 480,
+      "height": 120,
+      "kind": "SVG",
+      "licence": "Ours, under the MIT licence of this repository."
+    },
+    {
+      "id": "lamp-mark",
+      "href": "/press/lamp-mark.svg",
+      "bytes": 590,
+      "width": 128,
+      "height": 128,
+      "kind": "SVG",
+      "licence": "Ours, under the MIT licence of this repository."
+    },
+    {
+      "id": "og",
+      "href": "/og/site.jpg",
+      "bytes": 51404,
+      "height": 630,
+      "width": 1200,
+      "kind": "JPEG",
+      "licence": "AI-assisted art: the auta-dodo lair plate with its label drawn on it. Tool, prompt and terms are recorded in art/briefs/auta-dodo.md."
+    }
+  ],
+  "screenshots": [],
+  "trailer": null,
+  "bonus": [
+    {
+      "id": "blog-outline",
+      "href": "/press/blog-outline.txt",
+      "bytes": 4027
+    },
+    {
+      "id": "social-post",
+      "href": "/press/social-post.txt",
+      "bytes": 371
+    }
+  ]
+}

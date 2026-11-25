@@ -3,24 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09070a">
+<meta name="theme-color" content="#030304">
+<meta name="robots" content="noindex">
 <title>Tatsuniya, offline</title>
 <style>
-  body { margin: 0; background: #09070a; color: #efe3cf; font: 1.125rem/1.6 Georgia, "Times New Roman", serif; }
-  main { max-width: 32rem; margin: 0 auto; padding: 4rem 1.25rem; }
-  h1 { font-size: 1.5rem; font-weight: 400; margin: 0 0 1rem; }
-  a { display: inline-block; min-width: 44px; min-height: 44px; padding: 0.6rem 0; color: #f6d58a; }
-  .skip { position: absolute; left: 0.5rem; top: 0; transform: translateY(-120%); background: #f6d58a; color: #09070a; padding: 0.6rem 1rem; }
+  /* D41 Blood & Ash, written out: this page loads no stylesheet and no script (MKT-R11.2). Calm: nothing moves. */
+  body { margin: 0; background: #030304; color: #e2dcd2; font: 1.125rem/1.6 "Gentium Plus", Georgia, "Times New Roman", serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; font-weight: 500; margin: 0 0 1rem; }
+  a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0 0.25rem; color: #e29a4f; }
+  .skip { position: absolute; left: 0.5rem; top: 0; transform: translateY(-120%); background: #c87d32; color: #030304; padding: 0.6rem 1rem; }
   .skip:focus { transform: none; }
-  header { max-width: 32rem; margin: 0 auto; padding: 0.5rem 1.25rem 0; }
+  header { max-width: 32rem; margin: 0 auto; padding: 0.5rem 1.25rem 0; border-bottom: 1px solid rgba(166, 30, 23, 0.42); }
   header a { font-weight: 600; text-decoration: none; }
-  footer { max-width: 32rem; margin: 0 auto; padding: 0 1.25rem 2rem; font-size: 0.875rem; color: #cbbfae; }
+  .lamp-out { color: #8a8177; margin: 0 0 1rem; }
+  .lamp-out circle { fill: #a61e17; }
+  footer { max-width: 32rem; margin: 0 auto; padding: 0 1.25rem 2rem; font-size: 0.875rem; color: #8a8177; }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a href="/">Tatsuniya</a></header>
 <main id="main">
+  <div class="lamp-out" aria-hidden="true">
+    <svg width="96" height="96" viewBox="0 0 128 128" focusable="false">
+      <path d="M30 74 L98 74 L88 92 L40 92 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+      <path d="M54 92 L50 104 L78 104 L74 92" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M64 74 L64 62" stroke="currentColor" stroke-width="2"/>
+      <circle cx="64" cy="60" r="2"/>
+    </svg>
+  </div>
   <h1>This page needs a connection</h1>
   <p>You are offline, and this page was not saved on this device. Tales you have already opened or downloaded are still on the shelf.</p>
   <p><a href="/shelf">Go to the shelf</a></p>

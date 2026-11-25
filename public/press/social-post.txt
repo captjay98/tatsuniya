@@ -1,0 +1,1 @@
+#KiroweenHackathon26 Tatsuniya is a reader for Hausa night tales printed in 1913 and 1914: the text beside its page scan, a synthetic voice on the tales that have one, and a lamp that closes in as the tale darkens. Rattray's tales were told by Malam Shaihu. Seven tales, with more to come. Built with Kiro: 10 specs, 22 hooks, 16 agents, 21 skills and 21 steering files.

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="120" viewBox="0 0 480 120" role="img" aria-labelledby="t">
+  <title id="t">Tatsuniya</title>
+  <rect width="480" height="120" fill="#030304"/>
+  <g transform="translate(16 12) scale(2)" fill="none" stroke="#a61e17" stroke-width="2.4" stroke-linejoin="miter">
+    <path d="M24 4 L30 12 L24 20 L18 12 Z"/>
+    <path d="M44 24 L36 30 L28 24 L36 18 Z"/>
+    <path d="M24 44 L18 36 L24 28 L30 36 Z"/>
+    <path d="M4 24 L12 18 L20 24 L12 30 Z"/>
+    <rect x="17" y="17" width="14" height="14" transform="rotate(45 24 24)"/>
+    <path d="M12 12 L36 36 M36 12 L12 36" stroke-width="1.4"/>
+  </g>
+  <text x="128" y="76" fill="#e2dcd2" font-family="'Cormorant Garamond', Georgia, serif" font-size="56" letter-spacing="2">Tatsuniya</text>
+</svg>

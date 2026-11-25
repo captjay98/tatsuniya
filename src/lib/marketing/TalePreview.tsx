@@ -1,6 +1,7 @@
 import { SHELF_ENTRIES, landingFor } from "../shelf-data";
 import { SOURCE_ROWS } from "../sources/sources-data";
 import PREVIEW_DATA from "./tale-previews.json";
+import { FolioStamp } from "./FolioStamp";
 
 // MKT 6.3 (MKT-R5.1 to R5.4, R17.3, R17.4; MKT-P16, P14, P38). What a tale page shows beyond the library's landing: the content notes,
 // one spoiler-free plate and the first beat, the dark-tale sentence, and "Coming" with the waitlist link for a tale with no text.
@@ -24,6 +25,7 @@ export function TalePreview({ slug, withNotes = true }: { slug: string; withNote
   const p = PREVIEWS[slug];
   const pages = SOURCE_ROWS.find((r) => r.slug === slug)?.pages ?? null;
   const dark = darkSentence(slug);
+  const entry = SHELF_ENTRIES.find((x) => x.slug === slug);
   return (
     <section className="mkt-preview" data-tale-preview={slug} aria-label="Preview">
       {withNotes && <p data-content-notes>{t.contentNotes.length > 0 ? `Content notes: ${t.contentNotes.join(", ")}.` : "No content notes are recorded for this tale."}</p>}
@@ -43,6 +45,7 @@ export function TalePreview({ slug, withNotes = true }: { slug: string; withNote
             </figure>
           )}
           <div className="mkt-preview-beat" data-mkt-media="modern-boko" data-mkt-label="Modern Boko draft">
+            {entry && <FolioStamp story={entry.source.story} page={p.firstBeat.page} collection={entry.source.collection} />}
             <p className="mkt-preview-ha" lang="ha">{p.firstBeat.ha}</p>
             <p className="mkt-label">Modern Boko draft</p>
           </div>

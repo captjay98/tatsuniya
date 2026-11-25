@@ -1,0 +1,59 @@
+Tatsuniya: how it was built (outline from docs/devlog.md)
+
+- 23 Nov 2026, corpus-and-tale-pipeline 4.4 and 4.7 closing check (wf_217d6ad21d2c5c2c, engineer step)
+- 22 Nov 2026, READ 2.2 to 4.2: the mock ported into `src/stage/` and the reader route
+- 22 Nov 2026, Dodo prompt revised (no antlers)
+- 22 Nov 2026, live proof of the API renderer and the owner's confirmations
+- 21 Nov 2026, review of the Antigravity session's renderer (D29), hardening and records
+- 21 Nov 2026, agy model bench and decision D28
+- 20 Nov 2026, D27 amended: a commit per finished batch, not per task
+- 24 Nov 2026, tatsuniya tasks 1.1 to 1.5 re-run (workflow `wf_9263773e7dfe9a1f`, final step)
+- 20 Nov 2026, the ultimate cleanup before the build (map approved by the owner)
+- 20 Nov 2026, repo survey and `.gitignore`
+- 20 Nov 2026, the first owner apply of patch 9 failed and rolled back; fixed
+- 20 Nov 2026, `scripts/owner-unblock.sh`
+- 20 Nov 2026, lean-up of dangling docs and dead scripts
+- 20 Nov 2026, FRIGHT 0.1 ticked by the task-auditor; patch 9 bundle; first real agent runs
+- 20 Nov 2026, final `.kiro` review
+- 20 Nov 2026, AWS and MCP cleanup
+- 20 Nov 2026, skills and steering trim
+- 20 Nov 2026, workflow trim
+- 20 Nov 2026, agent trim for credits
+- 18 Nov 2026, Orca lanes, sound design and skill bindings
+- 18 Nov 2026, propagation after D15 to D20
+- 18 Nov 2026, delegated decisions D15 to D19
+- 17 Nov 2026, owner decisions D1 to D14 recorded
+- 18 Nov 2026, integration of the four plays
+- 18 Nov 2026, Spitch narration pipeline
+- 17 Nov 2026, judge-facing docs, CI and the parity checklist
+- 17 Nov 2026, specs, interfaces and traceability
+- 17 Nov 2026, steering, agents, skills, power, MCP and workflows
+- 17 Nov 2026, hooks to 10/10
+- 22 Nov 2026, DEPLOY 1.1, 1.2, 1.3, 1.5: scaffold, pins and the verify gate
+- 22 Nov 2026 (later), S1 review round 1 fixes; supersedes the red/not-run claims in the entry above
+- 22 Nov 2026, reader-engine 3.2 mutation proof and 3.4 to 3.7 review fixes
+- 22 Nov 2026, reader-engine 3.2 fix + 3.4 to 3.7 workflow (wf_8833a73d4739af8a); nothing ticked by me
+- 22 Nov 2026, reader-engine 7.3, 7.4, 8.1, 8.2 and SF-A
+- 22 Nov 2026, reader-engine 7.3, 7.4, 8.1, 8.2 and SF-A tick step (wf_33c5ba208352eae9)
+- 22 Nov 2026, reader-engine 8.3 to 8.6 review and tick workflow (wf_f065768b5865fb18)
+- 22 Nov 2026, deploy 3.1 to 3.4 tick step (wf_5c941cad9ba57804)
+- 23 Nov 2026, fright-engine 1.1 to 1.5 review and tick workflow (wf_328af036759798f9)
+- 23 Nov 2026, fright-engine 2.1 to 2.4 (engineer, wf_0984b7b9227d54dd)
+- 23 Nov 2026, fright-engine 2.1 to 2.4 tick step and hook suite (wf_0984b7b9227d54dd)
+- 18 Nov 2026, eight workflows (D24)
+- 18 Nov 2026, D24 pass 2 (reviewer findings)
+- 22 Nov 2026, reader-engine 5.2, 5.3, 6.1, 6.4, 6.5 review round 2 fixes
+- 22 Nov 2026, reader-engine 8.3 to 8.6 and review round 2 SF-B, SF-C
+- 22 Nov 2026, deploy 4.1 to 4.4 and SF-C (engineer, workflow wf_b51b50002b8245a0)
+- 23 Nov 2026, corpus-and-tale-pipeline 2.1, 2.3, 3.1, 3.2 (wf_05871e6a20e450dc, engineer step)
+- 23 Nov 2026, corpus-and-tale-pipeline 2.1, 2.3, 3.1, 3.2 (wf_05871e6a20e450dc, closing step)
+- 24 Nov 2026, marketing-site 3.1, 3.2, 3.3 and 4.1 (engineer, workflow wf_1318a810a4a5c930)
+- 24 Nov 2026, marketing-site tick step (workflow wf_1318a810a4a5c930)
+- 24 Nov, class-packet-and-exam-mode tick step (3.1, 3.2, 4.1, 4.2)
+- 24 Nov, class-packet-and-exam-mode 2.1 tick step close-out (workflow `wf_6d9b0892140aa301`)
+- 24 Nov, marketing-site 5.1 to 5.4 tick-step close-out (workflow `wf_41d65078a9017b63`)
+- 24 Nov, marketing-site 6.x review fixes (workflow `wf_c0e2a94f125a7239`)
+- 25 Nov, gizo-greedy-birds r1 visual-review fixes (engineer, agent-checked)
+- 25 Nov, gizo-greedy-birds r1 pass-3 fixes (engineer, workflow `wf_d5380e6af24efb74`, agent-checked)
+- 25 Nov, marketing-site 7.1 to 7.4: SEO, OG, sitemap, JSON-LD, no third party, marketing budget (workflow `wf_355325e1984e25a1`, engineer, agent-checked)
+- 25 Nov, marketing-site 7.1 to 7.4 close-out (agent-checked)

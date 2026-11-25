@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="t">
+  <title id="t">Tatsuniya lamp mark</title>
+  <rect width="128" height="128" fill="#030304"/>
+  <path d="M64 22 C74 40 78 50 64 66 C50 50 54 40 64 22 Z" fill="#c87d32"/>
+  <path d="M64 40 C69 50 70 56 64 64 C58 56 59 50 64 40 Z" fill="#e2dcd2" opacity="0.7"/>
+  <path d="M30 74 L98 74 L88 92 L40 92 Z" fill="none" stroke="#a61e17" stroke-width="4" stroke-linejoin="miter"/>
+  <path d="M54 92 L50 104 L78 104 L74 92" fill="none" stroke="#8a8177" stroke-width="3"/>
+</svg>

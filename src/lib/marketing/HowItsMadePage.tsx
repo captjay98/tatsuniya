@@ -88,7 +88,7 @@ export function HowItsMadePage() {
 
         <section aria-labelledby="hm-sound">
           <h2 id="hm-sound">The sound</h2>
-          <p>The sound bed is synthesised in the browser: heartbeat, breath, footsteps and silence. There is no recorded music and no sound before you press play.</p>
+          <p>The sound bed is synthesised in the browser: Harmattan wind, bush crickets that go quiet as the lamp nears, a low drum throb, a reed groan late in the dark, breath, footsteps and silence. There is no recorded music and no sound before you press play.</p>
         </section>
 
         <section aria-labelledby="hm-people">

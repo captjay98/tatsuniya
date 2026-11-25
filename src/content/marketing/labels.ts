@@ -8,7 +8,8 @@ export const LABEL_KINDS = {
   // A voice is human narration, a synthetic voice named by its provider, or absent ("Text preview").
   voice: ["Human narration", "synthetic voice (Spitch)", "synthetic voice (Gemini)", "Text preview"],
   // The Modern Boko respelling and the checks on it. "Agent-checked" is never "reviewed".
-  text: ["Modern Boko draft", "Full main telling", "Agent-checked"],
+  // "Modern Boko" (no "draft") is what provenanceLabel returns for a named, dated human review that is not yet complete.
+  text: ["Modern Boko draft", "Modern Boko", "Full main telling", "Agent-checked"],
   // Shelf and card status (docs/ui/screens.md S2).
   status: ["Complete", "Coming", "Coming · Text Preview", "Ready"],
   // A page image of the 1913 and 1914 books: the print is public domain, and it is never called art.

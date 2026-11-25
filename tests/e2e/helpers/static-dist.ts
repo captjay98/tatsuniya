@@ -33,7 +33,12 @@ export async function serveDist(): Promise<{ url: string; close: () => Promise<v
   if (!fs.existsSync(path.join(DIST_CLIENT, "index.html"))) throw new Error("dist/client/index.html is missing: run `npm run build` first");
   const server = http.createServer((req, res) => {
     const file = resolveDistFile(req.url ?? "/");
-    if (!file) { res.writeHead(404, { "content-type": "text/plain" }); res.end("not found"); return; }
+    if (!file) {
+      // As Workers static assets with not_found_handling "404-page": the prerendered 404.html, with status 404 (MKT 6.9).
+      const page = path.join(DIST_CLIENT, "404.html");
+      if (fs.existsSync(page)) { res.writeHead(404, { "content-type": TYPES[".html"]! }); fs.createReadStream(page).pipe(res); return; }
+      res.writeHead(404, { "content-type": "text/plain" }); res.end("not found"); return;
+    }
     const type = TYPES[path.extname(file)] ?? "application/octet-stream";
     // Cloudflare compresses text on the way out; so does this server, or the lab numbers would be worse than the host's.
     if (/(^text\/|json|xml|javascript|svg)/.test(type) && /\bgzip\b/.test(String(req.headers["accept-encoding"] ?? ""))) {

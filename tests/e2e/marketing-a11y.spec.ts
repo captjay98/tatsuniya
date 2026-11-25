@@ -18,7 +18,8 @@ const cfg = JSON.parse(fs.readFileSync("config/marketing.json", "utf8"));
 const SIZES = [{ width: 360, height: 800 }, { width: 1440, height: 900 }];
 
 for (const vp of SIZES) {
-  for (const route of built) {
+  // MKT 6.9: the 404 route has no path of its own; an unknown path is how a visitor meets it (the prerendered 404.html).
+  for (const route of [...built, "/no-such-page"]) {
     test.describe(`${route} at ${vp.width}`, () => {
       test.use({ viewport: vp });
 
@@ -108,4 +109,7 @@ test("routes the pin still lists as waiting on a task are named here, not silent
   console.log(`marketing-a11y: not visited, waiting on a task: ${names.join(", ") || "none"}`);
   // Every pending route must be one of the two this spec knows about; a new one must be added to the checks above on purpose.
   expect(names.every((n) => /^(\/press|404) \(task \d\.\d\)$/.test(n)), names.join(", ")).toBe(true);
+  // MKT 7.6: with /press (6.7) and the 404 route (6.9) built, every marketing route is visited above.
+  expect(names, "no marketing route left unvisited").toEqual([]);
+  expect(built).toContain("/press");
 });

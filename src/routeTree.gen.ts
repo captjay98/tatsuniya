@@ -10,9 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
 import { Route as FaqIndexRouteImport } from './routes/faq/index'
 import { Route as HowItsMadeIndexRouteImport } from './routes/how-its-made/index'
 import { Route as JudgesIndexRouteImport } from './routes/judges/index'
+import { Route as PressIndexRouteImport } from './routes/press/index'
 import { Route as PricingIndexRouteImport } from './routes/pricing/index'
 import { Route as ShelfIndexRouteImport } from './routes/shelf/index'
 import { Route as SourcesIndexRouteImport } from './routes/sources/index'
@@ -23,6 +25,11 @@ import { Route as TalesSlugReadIndexRouteImport } from './routes/tales/$slug/rea
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqIndexRoute = FaqIndexRouteImport.update({
@@ -38,6 +45,11 @@ const HowItsMadeIndexRoute = HowItsMadeIndexRouteImport.update({
 const JudgesIndexRoute = JudgesIndexRouteImport.update({
   id: '/judges/',
   path: '/judges/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PressIndexRoute = PressIndexRouteImport.update({
+  id: '/press/',
+  path: '/press/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingIndexRoute = PricingIndexRouteImport.update({
@@ -73,9 +85,11 @@ const TalesSlugReadIndexRoute = TalesSlugReadIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/faq/': typeof FaqIndexRoute
   '/how-its-made/': typeof HowItsMadeIndexRoute
   '/judges/': typeof JudgesIndexRoute
+  '/press/': typeof PressIndexRoute
   '/pricing/': typeof PricingIndexRoute
   '/shelf/': typeof ShelfIndexRoute
   '/sources/': typeof SourcesIndexRoute
@@ -85,9 +99,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/faq': typeof FaqIndexRoute
   '/how-its-made': typeof HowItsMadeIndexRoute
   '/judges': typeof JudgesIndexRoute
+  '/press': typeof PressIndexRoute
   '/pricing': typeof PricingIndexRoute
   '/shelf': typeof ShelfIndexRoute
   '/sources': typeof SourcesIndexRoute
@@ -98,9 +114,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/faq/': typeof FaqIndexRoute
   '/how-its-made/': typeof HowItsMadeIndexRoute
   '/judges/': typeof JudgesIndexRoute
+  '/press/': typeof PressIndexRoute
   '/pricing/': typeof PricingIndexRoute
   '/shelf/': typeof ShelfIndexRoute
   '/sources/': typeof SourcesIndexRoute
@@ -112,9 +130,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$'
     | '/faq/'
     | '/how-its-made/'
     | '/judges/'
+    | '/press/'
     | '/pricing/'
     | '/shelf/'
     | '/sources/'
@@ -124,9 +144,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$'
     | '/faq'
     | '/how-its-made'
     | '/judges'
+    | '/press'
     | '/pricing'
     | '/shelf'
     | '/sources'
@@ -136,9 +158,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/$'
     | '/faq/'
     | '/how-its-made/'
     | '/judges/'
+    | '/press/'
     | '/pricing/'
     | '/shelf/'
     | '/sources/'
@@ -149,9 +173,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
   FaqIndexRoute: typeof FaqIndexRoute
   HowItsMadeIndexRoute: typeof HowItsMadeIndexRoute
   JudgesIndexRoute: typeof JudgesIndexRoute
+  PressIndexRoute: typeof PressIndexRoute
   PricingIndexRoute: typeof PricingIndexRoute
   ShelfIndexRoute: typeof ShelfIndexRoute
   SourcesIndexRoute: typeof SourcesIndexRoute
@@ -167,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq/': {
@@ -188,6 +221,13 @@ declare module '@tanstack/react-router' {
       path: '/judges'
       fullPath: '/judges/'
       preLoaderRoute: typeof JudgesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/press/': {
+      id: '/press/'
+      path: '/press'
+      fullPath: '/press/'
+      preLoaderRoute: typeof PressIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing/': {
@@ -237,9 +277,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
   FaqIndexRoute: FaqIndexRoute,
   HowItsMadeIndexRoute: HowItsMadeIndexRoute,
   JudgesIndexRoute: JudgesIndexRoute,
+  PressIndexRoute: PressIndexRoute,
   PricingIndexRoute: PricingIndexRoute,
   ShelfIndexRoute: ShelfIndexRoute,
   SourcesIndexRoute: SourcesIndexRoute,

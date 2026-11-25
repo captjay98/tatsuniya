@@ -27,6 +27,7 @@ export const SEO_PAGES: Record<string, SeoPage> = {
   "/pricing": { title: "Tatsuniya: pricing and waitlist", description: "Three tales are free. The Night Edition of seven tales is not on sale yet; leave an email to hear when it opens." },
   "/faq": { title: "Tatsuniya: questions", description: "Plain answers on the sources, the review state, the voice, the art, what is saved on your device and what the app does not do." },
   "/sources": { title: "Tatsuniya: about and sources", description: "Where each tale comes from: the collector, the teller, the page numbers and the public scans of the 1913-1914 books." },
+  "/press": { title: "Tatsuniya: press kit", description: "Facts, credits, labels and files for writing about Tatsuniya, each file with its size and licence." },
 };
 
 export function clip(s: string, n: number): string {

@@ -1,9 +1,11 @@
 import { PublicShell } from "../public/PublicShell";
 import { CREDIT_LINES, NO_TALE_HAS_AUDIO, PRIVACY, SOURCE_ROWS, type SourceRow } from "./sources-data";
+import { FolioStamp } from "../marketing/FolioStamp";
 
 function Row({ r }: { r: SourceRow }) {
   return (
     <li className="pub-card" data-tale={r.slug}>
+      <FolioStamp story={r.story} page={r.pages} collection={r.collection} />
       <h3>{r.title}</h3>
       <dl className="pub-dl">
         <dt>Book</dt><dd>{r.book}, story {r.story}</dd>
