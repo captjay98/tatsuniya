@@ -48,3 +48,26 @@ Options for the owner, smallest first:
 4. **Workflow rule only.** In `deliver-spec-tasks.workflow.json`, run lanes that touch `src/` one at a time, or give the tick step the instruction "rebuild, then run `post-task-verify`, with no other lane building". Cheapest; relies on discipline, which already failed once.
 
 Recommendation: 1 plus 2. Also log the failing step names in `verify.mjs` output to a file (review N-4), so the next flake is identified, not guessed.
+
+## 6. `compile-and-audit-a-tale`: run the derived generators after compile (proposal, 25 Nov 2026; not applied)
+
+Lesson TE-8. A compile writes `public/data/tales/<id>.json` but not the files derived from it, so `TalePreviewPageTest` failed after gizo-greedy-birds and again after dodo-magic-door.
+
+No single npm script chains them today: `npm run build` runs only `make-packs.mjs` (then vite and `stamp-sw.mjs`). Proposed change to the compile step of `.kiro/workflows/compile-and-audit-a-tale.workflow.json`, run in this order after `compile-tales.mjs <id>` and before any test, verify or `ASK tale-auditor`:
+
+1. `node scripts/compile-tales.mjs --index`
+2. `node scripts/make-tale-previews.mjs`
+3. `node scripts/sources-facts.mjs`
+4. `node scripts/make-packs.mjs`
+
+Note: `make-packs.mjs` exits non-zero for a tale whose plates or scans are named but not on disk (a placeholder tale); the step should report that, not hide it. Option: add an `npm run derive` script chaining the four (owner approval, since it edits `package.json`).
+
+## 7. Recipe changes from the 24-25 Nov run (proposal, 25 Nov 2026; not applied, owner to apply)
+
+Lessons PR-5, PR-6, PR-11. These are changes to `.kiro/workflows/*.workflow.json`, which the engineer does not edit.
+
+1. `visual-gate`: add a first step "freshness check". It fails unless the capture-log `generated` time is later than `dist/client/index.html`, which is later than the newest file under `src/`. It also lists listeners on the known preview ports (5231 and the other preview ports) and stops orphaned `vite preview` processes before the capture starts. Run `make-tale-previews` and the other derived generators before it (TE-8).
+2. Single-verify lock: `npm run build`, `npm run verify`, e2e and `render-plates` take one lock (for example a `.verify.lock` file holding the lane and a timestamp, created with `mkdir`-style atomic create). A second lane that finds the lock runs targeted unit tests only, or waits. Release in a `finally`; a lock older than 30 minutes is reported, not silently taken.
+3. `compile-and-audit-a-tale`: the compile step of every fix round receives the previous audit's findings file path and text in its prompt (round 1 gets none). Without it, later compile rounds repeated faults the audit had already listed.
+4. `compile-and-audit-a-tale`: gate the enrich steps (previews, sources facts, packs, art, narration handoff) on the audit verdict PASS. On NEEDS_CHANGES or FAIL the recipe stops and reports; steps that would be "NOT RUN" are not started.
+5. Paused steps: the conductor resumes with `update_workflow` and replies to the step. An info `send_message` does not resume it (one pause sat about an hour).

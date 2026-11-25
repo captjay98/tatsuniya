@@ -39,7 +39,9 @@ Each rule comes from a fault that was rejected or fixed. Full context and ids: `
 - TE-4 Before changing order or counts, read the e2e that pins them (the shelf test pins tier order and 3 Free markers). `tests/e2e/shelf.spec.ts`, `docs/spec-issues.md`
 - TE-5 A skipped test is not a pass. Report skipped counts and do not let a missing file skip a check silently. `docs/spec-issues.md`
 - TE-6 Prove a visual rule with computed style in a browser, not a regex on CSS text, and give every requirement id a test names a real assertion (Exam S-4, Library 4.4 LIB-R7.3). `.kiro/workflow-output/review.md`, `docs/spec-issues.md`
+- TE-8 After compiling a tale, run the derived generators (index, previews, sources facts, packs) before any test or verify; a fresh compile broke TalePreviewPageTest twice. `docs/drafts/lessons-workflow-patches.md`, `docs/lessons.md`
 - TE-7 Do not run a `dist/`-reading check (`PortedIdsTest`, `bundle-budget`) while another lane rebuilds `dist/`; log failing step names to a file. `docs/drafts/lessons-workflow-patches.md`, `docs/spec-issues.md`
+- TE-9 A lane that runs only targeted tests also runs `npx tsc --noEmit` before reporting done (vitest does not type-check); unused `@ts-expect-error` failed tsc twice on 25 Nov. `.kiro/workflow-output/review.md`, `docs/lessons.md`
 
 ## Specs
 - SP-1 Before implementing, scan the spec, `docs/interfaces.md`, `docs/ui/screens.md` and the pinning tests for the same rule; record any conflict in `docs/spec-issues.md` first. `docs/spec-issues.md`
@@ -57,3 +59,14 @@ Each rule comes from a fault that was rejected or fixed. Full context and ids: `
 - PR-1 A report lists "Not run" items and keeps the gate "NOT APPROVED" until a re-review of the fixes. `docs/evidence/visual/ui-reader-s2-r3-verdict.md`, `docs/devlog.md`
 - PR-2 Keep secret-file names out of shell text where you can: `no-secret-read` blocked commands that only mentioned them (patch 9 narrowed that). Never edit the hook or load the key yourself; the owner does. `docs/hook-patches.md`
 - PR-3 A stop-gate red caused by another lane's red-first test or a rebuilt `dist/` is not your fault, but you still run `npm run build` then `npm run verify` and show the output before you say done. `docs/spec-issues.md`, `docs/drafts/lessons-workflow-patches.md`
+- PR-4 Verify every claimed write on disk (ls, grep, or the compile output) before reporting it; a report claimed six align files and a passing compile that did not exist. `docs/RUN-LEDGER.json`
+
+## Process rules from the 24-25 Nov run (root causes of wasted rounds)
+- PR-5 Before any capture, review or verify, check the artifact is newer than its inputs (capture-log generated > dist/client/index.html > last src change); stop orphaned preview servers (port 5231) first; after a compile or render run the derived generators (index, previews, sources facts, packs) before any test. `docs/RUN-LEDGER.json`, `docs/evidence/qa/defects.md`
+- PR-6 Only one lane runs `npm run build`, `npm run verify` or e2e at a time; the other runs targeted unit tests only; never run render-plates while another lane builds or verifies. `docs/RUN-LEDGER.json`
+- PR-7 Before delegating, check the lane can write every path the job needs (compiler: `corpus/align`, `docs/drafts`; auditors: `docs/spec-issues.md`); route the write to a lane that can, in the same job. `docs/RUN-LEDGER.json`
+- PR-8 Precheck every `corpus/clean` file once, for all tales, before the first compile (page labels without HA/EN, page fields against the scan, Rattray macrons, inline footnote digits, editorialNotes as code strings) and send the owner one combined list. `docs/RUN-LEDGER.json`
+- PR-9 Derive tale lists, labels and story numbers from compiled data or one explicit gate; never hard-code a slug or story number in product code or tests (HAS_READER, "Story 86" in `stage.html`). `docs/evidence/qa/defects.md`
+- PR-10 The conductor verifies every claimed write on disk (ls, grep, timestamps) before recording it; a capture dated in the future is a false claim (PR-4). `docs/RUN-LEDGER.json`
+- PR-11 After a workflow pause, resume with `update_workflow` and reply to the step (an info reply does not resume it); give each fix round the previous findings in its prompt; stop a recipe whose audit failed, so enrich steps do not run. `docs/RUN-LEDGER.json`
+- PR-12 Classify each finding as blocker, should-fix or owner item before a fix round; never spend a round on an owner item (beat 2 framing, budgets). `docs/RUN-LEDGER.json`

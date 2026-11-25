@@ -47,7 +47,9 @@ How to use it: read the group for your lane before you start, and name any rule 
 | TE-4 | S-1 shelf order and S-2 Free marker were tried and reverted: `tests/e2e/shelf.spec.ts` pins the tier order and 3 Free markers. | Read the pinning tests before a reorder; log the conflict and ask. | `tests/e2e/shelf.spec.ts`, `docs/spec-issues.md` |
 | TE-5 | An on-disk migration case was `it.skipIf`, so a missing file showed as skipped, not passed. | Report skipped counts; a skip is not evidence. | `docs/spec-issues.md` |
 | TE-6 | Exam 2.1 review S-4: the underline rule was proved by a regex on CSS text, which a later higher-specificity rule would defeat. Library 4.4: a header named LIB-R7.3 with no assertion for it. | Prove a visual rule with computed style in a browser, and make every requirement id a test names have an assertion. | `.kiro/workflow-output/review.md` (S-4), `docs/spec-issues.md` |
+| TE-8 | A fresh compile left derived files stale twice (gizo-greedy-birds, then dodo-magic-door, 25 Nov 2026): `tests/unit/TalePreviewPageTest.ts:32` failed because the previews file lacked the new tale. | After compiling a tale, run the derived generators (index, previews, sources facts, packs) before any test or verify; a fresh compile broke TalePreviewPageTest twice. Generators only, no hand edits. | `docs/drafts/lessons-workflow-patches.md` section 6 |
 | TE-7 | `PortedIdsTest` and `bundle-budget` failed when another lane rebuilt `dist/` during the run, and passed alone. | Do not run a `dist/`-reading check while another lane builds; log failing step names to a file. A proposal for a build lock is in `docs/drafts/lessons-workflow-patches.md` section 5 (not applied). | `docs/drafts/lessons-workflow-patches.md`, `docs/spec-issues.md` |
+| TE-9 | `tests/unit/AudioBlockPinTest.ts` and then `tests/unit/EnvAndErrorsBlockPinTest.ts:11,13` carried unused `// @ts-expect-error` lines, so `npx tsc --noEmit` exited 1 (TS2578) twice on 25 Nov 2026. The parallel-lane rule runs targeted vitest, which does not type-check. | A lane that runs only targeted tests also runs `npx tsc --noEmit` before reporting done (vitest does not type-check). | `.kiro/workflow-output/review.md` (B-1) |
 
 ## Specs
 
@@ -75,6 +77,7 @@ How to use it: read the group for your lane before you start, and name any rule 
 | PR-2 | `no-secret-read` blocked three shell commands that only mentioned the file name in prose (patch 9 narrowed it). | Avoid the file name in shell text; never edit the hook. | `docs/hook-patches.md` |
 
 | PR-3 | A stop-gate went red from another lane's red-first test and from a rebuilt `dist/`, not from the engineer's change. | The cause may be another lane's, but still run `npm run build` then `npm run verify` and show the output before saying done. | `docs/spec-issues.md`, `docs/drafts/lessons-workflow-patches.md` |
+| PR-4 | A report claimed six align files and a passing compile that did not exist on disk. | Verify every claimed write on disk (ls, grep, or the compile output) before reporting it. | `docs/RUN-LEDGER.json` |
 
 Total: 41 rules (PL 10, UI 13, TE 7, SP 6, NA 2, PR 3).
 
@@ -92,3 +95,18 @@ Rules a test can check from files or the markup run in `npm run verify` (the `un
 | SP-5 | `LessonsPlateDataTest.ts` and `LessonsStageMarkupTest.ts` | Each beat's `sourcePage` is its own "HA p. N · EN p. N" (a range only when the beat crosses a page), never the tale-wide range; the engine builds labels from `beat.sourcePage`, never `source.pages`. |
 
 Not turned into tests, and why: PL-1, PL-6, PL-7 (a person must look at the picture); PL-2 and the aperture half of PL-3 (no machine-readable aperture exists in the tale data, so only canvas and margin are checked); PL-4, PL-8, PL-10 (process, or a statement in a brief); UI-2, UI-9 (review judgement); UI-4, UI-6, UI-7, UI-10 (need a rendered browser; the existing Playwright and a11y specs measure them); UI-8 (`tests/unit/SetHiddenTest.ts` already covers it); UI-11 (a prior test covers `boxMeasured`; not re-done here); TE-1 to TE-5, SP-1 to SP-4, SP-6, NA-1, NA-2, PR-1, PR-2 (process).
+
+## Process rules from the 24-25 Nov run (root causes of wasted rounds)
+
+Added 25 Nov 2026 from the run ledger and QA evidence. Agent-written; not an owner review.
+
+| ID | What went wrong | Rule | Source |
+|---|---|---|---|
+| PR-5 | Stale artifacts cost rounds: auta-dodo r5 screenshots older than the build (twice); previews stale after a compile or plate render (gizo, dodo, water-of-ladi); an orphaned vite preview on port 5231 served old code, so gizo r1 reported "reader missing". | Before any capture, review or verify, check the artifact is newer than its inputs (capture-log generated > `dist/client/index.html` > last src change). Stop orphaned preview servers on the known ports first. After a compile or render run the derived generators (index, previews, sources facts, packs) before any test (TE-8). | `docs/RUN-LEDGER.json`, `docs/evidence/qa/defects.md` |
+| PR-6 | Two lanes ran build, `npm test` and e2e in one tree at once: timeouts, missing `dist/`, false reds, wasted reviewer rounds. | One lane at a time runs `npm run build`, `npm run verify` or e2e; the other runs targeted unit tests only. Never run render-plates while another lane builds or verifies (TE-7). | `docs/RUN-LEDGER.json` |
+| PR-7 | Write-scope mismatch stalled lanes: the compiler cannot write `corpus/align` or `docs/drafts`; auditors cannot write `docs/spec-issues.md`. | Before delegating, check the lane can write every path the job needs; route the write to a lane that can, in the same job (SP-4). | `docs/RUN-LEDGER.json` |
+| PR-8 | Owner-only source faults were found late, one tale at a time: `corpus/clean` page labels without HA/EN, page fields that disagree with the scan, missing Rattray macrons, footnote digits inline, editorialNotes stored as code strings. | Precheck every clean file for these faults once, for all tales, before the first compile; send the owner one combined list. | `docs/RUN-LEDGER.json` |
+| PR-9 | Hand-kept data drifted from compiled data: shelf-data `HAS_READER`, the `stage.html` "Story 86" header on a story-36 tale, tests pinning which tales exist. | Derive tale lists, labels and story numbers from the compiled data or one explicit gate; never hard-code a slug or story number in product code or tests. | `docs/evidence/qa/defects.md` (G2 rows) |
+| PR-10 | Two lane reports claimed writes that did not exist (six align files; a capture dated in the future). | The conductor verifies every claimed write on disk (ls, grep, timestamps) before recording it (PR-4). | `docs/RUN-LEDGER.json` |
+| PR-11 | Workflow mechanics: paused steps sat about an hour because an info reply does not resume a paused step; later compile rounds never received the audit's findings; enrich steps ran after a failed audit and reported NOT RUN. | After a pause, resume with `update_workflow` and reply to the step; put the previous findings in each fix round's prompt; stop a recipe whose audit failed. Concrete changes: `docs/drafts/lessons-workflow-patches.md`. | `docs/RUN-LEDGER.json` |
+| PR-12 | Reviews repeated the same fix loop on findings that were owner decisions (beat 2 framing, budgets). | Classify each finding as blocker, should-fix or owner item before a fix round; never spend a round on an owner item (SP-2). | `docs/RUN-LEDGER.json` |

@@ -479,3 +479,34 @@ These are Gemini Voice Design voices created in the owner's project. They supers
 - `/tales/:slug` (the landing page, not the reader) may carry the compact waitlist form in the marketing footer, through `src/lib/marketing/waitlist-send.ts`. "Never run a server function while reading a tale" is read as covering the reader (`src/stage`) and the reading route (`src/routes/tales/$slug/read`), not the landing page.
 - Pin tightened, not loosened: `tests/property/ServerInputPropertyTest.ts` (DEPLOY-R7.7) now scans `src/stage` and `src/routes/tales/$slug/read`, follows relative imports, and also matches the `waitlist-send` wrapper. A second test proves the walker catches a wrapper.
 - Owner to confirm at S10. If rejected: remove `send` from `src/routes/tales/$slug/index.tsx`, expect 0 forms on the tale page in `tests/e2e/marketing-waitlist.spec.ts`, and drop tale pages from `MKT-R7.2`.
+
+## D38. Owner review of `auta-dodo` text, Gemini audio, re-rendered plates, Hausa hints, and D19 budget (24 Nov 2026)
+
+**Decision (owner Jamal Ibrahim Umar, 24 Nov 2026).**
+- **Hausa & English print text (`corpus/clean/auta-dodo.json`):** Approved as transcribed with the 9 OCR fixes; keep `maikissa` as printed (do not hyphenate to `mai-kissa`). Note: `corpus/clean/auta-dodo.json` retains `proofread.by: "agent-checked (agent-vision)"` until `scripts/tests/agent-checked.test.mjs` and the `ha` Boko human sign-off (`corpus 9.1`) are ready to transition to `reviewed` / `complete`.
+- **Gemini 3.8 Flash TTS narration (`public/audio/auta-dodo/01-16.synthetic.opus`):** Ear-checked and approved as-is (retains the `synthetic` / `Gemini` label).
+- **Re-rendered plates (`public/art/auta-dodo/`):** Accepted `town`, `compound`, `lair`, `dawn`, `court`, and cutouts for live reader evaluation.
+- **Hausa UI hint strings (`src/stage/stage.html:106,109`):** Approved `Ja fitila` ("Drag the lamp") and `kunna fitila` ("Light the lamp") as natural Hausa.
+- **Dread budget (`fright 3.5`):** Keep the `D19` starting values for now; final playtest tuning deferred to `S10` if needed.
+
+## D39. Home JS budget exception accepted for launch (24 Nov 2026, owner ruling)
+
+**Decision (owner, 24 Nov 2026).** The home page JS budget exception is an **owner-accepted exception**. Accepted size: **129,725 B gzipped** (13 files, measured by `tests/e2e/home-js-fetched.spec.ts` at 360x800, 390x844 and 1440x900) against the original budget of **70,000 B**.
+- **Reason:** the framework entry chunk (TanStack Start and Router) is about 108.8 KB gzipped on its own and cannot be split. The hero, the trailer, the schema library and the server-function stub are already lazy (`src/lib/marketing/Deferred.tsx`), so no further lazy loading reaches 70 KB.
+- **Change:** `homeJsGzipBytes` and `otherJsGzipBytes` in `config/marketing.json` are now 130000. JSON cannot carry a comment, so this entry is the note that explains them. The 130,000 figure is a ceiling just above the accepted size, so a regression above it still fails.
+- **Not changed:** the 200 KB reader JS budget (`tech-and-budgets`) and every other budget.
+- **Revisit:** if the framework entry is replaced or shrinks, lower both numbers to the new measurement.
+- **Amendment (25 Nov 2026, conductor ruling under the owner's standing budget instruction "add a quick lazy-load/code-split if straightforward, otherwise accept rather than stall").** `homeJsGzipBytes` is now **132,000**. Reason: TanStack Start keeps every route's `head` in the framework entry chunk, and the title, description, canonical, Open Graph and Twitter tags MKT-R12.1/R12.2 require (marketing-site 7.1) add about 1,320 B gzipped there; `tests/e2e/home-js-fetched.spec.ts` measured **131,210 B** fetched on `/` with no input (360x800, 390x844, 1440x900). The tale JSON-LD was moved into the code-split landing component first, so the entry carries no scan list. `INTERIM_CEILING` in that spec moves with it. `otherJsGzipBytes` stays **130,000**: the schema library loads through a dynamic import only when the visitor acts (`src/lib/storage-lazy.ts`; the shelf's mount-time reads use `src/lib/shelf-peek.ts`, no schema library). **Correction (25 Nov 2026, review B-1):** the figures first written here (121,323 B for `/shelf`, 126,965 B for a tale page) were static-graph numbers and missed chunks that loaded on mount. Measured by bytes fetched with no input (`tests/e2e/shelf-js-fetched.spec.ts`, built site): `/shelf` **122,432 B**, `/tales/auta-dodo` **126,853 B**, after the fix; before it they were 148,928 B and 154,573 B. No other budget changed.
+
+## D40. One user-initiated server call from the reader: the mistake report (25 Nov 2026, OWNER-CONFIRMED 25 Nov 2026)
+
+**Owner confirmation (25 Nov 2026, relayed by the conductor, round notice).** An explicit, user-triggered mistake-report POST from the reader is allowed. Every background, automatic or waitlist server call during reading stays forbidden. DEPLOY-R7.7 and `iface:server-functions` are amended to say exactly that.
+
+**Decision (`PACK-R5.3`, `DEPLOY-R7.7`).**
+- PACK-R5.3 needs the report sheet, which lives in the reader, to send a report. The reading route `src/routes/tales/$slug/read/index.tsx` may import the `submitMistakeReport` server function, once, lazily, and call it only from the reader's own Send (and from the retry of a report the reader already kept in `tatsuniya.reports.v2`). `src/stage` stays free of any server reference; it calls an injected function.
+- Pin tightened, nothing else loosened: `tests/property/ServerInputPropertyTest.ts` allows exactly that one `const { submitMistakeReport } = await import("<relative>/server/functions")` in a file named `read/index.tsx`. A second import, a second function (`submitWaitlist`), both names in one statement, the waitlist wrapper, the same import in `src/stage` or in any other file still fails. Red-first proof: with the allow check forced to true, the "second server import" and "both functions" tests failed; restored, 15 of 15 pass.
+- Owner-confirmed 25 Nov 2026. If later rejected: remove the import and `reportSubmit` from the read route; reports then stay on the device (PACK-R5.3 fails as written).
+
+**Decision (pack builder and pending plates; conductor ruling 25 Nov 2026, not an owner decision).**
+- A scene with no plate file, alt "Plate not yet made." and no layers is honestly pending: `make-packs` omits its plate from the pack and prints a warning. A claimed plate (real alt or layers) with no file, a missing scan or a missing audio file still fails the build.
+- Owner to confirm at S10. If rejected: restore the hard failure in `scripts/lib/make-packs.mjs`; a tale then cannot be built until every scene has a plate.

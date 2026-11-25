@@ -31,3 +31,12 @@ Remove the now-unused `REMOTE`, `SERVER_OK` constants and the old body. Keep `HO
 
 ## Not done
 Calling `scanTree` from `scripts/verify.mjs` and from the e2e check.
+
+## Applied by the owner (staged here for `docs/hook-patches.md`, which is owner-only for the engineer lane)
+Proposed entry, for the owner to paste into `docs/hook-patches.md`:
+
+> **24 Nov 2026, `no-external-requests` delegates to the shared scanner (owner).** `.kiro/hooks/scripts/no-external-requests.mjs` now imports `findExternalRequests` from `scripts/lib/external-requests.mjs` and keeps only `HOOK` and `guardText(HOOK, SCOPES[HOOK], violations)`. A first edit at about 20:29 UTC left the imports duplicated (lines 1-2 and 10-11: `SyntaxError: Identifier 'guardText' has already been declared`), so every PreToolUse write check crashed and the engineer's `fs_write` and `str_replace` calls were refused until the owner removed the duplicates. Manifest refreshed with the owner flag. Evidence: `node .kiro/hooks/tests/run.mjs` 1450/1450 and `node .kiro/hooks/scripts/manifest.mjs --check` "manifest ok: 209 protected files match" (seen by the engineer at 20:4x UTC, 24 Nov 2026; the conductor reported the same).
+
+Still red after the patch, in `npm run verify` at 20:52 UTC (not the engineer's marketing work; files changed by another lane or the owner, left untouched):
+- `script-tests`: `the hook rule and this scanner name the same third-party hosts` (the parity test this draft says to replace), and `the repository's own src and public carry no outbound request`, which now flags the two archive.org citation URLs in `src/lib/sources/tale-sources.json` (the scanner now reads `.json`).
+- `types`: `tests/e2e/no-external-requests.spec.ts(4,1): error TS2578: Unused '@ts-expect-error' directive` (an untracked new spec).

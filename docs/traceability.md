@@ -8,7 +8,7 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 
 | Requirement | Criteria | Covered | Tasks citing it | Ticked | Open tasks |
 |---|---|---|---|---|---|
-| TATSU-R1 | 8 | 8 | 7 | 1 | TATSU 1.5, TATSU 3.1, TATSU 3.2, TATSU 4.3, TATSU 4.4, TATSU 4.6 |
+| TATSU-R1 | 8 | 8 | 7 | 0 | TATSU 1.2, TATSU 1.5, TATSU 3.1, TATSU 3.2, TATSU 4.3, TATSU 4.4, TATSU 4.6 |
 | TATSU-R2 | 8 | 8 | 6 | 2 | TATSU 3.1, TATSU 3.6, TATSU 3.7, TATSU 4.5 |
 | TATSU-R3 | 5 | 5 | 4 | 1 | TATSU 1.6, TATSU 4.1, TATSU 4.2 |
 | TATSU-R4 | 6 | 6 | 6 | 0 | TATSU 1.7, TATSU 1.8, TATSU 1.9, TATSU 5.8, TATSU 5.9, TATSU 5.7 |
@@ -72,8 +72,8 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | PACK-R2 | 3 | 3 | 1 | 1 |  |
 | PACK-R3 | 4 | 4 | 1 | 1 |  |
 | PACK-R4 | 5 | 5 | 2 | 2 |  |
-| PACK-R5 | 7 | 7 | 3 | 2 | PACK 4.3 |
-| PACK-R6 | 6 | 6 | 5 | 0 | PACK 5.1, PACK 5.2, PACK 5.3, PACK 5.4, PACK 5.5 |
+| PACK-R5 | 7 | 7 | 3 | 3 |  |
+| PACK-R6 | 6 | 6 | 5 | 2 | PACK 5.3, PACK 5.4, PACK 5.5 |
 | JUDGE-R1 | 7 | 7 | 4 | 4 |  |
 | JUDGE-R2 | 6 | 6 | 2 | 2 |  |
 | JUDGE-R3 | 6 | 6 | 2 | 2 |  |
@@ -89,10 +89,10 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | MKT-R9 | 5 | 5 | 2 | 0 | MKT 6.7, MKT 6.8 |
 | MKT-R10 | 3 | 3 | 3 | 2 | MKT 6.7 |
 | MKT-R11 | 4 | 4 | 2 | 0 | MKT 6.9, MKT 8.2 |
-| MKT-R12 | 5 | 5 | 3 | 0 | MKT 7.1, MKT 7.2, MKT 7.3 |
-| MKT-R13 | 6 | 6 | 5 | 0 | MKT 7.4, MKT 7.5, MKT 7.6, MKT 7.7, MKT 8.4 |
+| MKT-R12 | 5 | 5 | 3 | 3 |  |
+| MKT-R13 | 6 | 6 | 5 | 1 | MKT 7.5, MKT 7.6, MKT 7.7, MKT 8.4 |
 | MKT-R14 | 4 | 4 | 3 | 1 | MKT 7.8, MKT 7.9 |
-| MKT-R15 | 6 | 6 | 6 | 1 | MKT 7.3, MKT 8.1, MKT 8.2, MKT 8.3, MKT 8.4 |
+| MKT-R15 | 6 | 6 | 6 | 2 | MKT 8.1, MKT 8.2, MKT 8.3, MKT 8.4 |
 | MKT-R16 | 5 | 5 | 3 | 3 |  |
 | MKT-R17 | 4 | 4 | 4 | 4 |  |
 | DEPLOY-R1 | 3 | 3 | 3 | 2 | DEPLOY 5.3 |
@@ -109,13 +109,13 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | IFACE-R2 | 4 | 4 | 2 | 2 |  |
 | IFACE-R3 | 3 | 3 | 2 | 2 |  |
 | IFACE-R4 | 2 | 2 | 2 | 2 |  |
-| IFACE-R5 | 2 | 2 | 2 | 1 | IFACE 5.2 |
-| IFACE-R6 | 3 | 3 | 3 | 0 | IFACE 6.1, IFACE 6.2, IFACE 6.3 |
-| IFACE-R7 | 2 | 2 | 2 | 0 | IFACE 7.1, IFACE 7.2 |
-| IFACE-R8 | 3 | 3 | 3 | 0 | IFACE 8.1, IFACE 8.2, IFACE 8.3 |
-| IFACE-R9 | 2 | 2 | 2 | 0 | IFACE 9.1, IFACE 9.2 |
-| IFACE-R10 | 3 | 3 | 2 | 1 | IFACE 10.1 |
-| IFACE-R11 | 3 | 3 | 2 | 1 | IFACE 11.1 |
+| IFACE-R5 | 2 | 2 | 2 | 2 |  |
+| IFACE-R6 | 3 | 3 | 3 | 3 |  |
+| IFACE-R7 | 2 | 2 | 2 | 2 |  |
+| IFACE-R8 | 3 | 3 | 3 | 3 |  |
+| IFACE-R9 | 2 | 2 | 2 | 2 |  |
+| IFACE-R10 | 3 | 3 | 2 | 2 |  |
+| IFACE-R11 | 3 | 3 | 2 | 2 |  |
 | IFACE-R12 | 5 | 5 | 2 | 0 | IFACE 12.1, IFACE 12.2 |
 
 ## Criterion to task to test
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 163 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 182 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

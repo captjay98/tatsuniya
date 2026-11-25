@@ -1,68 +1,47 @@
-# Merged review: marketing-site tasks 3.3 and 6.1 to 6.6 (round 2)
+# Merged review: MKT 7.1 to 7.4 (rules and behaviour review + task audit)
 
-Sources: rules and behaviour review, task audit. Duplicates merged; the highest severity is kept.
-
-## Task audit result
-Tasks 3.3 and 6.1 to 6.6 are done against their own requirements. All seven were already ticked, and nothing was changed. The audit says they may stay ticked. The review says the ticks should be held until verify is green and the owner rules on the budget. The stricter view is kept.
-
-- Tests the audit ran: 64 unit tests and 38 e2e tests passed.
-- `post-task-verify` is green. `traceability --check` is current. Reader JS is 181,339 bytes against the 204,800 limit.
-- 3.3: six e2e tests pass. `/sources` is linked from `/how-its-made` and `/faq`. `/judges` stays `noindex` and unlinked from the checked pages.
-
-## Commands run
-| Command | Result |
-|---|---|
-| `npm run build` | exit 0. `stamp-sw: version 1fef2c8065d6, 40 hashed assets` |
-| `npm run verify` | 17 passed, 1 failed, 0 skipped. Failure: `trailer-player.spec.ts:195`, `TypeError … reading 'height'`. Hooks 1450/1450, vitest 1462/1462, e2e 418 passed, home JS fetched 129,475 bytes, over budget by 59,475 |
-| Failing test alone, 5 runs | 5 passed, so it is a race |
-| gzip of JS per built route | home 121,289 (framework entry 108,863); `/faq` 148,101; `/how-its-made` 145,806; `/sources` 143,493; `/tales/auta-dodo` 152,149 |
-| `node scripts/copy-lint.mjs` | clean |
-| grep "ten tales", "natural voice" | no matches |
-| `git diff --stat` of `.kiro/hooks`, `.kiro/settings`, `.kiro/agents` | only the two hook logs changed |
-
-**Not run:** visual check at 360, 390 and 1440; a real phone; axe; LCP and CLS; a no-JS run of `/`; a browser test of a failed island chunk; the 404 route (6.9); `marketing-budget.mjs` (7.4); tasks 5.3 and 5.5; a full `npm run verify` in the task audit.
-
-## Round-1 findings
-- Fixed: S-2 to S-10, N-1 to N-3.
-- Partly fixed: S-1. The new e2e fails only above a 130,000-byte ceiling, not the 70 KB budget.
-- Still open: B-1 (home JS budget, same as F-2) and N-4.
+## Sources
+- Review (rules and behaviour), full text in `.kiro/workflow-output/review-rules.md`.
+- Task audit (7.1, 7.2, 7.3, 7.4 all reported DONE).
 
 ## Blockers
-- **F-1. Verify is red (PR-3).** `src/lib/marketing/Deferred.tsx:55-58`. When the hero or trailer is about to load, the wrapper switches from a fragment to a `Suspense`. React unmounts and remounts the static hero and trailer. The test at `trailer-player.spec.ts:195` holds detached buttons, so `boundingBox()` is null.
-  - Fix: always render `<Suspense fallback={fallback}>{armed ? children : fallback}</Suspense>`. In the test, wait for the trailer to be ready before reading the buttons.
-- **F-2. Home JS budget not met (MKT-R13.1, round-1 B-1).** The home page fetches 129,475 bytes gzipped across 13 files against 70,000. The framework entry (`index-Gm2BG2BF.js`) is about 108,845 bytes alone. The hero and trailer add about 6.6 KB. No code fix inside these tasks can reach the budget. This is the open owner blocker `marketing-home-js-budget`.
 
-## Should-fix
-- **F-3.** A failed hero or trailer chunk breaks the whole home page. `Deferred.tsx:8` promises the static version stays, but there is no error boundary. This can happen after a deploy, when the service worker deletes the old cache. Fix: an error boundary in `Deferred`, plus an e2e that blocks the chunk, written test first.
-- **F-4.** The same remount loses focus and the open trailer transcript (UI-12). Fix: the F-1 change, plus a focus e2e.
-- **F-5.** Other pages carry about six times their 25,000-byte JS budget. `/faq` and `/how-its-made` pull in zod through the `PRIVACY` lists in `sources-data.ts:87-90`. Fix: export the field lists as plain constants and pin them to the schema with a unit test.
-- **F-6.** The home Free tier card (`tiers.ts:20`) says "These tales are free to read" with no list, and two of the three free tales are Coming. Fix: name the readable free tales, as the FAQ does, and add a test.
-- **F-7.** `ServerInputPropertyTest.ts:127-159` no longer scans the tale landing page (D37). D37 is a conductor ruling, not an owner one. The owner confirms or reverts it.
-- **F-8.** The tale page prints its source pages twice (`tales/$slug/index.tsx:57`, `tale-sources.js:42`, `TalePreview.tsx:30`), with "(agent-checked)" repeated. Keep one line and one label.
-- **F-9.** `tale-sources.js:15` always says "Synthetic voice (Spitch)", but D26 made Gemini the default and `auta-dodo` opus files exist. Honest today because every beat has `audio: null`. Take the provider from config before any audio is wired.
-- **Ticks.** Hold the ticks on 3.3 and 6.1 to 6.6 until verify is green and the owner rules on the budget (review view; the audit would keep them).
-- **Red first (TE-1).** It could not be confirmed that `home-js-fetched` and `tale-preview-reveal` were seen failing first.
+### O-1 (owner item, blocks approval): home JS budget 132,000 B vs D39's 130,000 B
+- `config/marketing.json:4` sets `homeJsGzipBytes` to 132,000. `tests/unit/MarketingConfigSchemaTest.ts:18` and `tests/e2e/home-js-fetched.spec.ts:24` pin the same number.
+- D39 (owner) says 130,000. `docs/spec-issues.md:1078` says the raise is a conductor ruling "awaiting confirmation".
+- The review measured `/` at 131,294 B fetched with no input, which is 1,294 B over 130,000. The task audit saw 131,210 B, and attributes the raise to the SEO head tags (about 1.3 KB). The audit did not run `home-js-fetched.spec.ts`. The review ran it, and the full e2e (503 passed) was run alone.
+- Both reports agree on the facts. They differ only on severity: the audit passed it as a caveat, the review blocks. Highest severity is kept, so this is a blocker.
+- Fix, once the owner decides:
+  - Confirm: add "homeJsGzipBytes 132000 accepted (owner, <date>)" to D39 in `docs/decisions.md`.
+  - Or keep 130,000: revert the three lines above and cut about 1.3 KB from the entry chunk. One option is to drop the duplicate `twitter:title` and `twitter:description` tags, which fall back to the Open Graph ones.
+
+## Should-fix (logged, do not block on their own)
+- S-1: Only `/`, `/shelf` and `/tales/auta-dodo` have a test that counts the JS bytes a browser actually fetches. `/faq` (125,206 B), `/pricing`, `/sources`, `/how-its-made`, `/judges` and `/tales` have no such gate. A chunk loaded on mount there would pass verify, which is how B-1 happened. Fix: build the page list from the built routes and check each against `otherJsGzipBytes`, red first.
+- S-2: The new shelf "Could not save this choice" notice (`shelf/index.tsx:69,151`) has no test (TE-1). Its `role="status"` element only appears on failure, so screen readers may not announce it (UI-12). Fix: add tests where `{ ok: false }` and a rejected import each show the notice, and keep an empty status region mounted that the message is written into.
+
+## Owner and conductor items
+- Set `origin` in `config/marketing.json` before deploy. Until then `sitemap.xml` is not written (`make-seo: origin not set`), `robots.txt` has no sitemap line, and `og:image`, canonical and `og:url` are relative or untested on a real build.
+- N-1: Copy the OG image provenance line from `docs/drafts/og-image-brief-note.md` into `art/briefs/auta-dodo.md`. The engineer cannot write `art/**`.
+- `docs/hook-patches.md` has no entry yet for the owner's duplicate-import fix in `no-external-requests.mjs`.
+- Another process bound port 5199 during verify, so the e2e step failed once (PR-6). It passed when re-run alone.
 
 ## Nits
-- **N-a.** A comment in `Deferred.tsx` says the trailer loads within 300 px of the viewport, but the code uses `0px`.
-- **N-b.** The form's single `catch` labels every error "offline". It should catch only the chunk load.
-- **N-c.** The compact form says "We keep your email and nothing else", but the server also stores the tier and the date.
-- **N-d.** `tale-previews.mjs:19` takes the first beat in the array without checking that it is beat 1.
-- **N-e.** `FIRST_PAGE = 408` is still hard-coded in `home.ts`.
-- **N-f.** The preview reveal has no Gentle override.
-- **N-4.** Carried over from round 1; still open.
+- `no-schema-initial.test.mjs:18` is named as a runtime check but reads only the static import graph.
+- The tale description cuts the credit's book and year (`seo-tales.ts:13`).
+- In SettingsSheet, a failed first load of the stores is never retried.
 
-## Checked and holding
-- The beat-1 preview matches `auta-dodo.json` and is labelled "Modern Boko draft". No reviewer is recorded and no tale is marked complete.
-- Ten cards in build order: seven launch, three stretch. One is Ready; stretch cards say Coming. "Ten tales" appears nowhere.
-- Content notes come before the plate. No audio plays on load. The reveal is off under Reduced Motion.
-- Both forms still use Zod validation and the rate limit. No secrets in the repo. No hook or agent file changed.
-- Offline: the service worker skips a 404 on install, the cache name follows the content hash, and the lazy form and zod chunks are precached. IndexedDB failures fail closed.
-- `/shelf` still links `/judges`; logged for the owner.
+## Round 1 findings
+Fixed: B-1 (bytes fetched on mount), S-1 (`/tales` is noindex), S-2 and N-2 (word-boundary clipping, the `· Tatsuniya` suffix is kept), S-3 (a missing build fails, route lists compared as sets), S-4 (script rows in `docs/interfaces.md`), N-4, and the PR-9 hard-coded count.
 
-## Owner command
-Set the home and per-route JS budgets in `config/marketing.json` (raise `homeJsGzipBytes` to about 130000 and `otherJsGzipBytes` to a measured value) or replace the framework entry. Confirm or revert D37.
+## Verification evidence
+- Review: `npm run build` exit 0. `marketing-budget` is within budget on 18 routes (`/` is 123,108 against 132,000). `bundle-budget` is within budget. Vitest 44 passed. `node --test` 16 pass, 0 skipped. Playwright 503 passed. `manifest ok: 209 protected files match`. `sources-facts` is current. `tale-previews` is current.
+- Review: the first `npm run verify` gave 19 passed and 1 failed (e2e, port 5199 clash, so no e2e test ran).
+- Task audit: `npm run verify` exit 0, 20 passed, 0 failed, 0 skipped. `npx tsc --noEmit` exit 0. The two verify results conflict. The difference is the port clash in the review run, so it is an environment fault, not a code fault.
+- Not run: LCP and CLS (task 7.5), axe (task 7.6), a live origin, an offline first visit of the schema chunk, and a clean one-shot `npm run verify` in the review lane.
 
-LESSONS CHECKED: UI-1, UI-2, UI-3, UI-5, UI-9, UI-10, UI-11, UI-12, TE-1, TE-2, TE-3, TE-4, TE-5, TE-6, TE-7, SP-1, SP-2, SP-3, SP-5, SP-6, PL-6, PL-9, NA-2, PR-1, PR-3
+## Task status
+7.1, 7.2, 7.3 and 7.4 are DONE per the audit. None is ticked. `post-task-verify` was not run. Ticking waits on O-1.
+
+LESSONS CHECKED: PR-1, PR-3, PR-4, PR-5, PR-6, PR-7, PR-9, PR-10, PR-12, TE-1, TE-5, TE-6, TE-7, TE-8, TE-9, SP-1, SP-4, UI-12, UI-13, PL-10, NA-2.
 
 VERDICT: CHANGES REQUESTED
