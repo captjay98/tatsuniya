@@ -81,7 +81,7 @@ _User story: As a visitor, I want my waitlist or mistake report stored safely an
 4. THE SYSTEM SHALL insert one row per accepted request with a prepared statement and answer 200 with `{ ok: true }`.
 5. THE SYSTEM SHALL create the tables `waitlist` and `mistake_reports` by the migration `migrations/0001_waitlist_reports.sql` and use no other table.
 6. THE SYSTEM SHALL store no client address, cookie or user agent, and SHALL log no request body.
-7. THE SYSTEM SHALL never run a server function while reading a tale.
+7. THE SYSTEM SHALL never run a server function while reading a tale, except `submitMistakeReport`, and only when the reader taps Send on the report sheet (or retries a report already kept on the device after that tap) (D40, owner-confirmed 25 Nov 2026). No background, automatic or waitlist server call runs while reading.
 
 ### DEPLOY-R8: Release and verification
 

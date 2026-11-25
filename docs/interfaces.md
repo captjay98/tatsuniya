@@ -697,7 +697,7 @@ scripts/compile-tales.mjs       new      node scripts/compile-tales.mjs [--tale 
 scripts/bundle-budget.mjs       new      node scripts/bundle-budget.mjs [--dist <dir>]         0 / 1        LIB 4.1, CORP 5.4
                                          limits: reader JS <= 200 KB gzipped (TATSU-SI-9, fixed); pack, plate, clip, scan and beat-audio limits read from config/pack.json (default pack 8 MB); lazy modules counted as their own entries
 scripts/check-tale-done.mjs     new      node scripts/check-tale-done.mjs <slug>               0 / 1 / 2    CORP 9.0   (the nine-item tale checklist, CORP-R12)
-scripts/gate.mjs                new      node scripts/gate.mjs                                 0 / 1; writes docs/gate-last-run.json   TATSU 2.1
+scripts/gate.mjs                exists   node scripts/gate.mjs [--steps <json file>] [--out <file>]   0 / 1 / 2 (usage, or a steps file that is not an array of { command, cmd }); writes docs/gate-last-run.json   TATSU 2.1
 scripts/check-pins.mjs          new      node scripts/check-pins.mjs                           0 / 1        DEPLOY 1.1
 scripts/check-headers.mjs       new      node scripts/check-headers.mjs <url>                  0 / 1        DEPLOY 4.2
 scripts/smoke-url.mjs           new      node scripts/smoke-url.mjs <url>   (needs Playwright)  0 / 1        DEPLOY 5.2

@@ -10,9 +10,9 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 |---|---|---|---|---|---|
 | TATSU-R1 | 8 | 8 | 7 | 0 | TATSU 1.2, TATSU 1.5, TATSU 3.1, TATSU 3.2, TATSU 4.3, TATSU 4.4, TATSU 4.6 |
 | TATSU-R2 | 8 | 8 | 6 | 2 | TATSU 3.1, TATSU 3.6, TATSU 3.7, TATSU 4.5 |
-| TATSU-R3 | 5 | 5 | 4 | 1 | TATSU 1.6, TATSU 4.1, TATSU 4.2 |
+| TATSU-R3 | 5 | 5 | 4 | 2 | TATSU 4.1, TATSU 4.2 |
 | TATSU-R4 | 6 | 6 | 6 | 0 | TATSU 1.7, TATSU 1.8, TATSU 1.9, TATSU 5.8, TATSU 5.9, TATSU 5.7 |
-| TATSU-R5 | 4 | 4 | 4 | 1 | TATSU 2.1, TATSU 2.2, TATSU 2.3 |
+| TATSU-R5 | 4 | 4 | 4 | 3 | TATSU 2.2 |
 | TATSU-R6 | 6 | 6 | 6 | 0 | TATSU 1.5, TATSU 3.1, TATSU 3.3, TATSU 3.4, TATSU 3.5, FRIGHT 3.2 |
 | TATSU-R7 | 6 | 6 | 9 | 0 | TATSU 5.1, TATSU 5.2, TATSU 5.3, TATSU 5.4, TATSU 5.5, TATSU 5.6, TATSU 5.8, TATSU 5.9, TATSU 5.7 |
 | CORP-R1 | 7 | 7 | 5 | 1 | CORP 3.4, CORP 9.1, CORP 9.7, CORP 9.11 |
@@ -90,8 +90,8 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | MKT-R10 | 3 | 3 | 3 | 2 | MKT 6.7 |
 | MKT-R11 | 4 | 4 | 2 | 0 | MKT 6.9, MKT 8.2 |
 | MKT-R12 | 5 | 5 | 3 | 3 |  |
-| MKT-R13 | 6 | 6 | 5 | 1 | MKT 7.5, MKT 7.6, MKT 7.7, MKT 8.4 |
-| MKT-R14 | 4 | 4 | 3 | 1 | MKT 7.8, MKT 7.9 |
+| MKT-R13 | 6 | 6 | 5 | 3 | MKT 7.6, MKT 8.4 |
+| MKT-R14 | 4 | 4 | 3 | 2 | MKT 7.9 |
 | MKT-R15 | 6 | 6 | 6 | 2 | MKT 8.1, MKT 8.2, MKT 8.3, MKT 8.4 |
 | MKT-R16 | 5 | 5 | 3 | 3 |  |
 | MKT-R17 | 4 | 4 | 4 | 4 |  |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 182 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 188 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|
