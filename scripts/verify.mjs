@@ -21,6 +21,8 @@ export const STEPS = [
   { name: "build", cmd: [bin("vite"), "build"] },
   // LIB 3.2 review B-1: the built worker gets a content-hash cache name and the list of hashed assets.
   { name: "stamp-sw", cmd: [node, "scripts/stamp-sw.mjs"] },
+  // MKT 7.2: sitemap.xml, robots.txt and the JSON-LD type check over the built pages (neither file is a hashed asset).
+  { name: "make-seo", cmd: [node, "scripts/make-seo.mjs"] },
   { name: "script-tests", cmd: [node, "--test", ...fs.readdirSync(path.join(root, "scripts/tests")).filter((f) => f.endsWith(".test.mjs")).map((f) => `scripts/tests/${f}`)] },
   // The remaining TATSU-R5.1 commands.
   { name: "check-tale-sync", cmd: [node, "scripts/check-tale-sync.mjs"] },
@@ -39,6 +41,8 @@ export const STEPS = [
   // CORP 4.7 (CORP-R6.1): human narration needs docs/narration/<slug>.md; passes while no tale has human audio.
   { name: "narration-rights", cmd: [node, "scripts/check-narration-rights.mjs", "--all"] },
   scriptStep("bundle-budget", "scripts/bundle-budget.mjs", "READ 8.3"),
+  // MKT 7.4: the marketing budgets of config/marketing.json, per built route; the reader's 200 KB stays in bundle-budget.
+  scriptStep("marketing-budget", "scripts/marketing-budget.mjs", "MKT 7.4"),
   // DEPLOY 3.4: the owner adds the migration (.kiroignore denies *.sql to the engineer). SKIPPED, never a pass, until then.
   fs.existsSync(path.join(root, "migrations/0001_waitlist_reports.sql"))
     ? { name: "migration-0001", cmd: [bin("vitest"), "run", "tests/unit/NoPersonalDataTest.ts"] }

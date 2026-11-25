@@ -10,7 +10,7 @@ import { parseTypes, flatten } from "../../scripts/lib/interfaces-types.mjs";
 import { LAUNCH_ORDER, STRETCH_ORDER, FREE_TIER } from "../../scripts/lib/catalogue.mjs";
 import { buildIndex } from "../../src/lib/build-catalogue.js";
 import { compileTale, parseBoko } from "../../src/lib/compile-tale.js";
-import { BADGE_HUMAN, BADGE_PREVIEW, BADGE_SYNTHETIC } from "../../src/lib/tale-status.js";
+import { BADGE_HUMAN, BADGE_PREVIEW, BADGE_SYNTHETIC, BADGE_SYNTHETIC_GEMINI } from "../../src/lib/tale-status.js";
 
 const ROOT = path.resolve(__dirname, "../..");
 const read = (p: string) => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -81,13 +81,13 @@ describe("iface:tale-index pin", () => {
     expect(entryKeys.enums.get("launch")).toEqual(["locked", "stretch"]);
     expect(entryKeys.enums.get("night")).toEqual(["1", "2", "3"]);
     expect(entryKeys.enums.get("frightLevel")).toEqual(["full-dark", "gentle", "night"]);
-    expect(entryKeys.enums.get("audioBadge")).toEqual([BADGE_HUMAN, BADGE_PREVIEW, BADGE_SYNTHETIC].sort());
+    expect(entryKeys.enums.get("audioBadge")).toEqual([BADGE_HUMAN, BADGE_PREVIEW, BADGE_SYNTHETIC, BADGE_SYNTHETIC_GEMINI].sort());
     expect(entryKeys.enums.get("status")).toEqual(["complete", "proofread", "retelling-draft", "reviewed"]);
     for (const e of index.tales) {
       expect(["locked", "stretch"]).toContain(e.launch);
       expect([1, 2, 3]).toContain(e.night);
       expect(["gentle", "night", "full-dark"]).toContain(e.frightLevel);
-      expect([BADGE_HUMAN, BADGE_PREVIEW, BADGE_SYNTHETIC]).toContain(e.audioBadge);
+      expect([BADGE_HUMAN, BADGE_PREVIEW, BADGE_SYNTHETIC, BADGE_SYNTHETIC_GEMINI]).toContain(e.audioBadge);
     }
   });
 

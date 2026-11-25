@@ -136,7 +136,7 @@ Beat {
 }
 Box { left: number, top: number, width: number, height: number }
 Hotspot { id: string, x: number, y: number, r: number, monster?: boolean, label: { ha: string, en: string }, note: string }   // x, y, r in [0,1]
-BeatAudio { src: string, kind: "human" | "spitch", durationSec: number, voice?: string }   // (added) src starts "audio/<slug>/"; voice is one of the two chosen voices (D10)
+BeatAudio { src: string, kind: "human" | "synthetic" | "spitch", durationSec: number, voice?: string, provider?: string }   // (added) src starts "audio/<slug>/"; voice is one of the two chosen voices (D10); provider (e.g. "gemini") is set for synthetic audio so the label can say "synthetic voice (Gemini)"; "spitch" is the legacy kind (9.2). The stage receives src as a "/"-rooted URL string (stageTale in src/stage/stage.js)
 ```
 
 Errors: a tale that fails this shape is rejected by `verify-tales` (exit 1, one line per fault with file and beat) and by `mountStage` (`InvalidTale`, 4.2). Invariants checked beyond shape: `words.length` equals the token count of `ha`; `haSha256` matches; hooked letters present and NFC; no `age` key; no `fright.shock` key; no `...` in `ha`; every beat names an existing scene and every scene is named by a beat (`CORP-R8`); the events respect the budget (`FRIGHT-R8`); every animation asset exists in the pack and passes `CORP-R10`; the pack is within `config/pack.json` (`CORP-R9`). No fixed number of scenes: a scene per location or dread shift, guideline 5 to 9 and more for monster tales, outside it only a warning.
@@ -158,7 +158,7 @@ IndexEntry {
   source: { collection: string, story: integer }
   frightLevel: "gentle" | "night" | "full-dark"
   status: ReviewStatus
-  audioBadge: "Human narration" | "Text + synthetic audio (Spitch)" | "Text preview"
+  audioBadge: "Human narration" | "Text + synthetic audio (Spitch)" | "Text + synthetic audio (Gemini)" | "Text preview"   // Gemini only when every beat's audio.provider is "gemini"
   provenanceLabel: string                       // "Modern Boko draft" while needsNativeReview
   launch: "locked" | "stretch"                  // from candidates.json; a stretch entry is shown as "Coming", has no Read link and packBytes 0 until built (D22)
   order: integer                                // 1 to 7 launch build order, 8 to 10 stretch order
@@ -219,11 +219,11 @@ AlignmentMap {
   slug: string                                   // must equal the tale id
   note?: string
   paragraphs: { "<n>": { ha: number[], en: number[] }[]          // one entry per beat
-                      | { enPageBreak?: number, beats: { ha: number[], en: number[] }[] } }   // key = paragraph n
+                      | { enPageBreak?: number, haPageBreak?: number, beats: { ha: number[], en: number[] }[] } }   // key = paragraph n
 }
 ```
 
-Page break: `enPageBreak` is the EN sentence index in which the printed page turns (read from the scan or the clean file's page records; never guessed). It needs a paragraph on exactly two EN pages. A beat whose EN sentences all come after it is labelled with the last page, all before it with the first, and one that includes it with both (`EN pp. a-b`). Without it every beat of the paragraph carries the paragraph's page. The HA part of `sourcePage` is not changed.
+Page break: `enPageBreak` is the EN sentence index in which the printed page turns (read from the scan or the clean file's page records; never guessed). It needs a paragraph on exactly two EN pages. A beat whose EN sentences all come after it is labelled with the last page, all before it with the first, and one that includes it with both (`EN pp. a-b`). Without it every beat of the paragraph carries the paragraph's page. `haPageBreak` (added 25 Nov 2026, see `docs/spec-issues.md`) is the same for the HA sentence index and a paragraph on exactly two HA pages (`HA pp. a-b`); each language is labelled independently. The clean files may write a range as `p. 88 to p. 89`; the compiler reads it as well as `pp. 88-89`. `sourceSpread` images and captions (`ajamiImg`, `textImg`, `leftCaption`, `rightCaption`) are generated from the beat's page data and rewritten on every compile; the measured boxes are kept.
 
 `ha` spacing: the compiler drops a space after an opening quotation mark (print spacing) when it builds `ha`; `colonial1913` keeps the print. This rule is in the compiler (`STRAY_OPEN_QUOTE`), not in a change list.
 
@@ -479,6 +479,7 @@ POST submitMistakeReport
   row:   mistake_reports(tale, beat, source_page, type, note, created_at)
 
 Rules: unknown keys rejected; no address, cookie or user agent stored; no body logged; limiter fails closed (429).
+Reader rule (DEPLOY-R7.7, D40 owner-confirmed 25 Nov 2026): while reading a tale the only server call is `submitMistakeReport`, started by the reader's own Send tap (or the retry of a report kept after that tap). No background, automatic or `submitWaitlist` call runs from the reader.
 Client: network error or 5xx -> outbox (8) and retry; 429 -> keep, retry at most once a minute; 400 -> drop the entry.
 ```
 
@@ -702,6 +703,12 @@ scripts/check-headers.mjs       new      node scripts/check-headers.mjs <url>   
 scripts/smoke-url.mjs           new      node scripts/smoke-url.mjs <url>   (needs Playwright)  0 / 1        DEPLOY 5.2
 scripts/judge-facts.mjs         new      node scripts/judge-facts.mjs                          0 / 1 / 2        JUDGE 1.1
 bin/deploy                      new      bin/deploy --yes-owner-approved                       0 / 1 / 2 (2 without the flag)   DEPLOY 5.2
+scripts/make-og.mjs             exists   node scripts/make-og.mjs [--out <file>]               0 / 1 (plate or ImageMagick missing) / 2   MKT 7.1
+                                         writes public/og/site.jpg, 1200x630, the "AI-assisted art" label drawn on the image; needs ImageMagick (dev tool, the JPEG is committed)
+scripts/make-seo.mjs            exists   node scripts/make-seo.mjs [--dist <dir>]              0 / 1 (disallowed JSON-LD type, or no build) / 2   MKT 7.2
+                                         writes sitemap.xml (only when config/marketing.json origin is set) and robots.txt; leaves public/robots.txt untouched when equal
+scripts/marketing-budget.mjs    exists   node scripts/marketing-budget.mjs [--dist <dir>] [--root <dir>]   0 / 1 (over budget, or no build) / 2 (usage, bad config)   MKT 7.4
+                                         per built marketing route: JS gzip (static graph, deferred chunks printed on their own), HTML, images, from config/marketing.json; what a browser fetches with no input is tests/e2e/home-js-fetched.spec.ts and shelf-js-fetched.spec.ts
 Output: one line per failed check "<file>[#beat]: <message>"; a final line "N checks, M failed".
 ```
 

@@ -122,6 +122,7 @@ Viewports: every screen is designed at 360x800 first (`READ-R10.1`), checked at 
 ## S8. More menu [mock]
 
 **Ids.** `#more-popover` (native popover), `#act-share`, `#act-packet` (with `#saved-count-badge`), `#act-bookmark` (with `#bookmark-state`), `#act-report`.
+**Data.** The current beat (bookmark state), the saved-words list count from the wordbook store, and the tale's `sourcePage` for the report action.
 **States.** Bookmarked beat shows its state in text; the saved count shows `(n)`.
 **Reduced motion.** No transition. **360x800.** A native popover; items at least 44 px.
 **Tests.** `READ 3.6`.
@@ -194,6 +195,8 @@ Viewports: every screen is designed at 360x800 first (`READ-R10.1`), checked at 
 ## S17. Creature medium prototype (`mocks/monster-compare/index.html`) [mock, not shipped]
 
 **Purpose.** The locked proof of the 2.5D painted cutout medium (Canvas 2D `source-atop` lighting, one WebP sprite, zero WebGL), to be ported to `src/stage/monster-25d.js`.
+**Panels.** Three: `.controls-bar` (mood, lamp, motion and stone controls), `#compare-grid` (the 2.5D stage card) and `.story-strip` (story excerpt and pipeline note).
+**Data.** None from a tale file: the prototype holds one fixed Dodo sprite and one printed excerpt.
 **Ids (prototype only, outside the contract).** `#sr-status`, `#compare-grid`, `#canvas-25d`, `#btn-reduced-motion`, `#btn-orbit-lamp`, `#btn-reset-scene`, `#stone-count-label`, `#btn-throw-stone` (the same name as the reader's), `[data-fright-opt]` (`full-dark`, `night`, `gentle`), `[data-light-badge]`.
 **States.** Mood Nightmare, Full Dark, Night, Gentle; reduced motion on (disables Sweep lamp and zeroes camera drift); seven stones thrown and reset.
 **Reduced motion.** `data-reduced-motion="true"` on `:root` sets camera offsets to zero and disables the orbit button.
