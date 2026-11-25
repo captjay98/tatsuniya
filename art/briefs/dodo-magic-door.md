@@ -1,40 +1,71 @@
-<!-- DRAFT for art/briefs/dodo-magic-door.md. The engineer lane is denied writes under art/**; the plate-brief-writer lane or the owner moves this file there unchanged. -->
 # Plate brief: dodo-magic-door
 
-Status: creature brief only (written 23 Nov 2026, not rendered). Scenes follow the compiled tale (art direction: `.kiro/steering/art-direction.md`). No tool has been run for this tale, so no tool, date or commercial-use record exists to quote. Every plate needs the owner's Hausa-reader review before it ships. Label in the product: "AI-assisted art".
+Updated 25 Nov 2026 (date from the session-start hook, `2026-11-25T11:30Z`; this step had no shell, so `date` was not run). Source of scenes: `public/data/tales/dodo-magic-door.json` (one scene, `s1`; the compiled file currently holds beat 1 only, mapped to `s1`) and `corpus/clean/dodo-magic-door.json` (5 paragraphs, agent-checked, not human-proofread). Art direction: `.kiro/steering/art-direction.md`. Label in the product: "AI-assisted art". Content notes: killing, eating people, marriage/wives. Fright level `full-dark`, dread budget maxPeaks 3, maxTotalScore 18 (`fright.budget`); `fright.events` is empty so far.
 
-Source: Tremearne, *Hausa Superstitions and Customs* (1913), story 14 (Hausa text: *Hausa Folk-Tales*, 1914, story 14), "Dodo, the Robber and the Magic Door" (from `corpus/candidates.json`). Content notes: killing, eating people, marriage/wives.
+Source: Tremearne, *Hausa Superstitions and Customs* (1913), story 14, EN pp. 209-212; *Hausa Folk-Tales* (1914), HA pp. 63-64. "Dodo, the Robber and the Magic Door". Not `baby-witch-town`; the rule that violence is never drawn still holds here: the Robber's death (paragraph 5) is never drawn, silhouetted or hotspotted; show the shut door and the dark only.
 
-## Creature `dodo`
+Two separate briefs per scene: an EMPTY plate (no creature) and a creature cutout (one creature, transparent background). They are composited by the engine; never paint the Dodo into the plate.
 
-The same creature as in `art/briefs/auta-dodo.md` (section "Creature `dodo`"): reuse that cutout and prompt, do not brief a second Dodo. The Hausa reader has not yet approved the shape or the horns; if the shape changes there, it changes here.
+## Scene s1: The door in the forest
 
-- **Medium:** one WebP cutout revealed only inside the lamp aperture (FRIGHT-R6.5, D4). No clear face, no gore.
-- **Prompt, negative prompt, run command:** see `art/briefs/auta-dodo.md`.
-- **This tale's own scenes** (the door, the robber) are briefed after the tale is compiled and its scenes are fixed: an empty plate plus the cutout layered on it, as for `auta-dodo`. Nothing is invented here.
-- **Alt text rule:** describe the place and the light; the Dodo appears as a silhouette with ember eyes at most.
+Beats covered: all beats mapped to `s1` (compiled so far: beat 1). Paragraphs 1-5 of the corpus (Dodo's home, the creeping gourd, the spit, "Zirka bude" and "Zirka Gumgum", the Robber caught) all happen at or near Dodo's door and house; if the compiler later splits scenes, brief them then. Beat 1 English: "This is about Dodo, he lived in the forest, and was always wandering about looking for People to eat."
 
-## Review
+### s1 EMPTY plate brief
+- **Setting:** the entrance of a lone mud-walled Hausa compound deep in a forest at night; a heavy plank door set tightly in a thick rammed-earth (banco) wall, a low earthen threshold, dark baobab and thorn trees behind, a dry gourd vine creeping along the ground near the wall (the creeping-gourd of paragraph 2).
+- **Palette and light (D41, Blood & Ash):** abyssal void `#030304`, cracked soot-stained clay, cold ash bone `#e2dcd2` only as a faint rim, dried blood-ember `#a61e17` in small amounts, dying tallow `#c87d32` for the one lamp-glow at the door foot. Goya Black Paintings and dark scratchboard woodcut chiaroscuro. No cozy gouache warmth, no gloss, no cartoon, no photoreal.
+- **Prompt (D41, 25 Nov 2026 revision, supersedes the gouache prompt used for the shipped s1 render):** "Plate for the Hausa folk-tale Dodo and the Magic Door. EMPTY scene, no creature, no people, no figures, no eyes: the entrance of a lone cracked-clay Hausa compound deep in a forest at night, a heavy plank door set tightly into a thick rammed-earth (banco) wall with a low earthen threshold, scarred and eroded, black baobab and thorn trees pressing in behind, a dry gourd vine creeping along the ground near the wall, one faint dying-tallow lamp glow leaking from the gap at the door foot. Francisco Goya Black Paintings and dark scratchboard woodcut engraving, stark chiaroscuro, abyssal near-black void, cracked soot clay, a few dried blood-ember red accents, heavy suffocating shadow. Not photoreal, not glossy, not cartoon, not storybook. 16:9, 1376x768. The lower quarter is pitch-dark and quiet, nothing detailed there. No text, no watermark, no signature."
+- **Negative prompt:** creature, monster, person, human, face, eyes, horns, silhouette of a figure, gore, blood, bones, text, letters, watermark, signature, mosque, minaret, dome, Southwest adobe pueblo, ladder, photoreal, glossy, cartoon, modern objects, caricature.
+- **Composition:** 16:9; lower third dark and quiet for the caption; door in the right-centre (x 0.64-0.77); lamp glow at the door foot (`--lx` about 0.70, `--ly` about 0.68); gourd vine to the left; the open dark to the left of the door is where the creature cutout will stand in the mid plane.
+- **Camera hints:** beat 1 `artFocus` [0.5, 0.5], `artZoom` 1 (as compiled). For the door beats (paragraphs 4-5) drift to `artFocus` [0.70, 0.45], `artZoom` 1.3.
+- **Alt text:** A heavy plank door set in a thick mud-brick wall at the edge of a dark forest; a gourd vine creeps along the ground and a tiny lamp-glow shows at the foot of the door.
+- **Hotspots (fractions of the plate; x, y, radius):** door (0.705, 0.46, 0.13) "The door"; gourd vine (0.40, 0.63, 0.12) "The creeping gourd". Re-derive from the shipped plate (PL-6).
 
-Not reviewed by a Hausa reader. Terms for this tale's plates: to be recorded when one is rendered.
+### s1 creature cutout brief (`dodo`)
+- **Medium:** one WebP cutout, transparent background, laid out in plate coordinates inside its own 1376x768 canvas (PL-2), revealed only inside the lamp aperture. One creature only; no other figure, no door, no ground.
+- **Pose:** the Dodo stands at the left of the door, head bowed and turned away toward the forest, tall dark shape, shoulders hunched, as if wandering and sniffing for people (beat 1). A threat cutout shows no brow, muzzle, ear or mouth: two ember points only (PL-1).
+- **Placement:** bounding box inside x 0.30-0.58, y 0.18-0.80 of the plate, clear of the door aperture (x 0.64-0.77) and of the lower-third caption zone; check by compositing (PL-3).
+- **D41 direction:** the shipped-to-staging cutout reads as a grey, fur-like blob; the D41 re-render (queued by the owner for `dodo-magic-door` s1) makes it towering and uncanny: heavy scarred black ram horns (never branching antlers), gnarled bark and sinew texture, long crooked fingers, stooped under the scale of the door, face swallowed in hollow shadow. Per PL-1 the head stays bowed and turned away; only two tiny pale-ash pinpoint eyes show. No brow, muzzle, ear or mouth detail.
+- **Prompt (D41 revision):** "Cutout of a towering stooped forest spirit (the Dodo of Hausa folk-tales), near-black silhouette with gnarled bark and sinew texture, heavy scarred black ram horns curling back, long crooked fingers, head bowed and turned away so the face is swallowed in deep shadow, two tiny unblinking pale-ash pinpoint eyes only, no brow, no mouth, no snout, no gore. Goya Black Paintings and dark scratchboard woodcut engraving, faint cold ash-bone rim light. One creature, solid flat chroma-key green background (#00FF00) for keying. No text, no watermark, no other object."
+- **Negative prompt:** clear face, teeth, mouth, snout, brow, ear detail, gore, blood, bones, weapon, other figure, door, ground shadow, text, watermark, photoreal, glossy, cartoon, caricature, real person.
+- **Reuse:** `art/briefs/auta-dodo.md` section "Creature `dodo`" describes the same creature; keep its shape, horns and approach consistent. A separate cutout is rendered for this tale (the `auta-dodo` cutout is not attached here).
+- **After keying:** green-fringe pixel count must be 0 and the whole figure in frame with margin (PL-5). Fix position by `magick` rescale and move, not a new render (PL-4).
+- **Alt text rule:** describe the place and the light; the Dodo appears as a silhouette with ember points at most. Add to the plate alt only when the cutout is wired: "A tall dark shape stands bowed near the door, two ember points for eyes."
 
-
-## Scene s1 (location: the Dodo's hut door in the forest)
-
-The brief had no scene list; the compiled tale has one scene, `s1` (`art/dodo-magic-door/s1.avif`). The renderer derived it from the tale's beats (Dodo's home in the forest, the creeping gourd, the door that opens to "Zirka bude" and jams on "Zirka Gumgum", pp. HA 63-64 · EN 209-211). Nothing beyond those beats is invented. plate-brief-writer or the owner may replace this scene text. No cutout is rendered for s1: the plate is empty and no `dodo` cutout is wired for this tale yet (the `auta-dodo` cutout is not reused here).
-
-- **Alt text (proposed):** A heavy plank door set in a thick mud-brick wall at the edge of a dark forest; a gourd vine creeps along the ground and a tiny lamp-glow shows at the foot of the door.
-- **Hotspots (proposed, fractions of plate):** door x 0.64-0.77, y 0.20-0.72; gourd vine x 0.28-0.52, y 0.55-0.72.
+## Scenes and status (25 Nov 2026, agent-checked, `date` not run in this step)
+- Compiled scenes: `s1` only (`scenes` in `public/data/tales/dodo-magic-door.json`; `layers: []`, one beat). Later scenes are not briefed until the compiler splits them; the corpus has 5 paragraphs, and the Robber's death (paragraph 5) is never drawn, silhouetted or hotspotted. For that beat the brief shows the shut door and the dark only.
+- `baby-witch-town` rule (FRIGHT-R6.1) is noted for completeness: its violence is never drawn, only darkness and sound; it does not apply to a plate here beyond the same restraint for this tale's death.
+- Render log below records the earlier gouache render; D41 re-render of `s1` plate and cutout is queued, not run.
 
 ## Render log
 
-### s1 plate (empty)
+### s1 plate (empty), rendered
 - Probe: `node scripts/render-plate.mjs --probe` -> `PROBE gemini-nano-banana-2.1 HTTP 200` (25 Nov 2026).
-- Tool and model: `gemini-nano-banana-2.1`, Direct Gemini Image API via `render-plate.mjs` (provider gemini, 1 attempt of 3).
-- Date: Wed 25 Nov 2026 (`date`, 04:39 WAT).
-- Prompt: "Plate for the Hausa folk-tale Dodo and the Magic Door. EMPTY scene, no creature, no people, no figures: the entrance of a lone mud-walled Hausa compound deep in a forest at night, a heavy plank door set tightly into a thick rammed-earth (banco) wall with a low shaped earthen threshold and a clay-rendered doorway arch, a few dark baobab and thorn trees behind, a dry gourd vine creeping along the ground near the wall, one small ember-amber oil-lamp glow spilling from the gap at the door foot. Hand-painted gouache or woodcut warmth, ember amber lamplight on near-black soot, not photoreal, not glossy, not cartoon. 16:9, 1376x768. The lower third is very dark and quiet, nothing detailed there. No text, no watermark, no signature."
-- Negative: "creature, monster, person, human, face, eyes, horns, silhouette of a figure, gore, blood, bones, text, letters, watermark, signature, mosque, minaret, dome, Southwest adobe pueblo, ladder, photoreal, glossy, cartoon"
-- Source PNG (scratch, gitignored): `build/art-scratch/dodo-magic-door/s1/s1.png`, 1376x768, 1,370,203 bytes.
-- Files: `public/art/dodo-magic-door/s1.avif` 32,843 bytes, sha256 `f489142fd00fe74722f60b6a26a681d87320b42f0e8683695d8cc3872a0a2bcb`; `public/art/dodo-magic-door/s1.webp` 40,352 bytes, sha256 `1feb0d65fba92f04121894fe5223748e7f99c80b7780c5f8c56a401b0112e86c`; both 1376x768, under `pack.plateTargetBytes` 250000 (`config/pack.json`).
-- Agent check ("agent-checked", not reviewed): no creature, face, gore, text or watermark seen; lower third dark and quiet; wall is rammed-earth with a plank door, no dome or minaret. Whether the door frame and wall suit a Hausa compound (PL-7) is for the Hausa reader to judge; the frame reads somewhat rounded and may look more Sahelian than Hausa-city.
-- Terms: AI-assisted art (Gemini Nano Banana 2.1 / agy); commercial-use terms NOT confirmed by the owner; needs the Hausa reader's review (D11, D29).
+- Tool and model: `gemini-nano-banana-2.1`, Direct Gemini Image API via `render-plate.mjs` (provider gemini, 1 attempt of 3). Date: Wed 25 Nov 2026 (`date`, 04:39 WAT).
+- Source PNG (scratch, gitignored): `build/art-scratch/dodo-magic-door/s1/s1.png`, 1376x768.
+- Files: `public/art/dodo-magic-door/s1.avif` 32,843 bytes, sha256 `f489142fd00fe74722f60b6a26a681d87320b42f0e8683695d8cc3872a0a2bcb`; `public/art/dodo-magic-door/s1.webp` 40,352 bytes, sha256 `1feb0d65fba92f04121894fe5223748e7f99c80b7780c5f8c56a401b0112e86c`; both under `pack.plateTargetBytes` 250000.
+- Agent check ("agent-checked", not reviewed): no creature, face, gore, text or watermark seen; lower third dark; rammed-earth wall with plank door, no dome or minaret. Whether the door frame suits a Hausa compound (PL-7) is for the Hausa reader; the frame reads somewhat rounded and may look more Sahelian than Hausa-city.
+
+### s1 creature cutout (`dodo`), rendered
+- Tool and model: `gemini-nano-banana-2.1`, Direct Gemini Image API via `node scripts/render-plate.mjs --tale dodo-magic-door --scene s1 --kind cutout` (1 attempt of 3). Date: Wed 25 Nov 2026 12:34 WAT (`date`). Probe HTTP 200. Orca ready but no owner terminals were read; rendered sequentially.
+- Prompt: "Cutout of a tall hunched forest spirit (the Dodo of Hausa folk-tales), seen only as a near-black silhouette with two faint ember-amber points for eyes, head bowed and turned away, no face, no brow, no mouth, no gore, long shadowed limbs. Hand-painted gouache or woodcut, soot black with a faint ember rim light. No text, no watermark, no other object." Negative: as in the cutout brief above (the green-key sentence was dropped; the script supplies its own backdrop and matte).
+- Raw matte: `build/art-scratch/dodo-magic-door/s1/s1-creature.png`, 1376x768, alpha present, bbox 465x718+456+29 (too tall, reached y 0.04-0.97, so outside the brief box). Green-fringe pixels: 0 (PL-5).
+- Fix by `magick` trim, rescale to height 476 and move (PL-4, no re-render): placed bbox 308x476+413+138, i.e. x 0.30-0.52, y 0.18-0.80, clear of the door aperture (x 0.64-0.77) and the caption third (PL-3 by bounding box; a full composite over the plate was not viewed).
+- STAGED, NOT SHIPPED (25 Nov 2026): the stop gate failed `LessonsPlateDataTest` (PL-9: a shipped `s1-creature.avif` needs a `layers` entry, and the tale JSON is outside the renderer's lane). The two files were moved to `build/art-scratch/dodo-magic-door/s1/staged/`. To ship: copy them back to `public/art/dodo-magic-door/` in the same job that adds the layer to the tale JSON. Hashes below are unchanged.
+- Files (staged path above; target path `public/art/dodo-magic-door/`): `s1-creature.avif` 16,650 bytes, sha256 `a91572a7fe69d90c0fc26baa3bbcb55553766409980472a32c9f5759628a0649`; `public/art/dodo-magic-door/s1-creature.webp` 19,610 bytes, sha256 `b4bf8c2c00948f0ad6cc50f8aeb6d741da4cf5475a3e22439a9ac6c4e5c3e3ee`; both 1376x768 with alpha, under `pack.plateTargetBytes` 250000.
+- Agent check ("agent-checked", not reviewed): near-black hunched figure, head bowed and turned to the left, two faint ember points, no readable muzzle or mouth, no gore, text or watermark. Fur-like texture and a slight rim light visible; the head shows a dark hood-like shape with no brow. Not yet wired: `layers` in the tale JSON is `[]` (the tale JSON is outside this lane). Hotspots and the PL-6 check at 360 px are not run.
+- Terms: AI-assisted art (Gemini Nano Banana 2.1); commercial-use terms NOT confirmed by the owner; needs the Hausa reader's review (D11, D29).
+
+### D41 re-render of s1 (25 Nov 2026, 17:00 WAT, `date`), plate-renderer, agent-checked
+Probe HTTP 200; Orca ready but no owner terminals existed, rendered one image at a time. Limits from `config/pack.json`: plateTargetBytes 250000. Old gouache files kept in `build/art-scratch/dodo-magic-door/s1/gouache-old/` and `staged-old/`.
+- **Plate (empty)**: `gemini-nano-banana-2.1` via `render-plate.mjs --kind plate`, 1 attempt of 3. Prompt: the D41 s1 empty-plate prompt above, verbatim; negative: as above. Raw `build/art-scratch/dodo-magic-door/s1/s1-d41.png` 1376x768. Shipped: `public/art/dodo-magic-door/s1.avif` 54,511 B sha256 `a6f881319f49fe86683d140473fb6ace1991f0b4128cd33ec075c7d186520a74`; `s1.webp` 128,906 B sha256 `364194cef9423a23514f62171ff9cdc38aab7845be74c18268c9a458de1fb796`; both 1376x768, under 250000. Seen by eye: no creature, face, text or watermark; lower quarter dark; no dome or minaret; scratchboard look with blood-ember glow at door foot. **Layout differs from the brief:** the door is centre of the plate (about x 0.36-0.58, y 0.25-0.78), not x 0.64-0.77; the gourd vine is on the right (about x 0.62-0.97), not the left. **The tale JSON hotspots (door 0.705, vine 0.40) no longer match; re-derive from this plate (PL-6)**, which is outside this lane. Door frame reads Sahelian/Southwest-like, with two horn-like parapet stubs; flag for the Hausa reader (PL-7).
+- **Cutout (`dodo`)**: `gemini-nano-banana-2.1`, `--kind cutout`, 1 attempt of 3. Prompt: the D41 s1 cutout prompt above, verbatim; negative: as above. Raw `s1-creature-d41.png` 1376x768, alpha present, bbox 697x730+336+22 (too big). Fixed by `magick` trim, rescale to 385x403 and move (PL-4, no re-render): bbox 385x403+60+211, i.e. x 0.04-0.32, y 0.27-0.80, left of the door (the brief's x 0.30-0.58 would overlap the door now at the centre) and clear of the caption third. Green-fringe pixels 0 (PL-5). Seen by eye: towering bark-and-sinew figure, scarred ram horns, hunched, two pale pinpoint eyes, head in shadow; the head is turned to the side with a faintly visible muzzle shape, so PL-1 is only partly met; judge in the lamp. The final composite with the new offset was computed (bbox checked) but not viewed again.
+- Files, **STAGED, NOT SHIPPED** (PL-9: `layers` in the tale JSON is `[]` and the tale JSON is outside this lane): `build/art-scratch/dodo-magic-door/s1/staged/s1-creature.avif` 16,144 B sha256 `ce0520a2a40004ecd31316deccfe4d121dab5ff4f5091b00c8d51d5e4c39db4e`; `s1-creature.webp` 29,062 B sha256 `1242c6dd27f3d1e00b617c8d18a51478ec5ee30201766b6dfdc1359967fcfd85`; both 1376x768 with alpha. Ship by copying to `public/art/dodo-magic-door/` in the same job that adds the layer.
+- Terms: AI-assisted art (Gemini Nano Banana 2.1); commercial-use terms NOT confirmed by the owner; needs the Hausa reader's review (D11, D29).
+- Derived generator run: `node scripts/make-tale-previews.mjs` (7 tales). Not run: build, verify, sources facts, packs.
+
+## Provenance
+- Tool: plate by Gemini Nano Banana 2.1 (see render log); cutout: to be filled by whoever generates.
+- Prompts: above. Date: 25 Nov 2026.
+- Commercial-use terms: NOT confirmed by the owner (unverified); no image is cleared for the paid edition (PL-10). Plates are labelled "AI-assisted art".
+
+Not reviewed by a Hausa reader.
