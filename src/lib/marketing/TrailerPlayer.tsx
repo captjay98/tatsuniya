@@ -104,7 +104,7 @@ export function TrailerPlayer() {
   const playing = phase !== "poster";
 
   return (
-    <section id="trailer" className="mkt-trailer" aria-labelledby="trailer-h">
+    <section id="trailer" className="mkt-trailer" aria-labelledby="trailer-h" data-island={ready ? "live" : "static"}>
       <h2 id="trailer-h">{TRAILER.heading}</h2>
       <figure ref={frameRef} className="mkt-trailer-frame" data-state={phase} data-calm={ready && reason ? reason : undefined} data-media="trailer" data-mkt-media="plate" data-mkt-label={TRAILER.plateLabel}>
         {playing ? (

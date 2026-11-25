@@ -23,7 +23,7 @@ export function howItsMadeModel(entries: readonly ShelfCard[], previews: Record<
       text: !p ? "Coming" : by ? "Hausa reviewed" : "Modern Boko draft",
       pages: p && s?.pages ? s.pages : NOT_RECORDED,
       reviewer: by ?? NOT_RECORDED,
-      brief: p?.plate.brief ?? NOT_RECORDED,
+      brief: p?.plate?.brief ?? NOT_RECORDED,
       narration: s?.audio ?? NOT_RECORDED,
     };
   });

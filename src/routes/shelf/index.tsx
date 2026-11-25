@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seoHead, SEO_PAGES } from "../../lib/marketing/seo";
 import { useEffect, useState } from "react";
 import "../../styles/fonts.css";
 import "../../styles/tokens.css";
 import "../../styles/shelf.css";
 import { FILTERS, badgeFor, bannerCandidate, comingEntries, freeCount, groupByTier, launchCount, type ShelfFilter } from "../../lib/library";
 import { FRIGHT_LABEL, SHELF_ENTRIES, creditLine, type ShelfCard } from "../../lib/shelf-data";
-import { browserStorage, type Progress, type Settings } from "../../lib/storage";
-import { clearMyData, browserHandles } from "../../lib/clear-data";
+import type { Progress, Settings } from "../../lib/storage";
+import { loadStorage, loadClearData } from "../../lib/storage-lazy";
+import { peekProgress, peekShelfSettings } from "../../lib/shelf-peek";
 import { SettingsSheet } from "../../lib/ui/SettingsSheet";
 import { PackControls } from "../../lib/ui/PackControls";
 
@@ -14,7 +16,7 @@ import { PackControls } from "../../lib/ui/PackControls";
 // reader with JavaScript off sees the list. The filter, Family Mode and the Continue banner come from local stores after mount.
 export const Route = createFileRoute("/shelf/")({
   component: Shelf,
-  head: () => ({ meta: [{ title: "Tatsuniya: the shelf" }] }),
+  head: () => seoHead(SEO_PAGES["/shelf"]!, undefined, "/shelf"),
 });
 
 const READABLE = SHELF_ENTRIES.filter((e) => e.launch === "locked" && e.provenanceLabel !== "Coming").map((e) => e.slug);
@@ -46,26 +48,25 @@ function Shelf() {
   const [confirmClear, setConfirmClear] = useState(false);
   const [cleared, setCleared] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   // Preferences and progress come from the stores after mount. Storage failing means defaults and no banner.
   useEffect(() => {
     let live = true;
     setReady(true); // hydrated: the controls now work (tests and assistive tech can rely on this marker)
-    const s = browserStorage();
-    void s.get("settings").then((r) => {
-      if (!live || !r.ok) return;
-      if (r.value.filter && (FILTERS as readonly string[]).includes(r.value.filter)) setFilter(r.value.filter);
-      if (typeof r.value.familyMode === "boolean") setFamily(r.value.familyMode);
-    });
-    void s.get("progress").then((r) => {
-      if (!live || !r.ok) return;
-      setProg(r.value);
-    });
+    // Read without the schema library (shelf-peek.ts): it loads on the first action, never with the page (MKT-R13.2).
+    void peekShelfSettings().then((s) => {
+      if (!live) return;
+      if (s.filter && (FILTERS as readonly string[]).includes(s.filter)) setFilter(s.filter);
+      if (typeof s.familyMode === "boolean") setFamily(s.familyMode);
+    }, () => undefined);
+    void peekProgress().then((p) => { if (live && p) setProg(p); }, () => undefined);
     return () => { live = false; };
   }, []);
 
   const save = (patch: Partial<Settings>) => {
-    void browserStorage().update("settings", (cur) => ({ ...cur, ...patch }));
+    setSaveFailed(false);
+    void loadStorage().then((s) => s.update("settings", (cur) => ({ ...cur, ...patch }))).then((r) => { if (!r.ok) setSaveFailed(true); }, () => setSaveFailed(true));
   };
   const pickFilter = (f: ShelfFilter) => { setFilter(f); save({ filter: f }); };
   const toggleFamily = () => { const next = !family; setFamily(next); save({ familyMode: next }); };
@@ -78,7 +79,8 @@ function Shelf() {
   const contTale = cont ? SHELF_ENTRIES.find((e) => e.slug === cont.slug) : undefined;
 
   const doClear = async () => {
-    const r = await clearMyData({ storage: browserStorage(), ...browserHandles() });
+    const [{ clearMyData, browserHandles }, storage] = await Promise.all([loadClearData(), loadStorage()]);
+    const r = await clearMyData({ storage, ...browserHandles() });
     setConfirmClear(false);
     setProg(null);
     setFilter("All");
@@ -146,6 +148,7 @@ function Shelf() {
             </div>
           )}
           {cleared && <p className="shelf-status" role="status" data-clear-status>{cleared}</p>}
+          {saveFailed && <p className="shelf-status" role="status" data-save-failed>Could not save this choice. It applies until you leave this page.</p>}
         </div>
       </main>
     </div>

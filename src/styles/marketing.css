@@ -219,7 +219,8 @@
 @media (prefers-reduced-motion: reduce) {
   .mkt-preview-plate picture { animation: none; -webkit-mask-image: none; mask-image: none; }
 }
-html[data-reduced-motion="true"] .mkt-preview-plate picture { animation: none; -webkit-mask-image: none; mask-image: none; }
+html[data-reduced-motion="true"] .mkt-preview-plate picture,
+html[data-fright="gentle"] .mkt-preview-plate picture { animation: none; -webkit-mask-image: none; mask-image: none; } /* N-f: Gentle too */
 .mkt-label { color: var(--bone-dim); font-size: var(--mkt-small); }
 .mkt-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--mkt-space-2); }
 .mkt-badge { display: inline-block; padding: var(--mkt-space-1) var(--mkt-space-3); border: 1px solid var(--ochre); border-radius: var(--mkt-radius); font-size: var(--mkt-small); color: var(--bone); }

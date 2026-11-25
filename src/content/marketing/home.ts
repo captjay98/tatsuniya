@@ -2,8 +2,10 @@
 // Step pictures are the tale's own plates and a page of the printed source, with the label the guard wants (label-guard.ts).
 // Erasable TypeScript only (copy-lint reads it).
 
-/** The printed page the step four scan shows: the first English page of Auta and the Dodo (public/data/tales/auta-dodo.json, beat 1 `sourcePage`). A number, not copy. */
-const FIRST_PAGE = 408;
+/** The printed page the step four scan shows: the first English page of Auta and the Dodo. A number, not copy. Kept as a constant so
+ *  the home page does not bundle the tale data; tests/unit/MarketingReviewFixesTest.ts (N-e) fails if it drifts from beat 1's own
+ *  `sourcePage` in public/data/tales/auta-dodo.json (SP-5). */
+export const FIRST_PAGE = 408;
 
 export type Step = { n: string; title: string; text: string; media: { kind: "plate" | "scan"; avif?: string; webp: string; alt: string; label: string; caption: string } };
 

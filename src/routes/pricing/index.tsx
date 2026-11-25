@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seoHead, SEO_PAGES } from "../../lib/marketing/seo";
 import "../../styles/fonts.css";
 import "../../styles/tokens.css";
 import "../../styles/public-pages.css";
@@ -13,5 +14,5 @@ const send: WaitlistSend = async (input) => (await submitWaitlist({ data: input 
 
 export const Route = createFileRoute("/pricing/")({
   component: () => <PricingPage send={send} />,
-  head: () => ({ meta: [{ title: "Tatsuniya: pricing and waitlist" }] }),
+  head: () => seoHead(SEO_PAGES["/pricing"]!, undefined, "/pricing"),
 });

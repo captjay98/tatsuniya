@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seoHead, SEO_PAGES, websiteLd, organizationLd } from "../lib/marketing/seo";
 import "../styles/fonts.css";
 import "../styles/tokens.css";
 import "../styles/public-pages.css";
@@ -25,6 +26,7 @@ const heroCopy = (
 );
 
 export const Route = createFileRoute("/")({
+  head: () => seoHead({ ...SEO_PAGES["/"]!, jsonLd: [websiteLd(), organizationLd()] }, undefined, "/"),
   component: () => (
     <MarketingLayout send={send}>
       <Deferred when="idle" fallback={<HeroStatic>{heroCopy}</HeroStatic>} load={loadHero} render={(LampHero) => <LampHero>{heroCopy}</LampHero>} />

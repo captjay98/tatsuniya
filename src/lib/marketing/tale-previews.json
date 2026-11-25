@@ -16,5 +16,53 @@
       "status": "retelling-draft",
       "by": null
     }
+  },
+  "dodo-magic-door": {
+    "plate": {
+      "avif": "art/dodo-magic-door/s1.avif",
+      "webp": "art/dodo-magic-door/s1.webp",
+      "alt": "A heavy plank door set in a thick mud-brick wall at the edge of a dark forest; a gourd vine creeps along the ground and a tiny lamp-glow shows at the foot of the door.",
+      "scene": "s1",
+      "brief": "art/briefs/dodo-magic-door.md"
+    },
+    "firstBeat": {
+      "ha": "Dodo ke nan, shina nan, shina yawo, shina neman mutane a dauji.",
+      "en": "This is about Dodo, he lived in the forest, and was always wandering about looking for People to eat.",
+      "page": "HA p. 63 · EN pp. 209-210"
+    },
+    "review": {
+      "status": "retelling-draft",
+      "by": null
+    }
+  },
+  "gizo-greedy-birds": {
+    "plate": {
+      "avif": "art/gizo-greedy-birds/s1.avif",
+      "webp": "art/gizo-greedy-birds/s1.webp",
+      "alt": "A wide lake at dusk with dark mud banks and a few round fruits lying in the mud. A small flock of dark and pale birds wades among the fruits.",
+      "scene": "s1",
+      "brief": "art/briefs/gizo-greedy-birds.md"
+    },
+    "firstBeat": {
+      "ha": "Waddanan tsuntsaye ne, su hankaki. Shi ke nan, sai suna tafiya tsakkan kogi, sai suna zuwa sai suna samu abinci a cikin tabo, ɗan kadainiya. Shi ke nan, kullum kullum suna zuwa.",
+      "en": "This story is about certain Birds, Magpies. They used to go to the middle of a lake where they could get food in the mud, the fruit of a small kadainya (1) like mangoes.",
+      "page": "HA p. 88 · EN p. 265"
+    },
+    "review": {
+      "status": "retelling-draft",
+      "by": null
+    }
+  },
+  "water-of-ladi": {
+    "plate": null,
+    "firstBeat": {
+      "ha": "Wanan tatsuniar ruwan Ladi. che. Wani mahalbi 1 ya yi gida tsakar daji. Ya haifi diansa biyu.",
+      "en": "This story is about the water of Ladi. A certain hunter made a hut in the middle of the bush. He begat two children.",
+      "page": "HA p. 14 · EN p. 14"
+    },
+    "review": {
+      "status": "retelling-draft",
+      "by": null
+    }
   }
 }

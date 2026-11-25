@@ -23,7 +23,7 @@ function Pic({ avif, webp, alt, className, lazy }: { avif: string; webp: string;
 
 export function HeroStatic({ children }: { children?: ReactNode }) {
   return (
-    <section className="mkt-hero" aria-label={HERO.name}>
+    <section className="mkt-hero" aria-label={HERO.name} data-island="static">
       <figure className="mkt-hero-plate" data-mkt-media="plate" data-mkt-label={HERO.plateLabel}>
         <div id="hero-stage" className="mkt-hero-stage" role="group" aria-label={HERO.lampGroup} data-live="false">
           <div className="mkt-hero-dark"><Pic avif={HERO.plate.avif} webp={HERO.plate.webp} alt="" /></div>
@@ -48,7 +48,7 @@ export function HeroStatic({ children }: { children?: ReactNode }) {
 
 export function TrailerStatic() {
   return (
-    <section id="trailer" className="mkt-trailer" aria-labelledby="trailer-h">
+    <section id="trailer" className="mkt-trailer" aria-labelledby="trailer-h" data-island="static">
       <h2 id="trailer-h">{TRAILER.heading}</h2>
       <figure className="mkt-trailer-frame" data-state="poster" data-media="trailer" data-mkt-media="plate" data-mkt-label={TRAILER.plateLabel}>
         <picture className="mkt-trailer-poster">

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seoHead } from "../../lib/marketing/seo";
 import "../../styles/fonts.css";
 import "../../styles/tokens.css";
 import "../../styles/public-pages.css";
@@ -10,5 +11,5 @@ import { JudgesPage } from "../../lib/judges/JudgesPage";
 // HTML and in the shell cache: the summary works offline (review N-4). /judges is noindex (docs/interfaces.md 6.1).
 export const Route = createFileRoute("/judges/")({
   component: () => <JudgesPage facts={facts} />,
-  head: () => ({ meta: [{ title: "Tatsuniya: the 90-second tour" }, { name: "robots", content: "noindex" }] }),
+  head: () => seoHead({ title: "Tatsuniya: the 90-second tour", description: "A 90-second tour of Tatsuniya for judges: the facts, each with its evidence.", noindex: true }, undefined, "/judges"),
 });

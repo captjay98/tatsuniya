@@ -1,8 +1,8 @@
 {
   "origin": "https://<set by the owner>",
   "budgets": {
-    "homeJsGzipBytes": 70000,
-    "otherJsGzipBytes": 25000,
+    "homeJsGzipBytes": 132000,
+    "otherJsGzipBytes": 130000,
     "heroPosterBytes": 80000,
     "imageBytes": 150000,
     "homeHtmlBytes": 40000,

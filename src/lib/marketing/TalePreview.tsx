@@ -8,7 +8,7 @@ import PREVIEW_DATA from "./tale-previews.json";
 // Plain server markup: no audio, no video, no script of its own. The preview data is generated from the compiled tales
 // (scripts/make-tale-previews.mjs) and checked against them by tests/unit/TalePreviewPageTest.ts.
 
-export type Preview = { plate: { avif: string; webp: string; alt: string; scene: string; brief: string | null }; firstBeat: { ha: string; en: string; page: string }; review: { status: string; by: string | null } };
+export type Preview = { plate: { avif: string; webp: string; alt: string; scene: string; brief: string | null } | null; firstBeat: { ha: string; en: string; page: string }; review: { status: string; by: string | null } };
 export const PREVIEWS = PREVIEW_DATA as Record<string, Preview>;
 
 /** The sentence for a dark tale (MKT-R5.3). Only `baby-witch-town` may say the worst is never drawn: it is that tale's staging rule. */
@@ -29,17 +29,20 @@ export function TalePreview({ slug, withNotes = true }: { slug: string; withNote
     <section className="mkt-preview" data-tale-preview={slug} aria-label="Preview">
       {withNotes && <p data-content-notes>{t.contentNotes.length > 0 ? `Content notes: ${t.contentNotes.join(", ")}.` : "No content notes are recorded for this tale."}</p>}
       {dark && <p data-dark-sentence>{dark}</p>}
-      <p className="mkt-muted" data-summary>Summary: not recorded.</p>
-      {pages && <p className="mkt-muted" data-pages>Source pages: {pages}</p>}
+      {withNotes && <p className="mkt-muted" data-summary>Summary: not recorded.</p>}
+      {/* Review F-8: on the tale page the route already prints the pages (with its one "agent-checked" label), so only the standalone preview repeats them. */}
+      {withNotes && pages && <p className="mkt-muted" data-pages>Source pages: {pages}</p>}
       {p ? (
         <>
-          <figure className="mkt-preview-plate" data-mkt-media="plate" data-mkt-label="AI-assisted art">
-            <picture>
-              <source srcSet={`/${p.plate.avif}`} type="image/avif" />
-              <img src={`/${p.plate.webp}`} alt={p.plate.alt} loading="lazy" decoding="async" draggable={false} />
-            </picture>
-            <figcaption>The first scene. <span className="mkt-label">AI-assisted art</span></figcaption>
-          </figure>
+          {p.plate && (
+            <figure className="mkt-preview-plate" data-mkt-media="plate" data-mkt-label="AI-assisted art">
+              <picture>
+                <source srcSet={`/${p.plate.avif}`} type="image/avif" />
+                <img src={`/${p.plate.webp}`} alt={p.plate.alt} loading="lazy" decoding="async" draggable={false} />
+              </picture>
+              <figcaption>The first scene. <span className="mkt-label">AI-assisted art</span></figcaption>
+            </figure>
+          )}
           <div className="mkt-preview-beat" data-mkt-media="modern-boko" data-mkt-label="Modern Boko draft">
             <p className="mkt-preview-ha" lang="ha">{p.firstBeat.ha}</p>
             <p className="mkt-label">Modern Boko draft</p>

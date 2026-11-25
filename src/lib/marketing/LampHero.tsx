@@ -167,7 +167,7 @@ export function LampHero({ children }: { children?: ReactNode }) {
   const why = notSaved ? HERO.notSaved : reason ? HERO.calmWhy[reason] : null;
 
   return (
-    <section className="mkt-hero" aria-label={HERO.name}>
+    <section className="mkt-hero" aria-label={HERO.name} data-island={ready ? "live" : "static"}>
       <figure className="mkt-hero-plate" data-mkt-media="plate" data-mkt-label={HERO.plateLabel}>
         <div
           id="hero-stage"
