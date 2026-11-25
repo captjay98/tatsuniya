@@ -693,3 +693,13 @@ Not run: a fresh QA capture. Not committed.
 **[live] 25 Nov, marketing-site 7.5 to 7.9 close-out (workflow `wf_fe517e1830d8db4e`, final step, agent-checked).** Ran `node .kiro/hooks/tests/run.mjs`: `1450/1450 checks passed.` (proves the scripts, not that Kiro fired a hook). The tick step reported 7.5, 7.7 and 7.8 ticked; 7.6 (needs `/press` 6.7 and the 404 route 6.9) and 7.9 (owner choice O-5, static-assets binding in `wrangler.jsonc`) stay open. I ticked nothing. Surprise: the first a11y and perf runs against `vite dev` were red for the wrong reason (late stylesheet), so the numbers only mean something against the built output. Perf figures are lab, Chromium only; no device, no deploy, no Lighthouse run. The usage-log row for this workflow already exists (line 672), so I added no second one.
 
 **[live] 25 Nov, TATSU 1.6-1.8, 2.1, 2.3 review fixes (workflow `wf_839d67c1bf1f43c0`, engineer, agent-checked).** Red first: `gate.test.mjs` failed with `TypeError: commands is not iterable` (exit 1 where 2 is the rule) and an S-5 check I first wrote wrongly (I expected bundle-budget missing from verify; it is there, so the test now demands none missing). Fixed `scripts/gate.mjs` (steps-shape validation, exit 2), `contract-check.mjs` (a token declared in another stylesheet now fails, S-6), the `iface:cli` gate row in `docs/interfaces.md` and its pin (S-1, S-2). B-1 and B-2 are hook-runner changes: staged in `docs/drafts/owner-patch-hook-runner-1.7-1.8.md`, not applied, not run. No build, verify or e2e run (PR-6). No hook firing claimed.
+
+**[auto] 25 Nov 16:52 UTC.** 5 commits, tasks ticked 188 of 281 (+6).
+- art: D41 plates for auta-dodo and dodo-magic-door s1, lion-leopard plates and briefs (AI-assisted; verify 20/20 green)
+- tales: compile baby-witch-town, cheated-death, lion-leopard; auta-dodo court beats 13-14 framed for phones; synthetic audio labelled (verify 20/20 green)
+- ui: marketing hero, shelf, tale pages and offline page updates (verify 20/20 green)
+- tests: gate and contract checks, marketing e2e, phone-figures fixture re-derived for the D41 court plate (verify 20/20 green, 1681 unit, 659 e2e)
+- docs: decisions, devlog, spec issues, review output, owner patch draft (verify 20/20 green)
+
+
+- [live] 2026-11-25 /tales budget: the route pulled TalePreview.tsx (preview JSON + sources table) only for TalesList, so it fetched 130,165 B gz against 130,000. TalesList moved to its own file; now 126,330 B, budget unchanged. pointer-capture-clicks passed alone 3/3 (4 tests each), so the earlier failure is the known full-suite load flake. Kiro feature: tatsuniya-engineer agent; no hook fire claimed.
