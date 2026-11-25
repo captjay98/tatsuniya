@@ -49,10 +49,12 @@ describe("READ-P2 the contract ids exist in the reader DOM", () => {
     expect(contract.ids.length).toBeGreaterThanOrEqual(102);
   });
 
-  it("the ported reader.css re-declares none of the six tokens (they live once, in src/styles/tokens.css)", () => {
-    const css = fs.readFileSync(path.join(root, "src/stage/reader.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-    for (const t of ["--soot", "--lamp", "--lx", "--ly", "--creep", "--dawn"]) {
-      expect(new RegExp(`(^|[;{\\s])${t.replace(/-/g, "\\-")}\\s*:`).test(css), t).toBe(false);
+  it("the ported stage css (reader.css and reader-phone.css) re-declares none of the six tokens (they live once, in src/styles/tokens.css)", () => {
+    for (const file of ["src/stage/reader.css", "src/stage/reader-phone.css"]) {
+      const css = fs.readFileSync(path.join(root, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+      for (const t of ["--soot", "--lamp", "--lx", "--ly", "--creep", "--dawn"]) {
+        expect(new RegExp(`(^|[;{\\s])${t.replace(/-/g, "\\-")}\\s*:`).test(css), `${file} ${t}`).toBe(false);
+      }
     }
   });
 });

@@ -15,7 +15,26 @@ const real = () => ({
   contract: JSON.parse(read("contract/stage-contract.json")),
   markup: read("src/stage/stage.html"),
   tokensCss: read("src/styles/tokens.css"),
-  otherCss: fs.readdirSync(path.join(root, "src/styles")).filter((f) => f.endsWith(".css") && f !== "tokens.css").map((f) => read(`src/styles/${f}`)),
+  otherCss: allCss().filter((f) => f !== "src/styles/tokens.css").map(read),
+});
+function allCss(dir = "src") {
+  return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((e) => {
+    const p = `${dir}/${e.name}`;
+    return e.isDirectory() ? allCss(p) : e.name.endsWith(".css") ? [p] : [];
+  });
+}
+
+test("review S-7: the css the check reads includes src/stage/reader-phone.css and src/stage/reader.css", () => {
+  const files = allCss();
+  assert.ok(files.includes("src/stage/reader-phone.css"));
+  assert.ok(files.includes("src/stage/reader.css"));
+});
+
+test("review S-7: a contract token declared again in reader-phone.css fails and names the token", () => {
+  const r = real();
+  const phone = read("src/stage/reader-phone.css");
+  const out = checkContract({ ...r, otherCss: [...r.otherCss, `${phone}\n:root { --lamp: red; }`] });
+  assert.ok(out.some((l) => l.includes("--lamp") && /outside tokens\.css/.test(l)), out.join("\n"));
 });
 
 test("the real tree passes: every id is in the DOM, every token is declared once on :root", () => {

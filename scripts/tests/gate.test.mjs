@@ -124,6 +124,57 @@ test("review S-5: every gate command that verify.mjs also runs is the same comma
   assert.deepEqual(missing, [], "each gate command is also a verify.mjs step");
 });
 
+test("review S-8: an empty command list is refused (exit 2 on the CLI), never a green record", () => {
+  const dir = tmp();
+  const steps = path.join(dir, "steps.json");
+  fs.writeFileSync(steps, "[]");
+  const out = path.join(dir, "last.json");
+  const r = spawnSync(node, ["scripts/gate.mjs", "--steps", steps, "--out", out], { cwd: root, encoding: "utf8" });
+  assert.equal(r.status, 2, r.stdout + r.stderr);
+  assert.ok(!fs.existsSync(out), "no record for an empty list");
+  assert.throws(() => runGate([], { log: () => {}, outFile: out }), /no commands/);
+});
+
+test("review S-8: --steps without --out is refused (exit 2) and writes nothing to the real record", () => {
+  const dir = tmp();
+  const steps = path.join(dir, "steps.json");
+  fs.writeFileSync(steps, JSON.stringify([stub("ok", 0)]));
+  const real = path.join(root, "docs/gate-last-run.json");
+  const before = fs.existsSync(real) ? fs.statSync(real).mtimeMs : null;
+  const r = spawnSync(node, ["scripts/gate.mjs", "--steps", steps], { cwd: root, encoding: "utf8" });
+  assert.equal(r.status, 2, r.stdout + r.stderr);
+  assert.match(r.stderr, /--out/);
+  assert.equal(fs.existsSync(real) ? fs.statSync(real).mtimeMs : null, before);
+});
+
+test("review S-8: the real record path only accepts the full seven-command list (a partial or stub run cannot write it)", () => {
+  const real = path.join(root, "docs/gate-last-run.json");
+  const before = fs.existsSync(real) ? fs.statSync(real).mtimeMs : null;
+  assert.throws(() => runGate([stub("x", 0)], { log: () => {}, outFile: real }), /full/);
+  assert.throws(() => runGate(GATE_COMMANDS.slice(0, 6), { log: () => {}, outFile: real }), /full/);
+  assert.equal(fs.existsSync(real) ? fs.statSync(real).mtimeMs : null, before);
+});
+
+test("review S-8: a tree that changed during the run is not green: exit 1, FAIL line, and the record says treeChanged", () => {
+  const dir = tmp();
+  const out = path.join(dir, "o.json");
+  const logs = [];
+  let n = 0;
+  const r = runGate([stub("a", 0), stub("b", 0)], { log: (l) => logs.push(l), outFile: out, fingerprint: () => `fp${n++}` });
+  assert.equal(r.code, 1);
+  assert.ok(logs.some((l) => /^FAIL tree changed during the run/.test(l)), logs.join("\n"));
+  const rec = JSON.parse(fs.readFileSync(out, "utf8"));
+  assert.equal(rec.treeChanged, true);
+});
+
+test("review S-8: an unchanged tree and all passing writes the plain record with no extra field", () => {
+  const dir = tmp();
+  const out = path.join(dir, "o.json");
+  const r = runGate([stub("a", 0)], { log: () => {}, outFile: out, fingerprint: () => "same", now: () => "t" });
+  assert.equal(r.code, 0);
+  assert.deepEqual(JSON.parse(fs.readFileSync(out, "utf8")), { ranAt: "t", results: [{ command: "a", exit: 0 }] });
+});
+
 test("the real docs/gate-last-run.json is not touched by this test file", () => {
   const real = path.join(root, "docs/gate-last-run.json");
   const before = fs.existsSync(real) ? fs.statSync(real).mtimeMs : null;
