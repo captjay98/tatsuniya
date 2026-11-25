@@ -18,7 +18,7 @@ type Seed = Pick<ShelfCard, "slug" | "night" | "frightLevel" | "minutes" | "cont
 
 const LAUNCH: Seed[] = [
   { slug: "auta-dodo", en: "How Auta Killed Dodo", collection: "tremearne-1913-1914", story: 86, night: 3, frightLevel: "full-dark", minutes: 10, contentNotes: ["killing", "eating people", "slavery", "beating", "marriage/wives", "death"] },
-  { slug: "gizo-greedy-birds", en: "The Greedy Spider and the Birds", collection: "tremearne-1913-1914", story: 36, night: 1, frightLevel: "gentle", minutes: 3, contentNotes: [] },
+  { slug: "gizo-greedy-birds", en: "The Greedy Spider and the Birds", collection: "tremearne-1913-1914", story: 36, night: 1, frightLevel: "gentle", minutes: 3, contentNotes: ["death"] },
   { slug: "lion-leopard", en: "The Lion and the Leopard", collection: "rattray-1913", story: 22, night: 1, frightLevel: "gentle", minutes: 2, contentNotes: ["killing"] },
   { slug: "dodo-magic-door", en: "Dodo, the Robber and the Magic Door", collection: "tremearne-1913-1914", story: 14, night: 3, frightLevel: "full-dark", minutes: 6, contentNotes: ["killing", "eating people", "marriage/wives"] },
   { slug: "water-of-ladi", en: "The Water of Ladi", collection: "rattray-1913", story: 23, night: 3, frightLevel: "night", minutes: 7, contentNotes: ["eating people", "death"] },
@@ -32,6 +32,10 @@ const STRETCH: Seed[] = [
 ];
 const FREE = new Set(["auta-dodo", "gizo-greedy-birds", "lion-leopard"]);
 
+// Tales with a reader (a Modern Boko draft). gizo-greedy-birds: every beat carries synthetic Gemini audio (checked by ShelfDataTest).
+export const HAS_READER = new Set(["auta-dodo", "gizo-greedy-birds"]);
+const SYNTHETIC_GEMINI = new Set(["gizo-greedy-birds"]);
+
 const card = (s: Seed, i: number, launch: "locked" | "stretch"): ShelfCard => ({
   slug: s.slug,
   night: s.night,
@@ -39,8 +43,8 @@ const card = (s: Seed, i: number, launch: "locked" | "stretch"): ShelfCard => ({
   launch,
   order: i + 1,
   free: launch === "locked" && FREE.has(s.slug),
-  audioBadge: "Text preview",
-  provenanceLabel: s.slug === "auta-dodo" ? "Modern Boko draft" : "Coming",
+  audioBadge: SYNTHETIC_GEMINI.has(s.slug) ? "synthetic voice (Gemini)" : "Text preview",
+  provenanceLabel: HAS_READER.has(s.slug) ? "Modern Boko draft" : "Coming",
   packBytes: 0,
   title: { ha: s.ha ?? "", en: s.en },
   source: { collection: s.collection, story: s.story },

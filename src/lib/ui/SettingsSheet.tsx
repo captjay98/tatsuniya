@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import "../../styles/settings.css";
 import { FRIGHT_OPTIONS, SPEEDS, patchFor, settingsView, type SettingsChange } from "../settings-sheet";
-import { browserStorage, type Settings } from "../storage";
+import type { Settings } from "../storage";
+import { loadStorage } from "../storage-lazy";
 
 // The settings sheet, ported from the mock's #settings-dialog (docs/ui/screens.md S7). Server-rendered closed, so every
 // id is in the prerendered HTML. The opener keeps the mock id #btn-settings. Choices are written to the settings store.
@@ -11,17 +12,23 @@ export function SettingsSheet({ taleLevel }: { taleLevel?: string }) {
   const [osReduced, setOsReduced] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
 
+  const loaded = useRef(false);
+  // The stores (and the schema library behind them) load when the visitor opens the sheet, not with the page (MKT-R13.2).
+  const loadOnce = () => {
+    if (loaded.current) return;
+    loaded.current = true;
+    void loadStorage().then((st) => st.get("settings")).then((r) => { if (r.ok) setS((cur) => ({ ...r.value, ...cur })); }, () => undefined);
+  };
+
   useEffect(() => {
-    let live = true;
-    void browserStorage().get("settings").then((r) => { if (live && r.ok) setS(r.value); });
     const mq = typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
     if (mq) {
       setOsReduced(mq.matches);
       const on = () => setOsReduced(mq.matches);
       mq.addEventListener?.("change", on);
-      return () => { live = false; mq.removeEventListener?.("change", on); };
+      return () => { mq.removeEventListener?.("change", on); };
     }
-    return () => { live = false; };
+    return undefined;
   }, []);
 
   const v = settingsView(s, { osReducedMotion: osReduced, ...(taleLevel ? { taleLevel } : {}) });
@@ -30,14 +37,14 @@ export function SettingsSheet({ taleLevel }: { taleLevel?: string }) {
     if (Object.keys(patch).length === 0) return;
     setS((cur) => ({ ...cur, ...patch }));
     setSaveFailed(false);
-    void browserStorage().update("settings", (cur) => ({ ...cur, ...patch })).then((r) => { if (!r.ok) setSaveFailed(true); }, () => setSaveFailed(true));
+    void loadStorage().then((st) => st.update("settings", (cur) => ({ ...cur, ...patch }))).then((r) => { if (!r.ok) setSaveFailed(true); }, () => setSaveFailed(true));
   };
   const close = () => ref.current?.close();
   const reason = FRIGHT_OPTIONS.map((o) => v.disabled[o.id]).find((r) => r !== undefined);
 
   return (
     <>
-      <button type="button" id="btn-settings" className="shelf-pill shelf-pill-btn" aria-haspopup="dialog" aria-controls="settings-dialog" onClick={() => ref.current?.showModal()}>
+      <button type="button" id="btn-settings" className="shelf-pill shelf-pill-btn" aria-haspopup="dialog" aria-controls="settings-dialog" onClick={() => { loadOnce(); ref.current?.showModal(); }}>
         Settings <span>(saiti)</span>
       </button>
       <dialog

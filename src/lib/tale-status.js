@@ -4,6 +4,7 @@
 export const DRAFT_LABEL = "Modern Boko draft";
 export const BADGE_HUMAN = "Human narration";
 export const BADGE_SYNTHETIC = "Text + synthetic audio (Spitch)";
+export const BADGE_SYNTHETIC_GEMINI = "Text + synthetic audio (Gemini)";
 export const BADGE_PREVIEW = "Text preview";
 
 const named = (s) => typeof s === "string" && s.trim() !== "";
@@ -37,7 +38,11 @@ export function audioBadge(tale) {
   if (!Array.isArray(beats) || beats.length === 0) return BADGE_PREVIEW;
   const kinds = beats.map((b) => (b && typeof b.audio === "object" && b.audio !== null ? b.audio.kind : undefined));
   if (kinds.every((k) => k === "human")) return BADGE_HUMAN;
-  if (kinds.every(isSynthetic)) return BADGE_SYNTHETIC;
+  if (kinds.every(isSynthetic)) {
+    // The provider is named only when every beat's audio says so (interfaces 9.2); otherwise the legacy wording stands.
+    if (beats.every((b) => b?.audio?.provider === "gemini")) return BADGE_SYNTHETIC_GEMINI;
+    return BADGE_SYNTHETIC;
+  }
   return BADGE_PREVIEW;
 }
 

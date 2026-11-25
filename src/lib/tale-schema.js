@@ -28,9 +28,10 @@ const box = z.strictObject({ left: pct, top: pct, width: pct, height: pct });
 
 const audio = z.strictObject({
   src: z.string().startsWith("audio/"),
-  kind: z.enum(["human", "spitch"]),
+  kind: z.enum(["human", "synthetic", "spitch"]),
   durationSec: z.number().positive(),
   voice: str.optional(),
+  provider: str.optional(),
 });
 
 const word = z.strictObject({ w: str, t0: z.number().min(0), t1: z.number().min(0) });

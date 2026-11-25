@@ -50,6 +50,26 @@ const Tale = z.object({
   beats: z.array(Beat).min(1),
 });
 
+/**
+ * The compiled tale carries `beat.audio` as { src, kind, durationSec, voice?, provider? } (interfaces 9.2); the engine
+ * plays a URL string. This maps one to the other and keeps the provider for the badge. Strings and null pass through.
+ * @param {any} tale
+ */
+export function stageTale(tale) {
+  if (!tale || !Array.isArray(tale.beats)) return tale;
+  return {
+    ...tale,
+    beats: tale.beats.map((b) => {
+      const a = b?.audio;
+      if (!a || typeof a !== "object" || typeof a.src !== "string") return b;
+      const { provider } = a;
+      const out = { ...b, audio: "/" + a.src.replace(/^\/+/, "") };
+      if (typeof provider === "string") out.audioProvider = provider;
+      return out;
+    }),
+  };
+}
+
 /** @returns {string | null} the first failing key, or null when the tale is drawable */
 export function firstInvalidKey(tale) {
   const r = Tale.safeParse(tale);
@@ -81,6 +101,7 @@ const live = new WeakSet();
  */
 export function mountStage(el, tale, settings = {}) {
   if (live.has(el)) throw new StageAlreadyMounted();
+  tale = stageTale(tale); // the compiled audio object becomes the URL string the engine plays
   const bad = firstInvalidKey(tale);
   if (bad) throw new InvalidTale(bad);
   live.add(el);

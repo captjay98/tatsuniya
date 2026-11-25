@@ -42,6 +42,12 @@ export const PACKET_COLUMNS: Record<Collection, readonly string[]> = {
   "tremearne-1913-1914": ["Beat", "1914 Printed Hausa", "Modern Kano Boko (Draft)", "1913 English"],
   "rattray-1913": ["Beat", "1913 Printed Hausa (Romanised)", "Modern Kano Boko (Draft)", "1913 English"],
 };
+/** The table's own heading line, from the same column heads (S-6): the printed-Hausa year follows the collection. */
+export function packetTableHeading(collection: Collection): string {
+  const c = PACKET_COLUMNS[collection] ?? PACKET_COLUMNS["tremearne-1913-1914"];
+  return `Parallel Handout Table (${c[1]} → ${c[2]} → ${c[3]})`;
+}
+
 export const PACKET_VOCAB_COLUMNS = ["Hausa", "POS", "English", "1913 -> Modern Boko"] as const;
 
 export const NOTES_LABEL = "Word notes are ours, not the 1913-1914 editors'.";

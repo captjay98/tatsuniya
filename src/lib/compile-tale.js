@@ -6,7 +6,8 @@ import { haHash, tokenise } from "./tale-core.js";
 import { levelReplacesAge } from "./cleanup.js";
 import { checkBudget } from "../stage/dread-budget.js";
 
-const SENTENCE_BREAK = /(?<=[.?!][\u201D"\u2019]?) (?=[\u201C"\u2018A-Z\u0181\u018A\u0198\u01B3])/u;
+// A space, or a printed paragraph break (blank line) kept inside one clean paragraph, after a sentence end.
+const SENTENCE_BREAK = /(?<=[.?!][\u201D"\u2019]?)(?: |\n\n)(?=[\u201C"\u2018A-Z\u0181\u018A\u0198\u01B3])/u;
 const MAX_SENTENCES = 3;
 
 /** @param {string} s @returns {string[]} lossless: pieces joined with one space give back `s` */
@@ -60,7 +61,7 @@ function splitByMap(ha, en, groups) {
     for (const i of g.en) if (i !== nextE++) throw bad(`beat ${k + 1} English index ${i} drops, repeats or reorders a sentence (expected ${nextE - 1}; the paragraph has ${es.length})`);
     if (nextH > hs.length) throw bad(`beat ${k + 1} runs past the ${hs.length} Hausa sentence(s)`);
     if (nextE > es.length) throw bad(`beat ${k + 1} runs past the ${es.length} English sentence(s)`);
-    out.push({ colonial1913: g.ha.map((i) => hs[i]).join(" "), en: g.en.map((i) => es[i]).join(" "), sentences: g.ha.length, enFirst: g.en[0], enLast: g.en[g.en.length - 1] });
+    out.push({ colonial1913: g.ha.map((i) => hs[i]).join(" "), en: g.en.map((i) => es[i]).join(" "), sentences: g.ha.length, haFirst: g.ha[0], haLast: g.ha[g.ha.length - 1], enFirst: g.en[0], enLast: g.en[g.en.length - 1] });
   }
   if (nextH !== hs.length) throw bad(`covers ${nextH} of ${hs.length} Hausa sentence(s)`);
   if (nextE !== es.length) throw bad(`covers ${nextE} of ${es.length} English sentence(s)`);
@@ -175,7 +176,8 @@ function sourceOf(candidate) {
 }
 
 function pageNumbers(page, label, p) {
-  const m = new RegExp(`${label} pp?\\. ?(\\d+)(?:\\s*[-\u2013]\\s*(\\d+))?`).exec(page);
+  // "HA p. 88", "HA pp. 88-89" and the clean files' "HA p. 88 to p. 89"
+  const m = new RegExp(`${label} pp?\\. ?(\\d+)(?:\\s*(?:[-\u2013]|to p\\.)\\s*(\\d+))?`).exec(page);
   if (!m) throw new Error(`paragraph ${p}: page ${JSON.stringify(page)} has no "${label} p. N"`);
   return [Number(m[1]), Number(m[2] ?? m[1])];
 }
@@ -187,16 +189,27 @@ const range = (label, lo, hi) => (lo === hi ? `${label} p. ${lo}` : `${label} pp
 const STRAY_OPEN_QUOTE = /([\u201C\u2018]) (?=\S)/gu;
 
 /**
- * The beat's own page label. Without a page break it is the paragraph's. With `enPageBreak` k (the sentence in which
- * the EN page turns, taken from the scan; earlier sentences are on the first page, later ones on the second),
- * a beat that starts after k is on the last page, one that ends before k on the first, otherwise it spans both.
+ * Pages of one beat inside a paragraph that turns the page. `brk` is the sentence in which the page turns (from the
+ * scan); a beat that starts after it is on the last page, one that ends before it on the first, otherwise it spans both.
  */
-function pageOfBeat(page, e0, e1, brk, part) {
-  if (brk === undefined || part.enFirst === undefined) return page;
-  const from = part.enFirst > brk ? e1 : e0;
-  const to = part.enLast < brk ? e0 : e1;
-  const haPart = page.split(" \u00B7 EN ")[0];
-  return `${haPart} \u00B7 ${range("EN", from, to)}`;
+function pagesOfBeat(p0, p1, brk, first, last) {
+  if (brk === undefined || first === undefined) return [p0, p1];
+  return [first > brk ? p1 : p0, last < brk ? p0 : p1];
+}
+
+/**
+ * The beat's own page label and page numbers. Without `haPageBreak`/`enPageBreak` a language keeps the paragraph's
+ * own label text and its first page; with one, the beat is labelled from the pages it is on.
+ */
+function pageOfBeat(page, h, e, hBrk, eBrk, part) {
+  const [haPart, enPart] = page.split(" \u00B7 EN ");
+  const hp = hBrk === undefined ? [h[0], h[0]] : pagesOfBeat(h[0], h[1], hBrk, part.haFirst, part.haLast);
+  const ep = eBrk === undefined ? [e[0], e[0]] : pagesOfBeat(e[0], e[1], eBrk, part.enFirst, part.enLast);
+  // No break given and the paragraph turns the page: every beat's own pages span both, so write "pp. X-Y" (SP-5), not "p. X to p. Y".
+  const haLabel = hBrk === undefined ? (h[0] === h[1] ? haPart : range("HA", h[0], h[1])) : range("HA", hp[0], hp[1]);
+  const enLabel = eBrk === undefined ? (e[0] === e[1] ? (enPart === undefined ? undefined : "EN " + enPart) : range("EN", e[0], e[1])) : range("EN", ep[0], ep[1]);
+  const label = enLabel === undefined ? haLabel : `${haLabel} \u00B7 ${enLabel}`;
+  return { label, ha: hp, en: ep };
 }
 
 /**
@@ -204,12 +217,13 @@ function pageOfBeat(page, e0, e1, brk, part) {
  * everything but these five), kept on write and left out of `--check`.
  */
 export const OWNED_BEAT_FIELDS = ["n", "colonial1913", "en", "ha", "sourcePage"];
+export const SPREAD_OWNED = ["ajamiImg", "textImg", "leftCaption", "rightCaption"];
 export const ENRICHED_TOP_FIELDS = ["scenes", "fright"];
 
 /** @param {any} tale */
 export function ownedView(tale) {
   const top = Object.fromEntries(Object.entries(tale).filter(([k]) => !ENRICHED_TOP_FIELDS.includes(k) && k !== "beats"));
-  return { ...top, beats: tale.beats.map((b) => Object.fromEntries(OWNED_BEAT_FIELDS.map((k) => [k, b[k]]))) };
+  return { ...top, beats: tale.beats.map((b) => ({ ...Object.fromEntries(OWNED_BEAT_FIELDS.map((k) => [k, b[k]])), spread: SPREAD_OWNED.map((k) => b.sourceSpread?.[k]) })) };
 }
 
 /**
@@ -226,6 +240,8 @@ export function mergeEnrichment(fresh, existing) {
     if (!old) return b;
     const kept = { ...old };
     for (const k of OWNED_BEAT_FIELDS) kept[k] = b[k];
+    // images and captions follow the page data; the measured boxes stay
+    if (old.sourceSpread && b.sourceSpread) kept.sourceSpread = { ...old.sourceSpread, ...Object.fromEntries(SPREAD_OWNED.map((k) => [k, b.sourceSpread[k]])) };
     if (old.ha !== b.ha) kept.words = b.words;
     // keep the fresh key order where it exists, then any extra enrichment keys
     return { ...b, ...kept };
@@ -271,11 +287,19 @@ export function compileTale({ candidate, launchEntry, transcript, changes, frigh
     haPages.push(h0, h1);
     let parts;
     let brkOf;
+    let hBrkOf;
     try {
       const entry = Object.hasOwn(maps, String(pn)) ? maps[String(pn)] : undefined;
       const groups = entry === undefined ? undefined : Array.isArray(entry) ? entry : entry?.beats;
       const brk = entry && !Array.isArray(entry) ? entry.enPageBreak : undefined;
       brkOf = brk;
+      const hBrk = entry && !Array.isArray(entry) ? entry.haPageBreak : undefined;
+      hBrkOf = hBrk;
+      if (hBrk !== undefined) {
+        const nh = sentences(text).length;
+        if (!Number.isInteger(hBrk) || hBrk < 0 || hBrk >= nh) throw new Error(`paragraph ${pn}: alignment map: haPageBreak ${JSON.stringify(hBrk)} is not a sentence index 0 to ${nh - 1}`);
+        if (h1 !== h0 + 1) throw new Error(`paragraph ${pn}: alignment map: haPageBreak needs a paragraph on exactly two HA pages (this one is ${JSON.stringify(para.page)})`);
+      }
       if (brk !== undefined) {
         const ne = sentences(para.en).length;
         if (!Number.isInteger(brk) || brk < 0 || brk >= ne) throw new Error(`paragraph ${pn}: alignment map: enPageBreak ${JSON.stringify(brk)} is not a sentence index 0 to ${ne - 1}`);
@@ -290,7 +314,8 @@ export function compileTale({ candidate, launchEntry, transcript, changes, frigh
       const pairs = changes[n - 1];
       if (!pairs) throw new Error(`beat ${n}: no entry in the change list (write "${n}: (none)" if nothing changes)`);
       const ha = applyBoko(part.colonial1913.replace(STRAY_OPEN_QUOTE, "$1"), pairs, n);
-      const spread = spreadOf(src, slug, h0, e0);
+      const pg = pageOfBeat(para.page, [h0, h1], [e0, e1], hBrkOf, brkOf, part);
+      const spread = spreadOf(src, slug, pg.ha, pg.en);
       beats.push({
         n,
         sceneId: "s1",
@@ -302,7 +327,7 @@ export function compileTale({ candidate, launchEntry, transcript, changes, frigh
         ha,
         colonial1913: part.colonial1913,
         en: part.en,
-        sourcePage: pageOfBeat(para.page, e0, e1, brkOf, part),
+        sourcePage: pg.label,
         sourceSpread: spread,
         audio: null,
         words: tokenise(ha).map((w, j) => ({ w, t0: round(j * WORD_SECONDS), t1: round(j * WORD_SECONDS + WORD_SECONDS * 0.75) })),
@@ -403,21 +428,25 @@ export function compileTale({ candidate, launchEntry, transcript, changes, frigh
 
 const round = (x) => Math.round(x * 1000) / 1000;
 
-function spreadOf(src, slug, ha, en) {
+function spreadOf(src, slug, [h0, h1], [e0, e1]) {
+  // Captions and images come from the beat's page data. A beat whose language turns the page shows its first page.
+  const cap = (lo, hi, lang) => (lo === hi ? `p. ${lo} (${lang})` : `pp. ${lo}-${hi} (${lang}; the page turns inside this beat)`);
+  const left = cap(h0, h1, "Hausa");
+  const right = cap(e0, e1, "English");
   if (src.kind === "tremearne") {
     return {
-      ajamiImg: `scans/hausa-folk-tales-p${ha}.webp`,
-      textImg: `scans/tremearne-p${en}.webp`,
-      leftCaption: `Tremearne \u00B7 Hausa Folk-Tales (1914) \u00B7 No. ${src.story}, p. ${ha} (Hausa)`,
-      rightCaption: `Tremearne \u00B7 Hausa Superstitions (1913) \u00B7 No. ${src.story}, p. ${en} (English)`,
+      ajamiImg: `scans/${slug}/hausa-folk-tales-p${h0}.webp`,
+      textImg: `scans/${slug}/tremearne-p${e0}.webp`,
+      leftCaption: `Tremearne \u00B7 Hausa Folk-Tales (1914) \u00B7 No. ${src.story}, ${left}`,
+      rightCaption: `Tremearne \u00B7 Hausa Superstitions (1913) \u00B7 No. ${src.story}, ${right}`,
       ajamiBox: { ...BOX }, textBox: { ...BOX },
     };
   }
   return {
-    ajamiImg: `scans/rattray-v${src.volume}-p${ha}.webp`,
-    textImg: `scans/rattray-v${src.volume}-p${en}.webp`,
-    leftCaption: `Rattray \u00B7 Hausa Folk-Lore (1913) \u00B7 vol ${src.volume}, No. ${src.story}, p. ${ha} (Hausa)`,
-    rightCaption: `Rattray \u00B7 Hausa Folk-Lore (1913) \u00B7 vol ${src.volume}, No. ${src.story}, p. ${en} (English)`,
+    ajamiImg: `scans/${slug}/rattray-v${src.volume}-p${h0}.webp`,
+    textImg: `scans/${slug}/rattray-v${src.volume}-p${e0}.webp`,
+    leftCaption: `Rattray \u00B7 Hausa Folk-Lore (1913) \u00B7 vol ${src.volume}, No. ${src.story}, ${left}`,
+    rightCaption: `Rattray \u00B7 Hausa Folk-Lore (1913) \u00B7 vol ${src.volume}, No. ${src.story}, ${right}`,
     ajamiBox: { ...BOX }, textBox: { ...BOX },
   };
 }

@@ -63,6 +63,30 @@ export function spreadLabel(tale, beat) {
   return `1914 Hausa p. ${ha} | 1913 English pp. ${en}`;
 }
 
+/**
+ * The scan leaf says what happened to its image: `data-scan-state` is loading, ok or failed, and a failed scan shows a plain line
+ * beside the Internet Archive link (PACK-R6.2 error state). Driven by the image's own load and error events.
+ */
+function watchScan(doc, img) {
+  const leaf = img.closest(".scan-leaf");
+  if (!leaf) return;
+  let note = leaf.querySelector(".scan-fail");
+  if (!note) {
+    note = doc.createElement("p");
+    note.className = "scan-fail";
+    note.setAttribute("role", "status");
+    leaf.appendChild(note);
+  }
+  const set = (state) => {
+    leaf.setAttribute("data-scan-state", state);
+    note.hidden = state !== "failed";
+    note.textContent = state === "failed" ? "This scan could not be loaded here. Open the page on the Internet Archive." : "";
+  };
+  img.onload = () => set("ok");
+  img.onerror = () => set("failed");
+  set(img.complete ? (img.naturalWidth > 0 ? "ok" : "failed") : "loading");
+}
+
 function place(el, box) {
   if (!el) return;
   el.hidden = !box;
@@ -79,6 +103,8 @@ export function renderSourceSheet(doc, tale, beat) {
   const right = scanPath(sp.textImg || sp.text, slug) || `/scans/${slug}/tremearne-p409.webp`;
   q("src-ajami-img").setAttribute("src", left);
   q("src-text-img").setAttribute("src", right);
+  watchScan(doc, q("src-ajami-img"));
+  watchScan(doc, q("src-text-img"));
 
   const boxes = markBox(sp);
   place(q("src-ajami-box"), boxes.ajami);

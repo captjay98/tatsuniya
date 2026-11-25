@@ -12,7 +12,7 @@
   <header class="site-head">
     <div class="brand">
       <h1>Tatsuniya</h1>
-      <p id="brand-sub" class="brand-sub">Hausa oral tradition · A. J. N. Tremearne (collector &amp; translator), 1913–1914 · Story 86</p>
+      <p id="brand-sub" class="brand-sub">Hausa oral tradition · A. J. N. Tremearne (collector &amp; translator), 1913–1914</p>
     </div>
     <div class="head-actions">
       <button type="button" id="btn-judge-tour" class="head-pill head-pill-accent" aria-expanded="false" aria-controls="judge-drawer">
@@ -265,7 +265,7 @@
     <div class="sheet-head">
       <div>
         <p class="sheet-eyebrow">Archive.org Provenance · Public Domain</p>
-        <h2 id="source-title">A. J. N. Tremearne · 1913 &amp; 1914 Editions (No. 86)</h2>
+        <h2 id="source-title">A. J. N. Tremearne · 1913 &amp; 1914 Editions</h2>
       </div>
       <button type="button" class="icon-close" data-close-dialog="source-dialog" aria-label="Close source sheet">&times;</button>
     </div>
@@ -367,6 +367,7 @@
     </div>
     <div class="share-body">
       <canvas id="share-canvas" width="900" height="1125" class="share-preview-canvas" aria-label="Preview of downloadable quote card"></canvas>
+      <p id="share-status" class="report-status" role="status" aria-live="polite"></p>
       <div class="share-actions">
         <button type="button" id="btn-download-card" class="primary-btn">Download Share Card (PNG)</button>
       </div>
@@ -385,6 +386,7 @@
         <button type="button" id="btn-download-anki" class="ghost-btn">Export Wordbook (.csv Anki)</button>
         <button type="button" id="btn-print-packet" class="ghost-btn">Print View</button>
       </div>
+      <p id="packet-status" class="report-status" role="status" aria-live="polite"></p>
       <h3>Saved Words (<span id="wordbook-total">0</span>)</h3>
       <ul id="wordbook-list" class="wordbook-list"></ul>
       <h3>Parallel Handout Table (1914 Roman Hausa → Modern Boko Draft → 1913 English)</h3>
@@ -425,11 +427,11 @@
       </div>
       <div class="form-row">
         <label for="report-notes">Details</label>
-        <textarea id="report-notes" rows="3" placeholder="Tell our Hausa reviewer what looks wrong on this beat..." required></textarea>
+        <textarea id="report-notes" rows="3" placeholder="Tell our Hausa reviewer what looks wrong on this beat..." maxlength="1000" required></textarea>
       </div>
       <div class="share-actions">
-        <button type="submit" class="primary-btn">Queue Feedback Locally (Mock)</button>
+        <button type="submit" class="primary-btn">Send</button>
       </div>
-      <p id="report-status" class="report-status" aria-live="polite" hidden></p>
+      <p id="report-status" class="report-status" role="status" aria-live="polite"></p>
     </form>
   </dialog>

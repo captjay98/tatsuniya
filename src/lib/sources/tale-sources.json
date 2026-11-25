@@ -12,5 +12,43 @@
       }
     ],
     "audio": "No narration: text only"
+  },
+  "dodo-magic-door": {
+    "pages": "EN pp. 209-212 · HA pp. 63-64 (agent-checked)",
+    "scans": [
+      {
+        "label": "Scan of the printed book (Internet Archive)",
+        "href": "https://archive.org/details/cu31924026472278"
+      },
+      {
+        "label": "Scan of the Hausa text (Internet Archive)",
+        "href": "https://archive.org/details/cu31924026919518"
+      }
+    ],
+    "audio": "No narration: text only"
+  },
+  "gizo-greedy-birds": {
+    "pages": "EN pp. 265-266 · HA pp. 88-89 (agent-checked)",
+    "scans": [
+      {
+        "label": "Scan of the printed book (Internet Archive)",
+        "href": "https://archive.org/details/cu31924026472278"
+      },
+      {
+        "label": "Scan of the Hausa text (Internet Archive)",
+        "href": "https://archive.org/details/cu31924026919518"
+      }
+    ],
+    "audio": "No narration: text only"
+  },
+  "water-of-ladi": {
+    "pages": "EN pp. 14-24 · HA pp. 14-24 (agent-checked)",
+    "scans": [
+      {
+        "label": "Scan of the printed book (Internet Archive)",
+        "href": "https://archive.org/details/hausafolklorecus02rattuoft"
+      }
+    ],
+    "audio": "No narration: text only"
   }
 }

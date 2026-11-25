@@ -4,7 +4,7 @@ import { createShadowTheater } from "./shadows.js";
 import { setHidden } from "./set-hidden.js";
 import { asset as assetPath } from "./asset-path.js";
 import { createHauntedAudio } from "./audio.js";
-import { coverCrop, plateToView, clampPin } from "./geometry.js";
+import { coverCrop, plateToView, clampPin, plateLift } from "./geometry.js";
 import { ritualForClock, GATE_CALL, GATE_REPLY, TSINKE_NOTICE } from "./gate.js";
 import { renderTokens, markCurrent, tokenAt, badgeFor, renderCaptions, afterBeatEnd, cadenceDuration } from "./player.js";
 import { createNotePopover } from "./note-popover.js";
@@ -28,6 +28,8 @@ import { routePeaks } from "./peak-wiring.js";
 import { createHaptics } from "./haptics.js";
 import readerCfg from "../../config/reader.json";
 import frightCfg from "../../config/fright.json";
+import { buildPacket, packetDownload, PACKET_COLUMNS, packetTableHeading } from "../lib/packet";
+import { downloadShareCard, drawSharePreview, makeShareCard, shareCardResult } from "../lib/share-card";
 import packCfg from "../../config/pack.json";
 
 export function startEngine({ tale, settings = {}, emit = () => {}, clock = () => new Date() }) {
@@ -125,6 +127,7 @@ const state = {
   playing: false,
   lampX: 0.52,
   lampY: 0.44,
+  plateLift: 0,
   savedWords: readJson("tatsuniya_motion_words", []),
   bookmarks: new Set(readJson("tatsuniya_motion_bookmarks", [])),
   activeNote: null,
@@ -684,6 +687,8 @@ function updateCameraForBeat(beat) {
   // Compute safe subtle camera shift + focal object-position for portrait viewports
   const [fx, fy] = cam.focus;
   els.stageArt.style.objectPosition = `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%`;
+  // r5 F3: a cutout is cropped with the plate's own focus, or it is drawn somewhere else on the plate (PL-3).
+  for (const img of document.querySelectorAll(".layer-img")) img.style.objectPosition = els.stageArt.style.objectPosition;
   const zoom = state.reducedMotion ? 1.0 : cam.zoom;
   const maxShift = Math.max(0, (zoom - 1) * 32);
   const shiftX = ((0.5 - fx) * maxShift).toFixed(2);
@@ -692,6 +697,7 @@ function updateCameraForBeat(beat) {
   root.style.setProperty("--cam-x", `${shiftX}%`);
   root.style.setProperty("--cam-y", `${shiftY}%`);
   root.style.setProperty("--cam-zoom", String(zoom));
+  applyPlateLift();
 
   // Courtyard spider silhouette shows cleanly only in Scene 1
   setHidden(els.svgCourtyardMid, (beat.sceneId ?? scene.id) !== "courtyard"); // an SVG has no .hidden property (R-2)
@@ -707,7 +713,7 @@ function updateCameraForBeat(beat) {
 
   // Sync haunted shadow canvas & audio tension
   shadows.setState({
-    taleId: state.tale?.id || "86",
+    taleId: state.tale?.id ?? "",
     beatIndex: beat.n - 1,
     caution: cam.dread >= 0.7,
     wickPct: Math.max(22, Math.round((1 - cam.dread) * 100)),
@@ -834,11 +840,39 @@ function startOrStopCreep(active) {
   if (active) creepLoop.start();
 }
 
+/* r5 F3: on a portrait view the cover-fit plate has no vertical slack, so the parallax rig (the plate planes only; the
+   lamp veil, labels, prompts and pins stay put) is lifted until the beat's focus point sits in the clear band between
+   the header and the HUD. `--plate-lift` is read back by the lamp masks inside the rig and by positionHotspots(). */
+function applyPlateLift() {
+  const rig = document.getElementById("parallax-rig");
+  const view = els.stageViewport?.getBoundingClientRect();
+  if (!rig || !view || !view.width || !view.height) return 0;
+  const head = document.querySelector(".site-head")?.getBoundingClientRect();
+  const hud = document.getElementById("stage-hud")?.getBoundingClientRect();
+  const beat = getBeat();
+  const cam = getCam(beat);
+  const plate = getScene(beat).artSize || { w: 1376, h: 768 };
+  const zoom = state.reducedMotion ? 1.0 : cam.zoom;
+  const band = head && hud ? { top: head.bottom - view.top, bottom: hud.top - view.top } : { top: 0, bottom: 0 };
+  const lift = plateLift(plate, { w: view.width, h: view.height }, cam.focus, zoom, band);
+  if (lift !== state.plateLift) {
+    state.plateLift = lift;
+    root.style.setProperty("--plate-lift", `${lift}px`);
+    syncRigLamp();
+  }
+  return lift;
+}
+// Inside the lifted rig the lamp masks must aim `lift` px lower in rig coordinates to stay under the lamp (F3).
+function syncRigLamp() {
+  root.style.setProperty("--lamp-y-rig", `calc(${(state.lampY * 100).toFixed(2)}% + ${state.plateLift || 0}px)`);
+}
+
 function positionHotspots() {
   const beat = getBeat();
   const cam = getCam(beat);
   const view = els.stageViewport.getBoundingClientRect();
   if (!view.width || !view.height) return;
+  const lift = applyPlateLift();
 
   // port: geometry from the pure functions in stage.js (docs/interfaces.md section 5), plate size from the scene.
   const plate = getScene(beat).artSize || { w: 1376, h: 768 };
@@ -860,6 +894,7 @@ function positionHotspots() {
     const hs = beat.hotspots[idx];
     if (!hs) return;
     const raw = plateToView(hs, crop, plate);
+    raw.py -= lift; // the plate is drawn `lift` px higher (F3)
     const pinW = pin.offsetWidth;
     const pinH = pin.offsetHeight;
     let { px, py } = clampPin(raw.px, raw.py, pinW, pinH, vw, safe);
@@ -882,7 +917,7 @@ function positionHotspots() {
 
     if (hs.monster && els.dodoThreatPlane) {
       const midX = ((px - view.width * 0.5) - camShiftPxX * 1.15) / zoom + planeW * 0.5;
-      const midY = ((py - view.height * 0.5) - camShiftPxY * 1.15) / zoom + planeH * 0.5;
+      const midY = ((py + lift - view.height * 0.5) - camShiftPxY * 1.15) / zoom + planeH * 0.5;
       els.dodoThreatPlane.style.left = `${midX.toFixed(1)}px`;
       els.dodoThreatPlane.style.top = `${midY.toFixed(1)}px`;
     }
@@ -1045,6 +1080,7 @@ function setLamp(nx, ny) {
 
   root.style.setProperty("--lamp-x", `${(nx * 100).toFixed(2)}%`);
   root.style.setProperty("--lamp-y", `${(ny * 100).toFixed(2)}%`);
+  syncRigLamp();
   root.style.setProperty("--lx", `${(nx * 100).toFixed(2)}%`);
   root.style.setProperty("--ly", `${(ny * 100).toFixed(2)}%`);
 
@@ -1165,12 +1201,24 @@ function renderBeat({ fromSettings = false } = {}) {
   // Fails closed: hidden only for a signed review (needsNativeReview false, a named reviewer and a date).
   const rv = state.tale?.review;
   if (draftBadge) draftBadge.hidden = Boolean(rv && rv.needsNativeReview === false && rv.by && rv.date);
+  // F1/F2: the header and the Source sheet title carry this tale's own number.
+  const num = state.tale?.number;
+  const brandSub = document.getElementById("brand-sub");
+  if (brandSub) {
+    if (!brandSub.dataset.base) brandSub.dataset.base = brandSub.textContent.replace(/\s*·\s*Story\s*\d+\s*$/, "");
+    brandSub.textContent = num ? `${brandSub.dataset.base} · Story ${num}` : brandSub.dataset.base;
+  }
+  const srcTitle = document.getElementById("source-title");
+  if (srcTitle) {
+    if (!srcTitle.dataset.base) srcTitle.dataset.base = srcTitle.textContent.replace(/\s*\(No\.\s*\d+\)\s*$/, "");
+    srcTitle.textContent = num ? `${srcTitle.dataset.base} (No. ${num})` : srcTitle.dataset.base;
+  }
   els.storyKicker.textContent = "";
   els.storyKicker.append(`${creditLine()} · `, `${beat.sourcePage}`);
   // S2-F1: the number and the scene label drop out on a phone (until the provenance toggle opens the full line).
   const extra = document.createElement("span");
   extra.className = "kick-extra";
-  extra.textContent = ` · No. ${state.tale?.number || "86"} · ${scene.label}`;
+  extra.textContent = ` · No. ${state.tale?.number ?? ""} · ${scene.label}`;
   els.storyKicker.append(extra);
   // port: honest badge (READ-R9.3); the mock said "Human Narration" for any audio and "Full main telling" for none.
   els.audioBadge.textContent = badgeFor(beat);
@@ -1244,71 +1292,17 @@ function goBeat(nextIdx, { autoPlayNext = false } = {}) {
 /* =========================================================================
    SHARE CARD CANVAS + CLASS PACKET + WORDBOOK + REPORT
    ========================================================================= */
-function drawShareCard() {
+/** Draw the card through share-card.ts (PACK-R4): layout, truncation, the provenance label and the font wait live there. */
+async function drawShareCard() {
   const beat = getBeat();
-  const canvas = els.shareCanvas;
-  const ctx = canvas.getContext("2d");
-  const W = canvas.width;
-  const H = canvas.height;
-
-  // Dark soot background
-  const grad = ctx.createRadialGradient(W * 0.5, H * 0.34, 40, W * 0.5, H * 0.5, W * 0.85);
-  grad.addColorStop(0, "#241911");
-  grad.addColorStop(0.55, "#100b08");
-  grad.addColorStop(1, "#060403");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, W, H);
-
-  // Brass double border
-  ctx.strokeStyle = "rgba(224, 167, 96, 0.45)";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(32, 32, W - 64, H - 64);
-  ctx.strokeStyle = "rgba(224, 167, 96, 0.16)";
-  ctx.lineWidth = 1;
-  ctx.strokeRect(46, 46, W - 92, H - 92);
-
-  // Header metadata
-  ctx.fillStyle = "#e0a760";
-  ctx.font = "600 24px Inter, sans-serif";
-  ctx.fillText(`STORY ${state.tale?.number || "86"} · BEAT ${beat.n} · TREMEARNE 1913–1914 (${beat.sourcePage})`, 74, 108);
-
-  // Helper to wrap text cleanly
-  const wrapText = (text, x, y, maxW, lineH, font, color) => {
-    ctx.font = font;
-    ctx.fillStyle = color;
-    const words = text.split(" ");
-    let line = "";
-    let curY = y;
-    for (const w of words) {
-      const test = line ? `${line} ${w}` : w;
-      if (ctx.measureText(test).width > maxW && line) {
-        ctx.fillText(line, x, curY);
-        line = w;
-        curY += lineH;
-      } else {
-        line = test;
-      }
-    }
-    if (line) ctx.fillText(line, x, curY);
-    return curY + lineH;
-  };
-
-  let nextY = wrapText(`“${beat.ha}”`, 74, 240, W - 148, 66, "700 46px 'Gentium Plus', Georgia, serif", "#f4ecde");
-  nextY += 34;
-  nextY = wrapText(beat.en, 74, nextY, W - 148, 42, "400 28px Inter, sans-serif", "#c7baa6");
-
-  // 1914 verbatim footnote
-  wrapText(`1914 Hausa: ${beat.colonial1913}`, 74, H - 220, W - 148, 32, "italic 22px 'Gentium Plus', serif", "rgba(224,167,96,0.78)");
-
-  // Required primary credit order
-  ctx.fillStyle = "#e0a760";
-  ctx.font = "600 22px Inter, sans-serif";
-  ctx.fillText("Hausa oral tradition · A. J. N. Tremearne (collector & translator), 1913–1914", 74, H - 98);
-  ctx.fillStyle = "#bdb19e";
-  ctx.font = "500 20px Inter, sans-serif";
-  ctx.fillText("Tatsuniya · Hausa Night Archive", 74, H - 66);
+  const card = await makeShareCard(
+    { slug: state.tale.slug ?? state.tale.id, title: state.tale.title, source: state.tale.source, review: state.tale.review },
+    { n: beat.n, ha: beat.ha, en: beat.en, sourcePage: beat.sourcePage },
+  );
+  drawSharePreview(els.shareCanvas, card.canvas);
+  extra.shareCard = card;
+  return card;
 }
-
 function syncSourceDialog() {
   // port: the sheet is filled by source-sheet.js (READ-R7)
   renderSourceSheet(document, state.tale, getBeat());
@@ -1321,7 +1315,7 @@ function syncPacketDialog() {
   els.wordbookList.innerHTML = "";
   if (state.savedWords.length === 0) {
     const li = document.createElement("li");
-    li.textContent = "Tap any dotted word in the Hausa subtitle and press Save Word to build your vocabulary sheet.";
+    li.textContent = "No saved words yet. Tap any dotted word in the Hausa subtitle and press Save Word to build your vocabulary sheet.";
     els.wordbookList.appendChild(li);
   } else {
     state.savedWords.forEach((item) => {
@@ -1332,6 +1326,11 @@ function syncPacketDialog() {
   }
 
   els.packetTableBody.innerHTML = "";
+  const collection = state.tale?.source?.collection;
+  const heads = PACKET_COLUMNS[collection] ?? PACKET_COLUMNS["tremearne-1913-1914"];
+  document.querySelectorAll(".packet-table thead th").forEach((th, i) => { if (heads[i]) th.textContent = heads[i]; });
+  const h3s = document.querySelectorAll("#packet-dialog h3");
+  if (h3s[1]) h3s[1].textContent = packetTableHeading(PACKET_COLUMNS[collection] ? collection : "tremearne-1913-1914");
   state.tale.beats.forEach((b) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
@@ -1342,6 +1341,12 @@ function syncPacketDialog() {
     `;
     els.packetTableBody.appendChild(tr);
   });
+}
+
+/** Say something in the packet sheet's live region (never `hidden`, UI-12). */
+function packetSaid(text) {
+  const s = document.getElementById("packet-status");
+  if (s) s.textContent = text;
 }
 
 function triggerDownload(filename, content, mimeType) {
@@ -1416,6 +1421,13 @@ function wireEvents() {
     shadows.resize();
     positionHotspots();
   });
+  // F3: the clear band changes when the HUD grows or shrinks (content notice, Show English), so the lift follows it.
+  const hudEl = document.getElementById("stage-hud");
+  if (hudEl && typeof ResizeObserver === "function") {
+    const ro = new ResizeObserver(() => { if (!disposed) positionHotspots(); });
+    ro.observe(hudEl);
+    tracked.push(() => ro.disconnect());
+  }
 
   // Player controls
   els.btnPrev.addEventListener("click", () => goBeat(state.beatIdx - 1));
@@ -1533,12 +1545,19 @@ function wireEvents() {
   // Overflow tools
   document.getElementById("act-share").addEventListener("click", () => {
     try { els.morePopover.hidePopover(); } catch (_) {}
-    drawShareCard();
+    const shareStatus = document.getElementById("share-status");
+    if (shareStatus) shareStatus.textContent = "Making the card…";
+    extra.shareCard = null;
     openDialog("share");
+    drawShareCard().then(
+      () => { if (shareStatus) shareStatus.textContent = "Card ready"; },
+      () => { if (shareStatus) shareStatus.textContent = "Could not make the card"; },
+    );
   });
   document.getElementById("act-packet").addEventListener("click", () => {
     try { els.morePopover.hidePopover(); } catch (_) {}
     syncPacketDialog();
+    packetSaid("");
     openDialog("packet");
   });
   document.getElementById("act-bookmark").addEventListener("click", () => {
@@ -1550,44 +1569,62 @@ function wireEvents() {
   });
   document.getElementById("act-report").addEventListener("click", () => {
     try { els.morePopover.hidePopover(); } catch (_) {}
-    els.reportContext.textContent = `Story ${state.tale?.number || "86"} · Beat ${getBeat().n} (${getBeat().sourcePage}) — feedback logs only beat metadata cleanly.`;
-    els.reportStatus.hidden = true;
+    els.reportContext.textContent = `Story ${state.tale?.number ?? ""} · Beat ${getBeat().n} (${getBeat().sourcePage}) — feedback logs only beat metadata cleanly.`;
+    els.reportStatus.textContent = ""; // UI-12: the live region stays in the page (never `hidden`) so a later message is announced
     openDialog("report");
   });
 
   // Exports inside Share & Packet dialogs
-  document.getElementById("btn-download-card").addEventListener("click", () => {
-    const url = els.shareCanvas.toDataURL("image/png");
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `tatsuniya-86-beat-${getBeat().n}.png`;
-    a.click();
+  document.getElementById("btn-download-card").addEventListener("click", async () => {
+    const s = document.getElementById("share-status");
+    const card = extra.shareCard;
+    const res = card ? await shareCardResult(card) : { ok: false, message: "Could not make the card" };
+    if (res.ok && downloadShareCard(res.blob, state.tale.slug ?? state.tale.id, getBeat().n)) {
+      if (s) s.textContent = "Card saved";
+    } else if (s) s.textContent = res.ok ? "Could not make the card" : res.message;
   });
   document.getElementById("btn-download-md").addEventListener("click", () => {
-    const lines = [
-      "# Tatsuniya Classroom Packet — Story 86: How Auta Killed Dodo (Yadda Auta Ya Kashe Dodo)",
-      "Hausa oral tradition · A. J. N. Tremearne (collector & translator), 1913–1914 (1914 p. 151; 1913 pp. 408–410)\n",
-      "| Beat | 1914 Printed Hausa | Modern Kano Boko (Draft) | 1913 English |",
-      "|---|---|---|---|",
-      ...state.tale.beats.map((b) => `| ${b.n} (${b.sourcePage}) | ${b.colonial1913} | ${b.ha} | ${b.en} |`)
-    ];
-    triggerDownload("tatsuniya-86-auta-dodo-handout.md", lines.join("\n"), "text/markdown;charset=utf-8");
+    const d = packetDownload(buildPacket({ ...state.tale, slug: state.tale.slug ?? state.tale.id, beats: state.tale.beats.map((b) => ({ ...b, notes: Array.isArray(b.notes) ? b.notes : [] })) }));
+    triggerDownload(d.name, d.text, d.mime);
+    packetSaid("Handout saved");
   });
   document.getElementById("btn-download-anki").addEventListener("click", () => {
     const rows = [
       ["Term", "Gloss", "Beat"],
-      ...state.savedWords.map((w) => [w.term, w.gloss, `86-${w.beat}`])
+      ...state.savedWords.map((w) => [w.term, w.gloss, `${state.tale.slug ?? state.tale.id}-${w.beat}`])
     ];
     const csv = "\ufeff" + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
     triggerDownload("tatsuniya-wordbook-anki.csv", csv, "text/csv;charset=utf-8");
+    packetSaid(state.savedWords.length ? "Wordbook saved" : "No saved words yet, so the file has only its header");
   });
   document.getElementById("btn-print-packet").addEventListener("click", () => window.print());
 
-  els.reportForm.addEventListener("submit", (e) => {
+  // PACK-R5.1 to R5.7: the form hands exactly five fields to settings.reportSubmit (the island's report client), which validates,
+  // queues in tatsuniya.reports.v2 and sends. With no handler (a bare stage in a test) nothing is sent and the sheet says so.
+  els.reportForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    els.reportStatus.textContent = `Nothing is sent or stored yet. Note for Beat ${getBeat().n} (${els.reportKind.value}) was not saved.`;
-    els.reportStatus.hidden = false;
-    els.reportNotes.value = "";
+    const beat = getBeat();
+    const body = { tale: state.tale?.id, beat: beat.n, sourcePage: beat.sourcePage, type: els.reportKind.value, note: els.reportNotes.value };
+    const submit = settings.reportSubmit;
+    if (typeof submit !== "function") {
+      els.reportStatus.textContent = "Not sent: reporting is not connected here.";
+      return;
+    }
+    els.reportStatus.textContent = "Sending…";
+    // S-3: one tap is one report. Send stays disabled, and aria-busy, until the answer comes.
+    const sendBtn = els.reportForm.querySelector("button[type=submit]");
+    if (sendBtn?.getAttribute("aria-busy") === "true") return;
+    const hadFocus = document.activeElement === sendBtn;
+    sendBtn?.setAttribute("aria-busy", "true");
+    if (sendBtn) sendBtn.disabled = true;
+    let r;
+    try { r = await submit(body); } catch { r = { kind: "queued", message: "Saved on this device; it will be sent when you are back online" }; }
+    sendBtn?.removeAttribute("aria-busy");
+    if (sendBtn) sendBtn.disabled = false;
+    if (hadFocus) sendBtn.focus(); // UI-12: a disabled control drops focus; give it back
+    const fields = r && r.fields ? Object.values(r.fields).join(" ") : "";
+    els.reportStatus.textContent = fields ? `${r.message}. ${fields}` : r.message;
+    if ((r.kind === "sent" || r.kind === "queued" || r.kind === "rejected") && !/^Not saved/.test(String(r.message))) els.reportNotes.value = ""; // UI-13: keep the note when it could not be saved
   });
 
   // Settings controls
@@ -1700,7 +1737,7 @@ function wireEvents() {
   };
   if (chkSound) chkSound.checked = state.soundWanted;
   chkSound.addEventListener("change", (e) => setSoundWanted(e.target.checked));
-  if (chkVib && typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+  if (chkVib && typeof navigator !== "undefined" && typeof navigator.vibrate === "function" && taleLevelId() !== "gentle") {
     document.getElementById("lbl-vibration").hidden = false; // FRIGHT-R11.3: only where the device can vibrate
     chkVib.checked = soundFirst.prefs().vibration;
     setHapticSwitch(chkVib.checked);
@@ -1946,7 +1983,7 @@ return {
     dropClip();
     dropClip = () => {};
     clipKey = "";
-    for (const p of ["--voice-glow", "--cam-x", "--cam-y", "--cam-zoom", "--dawn", "--lamp-x", "--lamp-y", "--lx", "--ly", "--px", "--py", "--threat-creep", "--creep", "--ambient-floor"]) root.style.removeProperty(p);
+    for (const p of ["--voice-glow", "--cam-x", "--cam-y", "--cam-zoom", "--plate-lift", "--lamp-y-rig", "--dawn", "--lamp-x", "--lamp-y", "--lx", "--ly", "--px", "--py", "--threat-creep", "--creep", "--ambient-floor"]) root.style.removeProperty(p);
     delete root.dataset.fright;
     root.removeAttribute("data-dawn-scene");
     delete root.dataset.density;

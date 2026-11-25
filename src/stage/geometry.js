@@ -70,3 +70,24 @@ export function clampPin(px, py, pinW, pinH, view, safe) {
     py: clamp(py, minY, maxY),
   };
 }
+
+/**
+ * auta-dodo r5 F3: how far (px, >= 0) to lift the stage on a portrait view so the beat's focus point sits at the
+ * centre of the clear band between the header and the HUD. On a portrait view the cover-fit plate fills the full
+ * height, so `artFocus[1]` has no slack of its own. The lift is capped so the plate's bottom edge stays inside the
+ * lower 60 % of the HUD (its opaque part). Landscape views and an empty band get 0.
+ * @param {{w:number,h:number}} plate
+ * @param {{w:number,h:number}} view
+ * @param {[number, number]} focus
+ * @param {number} zoom
+ * @param {{top:number,bottom:number}} band in view pixels (unlifted)
+ */
+export function plateLift(plate, view, focus, zoom, band) {
+  if (!(view.h > view.w) || !(band.bottom > band.top)) return 0;
+  const crop = coverCrop(plate, view, focus, zoom);
+  const y = crop.offsetY + focus[1] * plate.h * crop.scale;
+  const want = y - (band.top + band.bottom) / 2;
+  const bottom = crop.offsetY + plate.h * crop.scale;
+  const cap = bottom - (band.bottom + 0.4 * (view.h - band.bottom));
+  return Math.round(clamp(want, 0, Math.max(0, cap)) * 10) / 10;
+}

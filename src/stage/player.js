@@ -87,7 +87,7 @@ export function afterBeatEnd({ loop, index, count }) {
 export function badgeFor(beat) {
   const a = beat?.audio;
   if (!a) return "Text preview";
-  if (/\.(synthetic|spitch)\.opus$/.test(a)) return "Synthetic voice";
+  if (/\.(synthetic|spitch)\.opus$/.test(a)) return beat.audioProvider === "gemini" ? "synthetic voice (Gemini)" : "synthetic voice";
   return "Human narration";
 }
 

@@ -31,14 +31,16 @@ export interface OutboxEffect { type: "send"; report: ReportBody }
 export const emptyOutbox = (): OutboxState => ({ entries: [], sending: false, holdUntil: 0, status: "idle", message: "" });
 
 /** Start from the stored list. A malformed record is dropped (LIB-R4.3). */
-export function loadOutbox(raw: unknown): OutboxState {
+export function loadOutbox(raw: unknown, now = 0): OutboxState {
   const list = Array.isArray(raw) ? raw : [];
   const entries: Outbox[] = [];
   for (const r of list) {
     const p = OutboxSchema.safeParse(r);
     if (p.success && (REPORT_TYPES as readonly string[]).includes(p.data.type)) entries.push(p.data);
   }
-  return { ...emptyOutbox(), entries };
+  // S-4: a wait that was running when the page closed is still running (the head's `nextAt`), so a reload cannot skip it.
+  const next = entries[0]?.nextAt === undefined ? 0 : Date.parse(entries[0].nextAt);
+  return { ...emptyOutbox(), entries, holdUntil: Number.isFinite(next) && next > now ? next : 0 };
 }
 
 const iso = (ms: number): string => new Date(ms).toISOString();

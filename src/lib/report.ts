@@ -1,5 +1,5 @@
 // Mistake report, client side. PACK 4.1. Requirements PACK-R5.1, PACK-R5.2, PACK-R5.6. Properties PACK-P9, PACK-P11.
-// Body shape: docs/interfaces.md section 6 (`submitMistakeReport`). The outbox is `outbox.ts` (task 4.2).
+// Body shape: docs/interfaces.md section 6 (the mistake-report server function). The outbox is `outbox.ts` (task 4.2).
 // The form collects five fields and nothing else: no address, no cookie, no user agent.
 
 /** The closed list of report types (TATSU-SI-8). */

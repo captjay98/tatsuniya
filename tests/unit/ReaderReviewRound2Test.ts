@@ -189,5 +189,5 @@ describe("R3-S2 no threat cue from the automatic lamp", () => {
     await vi.advanceTimersByTimeAsync(60000);
     expect(($(el, "stage-cue") as HTMLElement).hidden).toBe(true);
     h.destroy();
-  });
+  }, 30_000); // N-7: 60 s of fake frames timed out at vitest's 5 s default under a loaded full run; the sweep and the check are unchanged
 });

@@ -3,7 +3,6 @@
 // the archive items equal corpus/candidates.json `archive` (SourcesPageTest), pages, scans and the narration line come from the
 // compiled tale when one exists (tale-sources.json, SF-3 and SF-4), and the privacy fields are read from the server's Zod schemas, so a new form field shows up here or fails the test.
 import { SHELF_ENTRIES, SOURCE_BOOK, SOURCE_LABEL, type ShelfCard } from "../shelf-data";
-import { mistakeReportSchema, waitlistSchema } from "../../server/schemas";
 import { NARRATION_NONE } from "./tale-sources.js";
 import TALE_SOURCES from "./tale-sources.json";
 
@@ -84,7 +83,9 @@ export const SOURCE_ROWS: SourceRow[] = buildSourceRows(SHELF_ENTRIES, TALE_SOUR
 /** True when no tale on the page has a voice. */
 export const NO_TALE_HAS_AUDIO = SOURCE_ROWS.every((r) => r.audio === NARRATION_NONE);
 
+// Plain lists (review F-5): importing the server schemas here pulled zod into every content page. tests/unit/MarketingReviewFixesTest.ts
+// and SourcesPageTest.ts pin these lists to the schema keys, so they cannot drift.
 export const PRIVACY = {
-  waitlistFields: Object.keys(waitlistSchema.shape),
-  reportFields: Object.keys(mistakeReportSchema.shape),
+  waitlistFields: ["email", "tier", "institution"],
+  reportFields: ["tale", "beat", "sourcePage", "type", "note"],
 } as const;
