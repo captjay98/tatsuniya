@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import type { AddressInfo } from "node:net";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const DIST = path.join(ROOT, "dist/client");
+const DIST = process.env.TATSU_DIST_SNAPSHOT ?? path.join(ROOT, "dist/client"); // TE-7: the pre-run copy (tests/e2e/global-setup.ts)
 const BUDGET = JSON.parse(fs.readFileSync(path.join(ROOT, "config/marketing.json"), "utf8")).budgets.homeJsGzipBytes as number;
 // The framework entry alone is about 108.8 KB gzipped, so the original 70,000 budget could not be met by lazy loading. The owner
 // accepted this as an exception (docs/decisions.md D39, 24 Nov 2026): `homeJsGzipBytes` was 130,000 against a measured

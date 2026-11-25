@@ -31,9 +31,10 @@ test("the built worker is stamped, precaches the built assets, and a first visit
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
 
-  // A tale with no reader (derived from the shelf gate, PR-9) must hydrate as "not ready", never as the auta-dodo stage the cached shell was built for.
-  const unbuilt = SHELF_ENTRIES.find((e) => e.launch === "locked" && !HAS_READER.has(e.slug));
-  expect(unbuilt, "at least one launch tale has no reader yet").toBeTruthy();
+  // A tale with no reader (derived from the shelf gate, PR-9; a stretch tale once all seven launch tales have readers) must hydrate
+  // as "not ready", never as the auta-dodo stage the cached shell was built for.
+  const unbuilt = SHELF_ENTRIES.find((e) => !HAS_READER.has(e.slug));
+  expect(unbuilt, "at least one catalogue tale has no reader yet").toBeTruthy();
   await page.goto(`/tales/${unbuilt!.slug}/read`);
   await expect(page.locator("#reader-root")).toHaveAttribute("data-status", "missing", { timeout: 15_000 });
   await expect(page.getByText("This tale is not ready to read yet.")).toBeVisible();

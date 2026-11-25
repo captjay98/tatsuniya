@@ -1,6 +1,8 @@
 // auta-dodo r5 F3 (PL-6, READ-R19): on phones the figure each beat names must be on screen, in the clear band between the
 // header and the HUD (not behind the caption), measured from the painted plate's real box in the browser.
 // Plate points (fractions of the 1376x768 plate) read from art/auta-dodo plates and the dawn cutout's alpha box.
+// Court plate (D41, measured on a 10% yellow grid composite in magick, 25 Nov): the seated King's torso is at about
+// x 940, y 350 of 1376x768 (0.68, 0.46); the boy holding the tail stands at about x 570, y 480 (0.41, 0.62).
 import { test, expect, type Page } from "@playwright/test";
 import { openReader, watch, setFright } from "./reader-helpers";
 
@@ -12,10 +14,14 @@ const FIGURES: Record<number, { name: string; x: number; y: number }> = {
   10: { name: "the dead Dodo's head", x: 0.7, y: 0.6 },
   11: { name: "the dead Dodo's head", x: 0.7, y: 0.6 },
   12: { name: "the dead Dodo's head", x: 0.7, y: 0.6 },
-  13: { name: "the King", x: 0.77, y: 0.56 },
-  14: { name: "the King", x: 0.77, y: 0.56 },
+  13: { name: "the King", x: 0.68, y: 0.46 },
+  14: { name: "the King", x: 0.68, y: 0.46 },
   16: { name: "Auta", x: 0.3, y: 0.62 },
 };
+
+const BOY = { name: "the tail the boy holds", x: 0.52, y: 0.6 };
+// The boy himself (x 0.41) and the King (x 0.68) are 0.27 of the plate apart, 418 px at phone scale (plate about 1548 px
+// wide, 360 px visible): they cannot both be framed at 360 wide, so the second figure is the tail he holds out toward the King.
 
 async function figureOnScreen(page: Page, fx: number, fy: number) {
   return page.evaluate(([fx, fy]) => {
@@ -47,10 +53,12 @@ for (const vp of [{ width: 360, height: 800 }, { width: 390, height: 844 }]) {
         const fig = FIGURES[n];
         if (!fig) continue;
         await page.waitForTimeout(1100); // the camera transition is 950 ms
-        const p = await figureOnScreen(page, fig.x, fig.y);
-        const inX = p.x >= 8 && p.x <= p.w - 8;
-        const inY = p.y >= p.top + 8 && p.y <= p.bottom - 8;
-        if (!inX || !inY) misses.push(`beat ${n}: ${fig.name} at ${p.x.toFixed(0)},${p.y.toFixed(0)}; band y ${p.top.toFixed(0)}-${p.bottom.toFixed(0)}, w ${p.w}`);
+        for (const f of [fig, ...(n === 13 || n === 14 ? [BOY] : [])]) {
+          const p = await figureOnScreen(page, f.x, f.y);
+          const inX = p.x >= 8 && p.x <= p.w - 8;
+          const inY = p.y >= p.top + 8 && p.y <= p.bottom - 8;
+          if (!inX || !inY) misses.push(`beat ${n}: ${f.name} at ${p.x.toFixed(0)},${p.y.toFixed(0)}; band y ${p.top.toFixed(0)}-${p.bottom.toFixed(0)}, w ${p.w}`);
+        }
       }
       expect(misses).toEqual([]);
       expect(problems).toEqual([]);

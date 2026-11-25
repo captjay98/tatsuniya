@@ -41,17 +41,21 @@ test.describe("a tale with text", () => {
   });
 });
 
-test("baby-witch-town says the worst is told through darkness and sound and never drawn, and is Coming with no Read", async ({ page }) => {
+// baby-witch-town is compiled (all seven launch tales are): it is a readable tale, not Coming.
+test("baby-witch-town says the worst is told through darkness and sound and never drawn, and is readable", async ({ page }) => {
   await page.goto("/tales/baby-witch-town");
   await expect(page.locator("[data-dark-sentence]")).toContainText("told through darkness and sound and is never drawn");
-  await expect(page.locator("[data-coming]")).toBeVisible();
-  await expect(page.locator('[data-coming] a[href="/pricing#night"]')).toBeVisible();
-  await expect(page.getByRole("link", { name: "Read", exact: true })).toHaveCount(0);
-  await expect(page.locator('[data-mkt-media="plate"]')).toHaveCount(0);
+  await expect(page.locator("[data-coming]")).toHaveCount(0);
+  await expect(page.locator("a.shelf-read.is-primary")).toHaveText("Read");
 });
 
+// The Coming tale is derived: the first catalogue stretch tale with no compiled file in public/data/tales.
+const STRETCH_SLUGS = ["goat-hyena", "gizo-hyena-cubs", "gizo-lion"];
+const COMING = STRETCH_SLUGS.filter((s) => !fs.existsSync(`public/data/tales/${s}.json`));
+
 test("a stretch tale is Coming with the waitlist link", async ({ page }) => {
-  await page.goto("/tales/gizo-lion");
+  expect(COMING.length).toBeGreaterThan(0);
+  await page.goto(`/tales/${COMING[0]}`);
   await expect(page.locator("[data-coming]")).toContainText("Coming");
   await expect(page.locator('a[href="/pricing#night"]')).toBeVisible();
 });

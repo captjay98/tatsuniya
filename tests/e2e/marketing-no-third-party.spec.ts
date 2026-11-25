@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import type { AddressInfo } from "node:net";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const DIST = path.join(ROOT, "dist/client");
+const DIST = process.env.TATSU_DIST_SNAPSHOT ?? path.join(ROOT, "dist/client"); // TE-7: the pre-run copy (tests/e2e/global-setup.ts)
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json" };
 const CONTROL = "/__control.html";
 const TRACKERS = /google-analytics|googletagmanager|gtag\(|plausible|fathom|segment\.|mixpanel|hotjar|sentry|facebook\.net|doubleclick|fonts\.googleapis|fonts\.gstatic|cdn\.|unpkg|jsdelivr|cloudflareinsights|clarity\.ms/i;

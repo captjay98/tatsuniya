@@ -1,7 +1,7 @@
 // IFACE 11.1 (IFACE-R11.1, IFACE-R11.2; IFACE-P15). The mutation test: change one block, or one code constant, in a temp copy of the
 // files and expect the gate to exit 1 and name what drifted; and `verify-interfaces` is a built step of the gate. Nothing in the real
-// tree is written: every mutation is in os.tmpdir(). The gate today is scripts/verify.mjs (`npm run verify`); scripts/gate.mjs (TATSU 2.1)
-// is not built, which is pinned as a named DRIFT test with its docs/spec-issues.md entry (IFACE 11.1).
+// tree is written: every mutation is in os.tmpdir(). The build gate is scripts/verify.mjs (`npm run verify`); scripts/gate.mjs (TATSU 2.1, the seven R5.1 commands)
+// is built and pinned by the last test below (IFACE 11.1; the earlier DRIFT entry in docs/spec-issues.md is resolved).
 // Run: node --test scripts/tests/interfaces-drift.test.mjs
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
@@ -116,12 +116,21 @@ test("mutation 5: one code constant changed in a temp tree -> a pin test exits 1
   assert.match(bad.stdout, /context7: @upstash\/context7-mcp@\^4\.7\.3 is name@x\.y\.z|exact version/);
 });
 
-test("DRIFT IFACE 11.1: scripts/gate.mjs (TATSU 2.1) is not built, so the gate that runs verify-interfaces is scripts/verify.mjs", () => {
+test("IFACE 11.1: scripts/gate.mjs (TATSU 2.1) is built, runs verify-interfaces, and exits 1 naming the drifted block", async () => {
   const gate = path.join(root, "scripts/gate.mjs");
-  if (fs.existsSync(gate)) {
-    assert.match(fs.readFileSync(gate, "utf8"), /verify-interfaces/, "a built gate.mjs must run verify-interfaces");
-    return;
-  }
-  assert.match(fs.readFileSync(path.join(root, "docs/spec-issues.md"), "utf8"), /IFACE 11\.1 DRIFT/);
-  assert.match(fs.readFileSync(path.join(root, ".kiro/specs/tatsuniya/tasks.md"), "utf8"), /- \[[ x]\] 2\.1 Add `scripts\/gate\.mjs`/);
+  assert.ok(fs.existsSync(gate), "scripts/gate.mjs exists");
+  const { GATE_COMMANDS } = await import("../gate.mjs");
+  const vi = GATE_COMMANDS.find((c) => c.command === "node scripts/verify-interfaces.mjs");
+  assert.ok(vi, "gate.mjs runs node scripts/verify-interfaces.mjs");
+  assert.deepEqual(vi.cmd, [node, "scripts/verify-interfaces.mjs"]);
+  const t = docTree();
+  edit(t, "docs/interfaces.md", (s) => s.replace("<!-- iface:cli -->", "<!-- removed -->"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "iface-gate-"));
+  tmps.push(dir);
+  const steps = path.join(dir, "steps.json");
+  fs.writeFileSync(steps, JSON.stringify([{ command: "node scripts/verify-interfaces.mjs", cmd: [node, "scripts/verify-interfaces.mjs", "--root", t] }]));
+  const r = spawnSync(node, ["scripts/gate.mjs", "--steps", steps, "--out", path.join(dir, "last.json")], { cwd: root, encoding: "utf8" });
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /cited block "cli"/);
+  assert.match(r.stdout, /FAIL node scripts\/verify-interfaces\.mjs \(exit 1\)/);
 });

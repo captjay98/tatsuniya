@@ -107,10 +107,10 @@ describe("MKT-R5.3: the dark-tale sentence", () => {
 
 describe("MKT-R5.4: a tale with no text is Coming", () => {
   const uncompiled = SHELF_ENTRIES.map((e) => e.slug).filter((s) => !COMPILED.includes(s));
-  it("the Coming set is every catalogue tale without a compiled file, and includes the heaviest tale and a stretch tale", () => {
-    expect(uncompiled).toContain("baby-witch-town");
-    expect(uncompiled).toContain("gizo-lion");
+  it("the Coming set is derived (catalogue tales with no compiled file): non-empty, and no compiled tale is in it", () => {
+    expect(uncompiled.length).toBeGreaterThan(0);
     for (const s of COMPILED) expect(uncompiled).not.toContain(s);
+    for (const s of uncompiled) expect(COMPILED).not.toContain(s);
   });
   for (const slug of uncompiled) {
     it(`${slug}: Coming, a waitlist link, no Read, no plate, no Hausa`, () => {

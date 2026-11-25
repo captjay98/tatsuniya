@@ -112,7 +112,10 @@ describe("review S-5, S-6, S-9 of marketing-site 6.x: the answers count what exi
       if (PREVIEWS[e.slug]) expect(a, e.title.en).toMatch(new RegExp(`${e.title.en}[^.]*free to read`));
       else expect(a, e.title.en).not.toMatch(new RegExp(`${e.title.en}[^.]*free to read`));
     }
-    expect(a).toContain("Coming");
+    // PR-9: "Coming" appears if and only if a free-tier tale has no preview (the same PREVIEWS gate FaqPage reads).
+    const unbuiltFree = (FREE_TIER as string[]).filter((s) => !PREVIEWS[s]);
+    if (unbuiltFree.length > 0) expect(a).toContain("Coming");
+    else expect(a).not.toContain("Coming");
   });
   it("'Can a class use it?' counts the tales that have text, not 'each tale'", () => {
     const a = byQ("Can a class use it?").a;

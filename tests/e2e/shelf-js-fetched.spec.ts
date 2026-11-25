@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import type { AddressInfo } from "node:net";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const DIST = path.join(ROOT, "dist/client");
+const DIST = process.env.TATSU_DIST_SNAPSHOT ?? path.join(ROOT, "dist/client"); // TE-7: the pre-run copy (tests/e2e/global-setup.ts)
 const BUDGET = JSON.parse(fs.readFileSync(path.join(ROOT, "config/marketing.json"), "utf8")).budgets.otherJsGzipBytes as number;
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".avif": "image/avif", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json" };
 
@@ -50,6 +50,13 @@ const gzTotal = (seen: Map<string, string>) => [...seen.values()].reduce((n, b) 
 const PAGES: { path: string; ready: string }[] = [
   { path: "/shelf", ready: ".shelf[data-ready=true]" },
   { path: "/tales/auta-dodo", ready: "h1" },
+  // Review S-1 of marketing 7.1 to 7.4: every other built marketing route gets the same fetched-bytes gate (/ has home-js-fetched).
+  { path: "/faq", ready: "h1" },
+  { path: "/pricing", ready: "h1" },
+  { path: "/sources", ready: "h1" },
+  { path: "/how-its-made", ready: "h1" },
+  { path: "/judges", ready: "h1" },
+  { path: "/tales", ready: "h1" },
 ];
 
 for (const p of PAGES) {

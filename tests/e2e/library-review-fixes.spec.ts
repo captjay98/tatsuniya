@@ -1,5 +1,6 @@
 // LIB review follow-ups (23 Nov 2026): SF-1 landing links, SF-2 Family Mode banner, SF-3 credit lines, SF-6 first fright level.
 import { test, expect, type Page } from "@playwright/test";
+import { HAS_READER, SHELF_ENTRIES } from "../../src/lib/shelf-data";
 
 const SIZES = [{ width: 360, height: 800 }, { width: 1440, height: 900 }];
 
@@ -43,8 +44,11 @@ for (const vp of SIZES) {
     });
 
     test("SF-1: a Coming tale's landing page has no Read link", async ({ page }) => {
-      await page.goto("/tales/water-of-ladi");
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Water of Ladi");
+      // Derived from the shelf gate (PR-9): the first catalogue tale with no reader (a stretch tale once all seven launch tales have one).
+      const coming = SHELF_ENTRIES.find((e) => !HAS_READER.has(e.slug));
+      expect(coming, "at least one catalogue tale is Coming").toBeTruthy();
+      await page.goto(`/tales/${coming!.slug}`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(coming!.title.en);
       await expect(page.locator("[data-status-badge]")).toHaveText("Coming");
       await expect(page.getByRole("link", { name: "Read" })).toHaveCount(0);
       await expect(page.getByRole("link", { name: "Back to the shelf" })).toHaveAttribute("href", "/shelf");

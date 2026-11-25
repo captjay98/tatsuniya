@@ -57,6 +57,10 @@ describe("smoothTo", () => {
 describe("calmReason", () => {
   const base = { prefersReducedMotion: false, settingsJson: null as string | null, stored: null as string | null };
   it("is null (live) for a fresh profile", () => { expect(calmReason(base)).toBeNull(); });
+  it("is Calm for reduced data (MKT 7.7, MKT-R13.5), and Reduced Motion still wins the label", () => {
+    expect(calmReason({ ...base, prefersReducedData: true })).toBe("reduced-data");
+    expect(calmReason({ ...base, prefersReducedData: true, prefersReducedMotion: true })).toBe("reduced-motion");
+  });
   it("Reduced Motion in the system, in the app settings, Gentle and the stored Calm control each give Calm", () => {
     expect(calmReason({ ...base, prefersReducedMotion: true })).toBe("reduced-motion");
     expect(calmReason({ ...base, settingsJson: JSON.stringify({ reducedMotion: true }) })).toBe("reduced-motion");

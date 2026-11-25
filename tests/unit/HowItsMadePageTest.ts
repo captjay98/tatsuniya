@@ -74,7 +74,7 @@ describe("MKT-R6.7 and MKT-P17: derived from the catalogue and the review fields
     expect(without.length).toBeGreaterThan(0);
     for (const x of m.rows.filter((x) => compiled.includes(x.slug))) expect(x.text).not.toBe("Coming");
     for (const x of without) expect(x.text).toBe("Coming");
-    const r = without.find((x) => x.slug === "lion-leopard")!;
+    const r = without[0]!;
     expect(r.pages).toBe("not recorded");
     expect(r.reviewer).toBe("not recorded");
     expect(r.brief).toBe("not recorded");
@@ -91,8 +91,10 @@ describe("MKT-R6.7 and MKT-P17: derived from the catalogue and the review fields
     const signed = { ...PREVIEWS, "auta-dodo": { ...PREVIEWS["auta-dodo"]!, review: { status: "reviewed", by: "A. Reviewer" } } };
     const r = howItsMadeModel(SHELF_ENTRIES, signed, SOURCE_ROWS).rows.find((x) => x.slug === "auta-dodo")!;
     expect(r.reviewer).toBe("A. Reviewer");
-    const other = howItsMadeModel(SHELF_ENTRIES, signed, SOURCE_ROWS).rows.find((x) => x.slug === "lion-leopard")!;
-    expect(other.reviewer).toBe("not recorded");
+    // PR-9: no hard-coded slug. Every row except the one signed above must still say "not recorded".
+    const others = howItsMadeModel(SHELF_ENTRIES, signed, SOURCE_ROWS).rows.filter((x) => x.slug !== "auta-dodo");
+    expect(others.length).toBeGreaterThan(0);
+    for (const other of others) expect(other.reviewer).toBe("not recorded");
     expect(m.namedReviewers).toBe(0);
     expect(t).toMatch(/0 of \d+ .* named Hausa reviewer/);
   });
