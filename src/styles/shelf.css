@@ -36,6 +36,11 @@
 .shelf-card.is-coming { opacity: 0.92; }
 .shelf-empty { border: 1px dashed var(--ochre); border-radius: 8px; padding: 16px; color: var(--bone-dim); }
 .shelf-note { color: var(--bone-dim); font-size: 0.875rem; margin-top: 24px; }
+.shelf-skip { position: absolute; left: 8px; top: 0; z-index: 10; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; background: var(--lamp); color: var(--soot); border-radius: 6px; transform: translateY(-120%); }
+.shelf-skip:focus { transform: none; }
+.shelf-foot { padding: 0 16px 24px; max-width: 60rem; margin: 0 auto; }
+.shelf-foot .shelf-note { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.shelf-foot .shelf-note a { min-width: 44px; justify-content: center; padding: 0 8px; }
 .shelf-clear { margin-top: 16px; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--danger); background: transparent; color: var(--bone); font: inherit; font-size: 0.9375rem; cursor: pointer; }
 .shelf-clear:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
 .shelf-status { color: var(--bone-dim); font-size: 0.9375rem; margin: 8px 0 0; }

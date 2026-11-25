@@ -17,6 +17,12 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+/judges
+  X-Robots-Tag: noindex
+
+/judges/*
+  X-Robots-Tag: noindex
+
 /sw.js
   Service-Worker-Allowed: /
 

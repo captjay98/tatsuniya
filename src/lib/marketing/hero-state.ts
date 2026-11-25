@@ -56,15 +56,16 @@ export function heroLuminance(t: number, live: boolean): number {
   return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 1;
 }
 
-export type CalmReason = "reduced-motion" | "gentle" | "chosen" | "unreadable-settings";
+export type CalmReason = "reduced-motion" | "reduced-data" | "gentle" | "chosen" | "unreadable-settings";
 
 /**
  * Why the hero must be Calm, or null when the live hero may run. Fails closed: settings we cannot read give Calm.
  * @param settingsJson the raw `tatsuniya.settings.v2` string, or null when absent
  * @param stored the raw value of CALM_KEY, or null
  */
-export function calmReason(i: { prefersReducedMotion: boolean; settingsJson: string | null; stored: string | null }): CalmReason | null {
+export function calmReason(i: { prefersReducedMotion: boolean; prefersReducedData?: boolean; settingsJson: string | null; stored: string | null }): CalmReason | null {
   if (i.prefersReducedMotion) return "reduced-motion";
+  if (i.prefersReducedData) return "reduced-data"; // MKT-R13.5: no hero sequence, no preloaded trailer
   if (i.stored === "1") return "chosen";
   if (i.settingsJson !== null) {
     let s: unknown;

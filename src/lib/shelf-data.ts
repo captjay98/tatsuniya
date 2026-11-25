@@ -1,11 +1,12 @@
 // The shelf's list until `compile-tales` writes public/data/tales/index.json (docs/interfaces.md 1.2). LIB 2.1.
 // Every value below comes from corpus/candidates.json (title, night, minutes, flags, launch) or from the D22 pins in
 // scripts/lib/catalogue.mjs (order, free tier); tests/unit/ShelfDataTest.ts fails if they drift apart.
-// Nothing here is a claim the build cannot back: only `auta-dodo` has a reader (a Modern Boko draft, text only);
+// Nothing here is a claim the build cannot back: only tales in HAS_READER (each passed its tale-auditor audit) have a reader (a Modern Boko draft);
 // every other tale is "Coming". The Hausa title is empty for every tale: the only one on disk (public/demo/auta-dodo.json) is an
 // unreviewed Modern Boko draft, and the label guard (MKT 1.3) allows lang="ha" text only as a signed or catalogue line it is given.
 // Fright levels are placeholders pending corpus/launch.json (docs/spec-issues.md, 23 Nov 2026).
 import type { ShelfEntry } from "./library";
+import TALE_SOURCES from "./sources/tale-sources.json" with { type: "json" };
 
 export interface ShelfCard extends ShelfEntry {
   title: { ha: string; en: string };
@@ -32,9 +33,11 @@ const STRETCH: Seed[] = [
 ];
 const FREE = new Set(["auta-dodo", "gizo-greedy-birds", "lion-leopard"]);
 
-// Tales with a reader (a Modern Boko draft). gizo-greedy-birds: every beat carries synthetic Gemini audio (checked by ShelfDataTest).
-export const HAS_READER = new Set(["auta-dodo", "gizo-greedy-birds"]);
-const SYNTHETIC_GEMINI = new Set(["gizo-greedy-birds"]);
+// Tales with a reader (a Modern Boko draft, never reviewed or complete). Gate for the reader link; a tale-auditor verdict per tale lives in
+// docs/RUN-LEDGER.json, and this list claims none (baby-witch-town has no recorded audit verdict yet). The audio badge is not listed here: it is derived
+// from the compiled tale's own beats (scripts/sources-facts.mjs writes `shelfBadge`; PR-9), the same rule the reader badge follows.
+export const HAS_READER = new Set(["auta-dodo", "gizo-greedy-birds", "lion-leopard", "dodo-magic-door", "water-of-ladi", "cheated-death", "baby-witch-town"]);
+const FACTS = TALE_SOURCES as Record<string, { shelfBadge?: string } | undefined>;
 
 const card = (s: Seed, i: number, launch: "locked" | "stretch"): ShelfCard => ({
   slug: s.slug,
@@ -43,7 +46,7 @@ const card = (s: Seed, i: number, launch: "locked" | "stretch"): ShelfCard => ({
   launch,
   order: i + 1,
   free: launch === "locked" && FREE.has(s.slug),
-  audioBadge: SYNTHETIC_GEMINI.has(s.slug) ? "synthetic voice (Gemini)" : "Text preview",
+  audioBadge: FACTS[s.slug]?.shelfBadge ?? "Text preview",
   provenanceLabel: HAS_READER.has(s.slug) ? "Modern Boko draft" : "Coming",
   packBytes: 0,
   title: { ha: s.ha ?? "", en: s.en },

@@ -58,7 +58,7 @@ export function TrailerPlayer() {
       if (r.ok) settingsJson = r.json; else unreadable = true;
     } catch { unreadable = true; }
     if (mine !== turn.current) return;
-    const r = unreadable ? "unreadable-settings" : calmReason({ prefersReducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, settingsJson, stored });
+    const r = unreadable ? "unreadable-settings" : calmReason({ prefersReducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, prefersReducedData: matchMedia("(prefers-reduced-data: reduce)").matches, settingsJson, stored });
     setReason(r ?? (sessionCalm.current ? "chosen" : null));
     setReady(true);
   }, []);

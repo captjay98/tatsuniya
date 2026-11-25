@@ -60,7 +60,7 @@ export function HowItsMadePage() {
         <section aria-labelledby="hm-sources">
           <h2 id="hm-sources">The sources</h2>
           <p>The tales come from R. S. Rattray, Hausa Folk-Lore (1913), told by Malam Shaihu, and A. J. N. Tremearne, Hausa Superstitions and Customs (1913) and Hausa Folk-Tales (1914). The 1913 and 1914 texts and scans are in the public domain.</p>
-          <ul>
+          <ul className="mkt-list">
             {m.scans.map((l) => <li key={l.href}><a href={l.href} rel="noopener noreferrer">{scanName(l)}</a></li>)}
           </ul>
           <p>The line for each tale, with its pages and narration, is on the <a href="/sources">Sources page</a>.</p>

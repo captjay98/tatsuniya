@@ -10,14 +10,22 @@
   main { max-width: 32rem; margin: 0 auto; padding: 4rem 1.25rem; }
   h1 { font-size: 1.5rem; font-weight: 400; margin: 0 0 1rem; }
   a { display: inline-block; min-width: 44px; min-height: 44px; padding: 0.6rem 0; color: #f6d58a; }
+  .skip { position: absolute; left: 0.5rem; top: 0; transform: translateY(-120%); background: #f6d58a; color: #09070a; padding: 0.6rem 1rem; }
+  .skip:focus { transform: none; }
+  header { max-width: 32rem; margin: 0 auto; padding: 0.5rem 1.25rem 0; }
+  header a { font-weight: 600; text-decoration: none; }
+  footer { max-width: 32rem; margin: 0 auto; padding: 0 1.25rem 2rem; font-size: 0.875rem; color: #cbbfae; }
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="/">Tatsuniya</a></header>
+<main id="main">
   <h1>This page needs a connection</h1>
   <p>You are offline, and this page was not saved on this device. Tales you have already opened or downloaded are still on the shelf.</p>
   <p><a href="/shelf">Go to the shelf</a></p>
   <p><a href="/">Tatsuniya home</a></p>
 </main>
+<footer><p>The 1913 and 1914 texts and scans are in the public domain.</p></footer>
 </body>
 </html>

@@ -17,19 +17,19 @@ export const HOME = {
         n: "One",
         title: "Choose a tale and how dark",
         text: "Pick a tale, then Gentle, Night, Full Dark or Nightmare. A first visit starts at Night.",
-        media: { kind: "plate", avif: "art/auta-dodo/town.avif", webp: "art/auta-dodo/town.webp", alt: "A walled Hausa town at night. Doors are shut, round mud grain bins stand in the yards, and a small ember glow shows at the left. Beyond the last wall the dark is empty.", label: "AI-assisted art", caption: "The town, from Auta and the Dodo." },
+        media: { kind: "plate", avif: "art/auta-dodo/town.avif", webp: "art/auta-dodo/town.webp", alt: "A lane through a walled Hausa town at night. Wooden gates are shut, thatched round mud grain bins stand behind the walls, bare thorn trees rise over them, and one wall torch burns at the left. The lane bends away into empty dark on the right.", label: "AI-assisted art", caption: "The town, from Auta and the Dodo." },
       },
       {
         n: "Two",
         title: "Read the Hausa line with the English line",
         text: "Each line has the modern Hausa spelling with the English beside it. The Hausa is a draft until a Hausa reader signs it.",
-        media: { kind: "plate", avif: "art/auta-dodo/compound.avif", webp: "art/auta-dodo/compound.webp", alt: "A mud-walled yard at night. A small boy sits on a mat with his back to us. In the doorway of the house an old woman, only a dark shape, holds up one hand. A faint ember glows inside.", label: "AI-assisted art", caption: "A compound, from Auta and the Dodo." },
+        media: { kind: "plate", avif: "art/auta-dodo/compound.avif", webp: "art/auta-dodo/compound.webp", alt: "A cracked mud-walled yard at night. At the left a wide doorway is black inside. At the right a small lit doorway shows two dark figures, a grown woman and a child, sitting close by a lamp, with two clay pots outside.", label: "AI-assisted art", caption: "A compound, from Auta and the Dodo." },
       },
       {
         n: "Three",
         title: "Light the lamp and hear it",
         text: "Drag the lamp to see what is in the dark. Sound starts only when you press play, and the tale reads fully with sound off.",
-        media: { kind: "plate", avif: "art/auta-dodo/lair.avif", webp: "art/auta-dodo/lair.webp", alt: "A small fire burns low in a mud porch, with seven round stones lying in the embers. Ahead, a tall dark archway opens onto thorn trees and a night sky.", label: "AI-assisted art", caption: "The porch, from Auta and the Dodo." },
+        media: { kind: "plate", avif: "art/auta-dodo/lair.avif", webp: "art/auta-dodo/lair.webp", alt: "Inside a cracked mud porch, a low fire burns with seven round stones set in its embers. At the right a tall arch opens onto black thorn bushes.", label: "AI-assisted art", caption: "The porch, from Auta and the Dodo." },
       },
       {
         n: "Four",

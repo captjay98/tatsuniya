@@ -54,7 +54,7 @@ export function LampHero({ children }: { children?: ReactNode }) {
     if (turn !== decideTurn.current) return; // a later decision supersedes this one
     const r = unreadable
       ? "unreadable-settings"
-      : calmReason({ prefersReducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, settingsJson, stored });
+      : calmReason({ prefersReducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, prefersReducedData: matchMedia("(prefers-reduced-data: reduce)").matches, settingsJson, stored });
     setReason(r ?? (sessionCalm.current ? "chosen" : null));
     setReady(true);
   }, []);

@@ -12,7 +12,11 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#09070a" },
       { title: "Tatsuniya" },
     ],
-    links: [{ rel: "manifest", href: "/manifest.webmanifest" }, { rel: "icon", type: "image/png", href: "/icons/icon-192.png" }, { rel: "apple-touch-icon", href: "/icons/icon-192.png" }],
+    links: [
+      { rel: "manifest", href: "/manifest.webmanifest" }, { rel: "icon", type: "image/png", href: "/icons/icon-192.png" }, { rel: "apple-touch-icon", href: "/icons/icon-192.png" },
+      // MKT-R13.6: the three faces the first paint uses are fetched with the page, so the text does not reflow when they arrive.
+      ...["gentium-plus-400-normal-latin", "gentium-plus-400-italic-latin", "gentium-plus-700-normal-latin", "cormorant-garamond-500-normal-latin"].map((f) => ({ rel: "preload", as: "font", type: "font/woff2", href: `/fonts/${f}.woff2`, crossOrigin: "anonymous" as const })),
+    ],
   }),
   component: RootComponent,
 });

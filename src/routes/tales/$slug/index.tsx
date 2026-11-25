@@ -26,7 +26,11 @@ export const Route = createFileRoute("/tales/$slug/")({
   notFoundComponent: NotFound,
   head: ({ params }) => {
     const page = taleSeo(params.slug);
-    return page ? seoHead(page, undefined, `/tales/${params.slug}`) : { meta: [{ title: "Tale · Tatsuniya" }] };
+    // The preview quotes Hausa with hooked letters, which come from the latin-ext face: fetch it with the page so the line does not reflow.
+    const ext = { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/gentium-plus-400-normal-latin-ext.woff2", crossOrigin: "anonymous" as const };
+    if (!page) return { meta: [{ title: "Tale · Tatsuniya" }] };
+    const h = seoHead(page, undefined, `/tales/${params.slug}`);
+    return { ...h, links: [...(h.links ?? []), ext] };
   },
 });
 
@@ -50,6 +54,7 @@ function Landing() {
   const ld = creativeWorkLd(slug); // MKT 7.2: rendered in the page, so the head (in the entry chunk) stays small
   return (
     <div className="shelf" data-landing={t.slug}>
+      <a className="shelf-skip" href="#main">Skip to content</a>
       <header className="shelf-head">
         <a className="shelf-brand" href="/">Tatsuniya</a>
         <div className="shelf-head-actions">
@@ -57,7 +62,7 @@ function Landing() {
           <SettingsSheet taleLevel={t.frightLevel} />
         </div>
       </header>
-      <main>
+      <main id="main">
         {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldString(ld) }} />}
         <h1>{t.title}</h1>
         {t.readHref && <p className="shelf-source" data-draft-label><strong>{t.status}</strong></p>}

@@ -18,6 +18,7 @@ export const HERO = {
   lampGroup: "The lamp. Drag it, or use the arrow keys, to see what the light finds.",
   calmWhy: {
     "reduced-motion": "Calm is on because Reduced Motion is set.",
+    "reduced-data": "Calm is on because your device asks to save data.",
     gentle: "Calm is on because Gentle is chosen.",
     "unreadable-settings": "Calm is on because your settings could not be read.",
     chosen: "Calm is on, as you chose.",
@@ -26,7 +27,7 @@ export const HERO = {
   plate: {
     avif: "art/auta-dodo/lair.avif",
     webp: "art/auta-dodo/lair.webp",
-    alt: "A small fire burns low in a mud porch, with seven round stones lying in the embers. Ahead, a tall dark archway opens onto thorn trees and a night sky. A tall dark shape stoops outside the arch, head turned away, with two faint ember points for eyes.",
+    alt: "Inside a cracked mud porch, a low fire burns with seven round stones set in its embers. At the right a tall arch opens onto black thorn bushes. When the lamp finds it, a gaunt horned shape stoops by the arch with its head bowed and its face unseen.",
   },
   // The cutout is the same scene's own layer, drawn in the aperture only (PL-2: same 1376x768 canvas as the plate).
   creature: {

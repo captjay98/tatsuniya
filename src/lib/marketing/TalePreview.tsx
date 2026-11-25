@@ -38,7 +38,7 @@ export function TalePreview({ slug, withNotes = true }: { slug: string; withNote
             <figure className="mkt-preview-plate" data-mkt-media="plate" data-mkt-label="AI-assisted art">
               <picture>
                 <source srcSet={`/${p.plate.avif}`} type="image/avif" />
-                <img src={`/${p.plate.webp}`} alt={p.plate.alt} loading="lazy" decoding="async" draggable={false} />
+                <img src={`/${p.plate.webp}`} alt={p.plate.alt} loading={withNotes ? "lazy" : "eager"} fetchPriority={withNotes ? undefined : "high"} decoding="async" draggable={false} />
               </picture>
               <figcaption>The first scene. <span className="mkt-label">AI-assisted art</span></figcaption>
             </figure>

@@ -132,6 +132,14 @@
   .mkt-hero-lit { filter: none; }
 }
 
+/* MKT 7.7 (MKT-R13.5): a device that asks to save data gets the still hero and no lamp-reveal or hint motion (the script half is calmReason). */
+@media (prefers-reduced-data: reduce) {
+  .mkt-hero-hint { display: none; }
+  .mkt-hero-lit { filter: none; }
+  .mkt *, .mkt *::before, .mkt *::after { animation: none !important; transition: none !important; }
+  .mkt-preview-plate picture { -webkit-mask-image: none; mask-image: none; }
+}
+
 /* The trailer (MKT 5.4; MKT-R3.5, R3.6, R17.2). A poster first; the stage is drawn by TrailerStage only after a press. The live cut lights
    each plate through a lamp circle (--mkt-tr-x, --mkt-tr-y, --mkt-tr-open set by the script); the Calm cut shows the plate whole and cross-fades. The one
    brightness spike (data-peak, 250 ms, once) never runs in the Calm cut, and the reduced-motion rule below removes it as well. */
@@ -205,6 +213,8 @@
 .mkt-step-media, .mkt-preview-plate { margin: 0; display: flex; flex-direction: column; gap: var(--mkt-space-1); }
 .mkt-step-media picture, .mkt-preview-plate picture { display: block; overflow: hidden; border-radius: var(--mkt-radius); background: var(--soot); }
 .mkt-step-media img, .mkt-preview-plate img { display: block; width: 100%; max-width: 100%; height: auto; }
+/* MKT-R13.6: every plate is a 1376x768 canvas (lessons PL-2), so the box is reserved before the image arrives and nothing below it moves. */
+.mkt-step-media picture, .mkt-preview-plate picture { aspect-ratio: 1376 / 768; }
 .mkt-step-media figcaption, .mkt-preview-plate figcaption { color: var(--bone-dim); font-size: var(--mkt-small); }
 /* MKT-R5.2: a short lamp-reveal on the preview plate (review S-10). A lamp-shaped mask opens once from the lamp's place and stays
    open; no flash, no loop, no sound. Reduced Motion (system or in-app) shows the static, fully lit plate. */

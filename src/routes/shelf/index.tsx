@@ -90,6 +90,7 @@ function Shelf() {
 
   return (
     <div className="shelf" data-ready={ready ? "true" : undefined}>
+      <a className="shelf-skip" href="#main">Skip to content</a>
       <header className="shelf-head">
         <a className="shelf-brand" href="/">Tatsuniya</a>
         <div className="shelf-head-actions">
@@ -97,7 +98,7 @@ function Shelf() {
           <a className="shelf-pill" href="/judges">90s Tour</a>
         </div>
       </header>
-      <main>
+      <main id="main">
         <h1>Tonight's tales</h1>
         <p className="shelf-lede">Hausa night tales from 1913 and 1914, with the printed page beside the text.</p>
         <p className="shelf-count">
@@ -148,9 +149,13 @@ function Shelf() {
             </div>
           )}
           {cleared && <p className="shelf-status" role="status" data-clear-status>{cleared}</p>}
-          {saveFailed && <p className="shelf-status" role="status" data-save-failed>Could not save this choice. It applies until you leave this page.</p>}
+          {/* Review S-2 (UI-12): the live region is always in the page; only its text changes, so the failure is announced. */}
+          <p className="shelf-status" role="status" data-save-status data-save-failed={saveFailed ? "true" : undefined}>{saveFailed ? "Could not save this choice. It applies until you leave this page." : ""}</p>
         </div>
       </main>
+      <footer className="shelf-foot">
+        <p className="shelf-note"><a href="/sources">About and sources</a> <a href="/how-its-made">How it is made</a> <a href="/faq">FAQ</a> <a href="/pricing">Pricing</a></p>
+      </footer>
     </div>
   );
 }
