@@ -481,7 +481,7 @@ html[data-fright="gentle"] .dodo-eye {
   pointer-events: none;
   background: radial-gradient(
     circle at var(--lamp-x) var(--lamp-y),
-    rgba(226, 154, 79, calc(0.08 + var(--voice-glow) * 0.07)) 0%,
+    rgba(200, 125, 50, calc(0.12 + var(--voice-glow) * 0.07)) 0%,
     rgba(10, 9, 9, 0.14) calc(var(--lamp-inner) * var(--lamp-scale, 1)),
     rgba(8, 6, 5, min(var(--veil-edge), calc(1 - var(--ambient-floor, 0.18)))) calc(var(--lamp-mid) * var(--lamp-scale, 1)),
     rgba(3, 3, 4, calc(1 - var(--ambient-floor, 0.18))) calc(var(--lamp-outer) * var(--lamp-scale, 1))

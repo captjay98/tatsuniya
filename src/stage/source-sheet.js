@@ -55,12 +55,58 @@ export function scanPath(p, slug) {
 
 const isRattray = (tale) => /rattray/i.test(tale?.source?.collection ?? "");
 
-/** The two-up spread label (READ-R7.1). The pages come from the beat's sourcePage and the tale's source.pages. */
+const rangeOf = (text, tag) => {
+  const m = new RegExp(`${tag} (pp?)\\. (\\d+)(?:\\s*[–-]\\s*(\\d+))?`).exec(text ?? "");
+  return m ? { label: m[3] ? `pp. ${m[2]}–${m[3]}` : `p. ${m[2]}` } : null;
+};
+
+/** The header credit, built from the tale's own source block (d41-reader-r1 F1). */
+export function brandCredit(tale) {
+  const s = tale?.source ?? {};
+  const who = String(s.collectorTranslator || "").trim();
+  const years = s.year && s.hausaYear && s.year !== s.hausaYear ? `${Math.min(s.year, s.hausaYear)}–${Math.max(s.year, s.hausaYear)}` : String(s.year || s.hausaYear || "");
+  const tail = isRattray(tale) && s.author ? `${s.author} (author), ${who} (translator)` : `${who} (collector & translator)`;
+  return `Hausa oral tradition · ${tail}${years ? `, ${years}` : ""}`;
+}
+
+/** The Source sheet title (d41-reader-r1 F1). */
+export function sourceTitle(tale) {
+  const s = tale?.source ?? {};
+  const who = String(s.collectorTranslator || "").trim();
+  const two = s.year && s.hausaYear && s.year !== s.hausaYear;
+  if (isRattray(tale)) return `${s.author ? `${s.author} · ` : ""}${who} · ${s.year} Edition`;
+  return two ? `${who} · ${Math.min(s.year, s.hausaYear)} & ${Math.max(s.year, s.hausaYear)} Editions` : `${who} · ${s.year || s.hausaYear} Edition`;
+}
+
+/** True when both sides of the spread are the same page image (a Rattray tale with no separate Ajami leaf scanned). */
+const onePage = (beat) => {
+  const sp = beat?.sourceSpread || beat?.sourceImages || {};
+  const a = sp.ajamiImg || sp.ajami, b = sp.textImg || sp.text;
+  return Boolean(a && a === b);
+};
+
+/** The heading over the print-to-Boko diff (d41-reader-r1 F3). */
+export function printHeading(tale) {
+  const rat = isRattray(tale);
+  const year = rat ? tale?.source?.year : tale?.source?.hausaYear ?? tale?.source?.year;
+  return `${year} ${rat ? "Romanised" : "Printed"} Hausa → Modern Kano Boko (Draft · needsNativeReview)`;
+}
+
+/**
+ * The two-up spread label (READ-R7.1). It names the edition's page ranges from source.pages (the beat's own page is on the
+ * "This beat" line), and never a placeholder.
+ */
 export function spreadLabel(tale, beat) {
-  if (isRattray(tale)) return "Facing Ajami leaf | 1913 Romanised + English";
-  const ha = /HA p\. (\d+)/.exec(beat?.sourcePage ?? "")?.[1] ?? /HA p\. (\d+)/.exec(tale?.source?.pages ?? "")?.[1] ?? "?";
-  const en = /EN pp?\. ([\d–-]+)/.exec(tale?.source?.pages ?? "")?.[1] ?? "?";
-  return `1914 Hausa p. ${ha} | 1913 English pp. ${en}`;
+  const pages = tale?.source?.pages ?? "";
+  const ha = rangeOf(pages, "HA") ?? rangeOf(beat?.sourcePage, "HA");
+  const en = rangeOf(pages, "EN") ?? rangeOf(beat?.sourcePage, "EN");
+  if (isRattray(tale)) {
+    if (onePage(beat)) return ["1913 Romanised Hausa and English", en && `EN ${en.label}`, ha && `HA ${ha.label}`].filter(Boolean).join(" · ");
+    return "Facing Ajami leaf | 1913 Romanised + English";
+  }
+  const left = ha ? `1914 Hausa ${ha.label}` : "1914 Hausa";
+  const right = en ? `1913 English ${en.label}` : "1913 English";
+  return `${left} | ${right}`;
 }
 
 /**
@@ -110,7 +156,11 @@ export function renderSourceSheet(doc, tale, beat) {
   place(q("src-ajami-box"), boxes.ajami);
   place(q("src-text-box"), boxes.text);
 
-  const leftCap = sp.leftCaption || `Hausa page · ${beat.sourcePage}`;
+  // F3: one scan carries both texts, so it is shown once under one caption, never as a "Hausa" and an "English" page.
+  const single = isRattray(tale) && onePage(beat);
+  const secondLeaf = q("src-text-img").closest(".scan-leaf");
+  if (secondLeaf) secondLeaf.hidden = single;
+  const leftCap = single ? `1913 Romanised Hausa and English page · ${beat.sourcePage}` : sp.leftCaption || `Hausa page · ${beat.sourcePage}`;
   const rightCap = sp.rightCaption || `English page · ${beat.sourcePage}`;
   q("src-left-caption").textContent = leftCap;
   q("src-text-caption").textContent = rightCap;
@@ -119,6 +169,8 @@ export function renderSourceSheet(doc, tale, beat) {
 
   const label = dialog.querySelector(".src-spread-label");
   if (label) label.textContent = spreadLabel(tale, beat);
+  const heading = q("src-print-heading");
+  if (heading) heading.textContent = printHeading(tale);
   const page = dialog.querySelector(".src-beat-page");
   if (page) page.textContent = beat.sourcePage;
 

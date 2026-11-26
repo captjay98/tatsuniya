@@ -44,6 +44,8 @@ const SPIDER_S2: Box = [420, 338, 150, 93];
 const SPIDER_S3: Box = [562, 241, 252, 163];
 const SPIDER_S4: Box = [1100, 310, 144, 104];
 const TWIG_S5: Box = [579, 429, 219, 31];
+// Measured on public/art/gizo-greedy-birds/s5-creature.webp with `magick -alpha extract -trim` (d41-reader-r1 F6): 138x100 at +344+102.
+const SPIDER_S5: Box = [344, 102, 138, 100];
 const MEASURED: Record<string, string> = {
   "s2-creature.webp": "c6d869cf061a690e4f8a763c4c9b99bf47ece559eaf93765da845dd6ec18727e",
   "s3-creature.webp": "8749960e1706869406962b1cf1cc906758cff5a120ad0e88f82287fe3272013e",
@@ -67,12 +69,14 @@ describe("gizo-greedy-birds r1 pass 3: the figures the beats name are in frame a
     expect(SPIDER_S3[2] / PLATE.w).toBeLessThanOrEqual(0.2);
     expect([...PHONES, DESKTOP].flatMap((v) => inView(SPIDER_S3, 5, v))).toEqual([]);
   });
-  it("F8: the twig and its rings sit above the caption shading at 1440 and on phones in beats 8 to 10", () => {
-    const bad = [8, 9, 10].flatMap((n) => [...PHONES, DESKTOP].flatMap((v) => inView(TWIG_S5, n, v)));
+  it("F8: the twig and its rings sit above the caption shading at 1440 and on phones in beats 8 and 10 (beat 9 frames the speaking Spider instead; d41-reader-r1 F6, conflict logged in docs/spec-issues.md)", () => {
+    const bad = [8, 10].flatMap((n) => [...PHONES, DESKTOP].flatMap((v) => inView(TWIG_S5, n, v)));
     expect(bad).toEqual([]);
+    expect([...PHONES, DESKTOP].flatMap((v) => inView(SPIDER_S5, 9, v))).toEqual([]);
+    expect(inView(TWIG_S5, 9, DESKTOP)).toEqual([]);
   });
-  it("the beats keep their scenes (s2 for 2-4, s3 for 5, s4 for 6-7, s5 for 8-10)", () => {
-    expect([2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => beat(n).sceneId)).toEqual(["s2", "s2", "s2", "s3", "s4", "s4", "s5", "s5", "s5"]);
+  it("the beats keep their scenes (s2 for 2-4, s3 for 5, s4 for 6-7, s5 for 8-9, s6 (s5's plate, no spider layer) for 10; d41-reader-r1 F6)", () => {
+    expect([2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => beat(n).sceneId)).toEqual(["s2", "s2", "s2", "s3", "s4", "s4", "s5", "s5", "s6"]);
   });
 });
 

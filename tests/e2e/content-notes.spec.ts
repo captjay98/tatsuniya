@@ -57,3 +57,8 @@ test("the notes are in a polite live region so a screen reader announces them", 
   await expect(page.locator("#content-notice-text")).toHaveAttribute("aria-live", "polite");
   await expect(page.locator("#content-notice-text")).not.toBeEmpty();
 });
+
+test("the tale landing page shows the content notes line (FRIGHT-R6.3); NOT RUN by the engineer lane", async ({ page }) => {
+  await page.goto("/tales/auta-dodo");
+  await expect(page.locator("[data-content-notes]").first()).toContainText("Content notes:");
+});

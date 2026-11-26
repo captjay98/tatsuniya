@@ -176,6 +176,20 @@
         }
       ],
       "alt": "Dark still water of a wide lake at first light, with an acacia branch framing the upper left and an ember band on the horizon. A small black spider sits on the branch. A small twig floats on the surface with faint rings around it. No drowning is shown."
+    },
+    "s6": {
+      "id": "s6",
+      "label": "Scene 6 · The water, after",
+      "src": "art/gizo-greedy-birds/s6.avif",
+      "artSize": {
+        "w": 1376,
+        "h": 768
+      },
+      "reason": "dread-shift",
+      "brief": "art/briefs/gizo-greedy-birds.md",
+      "aiAssisted": true,
+      "layers": [],
+      "alt": "Dark still water of a wide lake at first light, with an acacia branch framing the upper left and an ember band on the horizon. Faint rings spread on the surface. No drowning is shown."
     }
   },
   "beats": [
@@ -1763,10 +1777,10 @@
       "n": 9,
       "sceneId": "s5",
       "artFocus": [
-        0.5,
-        0.55
+        0.3,
+        0.3
       ],
-      "artZoom": 1.1,
+      "artZoom": 1,
       "monster": false,
       "isChant": false,
       "isHikima": false,
@@ -1941,7 +1955,7 @@
     },
     {
       "n": 10,
-      "sceneId": "s5",
+      "sceneId": "s6",
       "artFocus": [
         0.5,
         0.55

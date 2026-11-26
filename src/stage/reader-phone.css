@@ -45,8 +45,8 @@
 .light-lamp-btn {
   position: absolute;
   top: 64px;
-  left: 50%;
-  transform: translateX(-50%);
+  /* F5 (d41-reader-r1): right-aligned so it never covers the static "AI-assisted art" label at the top left. */
+  inset-inline-end: 8px;
   z-index: 31;
   min-block-size: 44px;
   min-inline-size: 44px;
@@ -76,7 +76,9 @@
   text-align: center;
 }
 .headphones-prompt[hidden] { display: none; }
-.headphones-title { margin: 0 0 8px; font-size: 14px; }
+/* F7 (d41-reader-r1): compact, title and buttons on one row, so the plate keeps at least half the phone height. */
+.headphones-prompt:not([hidden]) { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 10px; padding: 4px 10px; }
+.headphones-title { margin: 0; font-size: 14px; }
 .headphones-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .headphones-actions button { min-block-size: 44px; min-inline-size: 44px; }
 
@@ -339,7 +341,7 @@ html[data-density="immersive"] .sub-word[data-revealed="true"] {
       linear-gradient(to top, rgba(8, 6, 5, 0.94), rgba(8, 6, 5, 0.94)) local,
       linear-gradient(to bottom, rgba(232, 196, 120, 0.45), rgba(0, 0, 0, 0)) scroll,
       linear-gradient(to top, rgba(232, 196, 120, 0.45), rgba(0, 0, 0, 0)) scroll;
-    background-size: 100% 12px, 100% 12px, 100% 12px, 100% 12px;
+    background-size: 100% 24px, 100% 24px, 100% 24px, 100% 24px;
     background-position: top, bottom, top, bottom;
     background-repeat: no-repeat;
     background-attachment: local, local, scroll, scroll;
@@ -598,6 +600,12 @@ html[data-no-popover="true"] .more-popover.\:popover-open {
   cursor: pointer;
 }
 @media (max-width: 480px) {
+  /* F7 (d41-reader-r2): the prompt moves up to the lamp-hint row (64 px, under the header) instead of 112 px down the plate;
+     "Drag the lamp" drops below it while it is open, and "Light the lamp" stays above it. */
+  .headphones-prompt { top: 64px; padding: 2px 8px; border-radius: 4px; }
+  .drag-hint.is-below-prompt { top: 116px; }
+  html[data-lamp="out"] .headphones-prompt { top: 116px; } /* the lamp is out: "Light the lamp" keeps the 64 px row */
+  .light-lamp-btn { z-index: 45; }
   .hud-meta {
     overflow: visible;
     align-items: center;
@@ -724,7 +732,12 @@ html[data-no-popover="true"] .more-popover.\:popover-open {
 }
 @media (min-width: 1280px) {
   .bottom-bar { max-width: 1240px; }
-  .steps-group { flex: 0 1 auto; min-inline-size: 0; }
+  .steps-group { flex: 1 1 0; min-inline-size: 0; }
+  /* F4 (d41-reader-r1): 45-50 dots are wider than the group; they scroll inside it instead of running under the player. */
+  .steps { flex: 1 1 0; min-inline-size: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+  .step-dot { flex: none; }
+  .beat-counter { flex: none; }
+  .player-group, .utility-group { flex: none; }
 }
 
 /* R-6: the end-of-telling link is an anchor styled as a tool button. */

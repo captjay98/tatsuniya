@@ -27,8 +27,8 @@ describe("R-4 the mark shows only a measured box", () => {
 });
 
 describe("READ-R7.1 the spread label", () => {
-  it("Tremearne: 1914 Hausa p. <n> | 1913 English pp. <a>-<b>", () => {
-    expect(spreadLabel(tale, tale.beats[0])).toBe("1914 Hausa p. 151 | 1913 English pp. 408–410");
+  it("Tremearne: 1914 Hausa pp. <a>–<b> | 1913 English pp. <a>–<b> (edition ranges; d41-reader-r1 F2)", () => {
+    expect(spreadLabel(tale, tale.beats[0])).toBe("1914 Hausa pp. 151–152 | 1913 English pp. 408–410");
   });
   it("Rattray: Facing Ajami leaf | 1913 Romanised + English", () => {
     const r = { ...tale, source: { ...tale.source, collection: "rattray-1913", hasAjami: true } };
@@ -130,5 +130,56 @@ describe("READ-P14 and READ-R7.4 scans are listed and linked", () => {
   it("the static markup bundles no other scan", () => {
     const srcs = [...markup.matchAll(/src="([^"]*scans[^"]*)"/g)].map((m) => m[1]);
     for (const s of srcs) expect(s).toMatch(/^\/scans\/auta-dodo\/[a-z0-9-]+\.webp$/);
+  });
+});
+
+// d41-reader-r1 F1, F2, F3: the credit, the page label and the heading come from the tale itself.
+import { brandCredit, sourceTitle, printHeading } from "../../src/stage/source-sheet.js";
+const load = (id: string) => JSON.parse(fs.readFileSync(path.join(root, `public/data/tales/${id}.json`), "utf8"));
+
+describe("d41-reader-r1 F1 credit from the tale's own source block", () => {
+  it("a Rattray tale names Malam Shaihu and Rattray, never Tremearne", () => {
+    for (const id of ["lion-leopard", "water-of-ladi", "baby-witch-town"]) {
+      const t = load(id);
+      expect(brandCredit(t)).toBe("Hausa oral tradition · Malam Shaihu (author), R. S. Rattray (translator), 1913");
+      expect(sourceTitle(t)).toBe("Malam Shaihu · R. S. Rattray · 1913 Edition");
+      expect(brandCredit(t) + sourceTitle(t)).not.toMatch(/Tremearne/);
+    }
+  });
+  it("a Tremearne tale keeps the 1913 and 1914 credit", () => {
+    const t = load("gizo-greedy-birds");
+    expect(brandCredit(t)).toBe("Hausa oral tradition · A. J. N. Tremearne (collector & translator), 1913–1914");
+    expect(sourceTitle(t)).toBe("A. J. N. Tremearne · 1913 & 1914 Editions");
+  });
+});
+
+describe("d41-reader-r1 F2 the spread label has no placeholder and shows edition ranges", () => {
+  it("every shipped tale and beat gives a label with no '?'", () => {
+    for (const id of ["auta-dodo", "gizo-greedy-birds", "lion-leopard", "dodo-magic-door", "water-of-ladi", "cheated-death", "baby-witch-town"]) {
+      const t = load(id);
+      for (const b of t.beats) expect(spreadLabel(t, b)).not.toContain("?");
+    }
+  });
+  it("shows the edition's page ranges, not the beat's single page", () => {
+    expect(spreadLabel(load("gizo-greedy-birds"), load("gizo-greedy-birds").beats[0])).toBe("1914 Hausa pp. 88–89 | 1913 English pp. 265–266");
+    expect(spreadLabel(load("cheated-death"), load("cheated-death").beats[0])).toBe("1914 Hausa pp. 164–166 | 1913 English pp. 441–446");
+    expect(spreadLabel(load("auta-dodo"), load("auta-dodo").beats[0])).toBe("1914 Hausa pp. 151–152 | 1913 English pp. 408–410");
+  });
+});
+
+describe("d41-reader-r1 F3 a Rattray tale with one printed page does not claim a facing Ajami leaf", () => {
+  it("same image on both sides gives an honest label and a 1913 Romanised heading", () => {
+    const t = load("lion-leopard");
+    const b = t.beats[0];
+    expect(scanPath(b.sourceSpread.ajamiImg, "lion-leopard")).toBe(scanPath(b.sourceSpread.textImg, "lion-leopard"));
+    expect(spreadLabel(t, b)).not.toMatch(/Facing Ajami/);
+    expect(spreadLabel(t, b)).toBe("1913 Romanised Hausa and English · EN pp. 10–12 · HA pp. 10–12");
+    expect(printHeading(t)).toBe("1913 Romanised Hausa → Modern Kano Boko (Draft · needsNativeReview)");
+    document.body.innerHTML = markup;
+    renderSourceSheet(document, t, b);
+    expect(document.getElementById("src-print-heading")?.textContent).toBe(printHeading(t));
+  });
+  it("a Tremearne tale keeps the 1914 heading", () => {
+    expect(printHeading(load("auta-dodo"))).toBe("1914 Printed Hausa → Modern Kano Boko (Draft · needsNativeReview)");
   });
 });
