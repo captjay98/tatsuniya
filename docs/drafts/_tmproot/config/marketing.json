@@ -1,0 +1,16 @@
+{
+  "origin": "https://<set by the owner>",
+  "budgets": {
+    "homeJsGzipBytes": 130000,
+    "otherJsGzipBytes": 130000,
+    "heroPosterBytes": 80000,
+    "imageBytes": 150000,
+    "homeHtmlBytes": 40000,
+    "lcpMs": 2500,
+    "cls": 0.05,
+    "longTaskMs": 200
+  },
+  "contact": null,
+  "heroTale": "auta-dodo",
+  "heroMaxLevel": "night"
+}

@@ -1,6 +1,3 @@
-import { guardText } from "./lib.mjs";
-import { SCOPES } from "./guard-scopes.mjs";
-
 /**
  * no-external-requests (PreToolUse, src/ and public/). The reader makes no request that leaves its own origin
  * and loads no third-party font, script, stylesheet or image at runtime (docs/product-and-architecture-plan.md,

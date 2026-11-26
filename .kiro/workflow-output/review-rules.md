@@ -1,144 +1,74 @@
-# Review round 2: tatsuniya 1.6, 1.7, 1.8, 2.1, 2.3 (agent-checked)
+# Review: corpus-and-tale-pipeline 6.1, 6.2, 6.3, 6.4, 8.2 (agent-checked, tatsuniya-reviewer)
 
-Reviewer: tatsuniya-reviewer, workflow `wf_839d67c1bf1f43c0`. Date: `date -u` printed `Wed Nov 25 15:56:28 UTC 2026`. This replaces my round-1 file and re-checks every round-1 finding against the fixes. PR-6 was in force because a plate-render lane was live, so I did not run `npm run build`, `npm run verify`, e2e or the real `node scripts/gate.mjs`. I edited no code, hook, test, spec or steering file.
+Date: 2026-11-25 20:57 UTC (`date -u`). Non-building lane (PR-6): no `npm run build`, `npm run verify` or Playwright run.
 
 ## INPUTS
-- Brief: re-review the uncommitted diff and new files for tatsuniya 1.6, 1.7, 1.8, 2.1 and 2.3, in two passes (rules, then behaviour).
-- Task text and requirements read:
-  - `.kiro/specs/tatsuniya/tasks.md:29-55` (1.6 to 2.3 are all `[ ]`).
-  - `requirements.md` R3.3, R4.1-R4.5 (lines 52, 60-64) and R5.1-R5.4 (lines 70-73).
-  - `.kiro/steering/lessons-learned.md`.
-- Files in scope:
-  - `scripts/gate.mjs`, `scripts/lib/contract-check.mjs`
-  - `scripts/tests/gate.test.mjs`, `scripts/tests/contract.test.mjs`, `scripts/tests/pins.test.mjs`
-  - `tests/unit/StageContractTest.ts`
-  - the diffs of `scripts/tests/interfaces-drift.test.mjs`, `scripts/tests/cli-block-pin.test.mjs` and `docs/interfaces.md:700`
-  - `docs/spec-issues.md:979-983` and `:1097-1098`
-  - the `docs/devlog.md` `[live]` entries for this workflow
-  - `docs/drafts/owner-patch-hook-runner-1.7-1.8.md`
-- Hook files I read with the read tool, never edited:
-  - `.kiro/hooks/scripts/no-external-requests.mjs` (working tree, and `HEAD` through `git show`)
-  - `gate-lib.mjs`, `lib.mjs:70-117`, `manifest-lib.mjs`
-  - `manifest.lock`
-  - `docs/hook-patches.md` (tail)
-  - `docs/RUN-LEDGER.json:1495`
-- Out of scope: the other lanes' changes (tale JSON, plates, audio, marketing, briefs, align maps).
+- Task text: `.kiro/specs/corpus-and-tale-pipeline/tasks.md:135-149, 179-182`; requirements `requirements.md:52-57` (CORP-R3), `:125-136` (CORP-R10), `:161-168` (CORP-R13); properties `design.md:53-59` (P17, P18, P19, P23).
+- New: `scripts/lib/animation-assets.mjs`, `scripts/lib/art-briefs.mjs`, `scripts/tests/{animation-assets,art-briefs,baby-witch-assets,dread-declared}.test.mjs`, `tests/property/{AnimationAssetsPropertyTest,SpeakerDisplayPropertyTest}.ts`.
+- Modified: `scripts/lib/verify-tales.mjs` (+6), `scripts/lib/pack-budget.mjs` (+2), brief stubs in `scripts/tests/{verify-tales,pack-budget,dread-budget-verify}.test.mjs`.
+- Context read: `src/lib/tale-schema.js:38-96`, `src/stage/effects.js:1-21`, `src/stage/flash.js:5`, `docs/interfaces.md:81-116`, `docs/spec-issues.md:1103-1105`, `scripts/tests/agent-checked.test.mjs:81-124`, `art/briefs/*.md` (grep), `docs/hook-patches.md` (grep, tail), `.kiro/steering/lessons-learned.md`.
+- Out of task scope but in the working tree: `.kiro/hooks/scripts/no-external-requests.mjs`, `.kiro/hooks/manifest.lock` (finding O-1). The audio, marketing and spec-tick diffs belong to other lanes and were not reviewed here.
 
 ## RAN
 | Command | Exit | Output that matters |
 |---|---|---|
-| `git status --short`, `git diff --stat`, `git diff` on the in-scope files | 0 | 76 tracked files changed. The five task files are untracked. `tasks.md` has one change only: 1.2 goes from `[x]` to `[ ]`. |
-| `ls -la … ; grep … .kiro/hooks/scripts/…` (read-only) | blocked | `protect-kiro` blocked it: `blocks.jsonl` line 145, `2026-11-25T15:57:02.215Z`, tool `execute_bash`. The command only read files. I re-ran the reads with the read and grep tools and did not reword the command. |
-| `git show HEAD:.kiro/hooks/scripts/no-external-requests.mjs \| head -14` | 0 | At HEAD, `guardText` and `SCOPES` are imported twice, a SyntaxError. The working tree removes the duplicates. |
-| `node .kiro/hooks/tests/run.mjs` | 0 | `1450/1450 checks passed.` This proves the scripts, not that Kiro fires them. |
+| `node --test scripts/tests/{animation-assets,art-briefs,baby-witch-assets,dread-declared,verify-tales,pack-budget,dread-budget-verify,packs-json}.test.mjs` | 0 | tests 102, pass 102, fail 0, skipped 0 |
+| `npx vitest run tests/unit/TaleSchemaTest.ts tests/property/SpeakerDisplayPropertyTest.ts tests/property/AnimationAssetsPropertyTest.ts` | 0 | 3 files, 17 tests passed |
+| `node --test scripts/tests/{agent-checked,baby-witch-staging,no-hardcoded-limits,no-external-requests,make-packs}.test.mjs` | 0 | tests 79, pass 79, fail 0, skipped 0 |
+| `node scripts/verify-tales.mjs` (reads data, builds nothing) | 0 | `8 tale file(s) checked, 0 fault(s), 1 warning(s)` (warning: dodo-magic-door has 1 scene); viewport skipped |
+| `npx tsc --noEmit` (TE-9) | 0 | no output |
+| `node .kiro/hooks/tests/run.mjs` | 0 | `1450/1450 checks passed.` |
 | `node .kiro/hooks/scripts/manifest.mjs --check` | 0 | `manifest ok: 209 protected files match` |
-| `node --test` on gate, contract, pins, check-pins, interfaces-drift and cli-block-pin tests | 0 | `tests 70, pass 70, fail 0, skipped 0, todo 0` |
-| `npx vitest run tests/unit/StageContractTest.ts` | 0 | `6 passed (6)` |
-| `npx tsc --noEmit` | 0 | no output |
-| `node scripts/check-pins.mjs` | 0 | `all pins exact, lock present, pin record fresh` |
-| `node scripts/traceability.mjs --check` | 0 | `traceability.md is current` |
-| `node scripts/verify-interfaces.mjs` | 0 | `29 blocks, 0 problem(s)` |
-| `node scripts/gate.mjs --steps package.json --out /tmp/gate-probe-r2.json` | 2 | `bad steps file: expected an array…`. No result file was written. B-3 is fixed. |
-| `node scripts/gate.mjs --steps` and `--steps /nonexistent.json` | 2, 2 | usage line; `cannot read steps: ENOENT` |
-| `node scripts/gate.mjs --steps /tmp/gate-empty.json --out /tmp/gate-empty-out.json` (file contains `[]`) | **0** | `gate: 0 passed, 0 failed`; the result file says `"results": []` (see S-8) |
-| `git check-ignore -v docs/gate-last-run.json` | 1 | not ignored, and the file does not exist yet |
-| grep for the six tokens across `src/**` and `public/**` (css, ts, tsx, html, js) | – | declared only in `src/styles/tokens.css:7-22` |
-| `rm -f /tmp/gate-empty*` | denied | refused by the agent profile. I removed both temp files with the delete tool. |
+| `git status --short`, `git diff` on in-scope files, `git log -1` on the hook file | 0 | hook file last committed 21f3832 (24 Nov 20:31Z); working copy mtime 24 Nov 21:44 local |
+| a `node -e` survey of real tale fields | denied | agent-profile rule `node -e*`; replaced with grep |
 
-Not run:
-- `npm run build`, `npm run verify` and e2e: PR-6.
-- The real `node scripts/gate.mjs`: PR-6 and TE-7, because it runs `bundle-budget` on a `dist/` that another lane may be rebuilding.
-- `kiro-ready` and `bundle-budget` on their own: same reason.
-- `post-task-verify`: it would run the full gate.
+Not run: `npm run build`, `npm run verify`, Playwright, `--viewport` hotspot check (PR-6, another lane owns them); the full `node --test ./scripts/tests/*.test.mjs` glob (some tests read `dist/`, TE-7); post-task-verify (task-auditor, at tick time). Red-first runs (TE-1) were not re-run by me: I cannot see the pre-implementation state; the devlog claims ERR_MODULE_NOT_FOUND and `dread-declared` 3 of 8 failing.
 
-## RESULT
+## RESULT, pass 1: rules
 
-### Round-1 findings, re-checked
-| id | Status | Evidence |
-|---|---|---|
-| B-3 `gate.mjs` exits 1 on a malformed steps file | **fixed** | `scripts/gate.mjs:54-55` validates the shape and returns 2. The test is `gate.test.mjs` "review B-3" (5 bad bodies, exit 2, no result file). The devlog records the red run (`TypeError: commands is not iterable`), and that matches what I saw in round 1. |
-| S-1 stale `iface:cli` row | **fixed** | `docs/interfaces.md:700` reads `exists … 0 / 1 / 2`. It is pinned at `cli-block-pin.test.mjs:90`. |
-| S-2 test title claims more than it asserts | **fixed** | `cli-block-pin.test.mjs:91-93` spawns `gate.mjs --bogus` and asserts 2 and the usage line. |
-| S-5 two command lists can drift | **fixed** | `gate.test.mjs` "review S-5" imports `STEPS` from `verify.mjs` and requires every gate command in it. |
-| S-6 a token declared outside `tokens.css` is not caught | **fixed for `src/styles/*.css`**, one gap left | See S-7. The mutation test is `contract.test.mjs` "review S-6". |
-| S-4 1.2 un-ticked with no record | **closed** | My round-1 grep missed it: `docs/RUN-LEDGER.json:1495` records "1.2 unticked: tests/catalo…", explained at `docs/spec-issues.md:979-982`. |
-| B-1 fixtures never sent as `str_replace`, `fs_append`, `edit_file` | **open (owner)** | Staged in `docs/drafts/owner-patch-hook-runner-1.7-1.8.md`, not applied (`manifest ok`, runner unchanged). 1.7 cannot be ticked. |
-| B-2 no end-to-end stop-gate test on a changed protected file | **open (owner)** | Staged in the same draft, not applied. 1.8 cannot be ticked. |
-| S-3 hook script and `manifest.lock` changed with no `hook-patches.md` entry | **open (owner)** | `git diff --stat docs/hook-patches.md` is empty. The tail of `hook-patches.md` has no 24 or 25 Nov entry. |
-| N-1 ids inside HTML comments are counted | open, nit | `scripts/lib/contract-check.mjs:19` is unchanged |
-| N-2 pins section matched by substring | open, nit | `scripts/tests/pins.test.mjs:50` is unchanged |
-| N-4 the gate assumes a fresh `dist/` | open, nit | `scripts/gate.mjs:1-5` does not mention it |
-| N-5 `docs/drafts/_tmproot/` leftover | open, nit (other lane) | still untracked, dated 03:24 today |
+Tale text, stage contract, fright and safety, accessibility and budget, secrets: no finding. No file under `public/data/tales/`, `corpus/`, `contract/` or `src/styles` is in the diff; no tale text changed. No key, token or `.env` reference in the new files. The baby-witch check (`animation-assets.mjs:87-96`) faults an atlas or clip on every scene of `baby-witch-town`, stricter than FRIGHT-R6.1 and logged (`spec-issues.md:1103`). The flash limit is imported from `src/stage/flash.js:5` (exclusive 3), not held twice. Real tales: verify-tales 0 faults with the new `[animation]` and `[provenance]` checks wired; no real tale carries an atlas, clip or effect (grep of `public/data/tales/*.json`), so the 6.2/6.3 checks run only on fixtures today. That is not a fault, but it means none of them has yet been seen judging a shipped asset.
 
-### Pass 1: rules
+Per task:
+- 6.1 PASS (pinned). `tale-schema.js:44` `speaker: str.optional()`, `:72-95` atlas, effect, clip, layers strict objects; `TaleSchemaTest.ts` 12 passed; `SpeakerDisplayPropertyTest.ts:15-25` (100 runs: text, parity, hash and errors unchanged by any speaker). The devlog says plainly that this was already true and went green on first run.
+- 6.2 PASS with findings S-2, S-3. `animation-assets.test.mjs` covers frames 7/25/0/8.5 fail and 8/24 pass, stillFrame missing, out of range or negative, missing atlas/clip/poster files, no poster, `maskedByLamp`, `clipMaxSeconds` read from the pack argument (limit 3 and 6), non-webm, audio declared or found in the file (A_OPUS, A_VORBIS), clip beat outside its scene, unknown effect ref, a second interactive moment, a missing skip label.
+- 6.3 PASS with nit N-2. `baby-witch-assets.test.mjs` (rates 3, 3.1, 10, -1, "1", NaN, null fail; 2.9 passes; the limit imported).
+- 6.4 PASS. `dread-declared.test.mjs`: events and budget missing are rejected, shock is rejected in strict mode and accepted in mock, every real tale is checked (`files.length >= 7`), and the kinds clip, sprite and shader are lazy in `packs.json` (`make-packs.mjs:8`).
+- 8.2 PARTIAL: see S-1 and S-4.
 
-**B-4 (blocker for ticking 1.8, owner item): the logic of `no-external-requests` lives outside the hash manifest.**
-- Where: `.kiro/hooks/scripts/no-external-requests.mjs:9` imports `findExternalRequests` from `scripts/lib/external-requests.mjs`. `manifest.lock` lists no `scripts/` path (grep for `"scripts/`: no match).
-- Why it matters: an agent can loosen this hook by editing an unprotected file, and the stop gate's manifest check, which is what 1.8 must prove, would not see it. This breaks TATSU-R4.5 ("protect … their scripts … back the shell-text guard with a hash manifest checked at the stop gate"). It is already logged as open at `docs/spec-issues.md:981`, but nothing has been done.
-- Fix (owner): add `scripts/lib/external-requests.mjs` to the protected set in `manifest-lib.mjs` `protectedFiles` (or move the module under `.kiro/hooks/scripts/`), then run `TATSU_OWNER_EDIT=1 node .kiro/hooks/scripts/manifest.mjs --write` in your own shell, and record it in `docs/hook-patches.md`. Add a runner case: a changed `external-requests.mjs` fails `verifyManifest`.
+### Should-fix
 
-**S-7 (should-fix, TATSU-R3.3 / P5): the token check skips `src/stage/reader-phone.css`.**
-- Where: `scripts/tests/contract.test.mjs:18` reads only `src/styles/*.css`. `tests/unit/StageContractTest.ts:56-61` reads only `src/stage/reader.css`. `src/stage/reader-phone.css` is in neither, so a second `--lamp:` there passes both tests. Today the tree is clean (grep above).
-- Fix: build `otherCss` from every tracked `src/**/*.css` except `tokens.css` (walk `src/`), and add a mutation case for `reader-phone.css`.
+S-1 (owner item, PR-12): `scripts/lib/art-briefs.mjs:40-52`. The owner's review result is not required anywhere. Task 8.2 and CORP-R13.4 say "SHALL require the owner's review result before a scene counts as done". `briefReviewState` is exported but has no caller outside its own test (grep of `scripts`, `src`, `tests`), and `scripts/check-tale-done.mjs` (CORP-R12.3, the natural consumer) does not exist. The engineer logged this openly (`spec-issues.md:1105`: making it a verify fault would fail all seven tales, since no brief has an `Owner review:` line). Fix: the owner rules either (a) 8.2 ticks with the state function only and the requirement moves to check-tale-done (CORP 12.x), or (b) the brief template gains `Owner review:` lines and verify faults on "none". Until then 8.2 must not be ticked.
 
-**S-8 (should-fix, TE-5 and honesty): `gate.mjs` can write a false green record.**
-- Where:
-  - `scripts/gate.mjs:49` with `:52-55`: `--steps` without `--out` writes the stub results to the real `docs/gate-last-run.json`.
-  - `scripts/gate.mjs:54`: an empty `[]` list passes with exit 0 and `"results": []`. I ran this, into /tmp.
-- Why it matters: `docs/gate-last-run.json` is the result file that is meant to prove a gate run (interfaces section 8). With either path, a stub run, or a run of no commands at all, produces a green record.
-- Fix, red first in `gate.test.mjs`:
-  - require `c.length > 0` in the shape check (exit 2);
-  - make `--steps` require `--out` (exit 2 with usage), or refuse an `outFile` equal to `LAST_RUN` when `--steps` is set.
+S-2: `scripts/lib/animation-assets.mjs:47-52` against `src/stage/effects.js:16`. Verify and the engine disagree on effect refs. Verify accepts `{ kind: "embers", ref: "shaders/mist.js" }` when the file exists, and `pack-budget.mjs:38` packs it as `shader`. But `effectValid` rejects any ref that is not the built-in kind, so a verify-green tale would have its effect silently dropped by the reader. Logged as a choice in `spec-issues.md:1104`, but the two sides are not reconciled. Smallest fix: have `checkAnimationAssets` call `effectValid` from `src/stage/effects.js` (one rule, as with `MAX_FLASHES_PER_SEC`). Keep the `/`-path branch in pack-budget only once the engine loads file refs, and record the ref convention in `docs/interfaces.md:114`.
 
-**Task by task:**
-- 1.6 (TATSU-R3.3, P5): met, apart from S-7. The mutation tests can fail. No id or token changed (the "real tree passes" test).
-- 2.1 (R5.1, R5.2): met, apart from S-8.
-  - It runs exactly the seven R5.1 commands with `process.execPath` from the repo root (`gate.test.mjs` first test).
-  - A failure does not stop the later commands.
-  - A command that cannot start counts as failed (`exit: null`).
-  - The IFACE 11.1 pin now imports `GATE_COMMANDS` and runs the gate on a mutated temp tree, expecting `FAIL … (exit 1)` and naming the `cli` block (`interfaces-drift.test.mjs`, last test). That test can fail.
-- 2.3 (R5.3): met. `pins.test.mjs` checks the real `package.json` and the record date. Red first was not possible because `check-pins.mjs` predates the task, and the devlog says so.
-- 1.7 (R4.2, R4.3, P7): not met (B-1).
-- 1.8 (R4.4, R4.5, P8): not met.
-  - Tick half: proven by the runner.
-  - Stop-gate half: B-2 and B-4 are open.
+S-3 (TE-6): `scripts/tests/animation-assets.test.mjs:132-136` and `scripts/tests/art-briefs.test.mjs:91-94` prove the verify-tales wiring with a regex on source text. The first one's name ("a bad atlas shows as [animation]") claims behaviour it never runs. A commented-out call would still match. Fix: build a temp root (the `makeRoot` helper in `verify-tales.test.mjs:71`), spawn `scripts/verify-tales.mjs --root`, and assert exit 1 with a `[animation]` line for a 7-frame atlas and a `[provenance]` line for a missing brief.
 
-**Tatsuniya rules** (stated per area; none needs a change):
-- Tale text, fright, audio and plates: these tasks touch none of them.
-- Stage contract: unchanged.
-- Accessibility and budget: no UI change.
-- Secrets: none in the new files. No `.env` file was read.
-- Agents and MCP: unchanged.
-- Hooks: none edited by this job. The diffs to the hook and `manifest.lock` predate it (S-3).
+S-4: `docs/interfaces.md` (sections 1.1 and 16). The new brief grammar (`Hand-made:`, `Plate flag:`, `Owner review:`, read by `art-briefs.mjs:2-5, 14`) is a boundary that exists only in code, a test comment and `spec-issues.md:1105`. No brief in `art/briefs/` uses it (grep found 0 lines), and the `plate-brief-art-direction` skill does not teach it. So the "flagged plate fails" rule cannot fire on any real brief: `auta-dodo.md`'s PL-7 "flag it for the Hausa reader" prose is, correctly, not a flag. Fix (owner, docs lane): add the three line formats to `docs/interfaces.md` and the brief template in the plate-brief skill, in the same commit as this check (interfaces rule).
 
-### Pass 2: behaviour
-**Hook draft issues** (the owner adjusts these while applying, because the runner is protected):
-- **S-9 (should-fix, on the draft): the B-2 case can pass for the wrong reason.**
-  - Where: `docs/drafts/owner-patch-hook-runner-1.7-1.8.md`, B-2 block. It calls `gateLib.runGate(tmp, {})` on a temp tree that is not a git repo. `runGate` calls `changedFiles` (`tree-lib.mjs:13`, git) and then every planned step, so `r.failed.length > 0` holds no matter what. Only the `includes("a.mjs")` clause carries the proof, and there is no unchanged control.
-  - Fix: `git init` the temp tree. Run only the manifest step (`plan([], { root: tmp, full: true }).find((s) => s.id === "manifest")` then `runStep`). Assert that it is PASS before the edit and FAIL naming `a.mjs` after.
-- **B-1 draft shapes**: they use `oldStr` and `newStr`, keys that `lib.mjs` `resultingFile` resolves through `OLD_KEYS` and `NEW_KEYS`. I did not check that `edit_file`'s real input shape matches, so that part is unverified.
+S-5: `scripts/tests/agent-checked.test.mjs:116-124` (not in the diff, made weaker by it). "verify-tales passes the compiled agent-checked tale" never asserts `v.status`. Its temp root (`compileWith`, `:81`) writes no `art/briefs/test-tale.md`, unlike the three helpers patched in this change. Unconfirmed by run: if the compiled scene carries a `brief` path, verify now exits 1 with a `[provenance]` fault and the test still passes. Fix: assert `v.status === 0` and write the brief stub as the other helpers do. `scripts/tests/` is not a hook test, so the engineer can make this edit.
 
-**Gate edge cases**:
-- **N-6 (nit):**
-  - No timeout: `scripts/gate.mjs:33` calls `spawnSync` with none, so one hanging command hangs the gate. Fix: add a timeout (for example 15 min) and treat it as FAIL.
-  - Write failure: a failed result-file write at `:43` throws and exits 1. Fix: catch it and exit 2.
-- **N-7 (nit, unverified):** `docs/gate-last-run.json` is not git-ignored. Writing it changes the changed-file set that `tree-lib.mjs` `fingerprint` hashes, so running `gate.mjs` after `post-task-verify` may void the green fingerprint the tick gate needs. Check this before CI or the task-auditor relies on both.
+### Nits
+- N-1: `animation-assets.mjs:70-78`. Two cases pass unchecked: `fright.interactive: "seven-stones"` with no interactive beat, and a beat whose `interactive` value differs from `fright.interactive`. Fix: fault when `fi && !inter.length`.
+- N-2: `animation-assets.mjs:110-115` and `baby-witch-assets.test.mjs:41-44`. `flashes` on an atlas or an effect is a shape the strict schema rejects (`tale-schema.js:72-75`; `docs/interfaces.md:112-115` allows `flashes` only on `Clip`), so this branch and its test exercise an impossible tale. Either drop the branch or widen the interface (owner).
+- N-3: `animation-assets.mjs:17-27`. The audio-track check scans only the first 64 KB. That is fine for a normal WebM (Tracks sits early), but a file with a large SeekHead or Cues before Tracks would pass. Note the limit in the message, or parse the EBML Tracks element.
+- N-4: `tests/property/AnimationAssetsPropertyTest.ts:10`. The temp root is never removed. Add `afterAll(() => fs.rmSync(root, { recursive: true, force: true }))`.
+- N-5: `animation-assets.mjs:1-3` says "No limit is held here", but the frame bounds 8 and 24 (`:44`) are literals. They are a schema rule (CORP-R10.2), not config, so fine. Reword the comment.
 
-**Docs**:
-- **N-8 (nit):** `docs/spec-issues.md:1098` still says "the block row says `0 / 1`, a wording gap only". The row now says `0 / 1 / 2`, so update the entry.
+### Owner items outside the five tasks
+- O-1 (should-fix, owner): `.kiro/hooks/scripts/no-external-requests.mjs:1-9` and `.kiro/hooks/manifest.lock:193` are modified and uncommitted. The two imports moved below the doc comment, and the manifest hash was refreshed to match. Behaviour is unchanged (hook tests 1450/1450, manifest check ok), but refreshing `manifest.lock` needs `TATSU_OWNER_EDIT`, which agents never set (`hook-patches.md`, "Rule, restated"). No entry in `docs/hook-patches.md` records this 24 Nov edit. Fix: the owner confirms and records it in `docs/hook-patches.md`, or restores the committed file and lock. Not a loosening.
+- O-2 (info): verify warns that `dodo-magic-door` has 1 scene. Several full-dark tales (`dodo-magic-door`, `water-of-ladi`) carry `fright.events: []`. Not in these tasks; noted for the fright lane.
 
-**Not applicable:** beat numbering, `dread`, `silenceBefore`, offline, the service worker, IndexedDB and server writes. These files touch none of them, and I checked nothing there.
+## RESULT, pass 2: behaviour
+- Beat numbering: the clip beat lookup uses `n ?? index + 1` (`animation-assets.mjs:65`), so it is one-based and matches `Clip.beat` (`tale-schema.js:78` `int.min(1)`). The test checks beat 3 (another scene) and 9 (absent). Interactive fault paths use the zero-based array index (`beats.${i}`), consistent with the other verify paths. The dread and silenceBefore bases are unchanged by this diff.
+- Path safety: `stat` rejects `..` (`animation-assets.mjs:12`), and `read` rejects absolute paths and `..` (`art-briefs.mjs:11`), tested at `art-briefs.test.mjs:54-57`. An absolute `rel` in `stat` is joined under `public/`, so it stays inside the root.
+- Brief path: it must equal `art/briefs/<slug>.md` exactly (SP-3 path followed), which rejects `docs/art/` (tested `:47-52`). An empty brief fails (tested).
+- Offline and cache, service worker, IndexedDB, server writes: none are touched by these tasks. Pack kinds feed `packs.json` (`lazy: true` for clip, sprite and shader, tested), and `make-packs` was not changed. No server write.
+- Tests that prove nothing: S-3 and S-5 above. Every other test has a mutation that fails and a control that passes.
 
-**Tests that prove nothing:** none found this round. The S-8 empty-list path is a code gap, not a vacuous test.
+## Stop gate note (2026-11-25, after the review)
+The stop gate failed on `tests/unit/PortedIdsTest.ts` (4 failed, 51 passed): `--edge: expected <built CSS> to match /--edge\s*:/` for shelf.css, settings.css and others. Cause: `dist/client/assets/index-C9Fn-WlJ.css` was built 21:36 local, and the D41 UI lane then added `--edge: 2px` to `src/styles/tokens.css:20` and used it in shelf, settings, public-pages and marketing CSS (modified 21:57 to 22:04, uncommitted). The built `dist/` is older than that lane's in-flight style edits (PR-5, TE-7). This review wrote only this file. I did not run `npm run build` or `npm run verify`: this is the non-building lane (PR-6), and the brief forbids it. The building lane rebuilds `dist/` and re-runs verify.
 
-### Summary
-- 1.6, 2.1 and 2.3 are correct and tested. The task-auditor can tick them after a re-check of S-7 and S-8, which are small engineer fixes, red first.
-- 1.7 and 1.8 stay unticked until the owner applies B-1, B-2 (with S-9) and B-4.
-- S-3 is the owner's record to write.
-- The batch as a whole is not approved.
+## LESSONS CHECKED
+SP-1 (spec-issues entries 1103-1105 present), SP-3 (brief path), TE-1 (red-first claimed, not re-run: see RAN), TE-5 (0 skipped in all runs), TE-6 (S-3), TE-7 and PR-6 (no dist-reading, build or verify run), TE-8 (no compile in this change), TE-9 (tsc run, exit 0), PR-2 (no secret read; `node -e` denial accepted, not reworded), PR-4 and PR-10 (new files and wiring confirmed on disk by read and grep; the "seven tales 0 faults" claim confirmed by the verify-tales run), PR-12 (S-1 and O-1 classed as owner items), PL-7 (prose flag not machine-read).
 
-LESSONS CHECKED: TE-1, TE-3, TE-5, TE-6, TE-7, TE-9, SP-1, SP-4, PR-1, PR-2, PR-4, PR-5, PR-6, PR-10, PR-12.
-
-OWNER COMMAND: in your own shell, (1) apply `docs/drafts/owner-patch-hook-runner-1.7-1.8.md` (B-1; B-2 changed per S-9), (2) protect `scripts/lib/external-requests.mjs` in the manifest (B-4), (3) run `TATSU_OWNER_EDIT=1 node .kiro/hooks/scripts/manifest.mjs --write` and `node .kiro/hooks/tests/run.mjs`, and (4) record S-3 and these patches in `docs/hook-patches.md`. The engineer fixes S-7 and S-8 test-first. When the plate lane is idle, run `node .kiro/hooks/scripts/post-task-verify.mjs`, then the task-auditor ticks.
-
-VERDICT: CHANGES REQUESTED
+VERDICT: CHANGES REQUESTED. OWNER COMMAND: rule on S-1 (does 8.2 tick with `briefReviewState` only, or must briefs carry `Owner review:` lines that verify enforces?) and on O-1 (record or restore the 24 Nov `no-external-requests.mjs` and `manifest.lock` edit in `docs/hook-patches.md`). The engineer fixes S-2, S-3 and S-5, and the docs lane fixes S-4, before 6.2 and 8.2 are ticked; 6.1, 6.3 and 6.4 may tick once post-task-verify is green.

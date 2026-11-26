@@ -62,7 +62,7 @@ Implements `requirements.md` (CORP-R1 to CORP-R13) per `design.md` (properties C
   - _Requirements: CORP-R1.1, CORP-R1.2, CORP-R1.3, CORP-R1.4, CORP-R1.5, CORP-R1.6_
   - _Properties: CORP-P1, CORP-P2_
   - _Test: `tests/property/CatalogueEqualsLockedSetPropertyTest.ts`_
-- [ ] 3.4 Run the catalogue build and `verify-tales` green over every finished tale; the last run, after task 9.7, covers all seven launch tales (each tale is compiled in its own section-9 task, one at a time).
+- [x] 3.4 Run the catalogue build and `verify-tales` green over every finished tale; the last run, after task 9.7, covers all seven launch tales (each tale is compiled in its own section-9 task, one at a time).
   - _Requirements: CORP-R1.1, CORP-R1.7, CORP-R2.5, CORP-R7.1_
   - _Test: result file `docs/corpus-run.md` (command output of `compile-tales` and `verify-tales`) and `scripts/tests/verify-tales.test.mjs`_
 
@@ -101,7 +101,7 @@ Implements `requirements.md` (CORP-R1 to CORP-R13) per `design.md` (properties C
 - [ ] 4.11 Remove the licence-file read from `scripts/narrate.mjs` so real-provider output is written to `public/audio/<slug>/` (the owner's decision D10 removed the gate; TATSU-SI-54), and update `scripts/tests/narrate.test.mjs` to match (the tests that write `docs/licences/spitch-permission.md` and loop over non-confirmed statuses are replaced by one test that a real-provider run writes to the shipped folder). Red first.
   - _Requirements: CORP-R5.1, CORP-R5.5_
   - _Test: `scripts/tests/narrate.test.mjs`_
-- [ ] 4.12 Add the narration cost cap and key probe to `scripts/narrate.mjs` (D24): `--max-usd` (default 2.50 dollars per tale per run, live provider only, nothing sent above it), `--probe` (one GET `/v1/voices`, status only) and exit 3 with BLOCKED on a 402. Red first: the five new tests in `scripts/tests/narrate.test.mjs` failed before the flags existed.
+- [x] 4.12 Add the narration cost cap and key probe to `scripts/narrate.mjs` (D24): `--max-usd` (default 2.50 dollars per tale per run, live provider only, nothing sent above it), `--probe` (one GET `/v1/voices`, status only) and exit 3 with BLOCKED on a 402. Red first: the five new tests in `scripts/tests/narrate.test.mjs` failed before the flags existed.
   - _Requirements: CORP-R5.1, CORP-R5.5_
   - _Test: `scripts/tests/narrate.test.mjs` (cap, default cap, fake not capped, 402 blocked without the key, probe)_
 - [ ] 4.10 Run `scripts/check-provenance.mjs --all`, fill `sourcePage` for the UNCITED and LOW rows in `scripts/provenance-citations.json`, and record each FAIL as a `docs/spec-issues.md` entry.
@@ -132,19 +132,19 @@ Implements `requirements.md` (CORP-R1 to CORP-R13) per `design.md` (properties C
 
 ## 6. Animation assets in the schema (D4)
 
-- [ ] 6.1 Extend the schema validator with the scene keys `reason`, `brief`, `aiAssisted`, `layers`, `atlas`, `effects`, `clips` and the beat key `speaker`, pinned in `docs/interfaces.md` section 1.1; the mock tale validates in `--mock` mode (it carries the legacy `shock` and no `reason`, `brief`, `events` or `budget`), the strict mode rejects the legacy `shock`, and each one-key mutation is rejected.
+- [x] 6.1 Extend the schema validator with the scene keys `reason`, `brief`, `aiAssisted`, `layers`, `atlas`, `effects`, `clips` and the beat key `speaker`, pinned in `docs/interfaces.md` section 1.1; the mock tale validates in `--mock` mode (it carries the legacy `shock` and no `reason`, `brief`, `events` or `budget`), the strict mode rejects the legacy `shock`, and each one-key mutation is rejected.
   - _Requirements: CORP-R10.1, CORP-R10.8, CORP-R3.1_
   - _Properties: CORP-P17, CORP-P19_
   - _Test: `tests/unit/TaleSchemaTest.ts`, `tests/property/SpeakerDisplayPropertyTest.ts`_
-- [ ] 6.2 Test then implement the animation asset checks: atlas frames 8 to 24 with `stillFrame`, clip poster, `maskedByLamp`, no audio track, `clipMaxSeconds`, effect refs, missing files and the one-interactive-moment rule with `skipLabel`.
+- [x] 6.2 Test then implement the animation asset checks: atlas frames 8 to 24 with `stillFrame`, clip poster, `maskedByLamp`, no audio track, `clipMaxSeconds`, effect refs, missing files and the one-interactive-moment rule with `skipLabel`.
   - _Requirements: CORP-R10.2, CORP-R10.3, CORP-R10.4_
   - _Properties: CORP-P17_
   - _Test: `scripts/tests/animation-assets.test.mjs`, `tests/property/AnimationAssetsPropertyTest.ts`_
-- [ ] 6.3 Add the baby-witch and flash-rate checks: no atlas or clip on the scenes named in FRIGHT-R6.1, and an asset flagged `flashes` needs a recorded rate under three per second.
+- [x] 6.3 Add the baby-witch and flash-rate checks: no atlas or clip on the scenes named in FRIGHT-R6.1, and an asset flagged `flashes` needs a recorded rate under three per second.
   - _Requirements: CORP-R10.5_
   - _Properties: CORP-P18_
   - _Test: `scripts/tests/baby-witch-assets.test.mjs`_
-- [ ] 6.4 Require `fright.events` and `fright.budget` on every tale, reject the legacy `fright.shock`, and list clips, atlas and effect modules in `packs.json` with kinds `clip`, `sprite` and `shader`.
+- [x] 6.4 Require `fright.events` and `fright.budget` on every tale, reject the legacy `fright.shock`, and list clips, atlas and effect modules in `packs.json` with kinds `clip`, `sprite` and `shader`.
   - _Requirements: CORP-R10.6, CORP-R10.7, CORP-R3.3_
   - _Properties: CORP-P19_
   - _Test: `scripts/tests/verify-tales.test.mjs` (legacy shock and missing budget mutations), `scripts/tests/packs-json.test.mjs`_
@@ -176,7 +176,7 @@ Implements `requirements.md` (CORP-R1 to CORP-R13) per `design.md` (properties C
   - _Requirements: CORP-R13.3_
   - _Properties: CORP-P23_
   - _Test: result file `docs/evidence/art/agy-test.md` and `scripts/tests/art-evidence.test.mjs` (an "it works" claim fails without an image file)_
-- [ ] 8.2 Test then implement the brief and provenance checks: each scene's `brief` path exists in `art/briefs/<slug>.md`, `aiAssisted` is set, a flagged plate fails and the owner's review result is required.
+- [x] 8.2 Test then implement the brief and provenance checks: each scene's `brief` path exists in `art/briefs/<slug>.md`, `aiAssisted` is set, a flagged plate fails and the owner's review result is required.
   - _Requirements: CORP-R13.1, CORP-R13.2, CORP-R13.4_
   - _Properties: CORP-P23_
   - _Test: `scripts/tests/art-briefs.test.mjs`_
@@ -189,7 +189,7 @@ Implements `requirements.md` (CORP-R1 to CORP-R13) per `design.md` (properties C
 
 Each task below is one tale and nothing else starts until its checklist is complete. The checklist is nine items, recorded with evidence in `docs/tales/<slug>.md`: (1) transcript proofread (`proofread-transcript`, Hausa reviewed); (2) compile (`compile-tale`, `verify-tales` green); (3) scenes and plates (scene rule, plates in budget, brief per plate, owner's review); (4) creature set (sprites and atlas where the tale has a creature, none for the baby-witch acts); (5) sound design (synthesised bed and cues, held silences, headphone prompt text); (6) narration with the two voices (map entry, generated, re-encoded, timed); (7) fright config (`fright.level`, `events`, `budget`, content notes, within the ceilings); (8) QA matrix (`browser-qa-matrix`, 360, 390 and 1440, offline pack, reduced motion, Gentle); (9) owner review sign-off (Jamal Ibrahim Umar, date, `review` fields set).
 
-- [ ] 9.0 Test then implement `scripts/check-tale-done.mjs <slug>`: exit 0 only when the nine items are recorded, `verify-tales` passes for the tale, its pack is within the configured budget, the sign-off names the reviewer and a date, and the previous tale in the D22 build order is done; otherwise exit 1 naming the first gap.
+- [x] 9.0 Test then implement `scripts/check-tale-done.mjs <slug>`: exit 0 only when the nine items are recorded, `verify-tales` passes for the tale, its pack is within the configured budget, the sign-off names the reviewer and a date, and the previous tale in the D22 build order is done; otherwise exit 1 naming the first gap.
   - _Requirements: CORP-R12.1, CORP-R12.2, CORP-R12.3, CORP-R12.5_
   - _Properties: CORP-P21_
   - _Test: `scripts/tests/check-tale-done.test.mjs` (a checklist with one item removed, a missing sign-off, an over-budget pack and a tale out of order each exit 1)_
@@ -233,7 +233,7 @@ Each task below is one tale and nothing else starts until its checklist is compl
   - _Requirements: CORP-R12.1, CORP-R12.2, CORP-R12.4, CORP-R12.6_
   - _Properties: CORP-P21_
   - _Test: result file `docs/tales/gizo-lion.md`, proved by `node scripts/check-tale-done.mjs gizo-lion` and `scripts/tests/check-tale-done.test.mjs`_
-- [ ] 9.11 Add the stretch status to the catalogue builder (D22): a failing test first, then `index.json` entries for `launch: "stretch"` tales carry `launch: "stretch"` and no Read pack until their checklist is done, are listed after the seven in the stretch order, and are never counted in the launch set; extend the catalogue test for the launch order and the free tier.
+- [x] 9.11 Add the stretch status to the catalogue builder (D22): a failing test first, then `index.json` entries for `launch: "stretch"` tales carry `launch: "stretch"` and no Read pack until their checklist is done, are listed after the seven in the stretch order, and are never counted in the launch set; extend the catalogue test for the launch order and the free tier.
   - _Requirements: CORP-R1.1, CORP-R1.4, CORP-R1.7_
   - _Properties: CORP-P1, CORP-P22_
   - _Test: `scripts/tests/catalogue.test.mjs` (data, exists) and `scripts/tests/build-catalogue.test.mjs` (stretch ids last, launch set, no pack, launch count exactly seven)_

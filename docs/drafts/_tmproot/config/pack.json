@@ -1,0 +1,11 @@
+{
+  "maxBytes": 8000000,
+  "plateTargetBytes": 250000,
+  "clipMaxBytes": 1000000,
+  "clipsPerTaleMax": 2,
+  "clipBytesPerTaleMax": 2000000,
+  "clipMaxSeconds": 6,
+  "scanMaxBytes": 140000,
+  "audioBeatMaxBytes": 100000,
+  "lazyAheadBeats": 2
+}

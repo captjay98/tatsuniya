@@ -1,0 +1,27 @@
+{
+  "targetSeconds": 40,
+  "minSeconds": 30,
+  "maxSeconds": 45,
+  "voice": { "role": "narrator-male", "id": "aliyu", "lang": "en" },
+  "shots": [
+    { "id": "s1", "at": 0, "dur": 4, "plate": null, "sound": ["room-tone", "heartbeat"], "vo": null, "caption": null },
+    { "id": "s2", "at": 4, "dur": 5, "plate": "auta-dodo/lair", "feature": "lamp", "sound": ["breath", "low-note"], "vo": "Hausa folk-tales, as they were first written down.", "caption": "Hausa folk-tales, as they were first written down." },
+    { "id": "s3", "at": 9, "dur": 6, "plate": "auta-dodo/compound", "sound": ["footsteps"], "vo": null, "caption": null },
+    { "id": "s4", "at": 15, "dur": 6, "plate": "auta-dodo/lair", "creature": "auta-dodo/lair-creature", "feature": "lamp", "sound": ["heartbeat-rise"], "vo": "You choose how dark.", "caption": "You choose how dark." },
+    { "id": "s5", "at": 21, "dur": 5, "plate": "auta-dodo/town", "feature": "fright-levels", "sound": ["drone-deepen"], "vo": null, "caption": null },
+    { "id": "s6", "at": 26, "dur": 5, "plate": null, "capture": "scans/auta-dodo/tremearne-p408.webp", "feature": "source-sheet", "sound": ["drone-thin"], "vo": "Every word traced to the page it came from.", "caption": "Every word traced to the page it came from." },
+    { "id": "s7", "at": 31, "dur": 3.5, "plate": "auta-dodo/lair", "feature": "lamp-death", "sound": ["peak-sting", "cut"], "vo": null, "caption": null },
+    { "id": "s8", "at": 34.5, "dur": 2, "plate": null, "sound": ["silence"], "vo": null, "caption": null },
+    { "id": "s9", "at": 36.5, "dur": 3.5, "plate": null, "sound": ["soft-tone"], "vo": "Tatsuniya.", "caption": "Tatsuniya." }
+  ],
+  "hausaLines": [
+    { "id": "ga-ta-nan", "shot": "s3", "text": "Ga ta nan.", "lang": "ha", "earCheck": "pending" }
+  ],
+  "picture": "plates-and-frames",
+  "clipBudgetPerTaleBytes": 600000,
+  "endCard": {
+    "title": "Tatsuniya",
+    "line": "Seven tales, with more to come. Free to start.",
+    "labels": ["AI-assisted art", "synthetic voice (Gemini)", "Modern Boko draft"]
+  }
+}

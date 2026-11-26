@@ -45,18 +45,18 @@ Implements `requirements.md` (PACK-R1 to PACK-R5) per `design.md` (properties PA
   - _Requirements: PACK-R5.3, PACK-R5.4, PACK-R5.5, PACK-R5.6_
   - _Properties: PACK-P10_
   - _Test: `tests/property/OutboxPropertyTest.ts`_
-- [ ] 4.3 Verify the sheet at 360x800 offline and online, with the status line announced.
+- [x] 4.3 Verify the sheet at 360x800 offline and online, with the status line announced.
   - _Requirements: PACK-R5.3, PACK-R5.7_
   - _Properties: PACK-P12_
   - _Test: `tests/e2e/report-offline.spec.ts`_
 
 ## 5. Inner pages as designed pages (D8)
 
-- [ ] 5.1 Port the overflow menu, source sheet, packet and wordbook dialog, share dialog and report sheet from `mocks/theater/` into the app; test that every mock id and token they use exists and that the overflow menu does not cover `#sub-boko` or `#sub-en` at four viewports.
+- [x] 5.1 Port the overflow menu, source sheet, packet and wordbook dialog, share dialog and report sheet from `mocks/theater/` into the app; test that every mock id and token they use exists and that the overflow menu does not cover `#sub-boko` or `#sub-en` at four viewports.
   - _Requirements: PACK-R6.1, PACK-R6.4_
   - _Properties: PACK-P14, PACK-P13_
   - _Test: `tests/unit/PortedInnerPagesTest.ts`, `tests/e2e/overflow-menu-clear.spec.ts`_
-- [ ] 5.2 Build the empty, loading, error and success states and the shared visual language of these pages, with the 44 px close control and the Hausa labels where the mock has them.
+- [x] 5.2 Build the empty, loading, error and success states and the shared visual language of these pages, with the 44 px close control and the Hausa labels where the mock has them.
   - _Requirements: PACK-R6.2_
   - _Properties: PACK-P13_
   - _Test: `tests/e2e/inner-pages-states.spec.ts`_
@@ -68,7 +68,7 @@ Implements `requirements.md` (PACK-R1 to PACK-R5) per `design.md` (properties PA
   - _Requirements: PACK-R6.5_
   - _Properties: PACK-P14_
   - _Test: `tests/e2e/visual-parity-inner.spec.ts`, result file `docs/evidence/ui/inner/parity-inner-pages.md`_
-- [ ] 5.5 Test every dialog with reduced motion, Gentle, sound off and a screen reader path (focus trap, Escape, focus return, `aria-live`).
+- [x] 5.5 Test every dialog with reduced motion, Gentle, sound off and a screen reader path (focus trap, Escape, focus return, `aria-live`).
   - _Requirements: PACK-R6.6_
   - _Properties: PACK-P15_
   - _Test: `tests/e2e/dialogs-a11y.spec.ts`_

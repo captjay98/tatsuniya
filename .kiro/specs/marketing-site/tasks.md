@@ -115,50 +115,50 @@ Implements `requirements.md` (MKT-R1 to MKT-R17) per `design.md` (properties MKT
   - _Requirements: MKT-R8.1, MKT-R8.2, MKT-R8.3, MKT-R8.4_
   - _Properties: MKT-P19_
   - _Test: `tests/unit/FaqPageTest.ts`_
-- [ ] 6.7 Build `/press`: description, fact sheet, labels, credits, logo and mark SVG, screenshots, trailer file and OG image with sizes and licence lines, the Kiro counts from `judge-facts.json`, and the optional contact line.
+- [x] 6.7 Build `/press`: description, fact sheet, labels, credits, logo and mark SVG, screenshots, trailer file and OG image with sizes and licence lines, the Kiro counts from `judge-facts.json`, and the optional contact line.
   - _Requirements: MKT-R9.1, MKT-R9.4, MKT-R9.5, MKT-R10.1_
   - _Properties: MKT-P20, MKT-P21_
   - _Test: `tests/unit/PressPageTest.ts`_
-- [ ] 6.8 Add the press-only framing and Bonus material: the Costume Contest statement quoting the rules, the blog outline from `docs/devlog.md` and the `#KiroweenHackathon26` post, with no prize or placing claim, and a scan proving that the contest and the hashtag appear on no other route.
+- [x] 6.8 Add the press-only framing and Bonus material: the Costume Contest statement quoting the rules, the blog outline from `docs/devlog.md` and the `#KiroweenHackathon26` post, with no prize or placing claim, and a scan proving that the contest and the hashtag appear on no other route.
   - _Requirements: MKT-R9.2, MKT-R9.3_
   - _Properties: MKT-P20_
   - _Test: `tests/unit/ContestOnlyOnPressTest.ts`, `scripts/tests/press-material.test.mjs`_
-- [ ] 6.9 Build the 404 route (lamp that went out, one sentence, two links, status 404, `noindex`) and `/offline.html` (static, no framework script, link to the shelf, in the shell cache), both Calm.
+- [x] 6.9 Build the 404 route (lamp that went out, one sentence, two links, status 404, `noindex`) and `/offline.html` (static, no framework script, link to the shelf, in the shell cache), both Calm.
   - _Requirements: MKT-R11.1, MKT-R11.2, MKT-R11.3_
   - _Properties: MKT-P23_
   - _Test: `tests/e2e/error-pages.spec.ts`, `tests/e2e/offline-page.spec.ts`_
 
 ## 7. SEO, prerender, budgets, accessibility
 
-- [ ] 7.1 Test then implement `seo.ts` (title at most 60, description at most 155, canonical, one `h1`, Open Graph and Twitter tags, `lang`), `scripts/make-og.mjs` (1200x630 with the label on the image) and the per-route head.
+- [x] 7.1 Test then implement `seo.ts` (title at most 60, description at most 155, canonical, one `h1`, Open Graph and Twitter tags, `lang`), `scripts/make-og.mjs` (1200x630 with the label on the image) and the per-route head.
   - _Requirements: MKT-R12.1, MKT-R12.2_
   - _Properties: MKT-P24_
   - _Test: `tests/unit/SeoHeadTest.ts`, `scripts/tests/make-og.test.mjs`_
-- [ ] 7.2 Generate `sitemap.xml`, `robots.txt` and the JSON-LD (allowed types only; no `Review`, `AggregateRating`, priced `Offer`, or `VideoObject` before the trailer exists).
+- [x] 7.2 Generate `sitemap.xml`, `robots.txt` and the JSON-LD (allowed types only; no `Review`, `AggregateRating`, priced `Offer`, or `VideoObject` before the trailer exists).
   - _Requirements: MKT-R12.3, MKT-R12.4_
   - _Properties: MKT-P25_
   - _Test: `tests/unit/SitemapRobotsJsonLdTest.ts`_
-- [ ] 7.3 Prove that no marketing route makes a request to another origin and loads no tracker, script or font from outside.
+- [x] 7.3 Prove that no marketing route makes a request to another origin and loads no tracker, script or font from outside.
   - _Requirements: MKT-R12.5, MKT-R15.5_
   - _Properties: MKT-P26_
   - _Test: `tests/e2e/marketing-no-third-party.spec.ts`_
-- [ ] 7.4 Implement `scripts/marketing-budget.mjs` (JS gzip, images, HTML per built route against `config/marketing.json`), add it to `npm run verify`, and keep the reader budget separate.
+- [x] 7.4 Implement `scripts/marketing-budget.mjs` (JS gzip, images, HTML per built route against `config/marketing.json`), add it to `npm run verify`, and keep the reader budget separate.
   - _Requirements: MKT-R13.1, MKT-R13.2_
   - _Properties: MKT-P27_
   - _Test: `scripts/tests/marketing-budget.test.mjs`_
-- [ ] 7.5 Measure LCP, CLS and the longest task at 390x844 with mid-tier mobile throttling on the built site and write `docs/evidence/ui/marketing-perf.md` (numbers or "not run").
+- [x] 7.5 Measure LCP, CLS and the longest task at 390x844 with mid-tier mobile throttling on the built site and write `docs/evidence/ui/marketing-perf.md` (numbers or "not run").
   - _Requirements: MKT-R13.3_
   - _Properties: MKT-P28_
   - _Test: `tests/e2e/marketing-perf.spec.ts` (result file `docs/evidence/ui/marketing-perf.md`)_
-- [ ] 7.6 Run axe-core, target size, text size, landmark, skip-link, caption and no-horizontal-scroll checks on every marketing route at 360x800 and 1440x900.
+- [x] 7.6 Run axe-core, target size, text size, landmark, skip-link, caption and no-horizontal-scroll checks on every marketing route at 360x800 and 1440x900.
   - _Requirements: MKT-R13.4, MKT-R13.6_
   - _Properties: MKT-P29_
   - _Test: `tests/e2e/marketing-a11y.spec.ts`_
-- [ ] 7.7 Honour `prefers-reduced-data` and `prefers-reduced-motion`, and add the `100vh` fallback lint over marketing CSS.
+- [x] 7.7 Honour `prefers-reduced-data` and `prefers-reduced-motion`, and add the `100vh` fallback lint over marketing CSS.
   - _Requirements: MKT-R13.5_
   - _Properties: MKT-P30, MKT-P7_
   - _Test: `tests/e2e/marketing-reduced.spec.ts`, `scripts/tests/dvh-fallback.test.mjs`_
-- [ ] 7.8 Prerender every marketing route to static HTML with text, links and JSON-LD readable without JavaScript, and prove that `submitWaitlist` is the only server function a marketing route uses.
+- [x] 7.8 Prerender every marketing route to static HTML with text, links and JSON-LD readable without JavaScript, and prove that `submitWaitlist` is the only server function a marketing route uses.
   - _Requirements: MKT-R14.1, MKT-R14.3_
   - _Properties: MKT-P31_
   - _Test: `tests/e2e/marketing-prerender-nojs.spec.ts`, `scripts/tests/prerender-output.test.mjs`_
@@ -169,7 +169,7 @@ Implements `requirements.md` (MKT-R1 to MKT-R17) per `design.md` (properties MKT
 
 ## 8. Visual language and the review gate (D8, D9)
 
-- [ ] 8.1 Layout and hierarchy pass for every marketing route at 360, 390 and 1440 px (heading hierarchy, measure, token spacing, one idea per screen on a phone, equal edges), with the plate or lamp first and the text complete with art and sound off.
+- [x] 8.1 Layout and hierarchy pass for every marketing route at 360, 390 and 1440 px (heading hierarchy, measure, token spacing, one idea per screen on a phone, equal edges), with the plate or lamp first and the text complete with art and sound off.
   - _Requirements: MKT-R15.2, MKT-R15.3_
   - _Properties: MKT-P33, MKT-P34_
   - _Test: `tests/e2e/marketing-layout.spec.ts`_

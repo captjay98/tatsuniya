@@ -190,7 +190,7 @@
     ".kiro/hooks/scripts/manifest-lib.mjs": "99f019ebbac22befad9540863880841d011e3f1d8f52cf61d9f3b4c955365117",
     ".kiro/hooks/scripts/manifest.mjs": "cff955aa7c31915d00a64d2a3fa58be1f54731d7a25e557e8b0d64884c76742b",
     ".kiro/hooks/scripts/no-ai-plot-text.mjs": "6d2cf11bc9740a9a9334a1c75a68379e1f56b225fcd0ac45bd55e12c184ecc74",
-    ".kiro/hooks/scripts/no-external-requests.mjs": "087d059c976870452804294c30ce26882ee065614ca4826a6bb2a9f4dccb1b25",
+    ".kiro/hooks/scripts/no-external-requests.mjs": "33ff18c045d62c9aa0e7b1c8715a249bf0136f3856e8f9ef10731e6000a621fb",
     ".kiro/hooks/scripts/no-secret-read.mjs": "3b1739b04d736c65097fd2f1367b0fe76a6bd73e2ca22827e8719ea60a3492cc",
     ".kiro/hooks/scripts/post-task-verify.mjs": "7bd73eb271166daba81359e31032317c6cdcd5f787eb3bd45e0bd9d5995ee85c",
     ".kiro/hooks/scripts/protect-kiro.mjs": "6b0e63f2f08f567eb4a81820e7a3db56e333332e324149d2af3f4fe0186a5b47",

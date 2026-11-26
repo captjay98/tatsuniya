@@ -1,0 +1,164 @@
+{
+  "slug": "dodo-magic-door",
+  "status": "agent-checked",
+  "note": "Built from corpus/proofread/dodo-magic-door.proposals.json. Agent-checked only; human proofreading and native Hausa review remain pending for S10.",
+  "paragraphs": [
+    {
+      "n": 1,
+      "page": "HA p. 63 · EN pp. 209-210",
+      "colonial1913": "Dodo ke nan, shina nan, shina yawo, shina neman mutane a dauji. Ya kama wata mache, ya zo ya aje, ya aura, tana nan a wurinshi.",
+      "en": "This is about Dodo, he lived in the forest, and was always wandering about looking for People to eat. One day he caught a certain Woman, and brought her to his home and married her, and he made her live there with him.",
+      "proofread": {
+        "by": "agent-checked (agent-vision)",
+        "date": "2026-11-24",
+        "against": "scan .cache/scans/cu31924026919518/leaf-0078.jpg (HA p. 63) & .cache/scans/cu31924026472278/leaf-0246.jpg; .cache/scans/cu31924026472278/leaf-0247.jpg (EN p. 209)"
+      }
+    },
+    {
+      "n": 2,
+      "page": "HA p. 63 · EN p. 210",
+      "colonial1913": "Sai kanuwarta ta che zata taffi wurin yaruwanta. Sai ta dauke duma, ta shuka, ta che inda yarta ta ke dumankai ya kai ta wurinta. Sai duma ya taffi kofan dakinta, sai yan ta che “ Mi ya kawo ki ye?” Sai ta che “Na zona shekara da shekaru ban gan ki ba, shi ne na sa dumankai ya kawo ni wurinki.” Ta che “To, ga Dodo shina chin mutane.” Sai ta che “To, yanzu zan yi yaya ne da ke?” Sai ta dauke ta, ta sa ta rumbun auduga. Sai Dodo da zuwan shi ya che “ Ambashira, yau kin samu mutum a angane?” Sai ta che “Ni ne, ka gaji da ni zaka kasshe ni ka futa?” Sai Dodo ya yi shiru. Sai da safi ya yi ta daura ma kanuwa kaya, sai ta che ta taffi gida, ta kwana bakwai, ta komo.",
+      "en": "Now after a long time, her Sister said that she was going to find her, so she took a creeping- gourd (1) and planted it, and said that wherever her Sister was the gourd would guide her to her. So the gourd-plant crept on, and on, until it reached the door of her hut and [the Girl followed, and when she had arrived] the Sister said \" What has brought you here?\" Then the other replied \"I waited for some years but did not see you, and that is why I planted this gourd to guide me to you.\" Then the Sister said \" Yes, but what about Dodo, he eats People? \" The other replied \" Well, can I not be a Younger Sister to you?\" So the Sister took her, and put her in a binn of cotton-boles. But when Dodo returned, he said \" Ambashira, whence have you got a Human Being to-day? [I can smell one].\" Then she replied \" It is I, have you become tired of me, do you wish to kill me and live alone? \" (2). So Dodo was silenced, and at daybreak next morning the Sister packed her Younger Sister's bundle, and told her to go home, but to return in a week.",
+      "proofread": {
+        "by": "agent-checked (agent-vision)",
+        "date": "2026-11-24",
+        "against": "scan .cache/scans/cu31924026919518/leaf-0078.jpg (HA p. 63) & .cache/scans/cu31924026472278/leaf-0247.jpg (EN p. 210)"
+      }
+    },
+    {
+      "n": 3,
+      "page": "HA p. 63 · EN pp. 210-211",
+      "colonial1913": "Kwana bakwai ta yi, kanuwan ta komo, Dodo yana dauji, suka kwana. Sai gari ya waye sai suka daura kaya, suka taffi, suka haye kogi, da zasu fitta sai Ambashira ta yi kashi a daki. Dodo ya komo dauji, ya che “ Ambashira.” Sai kashi ya amsa. Sai Dodo ya shiga daki, ya taffi ba ya ga kowa ba sai kashi. Sai ya kama turaba, ya bi sawunsu. Dodo ya iske su sun haye kogi, sai Dodo ya tsaya wankai ketare, sai ya komo da baya.",
+      "en": "When the seven days had passed, the Younger Sister returned, and as Dodo had gone to the forest, they slept together, and next morning at dawn they tied up their bundles and went off, and they got across the river. But as they were leaving the house, Ambashira spat* (3) on the floor.\n\nWhen Dodo returned from the forest, he called \" Ambashira,\" and the Spit answered, but when Dodo entered the hut he could see no one, there was only the Spit. So he went off along the road, and followed their footprints. But when he came near, they had already crossed the river, so Dodo stopped on his side of the river, and he returned home.",
+      "proofread": {
+        "by": "agent-checked (agent-vision)",
+        "date": "2026-11-24",
+        "against": "scan .cache/scans/cu31924026919518/leaf-0078.jpg (HA p. 63) & .cache/scans/cu31924026472278/leaf-0247.jpg; .cache/scans/cu31924026472278/leaf-0248.jpg (EN p. 210)"
+      }
+    },
+    {
+      "n": 4,
+      "page": "HA p. 63 to p. 64 · EN p. 211",
+      "colonial1913": "Sai su matan suka gammu da wanni barawo, wai zashi zo shi yi sata a gidan Dodo. Sai sun che “En ka taffi ka che da kofa ‘Zirka bude,’ en ka yi sata ka fitta, ka che ‘Zirka gumgum.’” Ya taffi ya che “ Zirka bude,” sai kofa ya bude, sai ya shiga, ya yi sata. Da zaya fitta sai ya manta da magana, ya che “ Zirka gumgum,” sai kofa ta mannu da bango. Ya yi, ya yi ya fitta, ya gagare shi.",
+      "en": "Soon the Women met a certain Robber who said that he was going to commit a theft in Dodo's house. So they said \" When you go, say to the door ' Zirka, bude ' (4), and when you have stolen what you want, and have gone out again, say ' Zirka Gumgum.' \" So he went to Dodo's house and said \" Zirka bude,\" and the door opened. And he went in and stole Dodo's riches, but when he was ready to go away again he forgot the words, he could then remember only Zirka Gumgum, and immediately he had said this the door jambed more tightly than ever into the wall. Then he tried, and tried to get out, but he could not do so.",
+      "proofread": {
+        "by": "agent-checked (agent-vision)",
+        "date": "2026-11-24",
+        "against": "scan .cache/scans/cu31924026919518/leaf-0078.jpg; .cache/scans/cu31924026919518/leaf-0079.jpg (HA p. 63 to p. 64) & .cache/scans/cu31924026472278/leaf-0248.jpg (EN p. 211)"
+      }
+    },
+    {
+      "n": 5,
+      "page": "HA p. 64 · EN pp. 211-212",
+      "colonial1913": "Sai dagga chan suka zo, su ke waka wai “Ma-haukachin Barawo, mun ba ka sata, ba mun ba ka mantuwa ba.” Sai mata suka taffi abinsu. Dodo ya taffi, ya samu barawo a daki, ya kasshe, ya kiyafe namanshi. Sai naman ya kiyafu, sai ya zo ya chi.",
+      "en": "Now the Women from where they were standing [knew this, and they] began singing \" O Mad Robber, we gave you the chance to steal, but we did not give you forgetfulness,\" and they went off home. So Dodo when he returned caught the Robber in his house, and he killed him, and stuck his body on a spit. Soon the flesh was cooked, and then Dodo ate it.",
+      "proofread": {
+        "by": "agent-checked (agent-vision)",
+        "date": "2026-11-24",
+        "against": "scan .cache/scans/cu31924026919518/leaf-0079.jpg (HA p. 64) & .cache/scans/cu31924026472278/leaf-0248.jpg; .cache/scans/cu31924026472278/leaf-0249.jpg (EN p. 211)"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "lang": "en",
+      "page": "EN p. 209",
+      "note": "'14' removed: printer's signature mark under the last line of p. 209, not text",
+      "confidence": "certain"
+    },
+    {
+      "lang": "en",
+      "page": "EN p. 209",
+      "note": "running head '210 HAUSA SUPERSTITIONS' removed, not text; paragraph rejoined across the page break",
+      "confidence": "certain"
+    },
+    {
+      "lang": "ha",
+      "page": "HA p. 63",
+      "note": "‘Na zona -> “Na zona (p. 63, line 8): the print opens this speech with a double quote mark; OCR gave a single",
+      "confidence": "certain"
+    },
+    {
+      "lang": "en",
+      "page": "EN p. 210",
+      "note": "(i) -> (1): footnote marker after 'creeping-gourd' (p. 210, line 5); old-style figure 1, not a letter",
+      "confidence": "likely"
+    },
+    {
+      "lang": "en",
+      "page": "EN p. 210",
+      "note": "' ' -> \" before 'What has brought you here' (p. 210, lines 9-10): two OCR single marks for the print's one opening double quote",
+      "confidence": "likely"
+    },
+    {
+      "lang": "en",
+      "page": "EN p. 210",
+      "note": "have' you -> have you (p. 210, line 19): a speck above the line between the words, not a mark of the print; likely",
+      "confidence": "likely"
+    },
+    {
+      "lang": "en",
+      "page": "EN p. 210",
+      "note": "'\"(2)' -> '\" (2)': the print has a space before the footnote marker (p. 210, line 20); a spacing point only",
+      "confidence": "likely"
+    },
+    {
+      "lang": "en",
+      "page": "EN p. 210",
+      "note": "'creeping- gourd' kept: the OCR keeps the line-end hyphen; the print breaks the word 'creeping-gourd' at the line end",
+      "confidence": "likely"
+    },
+    {
+      "lang": "ha",
+      "page": "HA p. 63",
+      "note": "tafii -> taffi (p. 63, line 18): extra letter; the print has the ff ligature, as elsewhere on the page. certain",
+      "confidence": "likely"
+    },
+    {
+      "lang": "ha",
+      "page": "HA p. 63",
+      "note": "‘kashi -> kashi (p. 63, line 21): no opening quote in the print; only a speck in the margin at the start of the line. likely",
+      "confidence": "likely"
+    },
+    {
+      "lang": "en",
+      "page": "EN p. 210",
+      "note": "running head 'THE MAGIC DOOR 211' removed, not text; paragraph rejoined across the page break",
+      "confidence": "certain"
+    },
+    {
+      "lang": "en",
+      "page": "EN p. 210",
+      "note": "two English paragraphs (p. 210 lines 24-29 and 30-34 + p. 211 lines 1-2) pair with this one Hausa paragraph",
+      "confidence": "certain"
+    },
+    {
+      "lang": "en",
+      "page": "EN p. 211",
+      "note": "Zir\\a -> Zirka (p. 211, line 7): OCR fault in italic type",
+      "confidence": "certain"
+    },
+    {
+      "lang": "en",
+      "page": "EN p. 211",
+      "note": "figure caption 'Fig. 53. — Decorated gourd, pattern in relief in brown.' removed from the body: it belongs to the drawing between lines 8 and 9, not to the telling",
+      "confidence": "certain"
+    },
+    {
+      "lang": "ha",
+      "page": "HA p. 64",
+      "note": "‘“ Ma-haukachin -> “Ma-haukachin (p. 64, line 5): the print has one double opening quote; the OCR adds a stray single mark",
+      "confidence": "certain"
+    },
+    {
+      "lang": "en",
+      "page": "EN p. 211",
+      "note": "running head '212 HAUSA SUPERSTITIONS' removed, not text; paragraph rejoined across the page break",
+      "confidence": "certain"
+    }
+  ],
+  "openQuestions": [],
+  "editorialNotes": [
+    "{'kind': 'comparative note (not part of the telling; goes to notes, attributed to Tremearne)', 'leaf': 249, 'printedPage': 'EN p. 212', 'lines': '5-20 (after a rule under the end of the tale)', 'scan': '.cache/scans/cu31924026472278/leaf-0249.jpg', 'ocr': 'In a variant (L.T.H. ii, i6) a Man and his Wife and Children have to go to the forest and eat herbs because they are so poor. The Wife finds a way of catching Guinea-Fowls, but the Husband ruins it. She then tricks Elephants into supplying her with Fish, but the Husband again interferes with disastrous results. Then she finds Dodo\\'s house, and sees him come up, and say \" Baram,\" and the door opens. When he has entered, he says \" Zarga gungun,\" and the door closes again. She does the same for a week, and steals Dodo\\'s food, but when the Husband goes, he is caught. Dodo makes him show him where his Family is, and he takes all of them to his house, intending to eat them, but the Wife hides herself and her Family in a Mouse-hole, and saves their lives, the end of the tale resembling that of F.-E. 24.', 'proposed': 'In a variant (L.T.H. ii, 16) a Man and his Wife and Children have to go to the forest and eat herbs because they are so poor. The Wife finds a way of catching Guinea-Fowls, but the Husband ruins it. She then tricks Elephants into supplying her with Fish, but the Husband again interferes with disastrous results. Then she finds Dodo\\'s house, and sees him come up, and say \" Baram,\" and the door opens. When he has entered, he says \" Zarga gungun,\" and the door closes again. She does the same for a week, and steals Dodo\\'s food, but when the Husband goes, he is caught. Dodo makes him show him where his Family is, and he takes all of them to his house, intending to eat them, but the Wife hides herself and her Family in a Mouse-hole, and saves their lives, the end of the tale resembling that of F.-L. 24.', 'confidence': 'likely', 'status': 'agent-checked', 'changes': ['ii, i6 -> ii, 16 (line 5 of the note): digit one read as letter i; certain', 'F.-E. 24 -> F.-L. 24 (last line): the last letter is damaged in the scan and reads as L; likely']}"
+  ]
+}

@@ -74,11 +74,11 @@ Implements `requirements.md` (LIB-R1 to LIB-R7) per `design.md` (properties LIB-
   - _Properties: LIB-P19_
   - _Test: `tests/e2e/offline-reading.spec.ts`_
 
-- [ ] 4.5 Test then implement lazy loading: the `lazy` flag, fetch within `lazyAheadBeats`, no clip before the first gesture, none beyond the poster in Gentle and reduced motion, and the data-saving question before clips.
+- [x] 4.5 Test then implement lazy loading: the `lazy` flag, fetch within `lazyAheadBeats`, no clip before the first gesture, none beyond the poster in Gentle and reduced motion, and the data-saving question before clips.
   - _Requirements: LIB-R8.2, LIB-R8.4, LIB-R8.6, LIB-R6.1_
   - _Properties: LIB-P20, LIB-P22_
   - _Test: `tests/property/LazyLoadPropertyTest.ts`, `tests/unit/SaveDataTest.ts`_
-- [ ] 4.6 Test the degraded paths: any missing lazy file shows the still or poster with the text, emits `error` code `image`, and the pack reads `partial`; a cached lazy file makes no request.
+- [x] 4.6 Test the degraded paths: any missing lazy file shows the still or poster with the text, emits `error` code `image`, and the pack reads `partial`; a cached lazy file makes no request.
   - _Requirements: LIB-R8.3, LIB-R8.5_
   - _Properties: LIB-P21, LIB-P22_
   - _Test: `tests/e2e/lazy-missing.spec.ts`_

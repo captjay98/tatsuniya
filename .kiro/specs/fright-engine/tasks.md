@@ -89,11 +89,11 @@ Implements `requirements.md` (FRIGHT-R1 to FRIGHT-R12) per `design.md` (properti
   - _Requirements: FRIGHT-R5.5, FRIGHT-R5.7_
   - _Properties: FRIGHT-P12_
   - _Test: `tests/property/FamilyModePropertyTest.ts`_
-- [ ] 3.2 Add the `baby-witch-town` staging check to `verify-tales` (plates, clips, sprites, hotspots, notes at every level) and write the art brief for each creature.
+- [x] 3.2 Add the `baby-witch-town` staging check to `verify-tales` (plates, clips, sprites, hotspots, notes at every level) and write the art brief for each creature.
   - _Requirements: FRIGHT-R6.1, FRIGHT-R6.2, FRIGHT-R6.4, TATSU-R6.3_
   - _Properties: FRIGHT-P13_
   - _Test: `scripts/tests/baby-witch-staging.test.mjs`_
-- [ ] 3.3 Test then implement the content-notes notice on the landing page and on first entry to a `full-dark` or `nightmare` tale.
+- [x] 3.3 Test then implement the content-notes notice on the landing page and on first entry to a `full-dark` or `nightmare` tale.
   - _Requirements: FRIGHT-R6.3_
   - _Properties: FRIGHT-P14_
   - _Test: `tests/e2e/content-notes.spec.ts`_

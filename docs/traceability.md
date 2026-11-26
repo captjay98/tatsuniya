@@ -15,13 +15,13 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | TATSU-R5 | 4 | 4 | 4 | 3 | TATSU 2.2 |
 | TATSU-R6 | 6 | 6 | 6 | 4 | TATSU 1.5, TATSU 3.5 |
 | TATSU-R7 | 6 | 6 | 9 | 6 | TATSU 5.3, TATSU 5.9, TATSU 5.7 |
-| CORP-R1 | 7 | 7 | 5 | 2 | CORP 3.4, CORP 9.1, CORP 9.7 |
-| CORP-R2 | 7 | 7 | 4 | 3 | CORP 3.4 |
+| CORP-R1 | 7 | 7 | 5 | 3 | CORP 9.1, CORP 9.7 |
+| CORP-R2 | 7 | 7 | 4 | 4 |  |
 | CORP-R3 | 8 | 8 | 11 | 10 | CORP 4.10 |
 | CORP-R4 | 5 | 5 | 5 | 2 | CORP 4.5, CORP 4.6, CORP 4.8 |
 | CORP-R5 | 6 | 6 | 7 | 4 | CORP 4.6, CORP 4.9, CORP 4.11 |
 | CORP-R6 | 4 | 4 | 2 | 1 | CORP 4.8 |
-| CORP-R7 | 9 | 9 | 6 | 5 | CORP 3.4 |
+| CORP-R7 | 9 | 9 | 6 | 6 |  |
 | CORP-R8 | 5 | 5 | 1 | 1 |  |
 | CORP-R9 | 5 | 5 | 4 | 3 | CORP 5.5 |
 | CORP-R10 | 8 | 8 | 6 | 4 | CORP 7.5, CORP 9.7 |
@@ -73,7 +73,7 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | PACK-R3 | 4 | 4 | 1 | 1 |  |
 | PACK-R4 | 5 | 5 | 2 | 2 |  |
 | PACK-R5 | 7 | 7 | 3 | 3 |  |
-| PACK-R6 | 6 | 6 | 5 | 2 | PACK 5.3, PACK 5.4, PACK 5.5 |
+| PACK-R6 | 6 | 6 | 5 | 3 | PACK 5.3, PACK 5.4 |
 | JUDGE-R1 | 7 | 7 | 4 | 4 |  |
 | JUDGE-R2 | 6 | 6 | 2 | 2 |  |
 | JUDGE-R3 | 6 | 6 | 2 | 2 |  |
@@ -92,7 +92,7 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | MKT-R12 | 5 | 5 | 3 | 3 |  |
 | MKT-R13 | 6 | 6 | 5 | 4 | MKT 8.4 |
 | MKT-R14 | 4 | 4 | 3 | 2 | MKT 7.9 |
-| MKT-R15 | 6 | 6 | 6 | 2 | MKT 8.1, MKT 8.2, MKT 8.3, MKT 8.4 |
+| MKT-R15 | 6 | 6 | 6 | 3 | MKT 8.2, MKT 8.3, MKT 8.4 |
 | MKT-R16 | 5 | 5 | 3 | 3 |  |
 | MKT-R17 | 4 | 4 | 4 | 4 |  |
 | DEPLOY-R1 | 3 | 3 | 3 | 2 | DEPLOY 5.3 |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 223 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 226 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

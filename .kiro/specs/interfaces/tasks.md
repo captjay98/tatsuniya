@@ -59,7 +59,7 @@ Implements `requirements.md` (IFACE-R1 to IFACE-R12) per `design.md` (properties
   - _Properties: IFACE-P10_
   - _Depends: DEPLOY 2.1_
   - _Test: `scripts/tests/routes-block-pin.test.mjs`_
-- [ ] 5.2 Add the pin for `iface:server-functions`: send one body per documented status and compare.
+- [x] 5.2 Add the pin for `iface:server-functions`: send one body per documented status and compare.
   - _Requirements: IFACE-R5.2_
   - _Properties: IFACE-P10_
   - _Depends: DEPLOY 3.2_
@@ -67,17 +67,17 @@ Implements `requirements.md` (IFACE-R1 to IFACE-R12) per `design.md` (properties
 
 ## 6. Offline pins
 
-- [ ] 6.1 Add the pin for `iface:service-worker` against `public/sw.js`.
+- [x] 6.1 Add the pin for `iface:service-worker` against `public/sw.js`.
   - _Requirements: IFACE-R6.1_
   - _Properties: IFACE-P11_
   - _Depends: LIB 3.2_
   - _Test: `tests/unit/ServiceWorkerBlockPinTest.ts`_
-- [ ] 6.2 Add the pins for `iface:pack` and `iface:scans` against `public/data/packs.json`, the files and `bundle-budget`.
+- [x] 6.2 Add the pins for `iface:pack` and `iface:scans` against `public/data/packs.json`, the files and `bundle-budget`.
   - _Requirements: IFACE-R6.2_
   - _Properties: IFACE-P11_
   - _Depends: LIB 4.1_
   - _Test: `scripts/tests/pack-block-pin.test.mjs`_
-- [ ] 6.3 Add the pin for `iface:stores` against the storage module's names and schemas.
+- [x] 6.3 Add the pin for `iface:stores` against the storage module's names and schemas.
   - _Requirements: IFACE-R6.3_
   - _Properties: IFACE-P11_
   - _Depends: LIB 1.1_
@@ -85,12 +85,12 @@ Implements `requirements.md` (IFACE-R1 to IFACE-R12) per `design.md` (properties
 
 ## 7. Audio pins
 
-- [ ] 7.1 Add the pins for `iface:speech-adapter` and `iface:audio-names`.
+- [x] 7.1 Add the pins for `iface:speech-adapter` and `iface:audio-names`.
   - _Requirements: IFACE-R7.1_
   - _Properties: IFACE-P12_
   - _Depends: CORP 4.3, CORP 4.4_
   - _Test: `tests/unit/AudioBlockPinTest.ts`_
-- [ ] 7.2 Add the pin for `iface:narration` against the narration rights check.
+- [x] 7.2 Add the pin for `iface:narration` against the narration rights check.
   - _Requirements: IFACE-R7.2_
   - _Properties: IFACE-P12_
   - _Depends: CORP 4.7_
@@ -98,41 +98,41 @@ Implements `requirements.md` (IFACE-R1 to IFACE-R12) per `design.md` (properties
 
 ## 8. Automation pins
 
-- [ ] 8.1 Add the pin for `iface:hooks` against `.kiro/hooks/*.json`, the rule list and the fixtures present per rule.
+- [x] 8.1 Add the pin for `iface:hooks` against `.kiro/hooks/*.json`, the rule list and the fixtures present per rule.
   - _Requirements: IFACE-R8.1_
   - _Properties: IFACE-P13_
   - _Test: `scripts/tests/hooks-block-pin.test.mjs`_
-- [ ] 8.2 Add the pin for `iface:cli`: run each existing script with a bad argument and compare its exit code and usage with the block.
+- [x] 8.2 Add the pin for `iface:cli`: run each existing script with a bad argument and compare its exit code and usage with the block.
   - _Requirements: IFACE-R8.2_
   - _Properties: IFACE-P13_
   - _Test: `scripts/tests/cli-block-pin.test.mjs`_
-- [ ] 8.3 Add the pin for `iface:mcp` against `.kiro/settings/mcp.json` (exact versions, empty `autoApprove`, no literal secret).
+- [x] 8.3 Add the pin for `iface:mcp` against `.kiro/settings/mcp.json` (exact versions, empty `autoApprove`, no literal secret).
   - _Requirements: IFACE-R8.3_
   - _Properties: IFACE-P13_
   - _Test: `scripts/tests/mcp-block-pin.test.mjs`_
 
 ## 9. Deploy pins
 
-- [ ] 9.1 Add the pin for `iface:deploy-target` against the `DeployTarget` type and its implementations.
+- [x] 9.1 Add the pin for `iface:deploy-target` against the `DeployTarget` type and its implementations.
   - _Requirements: IFACE-R9.1_
   - _Properties: IFACE-P14_
   - _Depends: DEPLOY 3.1_
   - _Test: `tests/unit/DeployTargetBlockPinTest.ts`_
-- [ ] 9.2 Add the pins for `iface:env` and `iface:errors`.
+- [x] 9.2 Add the pins for `iface:env` and `iface:errors`.
   - _Requirements: IFACE-R9.2_
   - _Properties: IFACE-P14_
   - _Test: `tests/unit/EnvAndErrorsBlockPinTest.ts`_
 
 ## 10. Screens
 
-- [ ] 10.1 Add the screens check: unique screen ids, every dialog and popover of `mocks/theater/index.html` and every `mocks/monster-compare` panel has an entry, each entry has data, states, reduced-motion and 360x800 lines.
+- [x] 10.1 Add the screens check: unique screen ids, every dialog and popover of `mocks/theater/index.html` and every `mocks/monster-compare` panel has an entry, each entry has data, states, reduced-motion and 360x800 lines.
   - _Requirements: IFACE-R10.1, IFACE-R10.2_
   - _Properties: IFACE-P8_
   - _Test: `scripts/tests/screens-doc.test.mjs`_
 
 ## 11. Drift in the gate
 
-- [ ] 11.1 Add the mutation test: change one block or one code constant in a temp tree and expect `scripts/gate.mjs` to exit 1 naming the block; wire `verify-interfaces` into the gate.
+- [x] 11.1 Add the mutation test: change one block or one code constant in a temp tree and expect `scripts/gate.mjs` to exit 1 naming the block; wire `verify-interfaces` into the gate.
   - _Requirements: IFACE-R11.1, IFACE-R11.2_
   - _Properties: IFACE-P15_
   - _Depends: TATSU 2.1_
@@ -140,12 +140,12 @@ Implements `requirements.md` (IFACE-R1 to IFACE-R12) per `design.md` (properties
 
 ## 12. Owner decisions D3 to D11 (17 Nov 2026)
 
-- [ ] 12.1 Add the pin for `iface:config` against the three loaders, with the no-literal-limit check.
+- [x] 12.1 Add the pin for `iface:config` against the three loaders, with the no-literal-limit check.
   - _Requirements: IFACE-R12.1_
   - _Properties: IFACE-P16_
   - _Depends: CORP 5.2, CORP 7.1, FRIGHT 1.6_
   - _Test: `scripts/tests/interfaces-config.test.mjs`_
-- [ ] 12.2 Extend the pins for `iface:tale-v2`, `iface:events`, `iface:mount-stage`, `iface:pack` and `iface:cli` to the keys, events, settings, file kinds and script added by D3 to D11, with the `shock` removal and the mock-mode exception.
+- [x] 12.2 Extend the pins for `iface:tale-v2`, `iface:events`, `iface:mount-stage`, `iface:pack` and `iface:cli` to the keys, events, settings, file kinds and script added by D3 to D11, with the `shock` removal and the mock-mode exception.
   - _Requirements: IFACE-R12.2, IFACE-R12.3, IFACE-R12.4, IFACE-R12.5_
   - _Properties: IFACE-P16_
   - _Depends: CORP 6.1, READ 5.1, LIB 4.1, CORP 9.0_
