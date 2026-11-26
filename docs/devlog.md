@@ -760,3 +760,4 @@ Not run: a fresh QA capture. Not committed.
 - test: marketing layout at 360/390/1440; cap tale-page paragraphs at 66ch
 - test: heavy-tale zero-error check on the local preview; spec issues and devlog
 
+| 2026-11-26 | tatsuniya-engineer agent; PostFileCreate red-first reminder seen; `protect-kiro` blocked one shell read of a spec tasks.md (block message seen in session) | Committed baby-witch-town audio (f091f17) and the removal of `_tmproot` (dd39a1d). Added `retimeWords`, which estimates word timings from the audio duration (written red first). Added `scripts/wire-audio.mjs` and wired auta-dodo (16) and baby-witch-town (45). Added the Cloudflare assets binding and plugin; `wrangler deploy --dry-run` read 497 files. verify is red at 14/6: four baby-witch-town beats are over 100 KB, and auta-dodo text-only pins and plate-share faults remain (docs/spec-issues.md). Nothing from items 3 to 5 is committed. |

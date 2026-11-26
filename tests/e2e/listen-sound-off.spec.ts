@@ -49,7 +49,13 @@ test("the last word of a finished line keeps the whole line shown (READ-R11.4)",
   await page.evaluate(() => { for (let i = 0; i < 30; i++) (document.getElementById("btn-next") as HTMLButtonElement | null)?.click(); });
   const total = await page.locator("#sub-boko .word-token").count();
   await page.locator("#btn-play").click();
-  await page.clock.runFor(90_000);
+  // With the tale's own narration the reveal follows the audio element's clock (READ-R11.3), which is real time and not the
+  // fake clock; so step the fake clock (to drive the frames) until the whole line shows, bounded by 60 s of real time.
+  const deadline = Date.now() + 60_000;
+  while (Date.now() < deadline && (await revealedCount(page)) < total) {
+    await page.clock.runFor(1_000);
+    await page.waitForTimeout(250);
+  }
   expect(await revealedCount(page)).toBe(total);
   await page.clock.runFor(5_000);
   expect(await revealedCount(page)).toBe(total); // still whole

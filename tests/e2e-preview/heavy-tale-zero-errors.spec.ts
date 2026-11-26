@@ -9,9 +9,15 @@ import { spawnSync } from "node:child_process";
 import { readFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { layersFrozen } from "../../src/stage/layers.js";
 
 const index = JSON.parse(readFileSync("public/data/tales/index.json", "utf8")) as { tales: { id: string; packBytes: number }[] };
 const HEAVY = [...index.tales].sort((a, b) => b.packBytes - a.packBytes)[0]!.id; // derived, never a hard-coded slug (PR-9)
+// Phase 2 needs a tale that may play a clip: a still tale (baby-witch-town, FRIGHT-R6.1) only ever shows a poster, so it is
+// skipped by the engine's own rule, not by a slug here.
+const CLIP_TALE = [...index.tales]
+  .sort((a, b) => b.packBytes - a.packBytes)
+  .find((t) => !layersFrozen({ reducedMotion: false, fright: "night", taleId: t.id }))!.id;
 
 function watch(page: Page, origin: string) {
   const bad: string[] = [];
@@ -57,7 +63,7 @@ test.describe("heavy tale, production build", () => {
       const webmBytes = readFileSync(webm);
 
       const bad = watch(page, new URL(baseURL!).origin);
-      await page.route(`**/data/tales/${HEAVY}.json`, async (route) => {
+      await page.route(`**/data/tales/${CLIP_TALE}.json`, async (route) => {
         const res = await route.fetch();
         const tale = await res.json();
         const beat = tale.beats[1];
@@ -68,7 +74,7 @@ test.describe("heavy tale, production build", () => {
       await page.route("**/art/test-heavy-clip.png", (r) => r.fulfill({ status: 200, contentType: "image/png", body: readFileSync(png) }));
 
       await page.clock.setFixedTime(new Date(2026, 10, 22, 22, 0, 0));
-      await page.goto(`/tales/${HEAVY}/read`);
+      await page.goto(`/tales/${CLIP_TALE}/read`);
       await expect(page.locator("#reader-root[data-status=ready]")).toBeAttached({ timeout: 30_000 });
       await page.locator("#gate-skip").click(); // a real tap: the first gesture
       if (await page.locator("#content-notice").isVisible()) await page.locator("#btn-content-notice-ok").click();

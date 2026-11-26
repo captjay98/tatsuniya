@@ -513,6 +513,10 @@ html[data-density="immersive"] .sub-word[data-revealed="true"] {
   .draft-badge {
     padding: 1px 5px;
   }
+  /* Compact the three labels so the draft, level and voice labels (including "synthetic voice (Gemini)") share one row
+     at 360: the voice label stays whole, only its padding and the gap give. */
+  .hud-meta { gap: 3px; }
+  .hud-meta .draft-badge, .hud-meta .mode-chip, .hud-meta .audio-badge { padding-inline: 3px; }
 }
 
 /* F5: a not-yet-revealed word in listening density stays readable (4.5:1); immersive still hides it on purpose. */

@@ -105,7 +105,8 @@ test.describe("V-6: the tale landing (screens.md S2)", () => {
       expect(h1.x).toBeGreaterThanOrEqual(16);
       await expect(page.locator("[data-dark-notice]")).toContainText("This tale is told in the dark");
       await expect(page.locator("[data-fright-meaning]")).toContainText("Full Dark");
-      await expect(page.locator("[data-audio-badge]")).toHaveText("Text preview");
+      const expectedBadge = SHELF_ENTRIES.find((e) => e.slug === "auta-dodo")!.audioBadge;
+      await expect(page.locator("[data-audio-badge]")).toHaveText(expectedBadge);
       await expect(page.locator('a[href^="https://archive.org/"]').first()).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });

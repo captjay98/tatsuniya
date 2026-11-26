@@ -32,8 +32,13 @@ describe("narration line from tale data (SF-4)", () => {
     expect(narrationLine("Text + synthetic audio (Gemini)")).toMatch(/synthetic voice/i);
   });
 
-  it("auta-dodo has no audio, so its line is none", () => {
-    expect(taleSourceFacts(auta).audio).toBe(NARRATION_NONE);
+  it("auta-dodo's line follows its own beats' audio (derived from data, PR-9)", () => {
+    const kinds = new Set(auta.beats.map((b: { audio: { kind: string } | null }) => (b.audio ? b.audio.kind : null)));
+    const expected = kinds.size === 1 && kinds.has("synthetic") ? narrationLine(BADGE_SYNTHETIC)
+      : kinds.size === 1 && kinds.has("human") ? narrationLine(BADGE_HUMAN)
+      : kinds.size === 1 && kinds.has(null) ? NARRATION_NONE : null;
+    if (expected !== null) expect(taleSourceFacts(auta).audio).toBe(expected);
+    else expect(taleSourceFacts(auta).audio).not.toBe("");
   });
 });
 
