@@ -8,7 +8,7 @@ Prepared by an agent. Not reviewed. Nothing below has been looked at by a Hausa 
 - Built against `review.haSha256`: `98244ff280cb5f4f7eb0d55c31b6d904b04ca75a864d188dd6aa7ba9ac97f9d6` (copied from the tale file; not recomputed or set by hand; this pack's fright patch does not touch `ha`).
 - Status in the tale file: `retelling-draft`, `needsNativeReview: true`, `review.by: null`, `review.date: null`.
 - Print transcript: agent-checked against the scan (agent-vision), not human-proofread.
-- Narrator credit in the file: "No narration yet". Every beat has `audio: null`.
+- Narrator credit in the file: "Synthetic voice (Gemini)". Synthetic audio is attached to all 10 beats (updated 26 Nov 2026).
 - Reader label until signed: "Modern Boko draft".
 
 How to fill this in: write `ok`, `fix: <spelling only>` or `unsure` in the verdict cell. A fix that asks for a different word is a content decision for the owner and is not applied as a spelling fix.
@@ -120,7 +120,7 @@ Words with no note in the file and no gloss from us: tsakkan, fukafuken, fukafik
 
 ## Audio
 
-No audio exists for this tale. Every beat has `audio: null`, and no synthetic or human narration has been made or attached. The reader shows it as text only. Narration or text only is an owner decision (see "What remains").
+Synthetic audio (Gemini) is attached to all 10 beats (updated 26 Nov 2026). No human narration exists and no Hausa reader has heard the synthetic voice.
 
 ## Fright patch
 
@@ -181,7 +181,7 @@ Prepared by the sound designer lane (agent-checked). Listening check: not run. I
 ## What remains before this tale can be complete
 
 1. A named native Hausa reader fills the verdict cells above and signs, in his own shell (`REVIEW_AS_OWNER=1 node scripts/apply-review.mjs`). Until then `review.by`, `review.date` and the hash stay as they are and the reader shows "Modern Boko draft".
-2. Narration or text only: an owner decision. No audio exists; beats are `audio: null`.
+2. Narration: synthetic audio is attached to all 10 beats; a Hausa reader has not heard it.
 3. Plate review: the tale has one placeholder scene (`label: "Plate pending"`, alt text "Plate not yet made.", 1 scene against a 5 to 9 guideline). Plates must be briefed, rendered, labelled AI-assisted and reviewed by a Hausa reader.
 4. Fright: the owner decides whether the two proposed scored events are declared (which needs a level above `gentle`) or the tale stays at Gentle with no events.
 5. Listening check of the sound bed on a phone (S10).

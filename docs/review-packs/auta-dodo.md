@@ -8,7 +8,7 @@ Prepared by an agent. Not reviewed. Nothing below has been looked at by a Hausa 
 - Built against `review.haSha256`: `03402c60ff2328afc04bcf5319439994f84262f26e99869230adc211811f23de` (copied from `public/data/tales/auta-dodo.json`; not recomputed or set by hand).
 - Status in the tale file: `retelling-draft`, `needsNativeReview: true`, `review.by: null`, `review.date: null`.
 - Print transcript: agent-checked against the scan (agent-vision), not human-proofread.
-- Narrator credit in the file: "No narration yet". Beats have `audio: null`.
+- Narrator credit in the file: "Synthetic voice (Gemini)". Synthetic audio is attached to all 16 beats (updated 26 Nov 2026).
 - Reader label until signed: "Modern Boko draft".
 
 How to fill this in: write `ok`, `fix: <spelling only>` or `unsure` in the verdict cell. A fix that asks for a different word is a content decision for the owner and is not applied as a spelling fix.
@@ -155,7 +155,7 @@ Words with no note in the file and no gloss from us: kamacha, tsinsti, zamma, ya
 
 ## Audio
 
-No audio exists for this tale. Every beat has `audio: null`. The narration decision (human narrator recorded by 25 Nov, or text only) is open and is the owner's. No Hausa reader has heard any synthetic voice for this tale.
+Synthetic audio (Gemini) is attached to all 16 beats (updated 26 Nov 2026). No human narration exists. No Hausa reader has heard the synthetic voice for this tale.
 
 ## Fright patch
 

@@ -8,7 +8,7 @@ Prepared by an agent. Not reviewed. Nothing below has been looked at by a Hausa 
 - Built against `review.haSha256`: `93788ad2622ac3f0c284cdf781f6f9c176bd87adc5a8b92d8dcb887345408c92` (copied from the tale file; not recomputed or set by hand; this pack's fright patch does not touch `ha`).
 - Status in the tale file: `retelling-draft`, `needsNativeReview: true`, `review.by: null`, `review.date: null`.
 - Print transcript: agent-checked against the scan (agent-vision), not human-proofread.
-- Narrator credit in the file: "No narration yet". No audio is attached to any beat.
+- Narrator credit in the file: "Synthetic voice (Gemini)". Synthetic audio is attached to all 10 beats (updated 26 Nov 2026). Footnote markers were stripped from `ha` after this pack was built, so the hash above and the `ha` quotes are out of date: the pack must be rebuilt before the reader signs. Audio for beats 1, 2, 5, 6, 8, 9, 10 was made from the old `ha` and is awaiting re-narration.
 - Reader label until signed: "Modern Boko draft".
 
 How to fill this in: write `ok`, `fix: <spelling only>` or `unsure` in the verdict cell. A fix that asks for a different word is a content decision for the owner and is not applied as a spelling fix.

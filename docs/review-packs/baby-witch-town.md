@@ -8,7 +8,7 @@ Prepared by an agent. Not reviewed. Nothing below has been looked at by a Hausa 
 - Built against `review.haSha256`: `c92f2971047b30c3cb1dc8af0707757dae210aecb7879dc0316bbb8d0fd627c1` (copied from the tale file; not recomputed or set by hand).
 - Status in the tale file: `retelling-draft`, `needsNativeReview: true`, `review.by: null`, `review.date: null`.
 - Print transcript: agent-checked against the scan (agent-vision), not human-proofread.
-- Narrator credit in the file: "No narration yet". No audio is attached to any beat (`audio: null` on all 45).
+- Narrator credit in the file: "Synthetic voice (Gemini)". Synthetic audio is attached to all 45 beats (updated 26 Nov 2026). Footnote markers were stripped from `ha` after this pack was built, so the hash above and the `ha` quotes are out of date: the pack must be rebuilt before the reader signs. Audio for 20 beats (1, 6, 7, 11, 12, 13, 15, 16, 23, 26, 30, 32, 34, 36, 37, 39, 40, 43, 44, 45) was made from the old `ha` and is awaiting re-narration.
 - Reader label until signed: "Modern Boko draft".
 
 How to fill this in: write `ok`, `fix: <spelling only>` or `unsure` in the verdict cell. A fix that asks for a different word is a content decision for the owner and is not applied as a spelling fix.
@@ -319,7 +319,7 @@ Glosses are not filled in by the agent: no Hausa reader has supplied them, and n
 
 ## Audio
 
-No audio exists for this tale (`audio: null` on all 45 beats, narrator "No narration yet"). Nothing for the reader to listen to. The narration or text-only decision is open (see "What remains").
+Synthetic audio (Gemini) is attached to all 45 beats (updated 26 Nov 2026; no Hausa reader has heard it; 20 beats await re-narration, see the top of this pack). The narration or text-only decision is open (see "What remains").
 
 ## Sound cue sheet
 

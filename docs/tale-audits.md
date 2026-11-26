@@ -23,7 +23,8 @@ Source: verdict notes in `docs/RUN-LEDGER.json` (rows `s5-*-audit`, 26 Nov 2026;
 - `cheated-death` scene 4 cutout: the head faces forward.
 - `baby-witch-town`: brief status line is stale; faint red tones on scenes 2, 6 and 7 to confirm at 360 px.
 - `hikima` copies the last beat (`gizo-greedy-birds`, `dodo-magic-door`).
-- `narrator.name` reads "No narration yet" while synthetic audio is attached.
+- ~~`narrator.name` reads "No narration yet" while synthetic audio is attached.~~ Fixed 26 Nov 2026: `narratorFor` now gives "Synthetic voice (Gemini)" on all 7 tales (verify 20 passed, 0 failed, 0 skipped).
+- Footnote markers were stripped from `ha` in `lion-leopard`, `water-of-ladi` and `baby-witch-town` (owner ruling; `colonial1913` unchanged). The synthetic audio for the stale beats was narrated from the old `ha` and needs a live re-narration by the owner (beats listed in the 26 Nov devlog entry). No live call was made.
 - Stale align notes.
 - Commercial-use terms of the plates are NOT confirmed.
 - **New:** `public/audio/dodo-magic-door/06.synthetic.opus` was narrated from the old `ha` (`fita`). It needs a live re-narration after the Hausa reader rules on `futa` (`corpus/clean/dodo-magic-door.boko.md`, line 9, UNSURE). No live call was made.

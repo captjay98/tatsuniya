@@ -8,7 +8,7 @@ Prepared by an agent. Not reviewed. Nothing below has been looked at by a Hausa 
 - Built against `review.haSha256`: `1ee46341b9a7bb47dcef450141cc51e5ba7e75d726aa6a9ef27afb1094e82e41` (copied from the tale file; not recomputed or set by hand; the fright patch below does not touch `ha`).
 - Status in the tale file: `retelling-draft`, `needsNativeReview: true`, `review.by: null`, `review.date: null`.
 - Print transcript: agent-checked against the scan (agent-vision), not human-proofread.
-- Narrator credit in the file: see `narrator`; no audio is attached to any beat (`audio: null` on all 50).
+- Narrator credit in the file: "Synthetic voice (Gemini)". Synthetic audio is attached to all 50 beats (updated 26 Nov 2026).
 - Reader label until signed: "Modern Boko draft".
 - Content notes shown before the tale: killing, eating people, slavery, marriage/wives, death.
 
