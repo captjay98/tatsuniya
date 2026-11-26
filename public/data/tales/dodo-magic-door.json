@@ -38,7 +38,7 @@
     "status": "retelling-draft",
     "by": null,
     "date": null,
-    "haSha256": "ec79be3921485c27351b92b5ecd3f228ce46561d743e6dd5a7303b1f0c4eaf4a",
+    "haSha256": "a315135805753dc9e8accba2a09d2350932713ad4841e803346d0322f6e521f6",
     "needsNativeReview": true,
     "linguistToneReviewed": false,
     "note": "Print transcript records: agent-checked (agent-vision). Agent-checked against the scan, not human-proofread. Modern Boko is a draft awaiting a native Hausa reviewer."
@@ -1972,7 +1972,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai sun ce “En ka tafi ka ce da ƙofa ‘Zirka bude,’ en ka yi sata ka fita, ka ce ‘Zirka gumgum.’” Ya tafi ya ce “Zirka bude,” sai ƙofa ya bude, sai ya shiga, ya yi sata.",
+      "ha": "Sai sun ce “In ka tafi ka ce da ƙofa ‘Zirka bude,’ in ka yi sata ka fita, ka ce ‘Zirka gumgum.’” Ya tafi ya ce “Zirka bude,” sai ƙofa ya bude, sai ya shiga, ya yi sata.",
       "colonial1913": "Sai sun che “En ka taffi ka che da kofa ‘Zirka bude,’ en ka yi sata ka fitta, ka che ‘Zirka gumgum.’” Ya taffi ya che “ Zirka bude,” sai kofa ya bude, sai ya shiga, ya yi sata.",
       "en": "So they said \" When you go, say to the door ' Zirka, bude ' (4), and when you have stolen what you want, and have gone out again, say ' Zirka Gumgum.' \" So he went to Dodo's house and said \" Zirka bude,\" and the door opened.",
       "sourcePage": "HA pp. 63-64 · EN p. 211",
@@ -2018,7 +2018,7 @@
           "t1": 1.187
         },
         {
-          "w": "“En",
+          "w": "“In",
           "t0": 1.187,
           "t1": 1.632
         },
@@ -2063,7 +2063,7 @@
           "t1": 5.789
         },
         {
-          "w": "en",
+          "w": "in",
           "t0": 5.789,
           "t1": 6.086
         },

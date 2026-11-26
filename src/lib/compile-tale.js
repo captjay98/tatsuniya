@@ -14,7 +14,25 @@ const MAX_SENTENCES = 3;
 /** @param {string} s @returns {string[]} lossless: pieces joined with one space give back `s` */
 // D19 monster tales: 3 peaks and a total of 18. Keyed on the slug because `baby-witch-town` is a `why-story` by kind.
 export const MONSTER_TALES = new Set(["auta-dodo", "baby-witch-town", "dodo-magic-door", "cheated-death"]);
-export const sentences = (s) => s.split(SENTENCE_BREAK);
+export const sentences = (s) => {
+  const parts = s.split(SENTENCE_BREAK);
+  // A straight `"` has no direction. When a piece starts with `" ` (the print spaces its quotes) and an odd number of
+  // straight quotes come before it, that `"` closes the previous sentence's quotation: move it back. Lossless.
+  const out = [];
+  let quotes = 0;
+  for (const part of parts) {
+    let p = part;
+    if (out.length > 0 && quotes % 2 === 1 && (p === '"' || p.startsWith('" '))) {
+      out[out.length - 1] += ' "';
+      quotes++;
+      p = p.slice(2);
+      if (p === "") continue;
+    }
+    quotes += (p.match(/"/g) ?? []).length;
+    out.push(p);
+  }
+  return out;
+};
 
 /**
  * Split one paragraph into beats of 1 to 3 sentences. The Hausa joined with a space is the paragraph.
@@ -107,12 +125,32 @@ export function parseBoko(md) {
     const pairs = [];
     if (m[2] !== "(none)") {
       for (const part of m[2].split(";")) {
+        const d = /^\s*@(\S*)\s*$/.exec(part);
+        if (d) {
+          // per-beat directive; `@tidy` is the only one
+          if (d[1] !== "tidy") throw new Error(`change list beat ${n}: unknown directive ${JSON.stringify("@" + d[1])} (only @tidy exists)`);
+          pairs.push({ directive: "tidy" });
+          continue;
+        }
         const p = /^\s*(.+?)\s*->\s*(.+?)\s*$/.exec(part);
         if (!p) throw new Error(`change list beat ${n}: cannot read ${JSON.stringify(part.trim())}`);
-        if (/\s/.test(p[1])) throw new Error(`change list beat ${n}: print form ${JSON.stringify(p[1])} must be one word`);
-        // `<print> -> ∅` is the one explicit deletion form (a printed footnote marker); an empty target never deletes.
-        if (p[2] === DELETE_MARK) pairs.push({ print: p[1], modern: "", remove: true });
-        else pairs.push({ print: p[1], modern: p[2] });
+        let print = p[1];
+        // `=<token>` matches the whole print token, edge punctuation included, and replaces all of it
+        const exact = print.startsWith("=");
+        if (exact) print = print.slice(1);
+        // `<word>#<n>` (or `=<token>#<n>`) changes only the n-th matching word of the beat
+        const occ = /^(.+)#(\d+)$/.exec(print);
+        let nth;
+        if (occ) {
+          nth = Number(occ[2]);
+          if (nth < 1) throw new Error(`change list beat ${n}: occurrence in ${JSON.stringify(p[1])} must be 1 or more`);
+          print = occ[1];
+        }
+        if (print === "" || /\s/.test(print)) throw new Error(`change list beat ${n}: print form ${JSON.stringify(p[1])} must be one word`);
+        const pair = p[2] === DELETE_MARK ? { print, modern: "", remove: true } : { print, modern: p[2] };
+        if (exact) pair.exact = true;
+        if (nth !== undefined) pair.nth = nth;
+        pairs.push(pair);
       }
     }
     beats.push(pairs);
@@ -132,29 +170,42 @@ const TRAIL = /[^\p{L}\p{N}]*$/u;
  * @param {{ print: string, modern: string }[]} pairs
  * @param {number} beatN for messages
  */
-export function applyBoko(print, pairs, beatN) {
+export function applyBoko(print, allPairs, beatN) {
+  const tidy = allPairs.some((p) => p.directive === "tidy");
+  const pairs = allPairs.filter((p) => !p.directive);
   const used = new Set();
+  const seen = pairs.map(() => 0);
   let deleted = false;
   const tokens = print.split(" ").map((tok) => {
     const lead = LEAD.exec(tok)?.[0] ?? "";
     const trail = TRAIL.exec(tok.slice(lead.length))?.[0] ?? "";
     const core = tok.slice(lead.length, tok.length - trail.length);
-    const hit = pairs.findIndex((p) => p.print === core);
+    // every pair that matches this token counts the occurrence; an exact pair beats a core pair
+    let hit = -1;
+    pairs.forEach((p, i) => {
+      if (p.exact ? p.print !== tok : p.print !== core) return;
+      seen[i]++;
+      if (p.nth !== undefined && p.nth !== seen[i]) return;
+      if (hit < 0 || (p.exact && !pairs[hit].exact)) hit = i;
+    });
     if (hit < 0) return tok;
     used.add(hit);
-    if (pairs[hit].remove) {
+    const p = pairs[hit];
+    if (p.remove) {
       // drop the word and its brackets; its sentence punctuation and quotes stay and close up below
       deleted = true;
-      return lead.replace(BRACKETS, "") + trail.replace(BRACKETS, "");
+      return p.exact ? "" : lead.replace(BRACKETS, "") + trail.replace(BRACKETS, "");
     }
-    return lead + pairs[hit].modern + trail;
+    return p.exact ? p.modern : lead + p.modern + trail;
   });
   pairs.forEach((p, i) => {
-    if (!used.has(i)) throw new Error(`beat ${beatN}: change "${p.print} -> ${p.remove ? DELETE_MARK : p.modern}" matches no word of the print`);
+    if (!used.has(i)) throw new Error(`beat ${beatN}: change "${p.exact ? "=" : ""}${p.print}${p.nth ? "#" + p.nth : ""} -> ${p.remove ? DELETE_MARK : p.modern}" matches no word of the print`);
   });
   let ha = tokens.join(" ");
   // only a beat with a deletion is re-spaced: no double space, no space before , . ; : ? ! or a closing quote
   if (deleted) ha = ha.replace(/ {2,}/g, " ").replace(/ +([,.;:?!\u201D\u2019])/g, "$1").trim();
+  // `@tidy`: close spaces before ? ! ; : , . and drop a hyphen left dangling at the end of a word before a space
+  if (tidy) ha = ha.replace(/(?<=\p{L})-(?= )/gu, "").replace(/ +([?!;:,.])/g, "$1");
   return ha.normalize("NFC");
 }
 

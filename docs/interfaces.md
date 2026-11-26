@@ -210,6 +210,14 @@ CleanTranscript {
 Boko change list (corpus/clean/<slug>.boko.md): one line per beat, "print form -> modern form".
 ```
 
+Change-list forms (all `;`-separated on a beat's line; an unknown form throws, an item that matches no word throws):
+- `print -> modern`: every word whose core (the word without edge punctuation) is `print` takes `modern`; its edge punctuation stays.
+- `print -> ∅`: delete that word (a printed footnote marker); its sentence punctuation closes up.
+- `=token -> modern` (owner ruling 26 Nov 2026): exact-token form. `token` is the print token with its edge punctuation, e.g. `=Lādi. -> Ladi` or `=che. -> ce`; the whole token is replaced, so a stray printed mark can be dropped. An exact item wins over a core item for the same token.
+- `print#N -> modern` (also `=token#N`): occurrence selector; only the N-th matching word of the beat changes (N from 1).
+- `@tidy`: per-beat directive. After the other items, close spaces before `? ! ; : , .` and drop a hyphen left dangling at the end of a word before a space (`Tana- ham ! ham !` becomes `Tana ham! ham!`). Only listed beats are touched. `@tidy` is the only directive.
+Pinned by `tests/unit/BokoEditorialSyntaxTest.ts`.
+
 Errors: `compile-tales` exits 1 and names the missing file or the paragraph without a `proofread` record.
 
 Alignment map, `corpus/align/<slug>.json` (owner decision D36, 24 Nov 2026; optional; lives outside `corpus/clean/`; indexes only, no text). For a paragraph with more than 3 Hausa sentences whose English has a different sentence count, it pairs the sentences beat by beat. Sentences are split by the compiler's own rule (`sentences()` in `src/lib/compile-tale.js`) and indexed from 0.

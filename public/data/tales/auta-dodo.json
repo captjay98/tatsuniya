@@ -39,7 +39,7 @@
     "status": "retelling-draft",
     "by": null,
     "date": null,
-    "haSha256": "03402c60ff2328afc04bcf5319439994f84262f26e99869230adc211811f23de",
+    "haSha256": "fc7b47f204a9ae89fb7eaaf404aa28a4552a9454127bfb4874d7d0dd91528de7",
     "needsNativeReview": true,
     "linguistToneReviewed": false,
     "note": "Print transcript records: agent-checked (agent-vision). Agent-checked against the scan, not human-proofread. Modern Boko is a draft awaiting a native Hausa reviewer."
@@ -440,7 +440,7 @@
       "monster": true,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai wani yaro, wai shi Auta, ya ji labari, ya zo, ya kwanta a gidan wata tsofuwa. Dare ya yi, Dodo ya ce “Wane kamana a gari nan?” Yaro ya ce “Ni ne kamanka.”",
+      "ha": "Sai wani yaro, wai shi Auta, ya ji labari, ya zo, ya kwanta a gidan wata tsohuwa. Dare ya yi, Dodo ya ce “Wane kamana a gari nan?” Yaro ya ce “Ni ne kamanka.”",
       "colonial1913": "Sai wanni yaro, wai shi Auta, ya ji labari, ya zo, ya kwanta a gidan wota tsofuwa. Dare ya yi, Dodo ya che “Wane kamana a gari nan?” Yaro ya che “Ni ne kamanka.”",
       "en": "Now a certain boy called Auta [Little Mite] heard about this, and he came and stopped at the house of an Old Woman in the town. And when night came, and Dodo was calling out “Who is my equal in this town?” Auta said “I am.”",
       "sourcePage": "HA p. 151 · EN pp. 408-409",
@@ -551,7 +551,7 @@
           "t1": 8.867
         },
         {
-          "w": "tsofuwa.",
+          "w": "tsohuwa.",
           "t0": 8.867,
           "t1": 10.112
         },
@@ -668,7 +668,7 @@
       "monster": true,
       "isChant": false,
       "isHikima": false,
-      "ha": "Kamacha ta ce “Kai yaro, ka hauka ne? Shiga daki ka ɓuya, ga Dodo ya zo.” Ya ce mata “Ki yi barci abinki.”",
+      "ha": "Kamacha ta ce “Kai yaro, ka hauka ne? Shiga ɗaki ka ɓuya, ga Dodo ya zo.” Ya ce mata “Ki yi barci abinki.”",
       "colonial1913": "Kamacha ta che “Kai yaro, ka hauka ne? Shiga daki ka boya, ga Dodo ya zo.” Ya che mata “ Ki yi barchi abinki.”",
       "en": "But the Old Woman said “Are you mad, Boy? Come into the house quickly, Dodo is coming.” But Auta said “You go to sleep in peace.”",
       "sourcePage": "HA p. 151 · EN p. 409",
@@ -744,7 +744,7 @@
           "t1": 5.019
         },
         {
-          "w": "daki",
+          "w": "ɗaki",
           "t0": 5.019,
           "t1": 5.593
         },
@@ -1883,7 +1883,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sarkin gari da safi ya sa masu ganga su yi kiɗi gari duk su taru. Ya ce da masu yaƙinshi “Ku tafi wurin Dodo, ku duba ko shina da rai, wanda ya kissa shi, em ba shi bawa goma.”",
+      "ha": "Sarkin gari da safi ya sa masu ganga su yi kiɗi gari duk su taru. Ya ce da masu yaƙinshi “Ku tafi wurin Dodo, ku duba ko shina da rai, wanda ya kissa shi, in ba shi bawa goma.”",
       "colonial1913": "Sarikin gari da safi ya sa masu-ganga su yi kiddi gari duk su taru. Ya che da masu-yakinshi “ Ku taffi wurin Dodo, ku duba ko shina da rai, wanda ya kissa shi, em ba shi bawa goma.”",
       "en": "Then the King told the Drummers to beat the assembly, and said to his Soldiers “Go to where Dodo is, and see if he be alive or not, to him who has killed him I will give ten Slaves.”",
       "sourcePage": "HA p. 151 · EN p. 409",
@@ -2084,7 +2084,7 @@
           "t1": 15.893
         },
         {
-          "w": "em",
+          "w": "in",
           "t0": 15.893,
           "t1": 16.156
         },
@@ -2819,7 +2819,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Aka tafi, aka zo da yaron. Sa’an nan yaro ya zo da wuciar Dodo. Ya mika ma sarki.",
+      "ha": "Aka tafi, aka zo da yaron. Sa’an nan yaro ya zo da wuciyar Dodo. Ya mika ma sarki.",
       "colonial1913": "Aka taffi, akazo da yaron. Sa’anan yaro ya zo da wuchiar Dodo. Ya mika ma sariki.",
       "en": "So they went and brought Auta, and he brought Dodo's tail, and showed it to the King.",
       "sourcePage": "HA p. 152 · EN p. 410",
@@ -2852,91 +2852,91 @@
         {
           "w": "Aka",
           "t0": 0,
-          "t1": 0.435
+          "t1": 0.428
         },
         {
           "w": "tafi,",
-          "t0": 0.435,
-          "t1": 1.16
+          "t0": 0.428,
+          "t1": 1.143
         },
         {
           "w": "aka",
-          "t0": 1.16,
-          "t1": 1.596
+          "t0": 1.143,
+          "t1": 1.571
         },
         {
           "w": "zo",
-          "t0": 1.596,
-          "t1": 1.886
+          "t0": 1.571,
+          "t1": 1.857
         },
         {
           "w": "da",
-          "t0": 1.886,
-          "t1": 2.176
+          "t0": 1.857,
+          "t1": 2.143
         },
         {
           "w": "yaron.",
-          "t0": 2.176,
-          "t1": 3.047
+          "t0": 2.143,
+          "t1": 3
         },
         {
           "w": "Sa’an",
-          "t0": 3.047,
-          "t1": 3.772
+          "t0": 3,
+          "t1": 3.714
         },
         {
           "w": "nan",
-          "t0": 3.772,
-          "t1": 4.208
+          "t0": 3.714,
+          "t1": 4.143
         },
         {
           "w": "yaro",
-          "t0": 4.208,
-          "t1": 4.788
+          "t0": 4.143,
+          "t1": 4.714
         },
         {
           "w": "ya",
-          "t0": 4.788,
-          "t1": 5.078
+          "t0": 4.714,
+          "t1": 5
         },
         {
           "w": "zo",
-          "t0": 5.078,
-          "t1": 5.369
+          "t0": 5,
+          "t1": 5.286
         },
         {
           "w": "da",
-          "t0": 5.369,
-          "t1": 5.659
+          "t0": 5.286,
+          "t1": 5.572
         },
         {
-          "w": "wuciar",
-          "t0": 5.659,
-          "t1": 6.529
+          "w": "wuciyar",
+          "t0": 5.572,
+          "t1": 6.572
         },
         {
           "w": "Dodo.",
-          "t0": 6.529,
-          "t1": 7.255
+          "t0": 6.572,
+          "t1": 7.286
         },
         {
           "w": "Ya",
-          "t0": 7.255,
-          "t1": 7.545
+          "t0": 7.286,
+          "t1": 7.572
         },
         {
           "w": "mika",
-          "t0": 7.545,
-          "t1": 8.126
+          "t0": 7.572,
+          "t1": 8.143
         },
         {
           "w": "ma",
-          "t0": 8.126,
-          "t1": 8.416
+          "t0": 8.143,
+          "t1": 8.429
         },
         {
           "w": "sarki.",
-          "t0": 8.416,
+          "t0": 8.429,
           "t1": 9.287
         }
       ],

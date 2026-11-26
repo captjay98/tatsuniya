@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packs": {
     "auta-dodo": {
-      "bytes": 1741832,
+      "bytes": 1741822,
       "files": [
         {
           "url": "/art/auta-dodo/compound.avif",
@@ -144,7 +144,7 @@
         },
         {
           "url": "/data/tales/auta-dodo.json",
-          "bytes": 75820,
+          "bytes": 75810,
           "kind": "json",
           "lazy": false
         },
@@ -181,7 +181,7 @@
       ]
     },
     "baby-witch-town": {
-      "bytes": 4798561,
+      "bytes": 4801113,
       "files": [
         {
           "url": "/art/baby-witch-town/s1.avif",
@@ -497,7 +497,7 @@
         },
         {
           "url": "/data/tales/baby-witch-town.json",
-          "bytes": 211334,
+          "bytes": 213886,
           "kind": "json",
           "lazy": false
         },
@@ -576,7 +576,7 @@
       ]
     },
     "cheated-death": {
-      "bytes": 3688842,
+      "bytes": 3689562,
       "files": [
         {
           "url": "/art/cheated-death/s1-creature.avif",
@@ -946,7 +946,7 @@
         },
         {
           "url": "/data/tales/cheated-death.json",
-          "bytes": 199366,
+          "bytes": 200086,
           "kind": "json",
           "lazy": false
         },
@@ -1317,7 +1317,7 @@
       ]
     },
     "lion-leopard": {
-      "bytes": 1079369,
+      "bytes": 1080175,
       "files": [
         {
           "url": "/art/lion-leopard/s1-creature.avif",
@@ -1435,7 +1435,7 @@
         },
         {
           "url": "/data/tales/lion-leopard.json",
-          "bytes": 35985,
+          "bytes": 36791,
           "kind": "json",
           "lazy": false
         },
@@ -1454,7 +1454,7 @@
       ]
     },
     "water-of-ladi": {
-      "bytes": 2565258,
+      "bytes": 2565948,
       "files": [
         {
           "url": "/art/water-of-ladi/s1.avif",
@@ -1620,7 +1620,7 @@
         },
         {
           "url": "/data/tales/water-of-ladi.json",
-          "bytes": 94944,
+          "bytes": 95634,
           "kind": "json",
           "lazy": false
         },

@@ -36,7 +36,7 @@
     "status": "retelling-draft",
     "by": null,
     "date": null,
-    "haSha256": "1a6476c5c291383c5bb44c60e5f9165ea54a48b82f735f35c8a8073e73ed7720",
+    "haSha256": "b0eba4ce33ff6da259fc2fc366368904ea5def142e71f5d9a1be7f74e11100a8",
     "needsNativeReview": true,
     "linguistToneReviewed": false,
     "note": "Print transcript records: agent-checked (agent-vision). Agent-checked against the scan, not human-proofread. Modern Boko is a draft awaiting a native Hausa reviewer."
@@ -181,7 +181,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Wanan tatsuniar zaki ce da damisa. Gatanan, gatanan, ta je, ta komo. Zaki, da shi, da damisa, su-ka-gamu wurin farauta.",
+      "ha": "Wanan tatsuniyar zaki ce da damisa. Gatanan, gatanan, ta je, ta komo. Zaki, da shi, da damisa, suka gamu wurin farauta.",
       "colonial1913": "Wanan tātsunīar zāki che da dāmisa. 1 Gātanan, gātanan, ta je, ta kōmō. Zāki, da shi, da dāmisa, su-ka-gamu wurin farauta.",
       "en": "This story is about a lion and a leopard. A story, a story. Let it go. Let it come. A lion and a leopard met (when) out hunting.",
       "sourcePage": "HA p. 10 · EN p. 10",
@@ -214,101 +214,106 @@
         {
           "w": "Wanan",
           "t0": 0,
-          "t1": 0.921
+          "t1": 0.931
         },
         {
-          "w": "tatsuniar",
-          "t0": 0.921,
-          "t1": 2.581
+          "w": "tatsuniyar",
+          "t0": 0.931,
+          "t1": 2.793
         },
         {
           "w": "zaki",
-          "t0": 2.581,
-          "t1": 3.318
+          "t0": 2.793,
+          "t1": 3.538
         },
         {
           "w": "ce",
-          "t0": 3.318,
-          "t1": 3.687
+          "t0": 3.538,
+          "t1": 3.91
         },
         {
           "w": "da",
-          "t0": 3.687,
-          "t1": 4.056
+          "t0": 3.91,
+          "t1": 4.283
         },
         {
           "w": "damisa.",
-          "t0": 4.056,
-          "t1": 5.346
+          "t0": 4.283,
+          "t1": 5.586
         },
         {
           "w": "Gatanan,",
-          "t0": 5.346,
-          "t1": 6.821
+          "t0": 5.586,
+          "t1": 7.076
         },
         {
           "w": "gatanan,",
-          "t0": 6.821,
-          "t1": 8.296
+          "t0": 7.076,
+          "t1": 8.566
         },
         {
           "w": "ta",
-          "t0": 8.296,
-          "t1": 8.665
+          "t0": 8.566,
+          "t1": 8.939
         },
         {
           "w": "je,",
-          "t0": 8.665,
-          "t1": 9.218
+          "t0": 8.939,
+          "t1": 9.497
         },
         {
           "w": "ta",
-          "t0": 9.218,
-          "t1": 9.587
+          "t0": 9.497,
+          "t1": 9.87
         },
         {
           "w": "komo.",
-          "t0": 9.587,
-          "t1": 10.509
+          "t0": 9.87,
+          "t1": 10.801
         },
         {
           "w": "Zaki,",
-          "t0": 10.509,
-          "t1": 11.43
+          "t0": 10.801,
+          "t1": 11.732
         },
         {
           "w": "da",
-          "t0": 11.43,
-          "t1": 11.799
+          "t0": 11.732,
+          "t1": 12.105
         },
         {
           "w": "shi,",
-          "t0": 11.799,
-          "t1": 12.537
+          "t0": 12.105,
+          "t1": 12.85
         },
         {
           "w": "da",
-          "t0": 12.537,
-          "t1": 12.905
+          "t0": 12.85,
+          "t1": 13.222
         },
         {
           "w": "damisa,",
-          "t0": 12.905,
-          "t1": 14.196
+          "t0": 13.222,
+          "t1": 14.526
         },
         {
-          "w": "su-ka-gamu",
-          "t0": 14.196,
-          "t1": 16.04
+          "w": "suka",
+          "t0": 14.526,
+          "t1": 15.271
+        },
+        {
+          "w": "gamu",
+          "t0": 15.271,
+          "t1": 16.015
         },
         {
           "w": "wurin",
-          "t0": 16.04,
-          "t1": 16.962
+          "t0": 16.015,
+          "t1": 16.947
         },
         {
           "w": "farauta.",
-          "t0": 16.962,
+          "t0": 16.947,
           "t1": 18.437
         }
       ],
@@ -326,7 +331,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Zaki ya kashe nama, ya aje, ya tafi shi-na-bidan wani. Sai damisa ya tafo, ya ishe nama, babu kowa.",
+      "ha": "Zaki ya kashe nama, ya aje, ya tafi shina bidan wani. Sai damisa ya tafo, ya ishe nama, babu kowa.",
       "colonial1913": "Zāki 2 ya kashe nāma, ya aje, ya tafi shi-na-bidan wani. Sai dāmisa ya tafō, ya ishe nāma, bābu kōwa.",
       "en": "The lion killed some game, put it away, (and) went off to look for some more. And the leopard came (and) found the meat, with no one near it.",
       "sourcePage": "HA p. 10 · EN p. 10",
@@ -359,96 +364,101 @@
         {
           "w": "Zaki",
           "t0": 0,
-          "t1": 0.654
+          "t1": 0.671
         },
         {
           "w": "ya",
-          "t0": 0.654,
-          "t1": 0.982
+          "t0": 0.671,
+          "t1": 1.006
         },
         {
           "w": "kashe",
-          "t0": 0.982,
-          "t1": 1.8
+          "t0": 1.006,
+          "t1": 1.845
         },
         {
           "w": "nama,",
-          "t0": 1.8,
-          "t1": 2.618
+          "t0": 1.845,
+          "t1": 2.684
         },
         {
           "w": "ya",
-          "t0": 2.618,
-          "t1": 2.946
+          "t0": 2.684,
+          "t1": 3.02
         },
         {
           "w": "aje,",
-          "t0": 2.946,
-          "t1": 3.6
+          "t0": 3.02,
+          "t1": 3.691
         },
         {
           "w": "ya",
-          "t0": 3.6,
-          "t1": 3.928
+          "t0": 3.691,
+          "t1": 4.027
         },
         {
           "w": "tafi",
-          "t0": 3.928,
-          "t1": 4.582
+          "t0": 4.027,
+          "t1": 4.698
         },
         {
-          "w": "shi-na-bidan",
-          "t0": 4.582,
-          "t1": 6.546
+          "w": "shina",
+          "t0": 4.698,
+          "t1": 5.537
+        },
+        {
+          "w": "bidan",
+          "t0": 5.537,
+          "t1": 6.376
         },
         {
           "w": "wani.",
-          "t0": 6.546,
-          "t1": 7.365
+          "t0": 6.376,
+          "t1": 7.215
         },
         {
           "w": "Sai",
-          "t0": 7.365,
-          "t1": 7.856
+          "t0": 7.215,
+          "t1": 7.719
         },
         {
           "w": "damisa",
-          "t0": 7.856,
-          "t1": 8.838
+          "t0": 7.719,
+          "t1": 8.726
         },
         {
           "w": "ya",
-          "t0": 8.838,
-          "t1": 9.165
+          "t0": 8.726,
+          "t1": 9.061
         },
         {
           "w": "tafo,",
-          "t0": 9.165,
-          "t1": 9.983
+          "t0": 9.061,
+          "t1": 9.9
         },
         {
           "w": "ya",
-          "t0": 9.983,
-          "t1": 10.311
+          "t0": 9.9,
+          "t1": 10.236
         },
         {
           "w": "ishe",
-          "t0": 10.311,
-          "t1": 10.965
+          "t0": 10.236,
+          "t1": 10.907
         },
         {
           "w": "nama,",
-          "t0": 10.965,
-          "t1": 11.784
+          "t0": 10.907,
+          "t1": 11.746
         },
         {
           "w": "babu",
-          "t0": 11.784,
-          "t1": 12.438
+          "t0": 11.746,
+          "t1": 12.417
         },
         {
           "w": "kowa.",
-          "t0": 12.438,
+          "t0": 12.417,
           "t1": 13.257
         }
       ],
@@ -466,7 +476,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Shi kua ya ji yunwa, sai ya tsuguna, shi-na-ci. Sai zaki ya tarda shi, shi-na-ci. Sai zaki ya kama shi.",
+      "ha": "Shi kuwa ya ji yunwa, sai ya tsuguna, shina ci. Sai zaki ya tarda shi, shina ci. Sai zaki ya kama shi.",
       "colonial1913": "Shi kūa yā ji yunwa, sai ya tsuguna, shi-na-chi. Sai zāki ya tarda shi, shi-na-chi. Sai zāki ya kāma shi.",
       "en": "Now he felt hungry, so he squatted down and was eating (it). And the lion came across him as he was eating; and the lion seized him.",
       "sourcePage": "HA p. 10 · EN p. 10",
@@ -499,101 +509,111 @@
         {
           "w": "Shi",
           "t0": 0,
-          "t1": 0.431
+          "t1": 0.447
         },
         {
-          "w": "kua",
-          "t0": 0.431,
-          "t1": 0.863
+          "w": "kuwa",
+          "t0": 0.447,
+          "t1": 1.044
         },
         {
           "w": "ya",
-          "t0": 0.863,
-          "t1": 1.151
+          "t0": 1.044,
+          "t1": 1.343
         },
         {
           "w": "ji",
-          "t0": 1.151,
-          "t1": 1.438
+          "t0": 1.343,
+          "t1": 1.641
         },
         {
           "w": "yunwa,",
-          "t0": 1.438,
-          "t1": 2.302
+          "t0": 1.641,
+          "t1": 2.536
         },
         {
           "w": "sai",
-          "t0": 2.302,
-          "t1": 2.733
+          "t0": 2.536,
+          "t1": 2.984
         },
         {
           "w": "ya",
-          "t0": 2.733,
-          "t1": 3.021
+          "t0": 2.984,
+          "t1": 3.282
         },
         {
           "w": "tsuguna,",
-          "t0": 3.021,
-          "t1": 4.172
+          "t0": 3.282,
+          "t1": 4.476
         },
         {
-          "w": "shi-na-ci.",
-          "t0": 4.172,
-          "t1": 5.611
+          "w": "shina",
+          "t0": 4.476,
+          "t1": 5.222
+        },
+        {
+          "w": "ci.",
+          "t0": 5.222,
+          "t1": 5.67
         },
         {
           "w": "Sai",
-          "t0": 5.611,
-          "t1": 6.043
+          "t0": 5.67,
+          "t1": 6.118
         },
         {
           "w": "zaki",
-          "t0": 6.043,
-          "t1": 6.619
+          "t0": 6.118,
+          "t1": 6.715
         },
         {
           "w": "ya",
-          "t0": 6.619,
-          "t1": 6.906
+          "t0": 6.715,
+          "t1": 7.013
         },
         {
           "w": "tarda",
-          "t0": 6.906,
-          "t1": 7.626
+          "t0": 7.013,
+          "t1": 7.759
         },
         {
           "w": "shi,",
-          "t0": 7.626,
-          "t1": 8.201
+          "t0": 7.759,
+          "t1": 8.356
         },
         {
-          "w": "shi-na-ci.",
-          "t0": 8.201,
-          "t1": 9.64
+          "w": "shina",
+          "t0": 8.356,
+          "t1": 9.102
+        },
+        {
+          "w": "ci.",
+          "t0": 9.102,
+          "t1": 9.55
         },
         {
           "w": "Sai",
-          "t0": 9.64,
-          "t1": 10.072
+          "t0": 9.55,
+          "t1": 9.997
         },
         {
           "w": "zaki",
-          "t0": 10.072,
-          "t1": 10.648
+          "t0": 9.997,
+          "t1": 10.594
         },
         {
           "w": "ya",
-          "t0": 10.648,
-          "t1": 10.935
+          "t0": 10.594,
+          "t1": 10.893
         },
         {
           "w": "kama",
-          "t0": 10.935,
-          "t1": 11.511
+          "t0": 10.893,
+          "t1": 11.49
         },
         {
           "w": "shi.",
-          "t0": 11.511,
+          "t0": 11.49,
           "t1": 12.087
         }
       ],
@@ -611,7 +631,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Da kokua, su-na-kokua, sai kura ta zo.",
+      "ha": "Da ko kuwa, suna kokua, sai kura ta zo.",
       "colonial1913": "Da kōkūa, su-na-kōkūa, sai kūra ta zō.",
       "en": "They were struggling and wrestling, when a hyena came up.",
       "sourcePage": "HA p. 10 · EN p. 10",
@@ -644,36 +664,46 @@
         {
           "w": "Da",
           "t0": 0,
-          "t1": 0.417
+          "t1": 0.43
+        },
+        {
+          "w": "ko",
+          "t0": 0.43,
+          "t1": 0.861
+        },
+        {
+          "w": "kuwa,",
+          "t0": 0.861,
+          "t1": 1.938
+        },
+        {
+          "w": "suna",
+          "t0": 1.938,
+          "t1": 2.8
         },
         {
           "w": "kokua,",
-          "t0": 0.417,
-          "t1": 1.669
-        },
-        {
-          "w": "su-na-kokua,",
-          "t0": 1.669,
-          "t1": 4.173
+          "t0": 2.8,
+          "t1": 4.092
         },
         {
           "w": "sai",
-          "t0": 4.173,
-          "t1": 4.799
+          "t0": 4.092,
+          "t1": 4.738
         },
         {
           "w": "kura",
-          "t0": 4.799,
-          "t1": 5.633
+          "t0": 4.738,
+          "t1": 5.6
         },
         {
           "w": "ta",
-          "t0": 5.633,
-          "t1": 6.051
+          "t0": 5.6,
+          "t1": 6.03
         },
         {
           "w": "zo.",
-          "t0": 6.051,
+          "t0": 6.03,
           "t1": 6.677
         }
       ],
@@ -691,7 +721,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Ta-na-wucewa da hamzari. Ba ta ce masu komi ba. Ashe fakara ta-na bisa itace, ta-na-ganin kura, sai ta ce, ' Ke kura ki-na-gani mainya su-na-fada, ki-na-wucewa, ba ki raba su.'",
+      "ha": "Tana wucewa da hamzari. Ba ta ce masu komi ba. Ashe fakara tana bisa itace, tana ganin kura, sai ta ce, ' Ke kura kina gani mainya suna fada, kina wucewa, ba ki raba su.'",
       "colonial1913": "Ta-na-wuchewa da hamzari. Ba ta che masu kōmi ba. Ashe fakara ta-na bisa itāche, 3 ta-na-ganin kūra, sai ta che, ' Ke kūra ki-na-gani mainya su-na-fada, ki-na-wuchewa, ba ki raba su.'",
       "en": "He was scuttling past, and did not say anything to them ; but a bush fowl was up above on a tree, (and) she saw the hyena, (and) she said, ' You, hyena, you see the great ones quarrelling, (and) you pass on (and) do not separate them.'",
       "sourcePage": "HA p. 10 · EN p. 10",
@@ -722,153 +752,178 @@
       },
       "words": [
         {
-          "w": "Ta-na-wucewa",
+          "w": "Tana",
           "t0": 0,
-          "t1": 1.605
+          "t1": 0.578
+        },
+        {
+          "w": "wucewa",
+          "t0": 0.578,
+          "t1": 1.446
         },
         {
           "w": "da",
-          "t0": 1.605,
-          "t1": 1.873
+          "t0": 1.446,
+          "t1": 1.735
         },
         {
           "w": "hamzari.",
-          "t0": 1.873,
-          "t1": 2.943
+          "t0": 1.735,
+          "t1": 2.892
         },
         {
           "w": "Ba",
-          "t0": 2.943,
-          "t1": 3.21
+          "t0": 2.892,
+          "t1": 3.181
         },
         {
           "w": "ta",
-          "t0": 3.21,
-          "t1": 3.478
+          "t0": 3.181,
+          "t1": 3.47
         },
         {
           "w": "ce",
-          "t0": 3.478,
-          "t1": 3.746
+          "t0": 3.47,
+          "t1": 3.759
         },
         {
           "w": "masu",
-          "t0": 3.746,
-          "t1": 4.281
+          "t0": 3.759,
+          "t1": 4.338
         },
         {
           "w": "komi",
-          "t0": 4.281,
-          "t1": 4.816
+          "t0": 4.338,
+          "t1": 4.916
         },
         {
           "w": "ba.",
-          "t0": 4.816,
-          "t1": 5.217
+          "t0": 4.916,
+          "t1": 5.35
         },
         {
           "w": "Ashe",
-          "t0": 5.217,
-          "t1": 5.752
+          "t0": 5.35,
+          "t1": 5.929
         },
         {
           "w": "fakara",
-          "t0": 5.752,
-          "t1": 6.555
+          "t0": 5.929,
+          "t1": 6.796
         },
         {
-          "w": "ta-na",
-          "t0": 6.555,
-          "t1": 7.224
+          "w": "tana",
+          "t0": 6.796,
+          "t1": 7.375
         },
         {
           "w": "bisa",
-          "t0": 7.224,
-          "t1": 7.759
+          "t0": 7.375,
+          "t1": 7.953
         },
         {
           "w": "itace,",
-          "t0": 7.759,
-          "t1": 8.562
+          "t0": 7.953,
+          "t1": 8.821
         },
         {
-          "w": "ta-na-ganin",
-          "t0": 8.562,
-          "t1": 10.034
+          "w": "tana",
+          "t0": 8.821,
+          "t1": 9.399
+        },
+        {
+          "w": "ganin",
+          "t0": 9.399,
+          "t1": 10.122
         },
         {
           "w": "kura,",
-          "t0": 10.034,
-          "t1": 10.703
+          "t0": 10.122,
+          "t1": 10.845
         },
         {
           "w": "sai",
-          "t0": 10.703,
-          "t1": 11.104
+          "t0": 10.845,
+          "t1": 11.279
         },
         {
           "w": "ta",
-          "t0": 11.104,
-          "t1": 11.372
+          "t0": 11.279,
+          "t1": 11.568
         },
         {
           "w": "ce,",
-          "t0": 11.372,
-          "t1": 11.773
+          "t0": 11.568,
+          "t1": 12.002
         },
         {
           "w": "'",
-          "t0": 11.773,
-          "t1": 11.907
+          "t0": 12.002,
+          "t1": 12.147
         },
         {
           "w": "Ke",
-          "t0": 11.907,
-          "t1": 12.174
+          "t0": 12.147,
+          "t1": 12.436
         },
         {
           "w": "kura",
-          "t0": 12.174,
-          "t1": 12.709
+          "t0": 12.436,
+          "t1": 13.014
         },
         {
-          "w": "ki-na-gani",
-          "t0": 12.709,
-          "t1": 14.047
+          "w": "kina",
+          "t0": 13.014,
+          "t1": 13.593
+        },
+        {
+          "w": "gani",
+          "t0": 13.593,
+          "t1": 14.171
         },
         {
           "w": "mainya",
-          "t0": 14.047,
-          "t1": 14.85
+          "t0": 14.171,
+          "t1": 15.039
         },
         {
-          "w": "su-na-fada,",
-          "t0": 14.85,
-          "t1": 16.322
+          "w": "suna",
+          "t0": 15.039,
+          "t1": 15.617
         },
         {
-          "w": "ki-na-wucewa,",
-          "t0": 16.322,
-          "t1": 18.061
+          "w": "fada,",
+          "t0": 15.617,
+          "t1": 16.34
+        },
+        {
+          "w": "kina",
+          "t0": 16.34,
+          "t1": 16.919
+        },
+        {
+          "w": "wucewa,",
+          "t0": 16.919,
+          "t1": 17.931
         },
         {
           "w": "ba",
-          "t0": 18.061,
-          "t1": 18.329
+          "t0": 17.931,
+          "t1": 18.22
         },
         {
           "w": "ki",
-          "t0": 18.329,
-          "t1": 18.596
+          "t0": 18.22,
+          "t1": 18.51
         },
         {
           "w": "raba",
-          "t0": 18.596,
-          "t1": 19.131
+          "t0": 18.51,
+          "t1": 19.088
         },
         {
           "w": "su.'",
-          "t0": 19.131,
+          "t0": 19.088,
           "t1": 19.667
         }
       ],
@@ -886,7 +941,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai ta kyale, ta-na tafia tata. Sai zaki ya daka mata tsawa, ya ce, ' Ke, kura, komo.' Sai ta komo, ta ce,",
+      "ha": "Sai ta kyale, tana tafiya tata. Sai zaki ya daka mata tsawa, ya ce, ' Ke, kura, komo.' Sai ta komo, ta ce,",
       "colonial1913": "Sai ta 4 kyale, ta-na-5 tafia tata. Sai zāki ya daka mata tsāwa, ya che, ' Ke, kūra, kōmō.' Sai ta kōmō, ta che,",
       "en": "But she paid no attention, (and) was going off her own way. But the lion roared out at her (and) said, ' You, hyena, come back.' So she returned and said, (sang)",
       "sourcePage": "HA p. 12 · EN p. 12",
@@ -932,13 +987,13 @@
           "t1": 3.76
         },
         {
-          "w": "ta-na",
+          "w": "tana",
           "t0": 3.76,
-          "t1": 5.469
+          "t1": 5.128
         },
         {
-          "w": "tafia",
-          "t0": 5.469,
+          "w": "tafiya",
+          "t0": 5.128,
           "t1": 7.179
         },
         {
@@ -1046,7 +1101,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "' Zaki bari, damisa bari, fadanku na mainya, wa shi ke shiga, sai wawa, sai mahaukaci ? '",
+      "ha": "' Zaki bari, damisa bari, fadanku na mainya, wa shi ke shiga, sai wawa, sai mahaukaci? '",
       "colonial1913": "' Zāki bari, dāmisa bari, fadanku na mainya, wa shi ke shiga, sai wāwa, sai mahaukachi ? '",
       "en": "' Lion, leave off! leopard, leave off! Your fighting is the quarrelling of the mighty ones, Who is going to mix himself up in it Except a fool, except a madman ? '",
       "sourcePage": "HA p. 12 · EN p. 12",
@@ -1152,13 +1207,8 @@
           "t1": 8.944
         },
         {
-          "w": "mahaukaci",
+          "w": "mahaukaci?",
           "t0": 8.944,
-          "t1": 10.263
-        },
-        {
-          "w": "?",
-          "t0": 10.263,
           "t1": 10.41
         },
         {

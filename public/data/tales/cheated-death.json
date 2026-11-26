@@ -38,7 +38,7 @@
     "status": "retelling-draft",
     "by": null,
     "date": null,
-    "haSha256": "1ee46341b9a7bb47dcef450141cc51e5ba7e75d726aa6a9ef27afb1094e82e41",
+    "haSha256": "6ec4366a9c9e25ecf3a0faa031a2cce374192df0904e1f31d0ca6e664a0192a6",
     "needsNativeReview": true,
     "linguistToneReviewed": false,
     "note": "Print transcript records: agent-checked (agent-vision). Agent-checked against the scan, not human-proofread. Modern Boko is a draft awaiting a native Hausa reviewer."
@@ -541,7 +541,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "To, abokin nan da su ke yi kuwa, Dan Sariki ba ya chikka son Dan Mai-Kurdin. Shi kuwa, Dan Mai-Dukiya ba ya chikka son Dan Sariki.",
+      "ha": "To, abokin nan da su ke yi kuwa, Dan Sariki ba ya cika son Dan Mai-Kurdin. Shi kuwa, Dan Mai-Dukiya ba ya cika son Dan Sariki.",
       "colonial1913": "To, abokin nan da su ke yi kuwa, Dan Sariki ba ya chikka son Dan Mai-Kurdin. Shi kuwa, Dan Mai-Dukiya ba ya chikka son Dan Sariki.",
       "en": "But as for any real friendship [there was none, for] the King's Son did not really like the Rich Man's Son very much, and he, the Rich Man's Son, did not really like the King's Son very much.",
       "sourcePage": "HA p. 164 · EN p. 441",
@@ -574,131 +574,131 @@
         {
           "w": "To,",
           "t0": 0,
-          "t1": 0.325
+          "t1": 0.338
         },
         {
           "w": "abokin",
-          "t0": 0.325,
-          "t1": 0.976
+          "t0": 0.338,
+          "t1": 1.015
         },
         {
           "w": "nan",
-          "t0": 0.976,
-          "t1": 1.302
+          "t0": 1.015,
+          "t1": 1.354
         },
         {
           "w": "da",
-          "t0": 1.302,
-          "t1": 1.519
+          "t0": 1.354,
+          "t1": 1.579
         },
         {
           "w": "su",
-          "t0": 1.519,
-          "t1": 1.736
+          "t0": 1.579,
+          "t1": 1.805
         },
         {
           "w": "ke",
-          "t0": 1.736,
-          "t1": 1.953
+          "t0": 1.805,
+          "t1": 2.031
         },
         {
           "w": "yi",
-          "t0": 1.953,
-          "t1": 2.17
+          "t0": 2.031,
+          "t1": 2.256
         },
         {
           "w": "kuwa,",
-          "t0": 2.17,
-          "t1": 2.713
+          "t0": 2.256,
+          "t1": 2.821
         },
         {
           "w": "Dan",
-          "t0": 2.713,
-          "t1": 3.039
+          "t0": 2.821,
+          "t1": 3.159
         },
         {
           "w": "Sariki",
-          "t0": 3.039,
-          "t1": 3.69
+          "t0": 3.159,
+          "t1": 3.836
         },
         {
           "w": "ba",
-          "t0": 3.69,
-          "t1": 3.907
+          "t0": 3.836,
+          "t1": 4.062
         },
         {
           "w": "ya",
-          "t0": 3.907,
-          "t1": 4.124
+          "t0": 4.062,
+          "t1": 4.287
         },
         {
-          "w": "chikka",
-          "t0": 4.124,
-          "t1": 4.775
+          "w": "cika",
+          "t0": 4.287,
+          "t1": 4.739
         },
         {
           "w": "son",
-          "t0": 4.775,
-          "t1": 5.101
+          "t0": 4.739,
+          "t1": 5.077
         },
         {
           "w": "Dan",
-          "t0": 5.101,
-          "t1": 5.427
+          "t0": 5.077,
+          "t1": 5.416
         },
         {
           "w": "Mai-Kurdin.",
-          "t0": 5.427,
-          "t1": 6.621
+          "t0": 5.416,
+          "t1": 6.657
         },
         {
           "w": "Shi",
-          "t0": 6.621,
-          "t1": 6.946
+          "t0": 6.657,
+          "t1": 6.996
         },
         {
           "w": "kuwa,",
-          "t0": 6.946,
-          "t1": 7.489
+          "t0": 6.996,
+          "t1": 7.56
         },
         {
           "w": "Dan",
-          "t0": 7.489,
-          "t1": 7.815
+          "t0": 7.56,
+          "t1": 7.898
         },
         {
           "w": "Mai-Dukiya",
-          "t0": 7.815,
-          "t1": 8.9
+          "t0": 7.898,
+          "t1": 9.027
         },
         {
           "w": "ba",
-          "t0": 8.9,
-          "t1": 9.117
+          "t0": 9.027,
+          "t1": 9.253
         },
         {
           "w": "ya",
-          "t0": 9.117,
-          "t1": 9.334
+          "t0": 9.253,
+          "t1": 9.478
         },
         {
-          "w": "chikka",
-          "t0": 9.334,
-          "t1": 9.985
+          "w": "cika",
+          "t0": 9.478,
+          "t1": 9.93
         },
         {
           "w": "son",
-          "t0": 9.985,
-          "t1": 10.311
+          "t0": 9.93,
+          "t1": 10.268
         },
         {
           "w": "Dan",
-          "t0": 10.311,
-          "t1": 10.637
+          "t0": 10.268,
+          "t1": 10.607
         },
         {
           "w": "Sariki.",
-          "t0": 10.637,
+          "t0": 10.607,
           "t1": 11.397
         }
       ],
@@ -1201,7 +1201,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai Dan Mai-Kurdi ya gaya ma ubanshi, ya ce “To, ka ga abinda Dan Sariki, ya gaya mani muna achikkin wasa, gabban mata, gabban mutane. Ya ce ubana yana da kurdi sai en je en ci tuwon Mutuwa en kawo masa saura.”",
+      "ha": "Sai Dan Mai-Kurdi ya gaya ma ubanshi, ya ce “To, ka ga abinda Dan Sariki, ya gaya mani muna a cikin wasa, gabban mata, gabban mutane. Ya ce ubana yana da kurdi sai in je in ci tuwon Mutuwa in kawo masa saura.”",
       "colonial1913": "Sai Dan Mai-Kurdi ya gaya ma ubanshi, ya che “ To, ka ga abinda Dan Sariki, ya gaya mani muna achikkin wasa, gabban mata, gabban mutane. Ya che ubana yana da kurdi sai en je en chi tuwon Mutuwa en kawo masa saura.”",
       "en": "Then the Rich Man's Son told his Father, and said \" Listen to what the King's Son said to me when we were at the games (1), in front of the Women, before all the People (2). He said that my Father is rich, let me go and eat Death's food, and bring him the remains.\"",
       "sourcePage": "HA p. 164 · EN p. 442",
@@ -1234,211 +1234,216 @@
         {
           "w": "Sai",
           "t0": 0,
-          "t1": 0.279
+          "t1": 0.282
         },
         {
           "w": "Dan",
-          "t0": 0.279,
-          "t1": 0.558
+          "t0": 0.282,
+          "t1": 0.565
         },
         {
           "w": "Mai-Kurdi",
-          "t0": 0.558,
-          "t1": 1.396
+          "t0": 0.565,
+          "t1": 1.413
         },
         {
           "w": "ya",
-          "t0": 1.396,
-          "t1": 1.583
+          "t0": 1.413,
+          "t1": 1.601
         },
         {
           "w": "gaya",
-          "t0": 1.583,
-          "t1": 1.955
+          "t0": 1.601,
+          "t1": 1.978
         },
         {
           "w": "ma",
-          "t0": 1.955,
-          "t1": 2.141
+          "t0": 1.978,
+          "t1": 2.167
         },
         {
           "w": "ubanshi,",
-          "t0": 2.141,
-          "t1": 2.886
+          "t0": 2.167,
+          "t1": 2.921
         },
         {
           "w": "ya",
-          "t0": 2.886,
-          "t1": 3.072
+          "t0": 2.921,
+          "t1": 3.109
         },
         {
           "w": "ce",
-          "t0": 3.072,
-          "t1": 3.259
+          "t0": 3.109,
+          "t1": 3.298
         },
         {
           "w": "“To,",
-          "t0": 3.259,
-          "t1": 3.631
+          "t0": 3.298,
+          "t1": 3.675
         },
         {
           "w": "ka",
-          "t0": 3.631,
-          "t1": 3.817
+          "t0": 3.675,
+          "t1": 3.863
         },
         {
           "w": "ga",
-          "t0": 3.817,
-          "t1": 4.004
+          "t0": 3.863,
+          "t1": 4.052
         },
         {
           "w": "abinda",
-          "t0": 4.004,
-          "t1": 4.562
+          "t0": 4.052,
+          "t1": 4.617
         },
         {
           "w": "Dan",
-          "t0": 4.562,
-          "t1": 4.842
+          "t0": 4.617,
+          "t1": 4.9
         },
         {
           "w": "Sariki,",
-          "t0": 4.842,
-          "t1": 5.493
+          "t0": 4.9,
+          "t1": 5.559
         },
         {
           "w": "ya",
-          "t0": 5.493,
-          "t1": 5.68
+          "t0": 5.559,
+          "t1": 5.748
         },
         {
           "w": "gaya",
-          "t0": 5.68,
-          "t1": 6.052
+          "t0": 5.748,
+          "t1": 6.125
         },
         {
           "w": "mani",
-          "t0": 6.052,
-          "t1": 6.425
+          "t0": 6.125,
+          "t1": 6.502
         },
         {
           "w": "muna",
-          "t0": 6.425,
-          "t1": 6.797
+          "t0": 6.502,
+          "t1": 6.879
         },
         {
-          "w": "achikkin",
-          "t0": 6.797,
-          "t1": 7.542
+          "w": "a",
+          "t0": 6.879,
+          "t1": 6.973
+        },
+        {
+          "w": "cikin",
+          "t0": 6.973,
+          "t1": 7.444
         },
         {
           "w": "wasa,",
-          "t0": 7.542,
-          "t1": 8.008
+          "t0": 7.444,
+          "t1": 7.915
         },
         {
           "w": "gabban",
-          "t0": 8.008,
-          "t1": 8.566
+          "t0": 7.915,
+          "t1": 8.481
         },
         {
           "w": "mata,",
-          "t0": 8.566,
-          "t1": 9.032
+          "t0": 8.481,
+          "t1": 8.952
         },
         {
           "w": "gabban",
-          "t0": 9.032,
-          "t1": 9.591
+          "t0": 8.952,
+          "t1": 9.517
         },
         {
           "w": "mutane.",
-          "t0": 9.591,
-          "t1": 10.243
+          "t0": 9.517,
+          "t1": 10.177
         },
         {
           "w": "Ya",
-          "t0": 10.243,
-          "t1": 10.429
+          "t0": 10.177,
+          "t1": 10.365
         },
         {
           "w": "ce",
-          "t0": 10.429,
-          "t1": 10.615
+          "t0": 10.365,
+          "t1": 10.554
         },
         {
           "w": "ubana",
-          "t0": 10.615,
-          "t1": 11.081
+          "t0": 10.554,
+          "t1": 11.025
         },
         {
           "w": "yana",
-          "t0": 11.081,
-          "t1": 11.453
+          "t0": 11.025,
+          "t1": 11.402
         },
         {
           "w": "da",
-          "t0": 11.453,
-          "t1": 11.639
+          "t0": 11.402,
+          "t1": 11.59
         },
         {
           "w": "kurdi",
-          "t0": 11.639,
-          "t1": 12.105
+          "t0": 11.59,
+          "t1": 12.061
         },
         {
           "w": "sai",
-          "t0": 12.105,
-          "t1": 12.384
+          "t0": 12.061,
+          "t1": 12.344
         },
         {
-          "w": "en",
-          "t0": 12.384,
-          "t1": 12.57
+          "w": "in",
+          "t0": 12.344,
+          "t1": 12.533
         },
         {
           "w": "je",
-          "t0": 12.57,
-          "t1": 12.757
+          "t0": 12.533,
+          "t1": 12.721
         },
         {
-          "w": "en",
-          "t0": 12.757,
-          "t1": 12.943
+          "w": "in",
+          "t0": 12.721,
+          "t1": 12.909
         },
         {
           "w": "ci",
-          "t0": 12.943,
-          "t1": 13.129
+          "t0": 12.909,
+          "t1": 13.098
         },
         {
           "w": "tuwon",
-          "t0": 13.129,
-          "t1": 13.595
+          "t0": 13.098,
+          "t1": 13.569
         },
         {
           "w": "Mutuwa",
-          "t0": 13.595,
-          "t1": 14.153
+          "t0": 13.569,
+          "t1": 14.135
         },
         {
-          "w": "en",
-          "t0": 14.153,
-          "t1": 14.34
+          "w": "in",
+          "t0": 14.135,
+          "t1": 14.323
         },
         {
           "w": "kawo",
-          "t0": 14.34,
-          "t1": 14.712
+          "t0": 14.323,
+          "t1": 14.7
         },
         {
           "w": "masa",
-          "t0": 14.712,
-          "t1": 15.085
+          "t0": 14.7,
+          "t1": 15.077
         },
         {
           "w": "saura.”",
-          "t0": 15.085,
+          "t0": 15.077,
           "t1": 15.737
         }
       ],
@@ -1456,7 +1461,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai uban ya ce “To, em ba ka bawa goma sha biyu ka tafi da su, kafin ta kashe su ka gudu ka tsere.”",
+      "ha": "Sai uban ya ce “To, in ba ka bawa goma sha biyu ka tafi da su, kafin ta kashe su ka gudu ka tsere.”",
       "colonial1913": "Sai uban ya che “To, em ba ka bawa goma sha biyu ka taffi da su, kafin ta kasshe su ka gudu ka tsere.”",
       "en": "Then the Father said \" Well, look here, I will give you twelve Slaves to take with you, and while she is killing them, you can get away, and escape.\"",
       "sourcePage": "HA p. 164 · EN p. 442",
@@ -1512,7 +1517,7 @@
           "t1": 1.894
         },
         {
-          "w": "em",
+          "w": "in",
           "t0": 1.894,
           "t1": 2.146
         },
@@ -1621,7 +1626,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai ya ce “A, a, ni ma, adaura mani sirdi a dokina en tafi.” Sai akadaura mashi sirdi a doki, sai ya tafi.",
+      "ha": "Sai ya ce “A, a, ni ma, adaura mani sirdi a dokina in tafi.” Sai akadaura mashi sirdi a doki, sai ya tafi.",
       "colonial1913": "Sai ya che “A, a, ni ma, adaura mani sirdi a dokina en taffi.” Sai akadaura mashi sirdi a doki, sai ya taffi.",
       "en": "But the Son replied \" No, no, I am not afraid, let my Horse be saddled, and I will go.\" So his Horse was saddled, and off he started.",
       "sourcePage": "HA p. 164 · EN p. 442",
@@ -1712,7 +1717,7 @@
           "t1": 4.831
         },
         {
-          "w": "en",
+          "w": "in",
           "t0": 4.831,
           "t1": 5.079
         },
@@ -1931,7 +1936,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Ya ce “Za ni gidan Mutuwa ne.” Ya ce “Bari em ba ka kujira guda ɗaya ta yi maka rana.” Sai ya karba, ya tafi.",
+      "ha": "Ya ce “Za ni gidan Mutuwa ne.” Ya ce “Bari in ba ka kujira guda ɗaya ta yi maka rana.” Sai ya karba, ya tafi.",
       "colonial1913": "Ya che “ Zani gidan Mutuwa ne.” Ya che “ Barri em ba ka kujira guda daya ta yi maka rana.” Sai ya karba, ya taffi.",
       "en": "\"I am going to Death's house,\" he replied. \"Then let me give you a stool,\" the Man said, \" it will be useful to you.\" So he took it, and started again.",
       "sourcePage": "HA p. 164 · EN p. 442",
@@ -2012,7 +2017,7 @@
           "t1": 4.044
         },
         {
-          "w": "em",
+          "w": "in",
           "t0": 4.044,
           "t1": 4.289
         },
@@ -2236,7 +2241,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Ya ce “Za ni gidan Mutuwa ne.” Ya ce “Bari em ba ka masaba ta yi maka rana.” Sa ya karba, ya tafi.",
+      "ha": "Ya ce “Za ni gidan Mutuwa ne.” Ya ce “Bari in ba ka masaba ta yi maka rana.” Sai ya karba, ya tafi.",
       "colonial1913": "Ya che “ Zani gidan Mutuwa ne.” Ya che “Barri em ba ka masaba ta yi maka rana.” Sa ya karba, ya taffi.",
       "en": "\"I am going to Death's house,\" was the reply. \" Then let me give you this hammer,\" the Blacksmith said, \" It will be useful to you.\" So he took it, and started again.",
       "sourcePage": "HA p. 164 · EN p. 442",
@@ -2269,116 +2274,116 @@
         {
           "w": "Ya",
           "t0": 0,
-          "t1": 0.241
+          "t1": 0.238
         },
         {
           "w": "ce",
-          "t0": 0.241,
-          "t1": 0.483
+          "t0": 0.238,
+          "t1": 0.477
         },
         {
           "w": "“Za",
-          "t0": 0.483,
-          "t1": 0.846
+          "t0": 0.477,
+          "t1": 0.835
         },
         {
           "w": "ni",
-          "t0": 0.846,
-          "t1": 1.087
+          "t0": 0.835,
+          "t1": 1.073
         },
         {
           "w": "gidan",
-          "t0": 1.087,
-          "t1": 1.692
+          "t0": 1.073,
+          "t1": 1.67
         },
         {
           "w": "Mutuwa",
-          "t0": 1.692,
-          "t1": 2.417
+          "t0": 1.67,
+          "t1": 2.386
         },
         {
           "w": "ne.”",
-          "t0": 2.417,
-          "t1": 2.901
+          "t0": 2.386,
+          "t1": 2.863
         },
         {
           "w": "Ya",
-          "t0": 2.901,
-          "t1": 3.142
+          "t0": 2.863,
+          "t1": 3.102
         },
         {
           "w": "ce",
-          "t0": 3.142,
-          "t1": 3.384
+          "t0": 3.102,
+          "t1": 3.34
         },
         {
           "w": "“Bari",
-          "t0": 3.384,
-          "t1": 3.989
+          "t0": 3.34,
+          "t1": 3.937
         },
         {
-          "w": "em",
-          "t0": 3.989,
-          "t1": 4.23
+          "w": "in",
+          "t0": 3.937,
+          "t1": 4.175
         },
         {
           "w": "ba",
-          "t0": 4.23,
-          "t1": 4.472
+          "t0": 4.175,
+          "t1": 4.414
         },
         {
           "w": "ka",
-          "t0": 4.472,
-          "t1": 4.714
+          "t0": 4.414,
+          "t1": 4.653
         },
         {
           "w": "masaba",
-          "t0": 4.714,
-          "t1": 5.439
+          "t0": 4.653,
+          "t1": 5.369
         },
         {
           "w": "ta",
-          "t0": 5.439,
-          "t1": 5.681
+          "t0": 5.369,
+          "t1": 5.607
         },
         {
           "w": "yi",
-          "t0": 5.681,
-          "t1": 5.923
+          "t0": 5.607,
+          "t1": 5.846
         },
         {
           "w": "maka",
-          "t0": 5.923,
-          "t1": 6.406
+          "t0": 5.846,
+          "t1": 6.323
         },
         {
           "w": "rana.”",
-          "t0": 6.406,
-          "t1": 7.132
+          "t0": 6.323,
+          "t1": 7.039
         },
         {
-          "w": "Sa",
-          "t0": 7.132,
-          "t1": 7.373
+          "w": "Sai",
+          "t0": 7.039,
+          "t1": 7.397
         },
         {
           "w": "ya",
-          "t0": 7.373,
-          "t1": 7.615
+          "t0": 7.397,
+          "t1": 7.635
         },
         {
           "w": "karba,",
-          "t0": 7.615,
-          "t1": 8.34
+          "t0": 7.635,
+          "t1": 8.351
         },
         {
           "w": "ya",
-          "t0": 8.34,
-          "t1": 8.582
+          "t0": 8.351,
+          "t1": 8.59
         },
         {
           "w": "tafi.",
-          "t0": 8.582,
+          "t0": 8.59,
           "t1": 9.187
         }
       ],
@@ -2396,7 +2401,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Yanna tafiya, yana tafiya, yana tafiya, sai ya iske mata tana itache. Sai ta ce “Dan Mai-Kurdi, enna za ka?”",
+      "ha": "Yana tafiya, yana tafiya, yana tafiya, sai ya iske mata tana itace. Sai ta ce “Dan Mai-Kurdi, enna za ka?”",
       "colonial1913": "Yanna taffiya, yana taffiya, yana taffiya, sai ya iske mata tana itache. Sai ta che “ Dan Mai-Kurdi, enna zaka?”",
       "en": "He travelled on, and on, and on, until he came upon a Woman who was collecting firewood, and she said \"O Rich Man's Son, where are you going?\"",
       "sourcePage": "HA p. 164 · EN p. 442",
@@ -2427,103 +2432,103 @@
       },
       "words": [
         {
-          "w": "Yanna",
+          "w": "Yana",
           "t0": 0,
-          "t1": 0.772
+          "t1": 0.632
         },
         {
           "w": "tafiya,",
-          "t0": 0.772,
-          "t1": 1.853
+          "t0": 0.632,
+          "t1": 1.738
         },
         {
           "w": "yana",
-          "t0": 1.853,
-          "t1": 2.471
+          "t0": 1.738,
+          "t1": 2.37
         },
         {
           "w": "tafiya,",
-          "t0": 2.471,
-          "t1": 3.552
+          "t0": 2.37,
+          "t1": 3.476
         },
         {
           "w": "yana",
-          "t0": 3.552,
-          "t1": 4.17
+          "t0": 3.476,
+          "t1": 4.108
         },
         {
           "w": "tafiya,",
-          "t0": 4.17,
-          "t1": 5.251
+          "t0": 4.108,
+          "t1": 5.214
         },
         {
           "w": "sai",
-          "t0": 5.251,
-          "t1": 5.715
+          "t0": 5.214,
+          "t1": 5.688
         },
         {
           "w": "ya",
-          "t0": 5.715,
-          "t1": 6.023
+          "t0": 5.688,
+          "t1": 6.004
         },
         {
           "w": "iske",
-          "t0": 6.023,
-          "t1": 6.641
+          "t0": 6.004,
+          "t1": 6.636
         },
         {
           "w": "mata",
-          "t0": 6.641,
-          "t1": 7.259
+          "t0": 6.636,
+          "t1": 7.268
         },
         {
           "w": "tana",
-          "t0": 7.259,
-          "t1": 7.877
+          "t0": 7.268,
+          "t1": 7.9
         },
         {
-          "w": "itache.",
-          "t0": 7.877,
-          "t1": 8.958
+          "w": "itace.",
+          "t0": 7.9,
+          "t1": 8.848
         },
         {
           "w": "Sai",
-          "t0": 8.958,
-          "t1": 9.422
+          "t0": 8.848,
+          "t1": 9.322
         },
         {
           "w": "ta",
-          "t0": 9.422,
-          "t1": 9.731
+          "t0": 9.322,
+          "t1": 9.638
         },
         {
           "w": "ce",
-          "t0": 9.731,
-          "t1": 10.039
+          "t0": 9.638,
+          "t1": 9.954
         },
         {
           "w": "“Dan",
-          "t0": 10.039,
-          "t1": 10.657
+          "t0": 9.954,
+          "t1": 10.586
         },
         {
           "w": "Mai-Kurdi,",
-          "t0": 10.657,
-          "t1": 12.202
+          "t0": 10.586,
+          "t1": 12.166
         },
         {
           "w": "enna",
-          "t0": 12.202,
-          "t1": 12.82
+          "t0": 12.166,
+          "t1": 12.798
         },
         {
           "w": "za",
-          "t0": 12.82,
-          "t1": 13.129
+          "t0": 12.798,
+          "t1": 13.114
         },
         {
           "w": "ka?”",
-          "t0": 13.129,
+          "t0": 13.114,
           "t1": 13.747
         }
       ],
@@ -2541,7 +2546,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai ya ce “Za ni gidan Mutuwa ne.” Sai ta ce “Bari em ba ka kayan itache guda ɗaya, ya yi maka rana.” Sai ya karba, duka ya sa bayan doki.",
+      "ha": "Sai ya ce “Za ni gidan Mutuwa ne.” Sai ta ce “Bari in ba ka kayan itace guda ɗaya, ya yi maka rana.” Sai ya karba, duka ya sa bayan doki.",
       "colonial1913": "Sai ya che “ Zani gidan Mutuwa ne.” Sai ta che “Barri em ba ka kayan itache guda daya, ya yi maka rana.” Sai ya karba, duka ya sa bayan doki.",
       "en": "\" I am going to Death's house,\" was the reply. \" Then let me give you a bundle of wood,\" she said, \" it will be useful to you.\" So he took it, and he put all of them behind him on his Horse.",
       "sourcePage": "HA p. 164 · EN pp. 442-443",
@@ -2574,156 +2579,156 @@
         {
           "w": "Sai",
           "t0": 0,
-          "t1": 0.336
+          "t1": 0.339
         },
         {
           "w": "ya",
-          "t0": 0.336,
-          "t1": 0.56
+          "t0": 0.339,
+          "t1": 0.565
         },
         {
           "w": "ce",
-          "t0": 0.56,
-          "t1": 0.784
+          "t0": 0.565,
+          "t1": 0.792
         },
         {
           "w": "“Za",
-          "t0": 0.784,
-          "t1": 1.121
+          "t0": 0.792,
+          "t1": 1.131
         },
         {
           "w": "ni",
-          "t0": 1.121,
-          "t1": 1.345
+          "t0": 1.131,
+          "t1": 1.357
         },
         {
           "w": "gidan",
-          "t0": 1.345,
-          "t1": 1.905
+          "t0": 1.357,
+          "t1": 1.923
         },
         {
           "w": "Mutuwa",
-          "t0": 1.905,
-          "t1": 2.578
+          "t0": 1.923,
+          "t1": 2.602
         },
         {
           "w": "ne.”",
-          "t0": 2.578,
-          "t1": 3.026
+          "t0": 2.602,
+          "t1": 3.055
         },
         {
           "w": "Sai",
-          "t0": 3.026,
-          "t1": 3.363
+          "t0": 3.055,
+          "t1": 3.394
         },
         {
           "w": "ta",
-          "t0": 3.363,
-          "t1": 3.587
+          "t0": 3.394,
+          "t1": 3.62
         },
         {
           "w": "ce",
-          "t0": 3.587,
-          "t1": 3.811
+          "t0": 3.62,
+          "t1": 3.847
         },
         {
           "w": "“Bari",
-          "t0": 3.811,
-          "t1": 4.371
+          "t0": 3.847,
+          "t1": 4.412
         },
         {
-          "w": "em",
-          "t0": 4.371,
-          "t1": 4.596
+          "w": "in",
+          "t0": 4.412,
+          "t1": 4.639
         },
         {
           "w": "ba",
-          "t0": 4.596,
-          "t1": 4.82
+          "t0": 4.639,
+          "t1": 4.865
         },
         {
           "w": "ka",
-          "t0": 4.82,
-          "t1": 5.044
+          "t0": 4.865,
+          "t1": 5.091
         },
         {
           "w": "kayan",
-          "t0": 5.044,
-          "t1": 5.605
+          "t0": 5.091,
+          "t1": 5.657
         },
         {
-          "w": "itache",
-          "t0": 5.605,
-          "t1": 6.277
+          "w": "itace",
+          "t0": 5.657,
+          "t1": 6.223
         },
         {
           "w": "guda",
-          "t0": 6.277,
-          "t1": 6.726
+          "t0": 6.223,
+          "t1": 6.675
         },
         {
           "w": "ɗaya,",
-          "t0": 6.726,
-          "t1": 7.286
+          "t0": 6.675,
+          "t1": 7.241
         },
         {
           "w": "ya",
-          "t0": 7.286,
-          "t1": 7.51
+          "t0": 7.241,
+          "t1": 7.467
         },
         {
           "w": "yi",
-          "t0": 7.51,
-          "t1": 7.735
+          "t0": 7.467,
+          "t1": 7.694
         },
         {
           "w": "maka",
-          "t0": 7.735,
-          "t1": 8.183
+          "t0": 7.694,
+          "t1": 8.146
         },
         {
           "w": "rana.”",
-          "t0": 8.183,
-          "t1": 8.856
+          "t0": 8.146,
+          "t1": 8.825
         },
         {
           "w": "Sai",
-          "t0": 8.856,
-          "t1": 9.192
+          "t0": 8.825,
+          "t1": 9.165
         },
         {
           "w": "ya",
-          "t0": 9.192,
-          "t1": 9.416
+          "t0": 9.165,
+          "t1": 9.391
         },
         {
           "w": "karba,",
-          "t0": 9.416,
-          "t1": 10.089
+          "t0": 9.391,
+          "t1": 10.07
         },
         {
           "w": "duka",
-          "t0": 10.089,
-          "t1": 10.537
+          "t0": 10.07,
+          "t1": 10.522
         },
         {
           "w": "ya",
-          "t0": 10.537,
-          "t1": 10.761
+          "t0": 10.522,
+          "t1": 10.749
         },
         {
           "w": "sa",
-          "t0": 10.761,
-          "t1": 10.985
+          "t0": 10.749,
+          "t1": 10.975
         },
         {
           "w": "bayan",
-          "t0": 10.985,
-          "t1": 11.546
+          "t0": 10.975,
+          "t1": 11.541
         },
         {
           "w": "doki.",
-          "t0": 11.546,
+          "t0": 11.541,
           "t1": 12.107
         }
       ],
@@ -3676,7 +3681,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai ta bi shi da gudu, ta bi shi da gudu, ta bi shi da gudu. Da ta yi kusa za ta kama wuchiyan doki, sai ya sake kujira, ta zama baban itache ta kare hanya.",
+      "ha": "Sai ta bi shi da gudu, ta bi shi da gudu, ta bi shi da gudu. Da ta yi kusa za ta kama wutsiyan doki, sai ya sake kujira, ta zama baban itace ta kare hanya.",
       "colonial1913": "Sai ta bi shi da gudu, ta bi shi da gudu, ta bi shi da gudu. Da ta yi kussa zata kama wuchiyan doki, sai ya sake kujira, ta zamma baban itache ta kare hainya.",
       "en": "Then she pursued him, she ran on, and on, but just as she had come up close, and was about to seize the Horse's tail, he let the stool fall, and immediately it became a great tree, and it closed the road.",
       "sourcePage": "HA p. 165 · EN p. 443",
@@ -3709,181 +3714,181 @@
         {
           "w": "Sai",
           "t0": 0,
-          "t1": 0.36
+          "t1": 0.363
         },
         {
           "w": "ta",
-          "t0": 0.36,
-          "t1": 0.6
+          "t0": 0.363,
+          "t1": 0.605
         },
         {
           "w": "bi",
-          "t0": 0.6,
-          "t1": 0.84
+          "t0": 0.605,
+          "t1": 0.847
         },
         {
           "w": "shi",
-          "t0": 0.84,
-          "t1": 1.201
+          "t0": 0.847,
+          "t1": 1.211
         },
         {
           "w": "da",
-          "t0": 1.201,
-          "t1": 1.441
+          "t0": 1.211,
+          "t1": 1.453
         },
         {
           "w": "gudu,",
-          "t0": 1.441,
-          "t1": 2.042
+          "t0": 1.453,
+          "t1": 2.059
         },
         {
           "w": "ta",
-          "t0": 2.042,
-          "t1": 2.282
+          "t0": 2.059,
+          "t1": 2.301
         },
         {
           "w": "bi",
-          "t0": 2.282,
-          "t1": 2.522
+          "t0": 2.301,
+          "t1": 2.543
         },
         {
           "w": "shi",
-          "t0": 2.522,
-          "t1": 2.883
+          "t0": 2.543,
+          "t1": 2.907
         },
         {
           "w": "da",
-          "t0": 2.883,
-          "t1": 3.123
+          "t0": 2.907,
+          "t1": 3.149
         },
         {
           "w": "gudu,",
-          "t0": 3.123,
-          "t1": 3.724
+          "t0": 3.149,
+          "t1": 3.755
         },
         {
           "w": "ta",
-          "t0": 3.724,
-          "t1": 3.964
+          "t0": 3.755,
+          "t1": 3.997
         },
         {
           "w": "bi",
-          "t0": 3.964,
-          "t1": 4.204
+          "t0": 3.997,
+          "t1": 4.239
         },
         {
           "w": "shi",
-          "t0": 4.204,
-          "t1": 4.565
+          "t0": 4.239,
+          "t1": 4.603
         },
         {
           "w": "da",
-          "t0": 4.565,
-          "t1": 4.805
+          "t0": 4.603,
+          "t1": 4.845
         },
         {
           "w": "gudu.",
-          "t0": 4.805,
-          "t1": 5.406
+          "t0": 4.845,
+          "t1": 5.451
         },
         {
           "w": "Da",
-          "t0": 5.406,
-          "t1": 5.646
+          "t0": 5.451,
+          "t1": 5.693
         },
         {
           "w": "ta",
-          "t0": 5.646,
-          "t1": 5.886
+          "t0": 5.693,
+          "t1": 5.935
         },
         {
           "w": "yi",
-          "t0": 5.886,
-          "t1": 6.127
+          "t0": 5.935,
+          "t1": 6.178
         },
         {
           "w": "kusa",
-          "t0": 6.127,
-          "t1": 6.607
+          "t0": 6.178,
+          "t1": 6.662
         },
         {
           "w": "za",
-          "t0": 6.607,
-          "t1": 6.848
+          "t0": 6.662,
+          "t1": 6.905
         },
         {
           "w": "ta",
-          "t0": 6.848,
-          "t1": 7.088
+          "t0": 6.905,
+          "t1": 7.147
         },
         {
           "w": "kama",
-          "t0": 7.088,
-          "t1": 7.568
+          "t0": 7.147,
+          "t1": 7.631
         },
         {
-          "w": "wuchiyan",
-          "t0": 7.568,
-          "t1": 8.529
+          "w": "wutsiyan",
+          "t0": 7.631,
+          "t1": 8.601
         },
         {
           "w": "doki,",
-          "t0": 8.529,
-          "t1": 9.13
+          "t0": 8.601,
+          "t1": 9.206
         },
         {
           "w": "sai",
-          "t0": 9.13,
-          "t1": 9.491
+          "t0": 9.206,
+          "t1": 9.57
         },
         {
           "w": "ya",
-          "t0": 9.491,
-          "t1": 9.731
+          "t0": 9.57,
+          "t1": 9.812
         },
         {
           "w": "sake",
-          "t0": 9.731,
-          "t1": 10.211
+          "t0": 9.812,
+          "t1": 10.297
         },
         {
           "w": "kujira,",
-          "t0": 10.211,
-          "t1": 11.052
+          "t0": 10.297,
+          "t1": 11.145
         },
         {
           "w": "ta",
-          "t0": 11.052,
-          "t1": 11.293
+          "t0": 11.145,
+          "t1": 11.387
         },
         {
           "w": "zama",
-          "t0": 11.293,
-          "t1": 11.773
+          "t0": 11.387,
+          "t1": 11.871
         },
         {
           "w": "baban",
-          "t0": 11.773,
-          "t1": 12.374
+          "t0": 11.871,
+          "t1": 12.477
         },
         {
-          "w": "itache",
-          "t0": 12.374,
-          "t1": 13.095
+          "w": "itace",
+          "t0": 12.477,
+          "t1": 13.083
         },
         {
           "w": "ta",
-          "t0": 13.095,
-          "t1": 13.335
+          "t0": 13.083,
+          "t1": 13.325
         },
         {
           "w": "kare",
-          "t0": 13.335,
-          "t1": 13.816
+          "t0": 13.325,
+          "t1": 13.81
         },
         {
           "w": "hanya.",
-          "t0": 13.816,
+          "t0": 13.81,
           "t1": 14.537
         }
       ],
@@ -4091,7 +4096,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Da ta sare, sai ta yarda gatari awurin, sai ta gudu, ta bi Dan Mai-Kurdi. Da ta kusa kaman wuchiya, sai ya sake masaba, ya kare hanya.",
+      "ha": "Da ta sare, sai ta yarda gatari awurin, sai ta gudu, ta bi Dan Mai-Kurdi. Da ta kusa kaman wutsiya, sai ya sake masaba, ya kare hanya.",
       "colonial1913": "Da ta sare, sai ta yarda gatari awurin, sai ta gudu, ta bi Dan Mai-Kurdi. Da ta kussa kaman wuchiya, sai ya sake masaba, ya kare hainya.",
       "en": "When she had chopped through the tree, she threw down the axe, and ran on, following the Rich Man's Son, but just as she had come up close, and was about to seize the Horse's tail, he let the hammer fall, and closed the road.",
       "sourcePage": "HA p. 165 · EN p. 443",
@@ -4217,7 +4222,7 @@
           "t1": 9.251
         },
         {
-          "w": "wuchiya,",
+          "w": "wutsiya,",
           "t0": 9.251,
           "t1": 10.279
         },
@@ -4271,7 +4276,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Mutuwa ta ce “To, bari en ɗauko dundurusu en gina, en tuge, en yas.”",
+      "ha": "Mutuwa ta ce “To, bari in ɗauko dundurusu in gina, in tuge, in yas.”",
       "colonial1913": "Mutuwa ta che “To, barri en dauko dundurusu en gina, en tuge, en yas.”",
       "en": "Then Death said \" Bother it, I must go and get the hoe, and dig under the hammer, and loosen it and throw it aside.\"",
       "sourcePage": "HA p. 165 · EN pp. 443-444",
@@ -4327,7 +4332,7 @@
           "t1": 2.456
         },
         {
-          "w": "en",
+          "w": "in",
           "t0": 2.456,
           "t1": 2.729
         },
@@ -4342,7 +4347,7 @@
           "t1": 4.64
         },
         {
-          "w": "en",
+          "w": "in",
           "t0": 4.64,
           "t1": 4.913
         },
@@ -4352,7 +4357,7 @@
           "t1": 5.596
         },
         {
-          "w": "en",
+          "w": "in",
           "t0": 5.596,
           "t1": 5.869
         },
@@ -4362,7 +4367,7 @@
           "t1": 6.551
         },
         {
-          "w": "en",
+          "w": "in",
           "t0": 6.551,
           "t1": 6.824
         },
@@ -4386,7 +4391,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai da ta tuge, Dan Mai-Kurdi ya yi nesa. Sai ta gudu, ta bi shi. Da za ta kama wuchiyan doki sai ya sake itache, ya kare hanya.",
+      "ha": "Sai da ta tuge, Dan Mai-Kurdi ya yi nesa. Sai ta gudu, ta bi shi. Da za ta kama wutsiyan doki sai ya sake itace, ya kare hanya.",
       "colonial1913": "Sai da ta tuge, Dan Mai-Kurdi ya yi nesa. Sai ta gudu, ta bi shi. Da zata kama wuchiyan doki sai ya sake itache, ya kare hainya.",
       "en": "By the time that Death had loosened it, the Rich Man's Son was a long way ahead, so she ran after him again, but just as she was about to seize the Horse's tail, the Rich Man's Son let the bundle of wood fall, and it closed the road.",
       "sourcePage": "HA p. 165 · EN p. 444",
@@ -4419,141 +4424,141 @@
         {
           "w": "Sai",
           "t0": 0,
-          "t1": 0.457
+          "t1": 0.462
         },
         {
           "w": "da",
-          "t0": 0.457,
-          "t1": 0.762
+          "t0": 0.462,
+          "t1": 0.77
         },
         {
           "w": "ta",
-          "t0": 0.762,
-          "t1": 1.067
+          "t0": 0.77,
+          "t1": 1.078
         },
         {
           "w": "tuge,",
-          "t0": 1.067,
-          "t1": 1.83
+          "t0": 1.078,
+          "t1": 1.848
         },
         {
           "w": "Dan",
-          "t0": 1.83,
-          "t1": 2.288
+          "t0": 1.848,
+          "t1": 2.311
         },
         {
           "w": "Mai-Kurdi",
-          "t0": 2.288,
-          "t1": 3.661
+          "t0": 2.311,
+          "t1": 3.697
         },
         {
           "w": "ya",
-          "t0": 3.661,
-          "t1": 3.966
+          "t0": 3.697,
+          "t1": 4.005
         },
         {
           "w": "yi",
-          "t0": 3.966,
-          "t1": 4.271
+          "t0": 4.005,
+          "t1": 4.313
         },
         {
           "w": "nesa.",
-          "t0": 4.271,
-          "t1": 5.033
+          "t0": 4.313,
+          "t1": 5.084
         },
         {
           "w": "Sai",
-          "t0": 5.033,
-          "t1": 5.491
+          "t0": 5.084,
+          "t1": 5.546
         },
         {
           "w": "ta",
-          "t0": 5.491,
-          "t1": 5.796
+          "t0": 5.546,
+          "t1": 5.854
         },
         {
           "w": "gudu,",
-          "t0": 5.796,
-          "t1": 6.559
+          "t0": 5.854,
+          "t1": 6.625
         },
         {
           "w": "ta",
-          "t0": 6.559,
-          "t1": 6.864
+          "t0": 6.625,
+          "t1": 6.933
         },
         {
           "w": "bi",
-          "t0": 6.864,
-          "t1": 7.169
+          "t0": 6.933,
+          "t1": 7.241
         },
         {
           "w": "shi.",
-          "t0": 7.169,
-          "t1": 7.779
+          "t0": 7.241,
+          "t1": 7.857
         },
         {
           "w": "Da",
-          "t0": 7.779,
-          "t1": 8.084
+          "t0": 7.857,
+          "t1": 8.165
         },
         {
           "w": "za",
-          "t0": 8.084,
-          "t1": 8.389
+          "t0": 8.165,
+          "t1": 8.473
         },
         {
           "w": "ta",
-          "t0": 8.389,
-          "t1": 8.695
+          "t0": 8.473,
+          "t1": 8.781
         },
         {
           "w": "kama",
-          "t0": 8.695,
-          "t1": 9.305
+          "t0": 8.781,
+          "t1": 9.398
         },
         {
-          "w": "wuchiyan",
-          "t0": 9.305,
-          "t1": 10.525
+          "w": "wutsiyan",
+          "t0": 9.398,
+          "t1": 10.63
         },
         {
           "w": "doki",
-          "t0": 10.525,
-          "t1": 11.135
+          "t0": 10.63,
+          "t1": 11.247
         },
         {
           "w": "sai",
-          "t0": 11.135,
-          "t1": 11.593
+          "t0": 11.247,
+          "t1": 11.709
         },
         {
           "w": "ya",
-          "t0": 11.593,
-          "t1": 11.898
+          "t0": 11.709,
+          "t1": 12.017
         },
         {
           "w": "sake",
-          "t0": 11.898,
-          "t1": 12.508
+          "t0": 12.017,
+          "t1": 12.633
         },
         {
-          "w": "itache,",
-          "t0": 12.508,
-          "t1": 13.576
+          "w": "itace,",
+          "t0": 12.633,
+          "t1": 13.558
         },
         {
           "w": "ya",
-          "t0": 13.576,
-          "t1": 13.881
+          "t0": 13.558,
+          "t1": 13.866
         },
         {
           "w": "kare",
-          "t0": 13.881,
-          "t1": 14.491
+          "t0": 13.866,
+          "t1": 14.482
         },
         {
           "w": "hanya.",
-          "t0": 14.491,
+          "t0": 14.482,
           "t1": 15.407
         }
       ],
@@ -4571,7 +4576,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai ta ce “To, bari en koma wurinda na yarda gatari.”",
+      "ha": "Sai ta ce “To, bari in koma wurinda na yarda gatari.”",
       "colonial1913": "Sai ta che “To, barri en koma wurinda na yarda gatari.”",
       "en": "Then Death exclaimed \" Bother it, I must return to the place where I left the axe.\"",
       "sourcePage": "HA p. 165 · EN p. 444",
@@ -4627,7 +4632,7 @@
           "t1": 1.635
         },
         {
-          "w": "en",
+          "w": "in",
           "t0": 1.635,
           "t1": 1.853
         },
@@ -4671,7 +4676,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Kafin ta koma, ta sare, Dan Mai-Kurdi ya kai ƙofan garinsu. Da ta sare, ta yi gudu, ta zo ta kussa iske shi.",
+      "ha": "Kafin ta koma, ta sare, Dan Mai-Kurdi ya kai ƙofan garinsu. Da ta sare, ta yi gudu, ta zo ta kusa iske shi.",
       "colonial1913": "Kafin ta koma, ta sare, Dan Mai-Kurdi ya kai kofan garinsu. Da ta sare, ta yi gudu, ta zo ta kussa iske shi.",
       "en": "By the time she had chopped it through (4), the Rich Man's Son had reached the gate of his own city, but she ran on, and almost caught him.",
       "sourcePage": "HA p. 165 · EN p. 444",
@@ -4704,116 +4709,116 @@
         {
           "w": "Kafin",
           "t0": 0,
-          "t1": 0.613
+          "t1": 0.621
         },
         {
           "w": "ta",
-          "t0": 0.613,
-          "t1": 0.859
+          "t0": 0.621,
+          "t1": 0.869
         },
         {
           "w": "koma,",
-          "t0": 0.859,
-          "t1": 1.473
+          "t0": 0.869,
+          "t1": 1.49
         },
         {
           "w": "ta",
-          "t0": 1.473,
-          "t1": 1.718
+          "t0": 1.49,
+          "t1": 1.738
         },
         {
           "w": "sare,",
-          "t0": 1.718,
-          "t1": 2.332
+          "t0": 1.738,
+          "t1": 2.359
         },
         {
           "w": "Dan",
-          "t0": 2.332,
-          "t1": 2.7
+          "t0": 2.359,
+          "t1": 2.732
         },
         {
           "w": "Mai-Kurdi",
-          "t0": 2.7,
-          "t1": 3.805
+          "t0": 2.732,
+          "t1": 3.85
         },
         {
           "w": "ya",
-          "t0": 3.805,
-          "t1": 4.05
+          "t0": 3.85,
+          "t1": 4.098
         },
         {
           "w": "kai",
-          "t0": 4.05,
-          "t1": 4.419
+          "t0": 4.098,
+          "t1": 4.471
         },
         {
           "w": "ƙofan",
-          "t0": 4.419,
-          "t1": 5.032
+          "t0": 4.471,
+          "t1": 5.092
         },
         {
           "w": "garinsu.",
-          "t0": 5.032,
-          "t1": 6.015
+          "t0": 5.092,
+          "t1": 6.085
         },
         {
           "w": "Da",
-          "t0": 6.015,
-          "t1": 6.26
+          "t0": 6.085,
+          "t1": 6.334
         },
         {
           "w": "ta",
-          "t0": 6.26,
-          "t1": 6.506
+          "t0": 6.334,
+          "t1": 6.582
         },
         {
           "w": "sare,",
-          "t0": 6.506,
-          "t1": 7.119
+          "t0": 6.582,
+          "t1": 7.203
         },
         {
           "w": "ta",
-          "t0": 7.119,
-          "t1": 7.365
+          "t0": 7.203,
+          "t1": 7.452
         },
         {
           "w": "yi",
-          "t0": 7.365,
-          "t1": 7.61
+          "t0": 7.452,
+          "t1": 7.7
         },
         {
           "w": "gudu,",
-          "t0": 7.61,
-          "t1": 8.224
+          "t0": 7.7,
+          "t1": 8.321
         },
         {
           "w": "ta",
-          "t0": 8.224,
-          "t1": 8.47
+          "t0": 8.321,
+          "t1": 8.569
         },
         {
           "w": "zo",
-          "t0": 8.47,
-          "t1": 8.715
+          "t0": 8.569,
+          "t1": 8.818
         },
         {
           "w": "ta",
-          "t0": 8.715,
-          "t1": 8.961
+          "t0": 8.818,
+          "t1": 9.066
         },
         {
-          "w": "kussa",
-          "t0": 8.961,
-          "t1": 9.574
+          "w": "kusa",
+          "t0": 9.066,
+          "t1": 9.563
         },
         {
           "w": "iske",
-          "t0": 9.574,
-          "t1": 10.065
+          "t0": 9.563,
+          "t1": 10.06
         },
         {
           "w": "shi.",
-          "t0": 10.065,
+          "t0": 10.06,
           "t1": 10.557
         }
       ],
@@ -5141,7 +5146,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai Dan Sariki ya ce “A, kariya ne, ka yi mata wayo, en gaskiya ne sai ka zo ka je gidan rago.”",
+      "ha": "Sai Dan Sariki ya ce “A, kariya ne, ka yi mata wayo, in gaskiya ne sai ka zo ka je gidan rago.”",
       "colonial1913": "Sai Dan Sariki ya che “A, kariya ne, ka yi mata wayo, en gaskiya ne sai ka zo ka je gidan rago.”",
       "en": "But the King's Son replied \" That is a lie ! You must have played a trick upon her; if you are not afraid, go to the house of the Rago \"(5).",
       "sourcePage": "HA p. 165 · EN p. 444",
@@ -5232,7 +5237,7 @@
           "t1": 5.638
         },
         {
-          "w": "en",
+          "w": "in",
           "t0": 5.638,
           "t1": 5.913
         },
@@ -5296,7 +5301,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Achikkin gidan rago, wanda ya zo yau akan yanke masa wanda ya zo jiya. Shi kuwa za’ayanke saboda mai-zuwa gobe.",
+      "ha": "A cikin gidan rago, wanda ya zo yau akan yanke masa wanda ya zo jiya. Shi kuwa za a yanke saboda mai-zuwa gobe.",
       "colonial1913": "Achikkin gidan rago, wanda ya zo yau akan yanke masa wanda ya zo jiya. Shi kuwa za’ayanke saboda mai-zuwa gobe.",
       "en": "At the Rago's house, for him who arrived one day would be killed the Guest who had come the day before, and the New Arrival would be slaughtered for the morrow's Visitor.",
       "sourcePage": "HA p. 165 · EN p. 444",
@@ -5327,103 +5332,118 @@
       },
       "words": [
         {
-          "w": "Achikkin",
+          "w": "A",
           "t0": 0,
-          "t1": 0.865
+          "t1": 0.111
+        },
+        {
+          "w": "cikin",
+          "t0": 0.111,
+          "t1": 0.671
         },
         {
           "w": "gidan",
-          "t0": 0.865,
-          "t1": 1.406
+          "t0": 0.671,
+          "t1": 1.23
         },
         {
           "w": "rago,",
-          "t0": 1.406,
-          "t1": 1.948
+          "t0": 1.23,
+          "t1": 1.79
         },
         {
           "w": "wanda",
-          "t0": 1.948,
-          "t1": 2.489
+          "t0": 1.79,
+          "t1": 2.349
         },
         {
           "w": "ya",
-          "t0": 2.489,
-          "t1": 2.705
+          "t0": 2.349,
+          "t1": 2.573
         },
         {
           "w": "zo",
-          "t0": 2.705,
-          "t1": 2.922
+          "t0": 2.573,
+          "t1": 2.796
         },
         {
           "w": "yau",
-          "t0": 2.922,
-          "t1": 3.246
+          "t0": 2.796,
+          "t1": 3.132
         },
         {
           "w": "akan",
-          "t0": 3.246,
-          "t1": 3.679
+          "t0": 3.132,
+          "t1": 3.58
         },
         {
           "w": "yanke",
-          "t0": 3.679,
-          "t1": 4.22
+          "t0": 3.58,
+          "t1": 4.139
         },
         {
           "w": "masa",
-          "t0": 4.22,
-          "t1": 4.653
+          "t0": 4.139,
+          "t1": 4.586
         },
         {
           "w": "wanda",
-          "t0": 4.653,
-          "t1": 5.194
+          "t0": 4.586,
+          "t1": 5.146
         },
         {
           "w": "ya",
-          "t0": 5.194,
-          "t1": 5.411
+          "t0": 5.146,
+          "t1": 5.37
         },
         {
           "w": "zo",
-          "t0": 5.411,
-          "t1": 5.627
+          "t0": 5.37,
+          "t1": 5.593
         },
         {
           "w": "jiya.",
-          "t0": 5.627,
-          "t1": 6.169
+          "t0": 5.593,
+          "t1": 6.153
         },
         {
           "w": "Shi",
-          "t0": 6.169,
-          "t1": 6.493
+          "t0": 6.153,
+          "t1": 6.488
         },
         {
           "w": "kuwa",
-          "t0": 6.493,
-          "t1": 6.926
+          "t0": 6.488,
+          "t1": 6.936
         },
         {
-          "w": "za’ayanke",
-          "t0": 6.926,
-          "t1": 7.9
+          "w": "za",
+          "t0": 6.936,
+          "t1": 7.16
+        },
+        {
+          "w": "a",
+          "t0": 7.16,
+          "t1": 7.271
+        },
+        {
+          "w": "yanke",
+          "t0": 7.271,
+          "t1": 7.831
         },
         {
           "w": "saboda",
-          "t0": 7.9,
-          "t1": 8.55
+          "t0": 7.831,
+          "t1": 8.502
         },
         {
           "w": "mai-zuwa",
-          "t0": 8.55,
-          "t1": 9.415
+          "t0": 8.502,
+          "t1": 9.397
         },
         {
           "w": "gobe.",
-          "t0": 9.415,
+          "t0": 9.397,
           "t1": 9.957
         }
       ],
@@ -5441,7 +5461,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai Dan Mai-Kurdi ya je, ya gaya ma ubanshi, ya ce “Ka ji abinda Dan Sariki ya ce, ya ce en je gidan rago.”",
+      "ha": "Sai Dan Mai-Kurdi ya je, ya gaya ma ubanshi, ya ce “Ka ji abinda Dan Sariki ya ce, ya ce in je gidan rago.”",
       "colonial1913": "Sai Dan Mai-Kurdi ya je, ya gaya ma ubanshi, ya che “ Ka ji abinda Dan Sariki ya che, ya che en je gidan rago.”",
       "en": "So the Rich Man's Son went and told his Father, and said \" Listen to what the King's Son said to me. He dared me to go to the house of the Rago.\"",
       "sourcePage": "HA p. 165 · EN p. 444",
@@ -5572,7 +5592,7 @@
           "t1": 6.707
         },
         {
-          "w": "en",
+          "w": "in",
           "t0": 6.707,
           "t1": 6.902
         },
@@ -5606,7 +5626,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai uban ya ce “To, bari em ba ka bawa goma sha biyu ka tafi da su, kafin rago ya ci su ka gudu ka tsere.” Sai ya ce “A, a, ni ma, adaura mani sirdi a dokina en tafi.”",
+      "ha": "Sai uban ya ce “To, bari in ba ka bawa goma sha biyu ka tafi da su, kafin rago ya ci su ka gudu ka tsere.” Sai ya ce “A, a, ni ma, adaura mani sirdi a dokina in tafi.”",
       "colonial1913": "Sai uban ya che “ To, barri em ba ka bawa goma sha biyu ka taffi da su, kafin rago ya chi su ka gudu ka tsere.” Sai ya che “ A, a, ni ma, adaura mani sirdi a dokina en taffi.”",
       "en": "Then the Father said \"Well, look here, I will give you twelve Slaves to take with you, and while the Rago is eating them, you can get away, and escape.\" But the Son replied \" No, no, I am not afraid, let my Horse be saddled, and I will go.\"",
       "sourcePage": "HA p. 165 · EN p. 444",
@@ -5667,7 +5687,7 @@
           "t1": 2.19
         },
         {
-          "w": "em",
+          "w": "in",
           "t0": 2.19,
           "t1": 2.421
         },
@@ -5827,7 +5847,7 @@
           "t1": 13.834
         },
         {
-          "w": "en",
+          "w": "in",
           "t0": 13.834,
           "t1": 14.065
         },
@@ -5976,7 +5996,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Dan Mai-Kurdi ya sauka, sai akayanka bako wanda ya zo jiya. Da akayanka, akayi miya, Dan Mai-Kurdi da dokinshi suna chikkin gidan rago.",
+      "ha": "Dan Mai-Kurdi ya sauka, sai aka yanka bako wanda ya zo jiya. Da aka yanka, aka yi miya, Dan Mai-Kurdi da dokinshi suna cikin gidan rago.",
       "colonial1913": "Dan Mai-Kurdi ya sauka, sai akayanka bako wanda ya zo jiya. Da akayanka, akayi miya, Dan Mai-Kurdi da dokinshi suna chikkin gidan rago.",
       "en": "So the Rich Man's Son dismounted, and there was killed for him the Stranger who had come the previous day, and by the time he had been killed, and soup had been made, the Rich Man's Son and his Horse had gone inside the Rago's house.",
       "sourcePage": "HA p. 165 · EN p. 445",
@@ -6009,116 +6029,131 @@
         {
           "w": "Dan",
           "t0": 0,
-          "t1": 0.346
+          "t1": 0.353
         },
         {
           "w": "Mai-Kurdi",
-          "t0": 0.346,
-          "t1": 1.387
+          "t0": 0.353,
+          "t1": 1.412
         },
         {
           "w": "ya",
-          "t0": 1.387,
-          "t1": 1.618
+          "t0": 1.412,
+          "t1": 1.648
         },
         {
           "w": "sauka,",
-          "t0": 1.618,
-          "t1": 2.312
+          "t0": 1.648,
+          "t1": 2.354
         },
         {
           "w": "sai",
-          "t0": 2.312,
-          "t1": 2.659
+          "t0": 2.354,
+          "t1": 2.707
         },
         {
-          "w": "akayanka",
-          "t0": 2.659,
-          "t1": 3.584
+          "w": "aka",
+          "t0": 2.707,
+          "t1": 3.06
+        },
+        {
+          "w": "yanka",
+          "t0": 3.06,
+          "t1": 3.649
         },
         {
           "w": "bako",
-          "t0": 3.584,
-          "t1": 4.047
+          "t0": 3.649,
+          "t1": 4.12
         },
         {
           "w": "wanda",
-          "t0": 4.047,
-          "t1": 4.625
+          "t0": 4.12,
+          "t1": 4.708
         },
         {
           "w": "ya",
-          "t0": 4.625,
-          "t1": 4.856
+          "t0": 4.708,
+          "t1": 4.944
         },
         {
           "w": "zo",
-          "t0": 4.856,
-          "t1": 5.088
+          "t0": 4.944,
+          "t1": 5.179
         },
         {
           "w": "jiya.",
-          "t0": 5.088,
-          "t1": 5.666
+          "t0": 5.179,
+          "t1": 5.768
         },
         {
           "w": "Da",
-          "t0": 5.666,
-          "t1": 5.897
+          "t0": 5.768,
+          "t1": 6.003
         },
         {
-          "w": "akayanka,",
-          "t0": 5.897,
-          "t1": 6.938
+          "w": "aka",
+          "t0": 6.003,
+          "t1": 6.356
         },
         {
-          "w": "akayi",
-          "t0": 6.938,
-          "t1": 7.516
+          "w": "yanka,",
+          "t0": 6.356,
+          "t1": 7.063
+        },
+        {
+          "w": "aka",
+          "t0": 7.063,
+          "t1": 7.416
+        },
+        {
+          "w": "yi",
+          "t0": 7.416,
+          "t1": 7.651
         },
         {
           "w": "miya,",
-          "t0": 7.516,
-          "t1": 8.094
+          "t0": 7.651,
+          "t1": 8.24
         },
         {
           "w": "Dan",
-          "t0": 8.094,
-          "t1": 8.441
+          "t0": 8.24,
+          "t1": 8.593
         },
         {
           "w": "Mai-Kurdi",
-          "t0": 8.441,
-          "t1": 9.482
+          "t0": 8.593,
+          "t1": 9.653
         },
         {
           "w": "da",
-          "t0": 9.482,
-          "t1": 9.713
+          "t0": 9.653,
+          "t1": 9.888
         },
         {
           "w": "dokinshi",
-          "t0": 9.713,
-          "t1": 10.638
+          "t0": 9.888,
+          "t1": 10.83
         },
         {
           "w": "suna",
-          "t0": 10.638,
-          "t1": 11.101
+          "t0": 10.83,
+          "t1": 11.301
         },
         {
-          "w": "chikkin",
-          "t0": 11.101,
-          "t1": 11.91
+          "w": "cikin",
+          "t0": 11.301,
+          "t1": 11.889
         },
         {
           "w": "gidan",
-          "t0": 11.91,
-          "t1": 12.488
+          "t0": 11.889,
+          "t1": 12.478
         },
         {
           "w": "rago.",
-          "t0": 12.488,
+          "t0": 12.478,
           "t1": 13.067
         }
       ],
@@ -6136,7 +6171,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Da akagamma tuwo, akachi, sai matan rago ta bude masa ƙofan bayan gida, sai ya gudu abinshi. Rago kuma yana zaure, ba ya san Dan Mai-Kurdi ya gudu.",
+      "ha": "Da aka gama tuwo, aka ci, sai matan rago ta bude masa ƙofan bayan gida, sai ya gudu abinshi. Rago kuma yana zaure, ba ya san Dan Mai-Kurdi ya gudu.",
       "colonial1913": "Da akagamma tuwo, akachi, sai matan rago ta bude masa kofan bayan gida, sai ya gudu abinshi. Rago kuma yana zaure, ba ya san Dan Mai-Kurdi ya gudu.",
       "en": "Now when the meal had been served and eaten, the Rago's Wife opened the door at the back of the house, and the Rich Man's Son galloped off, but the Rago was in the entrance-hall (6), and did not know that they had escaped.",
       "sourcePage": "HA p. 165 · EN p. 445",
@@ -6169,141 +6204,151 @@
         {
           "w": "Da",
           "t0": 0,
-          "t1": 0.224
+          "t1": 0.228
         },
         {
-          "w": "akagamma",
-          "t0": 0.224,
-          "t1": 1.124
+          "w": "aka",
+          "t0": 0.228,
+          "t1": 0.571
+        },
+        {
+          "w": "gama",
+          "t0": 0.571,
+          "t1": 1.029
         },
         {
           "w": "tuwo,",
-          "t0": 1.124,
-          "t1": 1.687
+          "t0": 1.029,
+          "t1": 1.601
         },
         {
-          "w": "akachi,",
-          "t0": 1.687,
-          "t1": 2.474
+          "w": "aka",
+          "t0": 1.601,
+          "t1": 1.944
+        },
+        {
+          "w": "ci,",
+          "t0": 1.944,
+          "t1": 2.287
         },
         {
           "w": "sai",
-          "t0": 2.474,
-          "t1": 2.811
+          "t0": 2.287,
+          "t1": 2.63
         },
         {
           "w": "matan",
-          "t0": 2.811,
-          "t1": 3.374
+          "t0": 2.63,
+          "t1": 3.202
         },
         {
           "w": "rago",
-          "t0": 3.374,
-          "t1": 3.824
+          "t0": 3.202,
+          "t1": 3.66
         },
         {
           "w": "ta",
-          "t0": 3.824,
-          "t1": 4.049
+          "t0": 3.66,
+          "t1": 3.888
         },
         {
           "w": "bude",
-          "t0": 4.049,
-          "t1": 4.499
+          "t0": 3.888,
+          "t1": 4.346
         },
         {
           "w": "masa",
-          "t0": 4.499,
-          "t1": 4.948
+          "t0": 4.346,
+          "t1": 4.804
         },
         {
           "w": "ƙofan",
-          "t0": 4.948,
-          "t1": 5.511
+          "t0": 4.804,
+          "t1": 5.375
         },
         {
           "w": "bayan",
-          "t0": 5.511,
-          "t1": 6.073
+          "t0": 5.375,
+          "t1": 5.947
         },
         {
           "w": "gida,",
-          "t0": 6.073,
-          "t1": 6.636
+          "t0": 5.947,
+          "t1": 6.519
         },
         {
           "w": "sai",
-          "t0": 6.636,
-          "t1": 6.973
+          "t0": 6.519,
+          "t1": 6.862
         },
         {
           "w": "ya",
-          "t0": 6.973,
-          "t1": 7.198
+          "t0": 6.862,
+          "t1": 7.091
         },
         {
           "w": "gudu",
-          "t0": 7.198,
-          "t1": 7.648
+          "t0": 7.091,
+          "t1": 7.549
         },
         {
           "w": "abinshi.",
-          "t0": 7.648,
-          "t1": 8.548
+          "t0": 7.549,
+          "t1": 8.464
         },
         {
           "w": "Rago",
-          "t0": 8.548,
-          "t1": 8.998
+          "t0": 8.464,
+          "t1": 8.921
         },
         {
           "w": "kuma",
-          "t0": 8.998,
-          "t1": 9.447
+          "t0": 8.921,
+          "t1": 9.379
         },
         {
           "w": "yana",
-          "t0": 9.447,
-          "t1": 9.897
+          "t0": 9.379,
+          "t1": 9.836
         },
         {
           "w": "zaure,",
-          "t0": 9.897,
-          "t1": 10.572
+          "t0": 9.836,
+          "t1": 10.523
         },
         {
           "w": "ba",
-          "t0": 10.572,
-          "t1": 10.797
+          "t0": 10.523,
+          "t1": 10.751
         },
         {
           "w": "ya",
-          "t0": 10.797,
-          "t1": 11.022
+          "t0": 10.751,
+          "t1": 10.98
         },
         {
           "w": "san",
-          "t0": 11.022,
-          "t1": 11.359
+          "t0": 10.98,
+          "t1": 11.323
         },
         {
           "w": "Dan",
-          "t0": 11.359,
-          "t1": 11.697
+          "t0": 11.323,
+          "t1": 11.666
         },
         {
           "w": "Mai-Kurdi",
-          "t0": 11.697,
-          "t1": 12.709
+          "t0": 11.666,
+          "t1": 12.696
         },
         {
           "w": "ya",
-          "t0": 12.709,
-          "t1": 12.934
+          "t0": 12.696,
+          "t1": 12.925
         },
         {
           "w": "gudu.",
-          "t0": 12.934,
+          "t0": 12.925,
           "t1": 13.497
         }
       ],
@@ -6321,7 +6366,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Lokachin nan kuma wanni ya zo, ya sallama. Da ya sallama, ya ce “Marhaba, marhaba.” Da ya yi mashi marhaba, ya shiga gida, ya ce “Enna Dan Mai-Kurdi?”",
+      "ha": "Lokacin nan kuma wani ya zo, ya sallama. Da ya sallama, ya ce “Marhaba, marhaba.” Da ya yi mashi marhaba, ya shiga gida, ya ce “Enna Dan Mai-Kurdi?”",
       "colonial1913": "Lokachin nan kuma wanni ya zo, ya sallama. Da ya sallama, ya che “Marhaba, marhaba.” Da ya yi mashi marhaba, ya shiga gida, ya che “ Enna Dan Mai-Kurdi?”",
       "en": "Just then another Stranger arrived, and saluted, and when he had done so, the Rago said \" Welcome, welcome,\" and, when he had welcomed the New-Comer, he entered the house, and said \" Where is the Rich Man's Son?\"",
       "sourcePage": "HA pp. 165-166 · EN p. 445",
@@ -6352,143 +6397,143 @@
       },
       "words": [
         {
-          "w": "Lokachin",
+          "w": "Lokacin",
           "t0": 0,
-          "t1": 0.772
+          "t1": 0.687
         },
         {
           "w": "nan",
-          "t0": 0.772,
-          "t1": 1.062
+          "t0": 0.687,
+          "t1": 0.981
         },
         {
           "w": "kuma",
-          "t0": 1.062,
-          "t1": 1.448
+          "t0": 0.981,
+          "t1": 1.374
         },
         {
-          "w": "wanni",
-          "t0": 1.448,
-          "t1": 1.931
+          "w": "wani",
+          "t0": 1.374,
+          "t1": 1.766
         },
         {
           "w": "ya",
-          "t0": 1.931,
-          "t1": 2.124
+          "t0": 1.766,
+          "t1": 1.963
         },
         {
           "w": "zo,",
-          "t0": 2.124,
-          "t1": 2.414
+          "t0": 1.963,
+          "t1": 2.257
         },
         {
           "w": "ya",
-          "t0": 2.414,
-          "t1": 2.607
+          "t0": 2.257,
+          "t1": 2.453
         },
         {
           "w": "sallama.",
-          "t0": 2.607,
-          "t1": 3.379
+          "t0": 2.453,
+          "t1": 3.239
         },
         {
           "w": "Da",
-          "t0": 3.379,
-          "t1": 3.572
+          "t0": 3.239,
+          "t1": 3.435
         },
         {
           "w": "ya",
-          "t0": 3.572,
-          "t1": 3.765
+          "t0": 3.435,
+          "t1": 3.631
         },
         {
           "w": "sallama,",
-          "t0": 3.765,
-          "t1": 4.538
+          "t0": 3.631,
+          "t1": 4.417
         },
         {
           "w": "ya",
-          "t0": 4.538,
-          "t1": 4.731
+          "t0": 4.417,
+          "t1": 4.613
         },
         {
           "w": "ce",
-          "t0": 4.731,
-          "t1": 4.924
+          "t0": 4.613,
+          "t1": 4.809
         },
         {
           "w": "“Marhaba,",
-          "t0": 4.924,
-          "t1": 5.793
+          "t0": 4.809,
+          "t1": 5.693
         },
         {
           "w": "marhaba.”",
-          "t0": 5.793,
-          "t1": 6.662
+          "t0": 5.693,
+          "t1": 6.576
         },
         {
           "w": "Da",
-          "t0": 6.662,
-          "t1": 6.855
+          "t0": 6.576,
+          "t1": 6.772
         },
         {
           "w": "ya",
-          "t0": 6.855,
-          "t1": 7.048
+          "t0": 6.772,
+          "t1": 6.969
         },
         {
           "w": "yi",
-          "t0": 7.048,
-          "t1": 7.242
+          "t0": 6.969,
+          "t1": 7.165
         },
         {
           "w": "mashi",
-          "t0": 7.242,
-          "t1": 7.724
+          "t0": 7.165,
+          "t1": 7.656
         },
         {
           "w": "marhaba,",
-          "t0": 7.724,
-          "t1": 8.497
+          "t0": 7.656,
+          "t1": 8.441
         },
         {
           "w": "ya",
-          "t0": 8.497,
-          "t1": 8.69
+          "t0": 8.441,
+          "t1": 8.637
         },
         {
           "w": "shiga",
-          "t0": 8.69,
-          "t1": 9.173
+          "t0": 8.637,
+          "t1": 9.128
         },
         {
           "w": "gida,",
-          "t0": 9.173,
-          "t1": 9.656
+          "t0": 9.128,
+          "t1": 9.619
         },
         {
           "w": "ya",
-          "t0": 9.656,
-          "t1": 9.849
+          "t0": 9.619,
+          "t1": 9.815
         },
         {
           "w": "ce",
-          "t0": 9.849,
-          "t1": 10.042
+          "t0": 9.815,
+          "t1": 10.012
         },
         {
           "w": "“Enna",
-          "t0": 10.042,
-          "t1": 10.525
+          "t0": 10.012,
+          "t1": 10.502
         },
         {
           "w": "Dan",
-          "t0": 10.525,
-          "t1": 10.814
+          "t0": 10.502,
+          "t1": 10.797
         },
         {
           "w": "Mai-Kurdi?”",
-          "t0": 10.814,
+          "t0": 10.797,
           "t1": 11.877
         }
       ],
@@ -6661,9 +6706,9 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai ya ce “Kariya ne, zan bi shi.” Sai ya bi shi, yana ce “Dan Mai-Kurdi tsaya nan.” Sai ya ce “A, a, ni ba zan tsaya ba, ka zo da gudu en ka iya ka kama ni.”",
+      "ha": "Sai ya ce “Kariya ne, zan bi shi.” Sai ya bi shi, yana ce “Dan Mai-Kurdi tsaya nan.” Sai ya ce “A, a, ni ba zan tsaya ba, ka zo da gudu in ka iya ka kama ni.”",
       "colonial1913": "Sai ya che “ Kariya ne, zan bi shi.” Sai ya bi shi, yana che “ Dan Mai-Kurdi tsaya nan.” Sai ya che “ A, a, ni ba zan tsaya ba, ka zo da gudu en ka iya ka kama ni.”",
-      "en": "But the Rago exclaimed \" It cannot be true. I shall follow him,\" and he ran after him, calling out \" O Rich Man's Son stop.\" Then the Rich Man's Son replied \" Oh ! no, I will not stop; why do you not run and catch me if you can?",
+      "en": "But the Rago exclaimed \" It cannot be true. I shall follow him,\" and he ran after him, calling out \" O Rich Man's Son stop.\" Then the Rich Man's Son replied \" Oh ! no, I will not stop; why do you not run and catch me if you can? \"",
       "sourcePage": "HA p. 166 · EN p. 445",
       "sourceSpread": {
         "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
@@ -6852,7 +6897,7 @@
           "t1": 12.03
         },
         {
-          "w": "en",
+          "w": "in",
           "t0": 12.03,
           "t1": 12.261
         },
@@ -6898,7 +6943,7 @@
       "isHikima": false,
       "ha": "Sai ya bi shi, yana gudu, yana gudu, sai Dan Mai-Kurdi ya tsira. Da ya tsira ya zo ƙofan gidansa, sai Rago ya ce “Dan Mai-Kurdi kana da arziki, ba za ka mutu ba sai Allah ya kashe ka.”",
       "colonial1913": "Sai ya bi shi, yana gudu, yana gudu, sai Dan Mai-Kurdi ya tsira. Da ya tsira ya zo kofan gidansa, sai Rago ya che “ Dan Mai-Kurdi kana da arziki, ba zaka mutu ba sai Allah ya kasshe ka.”",
-      "en": "\" So the Rago followed him, and ran on, and on, and on, but the Rich Man's Son escaped. When he had got right away, and had reached the door of his house, the Rago said \" O Rich Man's Son, you are indeed lucky, you will not die until God kills you.\"",
+      "en": "So the Rago followed him, and ran on, and on, and on, but the Rich Man's Son escaped. When he had got right away, and had reached the door of his house, the Rago said \" O Rich Man's Son, you are indeed lucky, you will not die until God kills you.\"",
       "sourcePage": "HA p. 166 · EN p. 445",
       "sourceSpread": {
         "ajamiImg": "scans/cheated-death/hausa-folk-tales-p166.webp",
@@ -7466,7 +7511,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Da gari ya waye, sai Dan Mai-Kurdi ya ce ma uban “Ka ji abinda Dan Sariki ya ce, ya ce gobe en hau doki da ni ke so, shi kuwa ya hau doki da ya ke so, mu yi sukuwa a ƙofar Fada, ƙofan ubanshi.”",
+      "ha": "Da gari ya waye, sai Dan Mai-Kurdi ya ce ma uban “Ka ji abinda Dan Sariki ya ce, ya ce gobe in hau doki da ni ke so, shi kuwa ya hau doki da ya ke so, mu yi sukuwa a ƙofar Fada, ƙofan ubanshi.”",
       "colonial1913": "Da gari ya waye, sai Dan Mai-Kurdi ya che ma uban “ Ka ji abinda Dan Sariki ya che, ya che gobe en hau doki da ni ke so, shi kuwa ya hau doki da ya ke so, mu yi sukuwa a kofar Fada, kofan ubanshi.”",
       "en": "So next morning, the Rich Man's Son said to his Father \" Listen to what the King's Son said to me, he said that I must mount my favourite Horse, and that he would mount his favourite Horse, and that we must gallop before the door of the council chamber, his Father's door.\"",
       "sourcePage": "HA p. 166 · EN p. 446",
@@ -7602,7 +7647,7 @@
           "t1": 8.509
         },
         {
-          "w": "en",
+          "w": "in",
           "t0": 8.509,
           "t1": 8.748
         },

@@ -100,6 +100,14 @@ test("data.json lists plates, fake narration status, QA shots at three viewports
   assert.ok(d.defects.some((x) => /QA-9/.test(x)));
 });
 
+test("ga-ta-nan decision names the opening gate call from src/stage/gate.js, not a closing phrase", async () => {
+  const { GATE_CALL } = await import("../../src/stage/gate.js");
+  const d = Board.OWNER_DECISIONS.find((x) => x.id === "ga-ta-nan");
+  assert.ok(d.text.includes(`'${GATE_CALL}'`), d.text);
+  assert.match(d.text, /opening/);
+  assert.doesNotMatch(d.text, /closing|where a tale ends/);
+});
+
 test("data.json carries the four owner decisions and the BLOCKED list with commands", () => {
   const root = mkRoot();
   Board.buildBoard({ root, now: "2026-11-18T12:00:00.000Z" });

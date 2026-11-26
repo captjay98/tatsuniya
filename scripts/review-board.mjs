@@ -22,7 +22,7 @@ export const DEFAULT_TALES_DIR = "public/data/tales";
 
 export const OWNER_DECISIONS = [
   { id: "nightmare-tsoro", title: "Nightmare (tsoro)", text: "Confirm the top fright level is shown as \"Nightmare (tsoro)\" and that the Hausa word \"tsoro\" is right." },
-  { id: "ga-ta-nan", title: "'Ga ta nan'", text: "Confirm the closing phrase 'Ga ta nan' as the Hausa line the reader uses where a tale ends." },
+  { id: "ga-ta-nan", title: "'Ga ta nan'", text: "Confirm the opening ritual gate call 'Ga ta nan, ga ta nan ku' (src/stage/gate.js), the Hausa call the reader shows before a tale opens; it is a Tatsuniya feature, not part of the 1913-1914 text." },
   { id: "spitch-topup", title: "Spitch top-up", text: "Top up the Spitch balance so narration can run with the real provider. Until then audio is fake and marked BLOCKED." },
   { id: "deploy-login", title: "Deploy login", text: "Run `wrangler login` so D1 and the deploy can run. The run only leaves a deploy-ready state." },
 ];
