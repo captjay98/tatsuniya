@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import { cloudflare } from "@cloudflare/vite-plugin";
 import react from "@vitejs/plugin-react";
 
 // DEPLOY 2.1: shell routes and every tale landing page are prerendered (DEPLOY-R5.4). The reader route
@@ -24,6 +25,8 @@ export default defineConfig({
   // (READ-R14, TATSU-SI-60); the stylesheet is small, so it ships unminified and `check-viewport-units` guards dist.
   build: { cssTarget: "chrome91", cssMinify: false },
   plugins: [
+    // DEPLOY 4.3: the Cloudflare plugin comes first and targets the ssr environment (docs/steering start-on-cloudflare).
+    cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart({
       prerender: {
         enabled: true,

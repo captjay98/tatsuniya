@@ -5,6 +5,9 @@
   "compatibility_date": "2026-11-15",
   "main": "@tanstack/react-start/server-entry",
   "observability": { "enabled": true },
+  // MKT 7.9 / DEPLOY 4.3: the prerendered client output is served as static assets, with no Worker request. Headers come from
+  // public/_headers (copied to dist/client/_headers). An unknown path gets dist/client/404.html with status 404.
+  "assets": { "directory": "./dist/client", "not_found_handling": "404-page" },
   // OWNER FILLS: replace <owner-domain> with the portfolio domain. A custom domain cannot sit on a hostname that already has a CNAME.
   "routes": [{ "pattern": "tatsuniya.<owner-domain>", "custom_domain": true }],
   "d1_databases": [

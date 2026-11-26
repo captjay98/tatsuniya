@@ -22,10 +22,9 @@ test("wrangler.jsonc: pinned compatibility date, the TanStack Start server entry
   assert.ok(wrangler.routes?.some((r) => r.custom_domain === true), "a custom_domain route");
 });
 
-// Review B-1 (7.9): a static-assets binding is what serves dist/client with the _headers rules. wrangler.jsonc has none and
-// vite.config.ts does not load the Cloudflare plugin (DEPLOY 4.3, owner item O-5, docs/spec-issues.md). The check is real and
-// fails today; it is marked `todo` so it is reported as failing work and does not turn the verify chain red. Task 7.9 stays unticked.
-test("wrangler.jsonc binds dist/client as static assets and an unknown path reaches the Worker (404 route), not a single-page fallback", { todo: "DEPLOY 4.3: no assets binding or Cloudflare plugin yet (owner choice O-5)" }, () => {
+// Review B-1 (7.9): a static-assets binding is what serves dist/client with the _headers rules. wrangler.jsonc now binds
+// ./dist/client with not_found_handling "404-page" and vite.config.ts loads the Cloudflare plugin (26 Nov 2026); this is a real check again.
+test("wrangler.jsonc binds dist/client as static assets and an unknown path gets the 404 page, not a single-page fallback", () => {
   assert.ok(wrangler.assets && typeof wrangler.assets === "object", "wrangler.jsonc has an `assets` binding");
   assert.notEqual(wrangler.assets.not_found_handling, "single-page-application");
   assert.match(String(wrangler.assets.directory ?? ""), /dist\/client/);
