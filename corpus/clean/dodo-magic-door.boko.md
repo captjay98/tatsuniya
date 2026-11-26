@@ -5,8 +5,8 @@
 # Each change sits on the beat that holds its word. Beats 4, 6, 9, 12 and 13 also lose the stray space after an opening quotation mark (print: “ Mi; ha: “Mi). Punctuation only, done by the compiler.
 # Word-division fixes (the ha token count differs from the print): zata -> za ta, zasu -> za su, zaka -> za ka.
 # Hooked letters (ɗ ƙ) are single code points. Likely, not certain, for a Hausa reader to confirm: dauke -> ɗauke, kofa/kofan -> ƙofa/ƙofan, daki/dakinta -> ɗaki/ɗakinta.
-# Spelling reforms taken as likely: che -> ce, chin/chi -> cin/ci, chan -> can, taffi -> tafi, fitta/futa -> fita, kasshe -> kashe, gammu -> gamu, wanni -> wani, mache -> mace, dagga -> daga.
-# UNSURE, print form kept in ha, for the Hausa reader: shina, dauji (modern daji?), kanuwa/kanuwarta/kanuwan (modern ƙanwa?), yaruwanta, yarta, yan, duma/dumankai, zona, angane, safi (safe?), zashi and zaya (as in auta-dodo, kept), turaba, wankai, ketare, mannu, En (in?), Ma-haukachin (Mahaukacin?), mantuwa, kiyafe/kiyafu, namanshi, wurinshi, aje, ye.
+# Spelling reforms taken as likely: che -> ce, chin/chi -> cin/ci, chan -> can, taffi -> tafi, fitta -> fita, kasshe -> kashe, gammu -> gamu, wanni -> wani, mache -> mace, dagga -> daga.
+# UNSURE, print form kept in ha, for the Hausa reader: shina, dauji (modern daji?), kanuwa/kanuwarta/kanuwan (modern ƙanwa?), yaruwanta, yarta, yan, duma/dumankai, zona, angane, safi (safe?), zashi and zaya (as in auta-dodo, kept), turaba, wankai, ketare, mannu, En (in?), Ma-haukachin (Mahaukacin?), mantuwa, kiyafe/kiyafu, namanshi, wurinshi, aje, ye, futa (beat 6, "ka futa", English "live alone"; likely the f-form of huta, not fita, which is a different word; print form kept).
 # Not changed anywhere: no word was added, dropped, reordered or replaced by a different word.
 
 1: (none)
@@ -14,7 +14,7 @@
 3: che -> ce; zata -> za ta; taffi -> tafi; dauke -> ɗauke
 4: taffi -> tafi; kofan -> ƙofan; dakinta -> ɗakinta; che -> ce
 5: che -> ce; chin -> cin; dauke -> ɗauke
-6: che -> ce; zaka -> za ka; kasshe -> kashe; futa -> fita
+6: che -> ce; zaka -> za ka; kasshe -> kashe
 7: che -> ce; taffi -> tafi
 8: taffi -> tafi; zasu -> za su; fitta -> fita; daki -> ɗaki
 9: che -> ce; daki -> ɗaki; taffi -> tafi

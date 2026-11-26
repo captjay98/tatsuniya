@@ -38,7 +38,7 @@
     "status": "retelling-draft",
     "by": null,
     "date": null,
-    "haSha256": "78958db2cb51515ecca23e1fd9d80f546654c1442c55918f741c98e6e74eb9cc",
+    "haSha256": "ec79be3921485c27351b92b5ecd3f228ce46561d743e6dd5a7303b1f0c4eaf4a",
     "needsNativeReview": true,
     "linguistToneReviewed": false,
     "note": "Print transcript records: agent-checked (agent-vision). Agent-checked against the scan, not human-proofread. Modern Boko is a draft awaiting a native Hausa reviewer."
@@ -912,7 +912,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai Dodo da zuwan shi ya ce “Ambashira, yau kin samu mutum a angane?” Sai ta ce “Ni ne, ka gaji da ni za ka kashe ni ka fita?”",
+      "ha": "Sai Dodo da zuwan shi ya ce “Ambashira, yau kin samu mutum a angane?” Sai ta ce “Ni ne, ka gaji da ni za ka kashe ni ka futa?”",
       "colonial1913": "Sai Dodo da zuwan shi ya che “ Ambashira, yau kin samu mutum a angane?” Sai ta che “Ni ne, ka gaji da ni zaka kasshe ni ka futa?”",
       "en": "But when Dodo returned, he said \" Ambashira, whence have you got a Human Being to-day? [I can smell one].\" Then she replied \" It is I, have you become tired of me, do you wish to kill me and live alone? \" (2).",
       "sourcePage": "HA p. 63 · EN p. 210",
@@ -1083,7 +1083,7 @@
           "t1": 11.318
         },
         {
-          "w": "fita?”",
+          "w": "futa?”",
           "t0": 11.318,
           "t1": 12.057
         }
