@@ -12,7 +12,7 @@ Each tale is cut into beats of one to three sentences, 166 beats across seven ta
 
 The modern Hausa is a draft. It re-spells the print and changes no word. A native Hausa reader has to check it, and none has: every tale file says `needsNativeReview: true`, and the app says "Modern Boko draft". We prepared review packs for five of the tales; they are unsigned.
 
-The narration is a synthetic voice (Gemini), one clip per beat. It is not a person and not a reviewed reading. When we tied words to the audio we only had each clip's length, so the highlight is an estimate spread across the clip. It is not word-by-word alignment, and we say so.
+The narration is a synthetic voice (AI), one clip per beat. It is not a person and not a reviewed reading. When we tied words to the audio we only had each clip's length, so the highlight is an estimate spread across the clip. It is not word-by-word alignment, and we say so.
 
 The plates are painted with AI tools and labelled "AI-assisted art" on the stage. We did not write or improve any tale text with a model.
 

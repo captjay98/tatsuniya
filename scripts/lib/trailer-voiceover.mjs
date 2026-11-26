@@ -4,12 +4,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { cacheKey } from "../narrate.mjs";
+import { providerLabel } from "../../src/lib/tale-status.js";
 
 const REPO = path.resolve(import.meta.dirname, "../..");
-const WORD = { gemini: "Gemini", spitch: "Spitch" };
 
 /** The closed-list label for a provider; a fake provider gets a label that can never be mistaken for real audio. */
-export const labelFor = (provider) => (WORD[provider] ? `synthetic voice (${WORD[provider]})` : `synthetic voice (${provider}: placeholder, not audio)`);
+export const labelFor = (provider) => (providerLabel(provider) ? `synthetic voice (${providerLabel(provider)})` : `synthetic voice (${provider}: placeholder, not audio)`);
 /** The label of the default provider in config/voices.json (providers[0]). MKT-R3.3 named Spitch; D26 made Gemini the default (docs/spec-issues.md). */
 export const voiceLabel = (voices) => labelFor(voices.providers?.[0] ?? "gemini");
 

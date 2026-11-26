@@ -419,7 +419,7 @@ test("the default provider is gemini (config order), with the config's male voic
   assert.equal(m.provider, "gemini");
   assert.equal(m.label, "synthetic");
   assert.equal(m.model, "gemini-3.8-flash-tts");
-  assert.match(m.note, /Gemini/);
+  assert.match(m.note, /^Synthetic voice \(AI\)\. Not human narration/);
   assert.ok(!JSON.stringify(m).includes(GKEY));
   // dry run names the provider without a key
   const io2 = sink();

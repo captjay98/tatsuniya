@@ -35,7 +35,7 @@ test("every sound cue in the shot list is a synthesised cue from the allow-list"
 });
 
 test("the voice label comes from config/voices.json (providers[0]), not a hard-coded provider", () => {
-  assert.equal(voiceLabel(voices), "synthetic voice (Gemini)");
+  assert.equal(voiceLabel(voices), "synthetic voice (AI)");
   assert.equal(voiceLabel({ ...voices, providers: ["spitch", "gemini", "fake"] }), "synthetic voice (Spitch)");
   assert.equal(voiceLabel({ ...voices, providers: ["fake"] }), "synthetic voice (fake: placeholder, not audio)");
   assert.ok(cfg.endCard.labels.includes(voiceLabel(voices)));
@@ -52,7 +52,7 @@ test("the plan uses the narrator-male voice of the chosen provider's config and 
   const g = planVoiceOver(cfg, voices, "gemini");
   assert.equal(g.provider, "gemini");
   assert.equal(g.voice, voices.gemini.voices.male);
-  assert.equal(g.label, "synthetic voice (Gemini)");
+  assert.equal(g.label, "synthetic voice (AI)");
   assert.equal(g.lines.length, 5);
   const s = planVoiceOver(cfg, voices, "spitch");
   assert.equal(s.voice, voices.spitch.voices.male);
@@ -91,7 +91,7 @@ test("the script makes no live call: a live provider is refused with exit 2, and
   const dry = run("--dry-run");
   assert.equal(dry.status, 0, dry.stderr);
   assert.match(dry.stdout, /DRY RUN/);
-  assert.match(dry.stdout, /synthetic voice \(Gemini\)/);
+  assert.match(dry.stdout, /synthetic voice \(AI\)/);
   assert.match(dry.stdout, /5 lines/);
 });
 

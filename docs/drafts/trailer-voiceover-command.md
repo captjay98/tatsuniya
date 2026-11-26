@@ -2,7 +2,7 @@
 
 Status: NOT RUN and NOT RUNNABLE past step 2 (see step 3). No live call was made by any agent. Task 5.3 is PARTIAL: the synthesised cues and the voice-over plan are done and tested; the audio is absent and the page says "Voice-over not recorded yet: captions only."
 
-Ruling used (conductor, 24 Nov 2026, owner to confirm at S10): D26 (Gemini default, label from `config/voices.json` `providers[0]`) wins over MKT-R3.3 (Spitch). The label is therefore "synthetic voice (Gemini)", and it is shown only once real files exist.
+Ruling used (conductor, 24 Nov 2026, owner to confirm at S10): D26 (Gemini default, label from `config/voices.json` `providers[0]`) wins over MKT-R3.3 (Spitch). The label is therefore "synthetic voice (AI)", and it is shown only once real files exist.
 
 ## Lines (from `config/trailer.json`, 5 lines)
 1. "Hausa folk-tales, as they were first written down." (s2)

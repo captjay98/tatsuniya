@@ -35,6 +35,6 @@ describe("gizo-greedy-birds r1 review", () => {
     expect(f(10)[1]).toBeLessThan(0.65);
   });
   it("F10: the reader's voice badge uses the shelf's lower-case wording", () => {
-    expect(readFileSync("src/stage/player.js", "utf8")).toContain('"synthetic voice (Gemini)"');
+    expect(readFileSync("src/stage/player.js", "utf8")).toContain('`synthetic voice (${providerLabel("gemini")})`');
   });
 });

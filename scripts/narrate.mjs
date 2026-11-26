@@ -21,6 +21,7 @@ import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { launchStatus, LAUNCH_ORDER } from "./lib/catalogue.mjs";
+import { providerLabel } from "../src/lib/tale-status.js";
 import { SpeechError, createGeminiAdapter, redactKey, GEMINI_MODEL } from "../src/lib/speech-adapter.js";
 
 export { SpeechError };
@@ -335,7 +336,7 @@ export async function run(argv, ctx = {}) {
 
   const manifest = {
     label: "synthetic",
-    note: `Synthetic voice (${providerName === "gemini" ? "Gemini" : providerName === "spitch" ? "Spitch" : providerName}). Not human narration. Not a reviewed reading.`,
+    note: `Synthetic voice (${providerLabel(providerName) ?? providerName}). Not human narration. Not a reviewed reading.`,
     tale: slug,
     provider: providerName,
     ...(model ? { model } : {}),

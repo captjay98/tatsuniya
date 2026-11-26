@@ -15,7 +15,7 @@ R. S. Rattray printed Hausa tales told by Malam Shaihu in 1913. A. J. N. Tremear
 - Seven tales, with more to come: *Auta da Dodo*, *Gizo and the Greedy Birds*, *The Lion and the Leopard*, *Dodo and the Magic Door*, *The Water of Ladi*, *The Man Who Cheated Death* and *The Baby-Witch Town*. 166 beats in all.
 - Each beat names its source page. The Source sheet shows the scan beside the text. The printed English and word notes sit alongside the Hausa.
 - The Hausa shown first is a **modern-Boko draft**: the print re-spelled, same words in the same order. No native Hausa reader has signed any of the seven tales yet, and the app says "Modern Boko draft".
-- Narration is a **synthetic voice (Gemini)**, one clip per beat. It is not a human narrator and not a reviewed reading. Word highlights are estimated from each clip's length; they are not aligned to the audio word by word.
+- Narration is a **synthetic voice (AI)**, one clip per beat. It is not a human narrator and not a reviewed reading. Word highlights are estimated from each clip's length; they are not aligned to the audio word by word.
 - The lamp follows your finger. Four levels (Gentle, Night, Full Dark, Nightmare) set how far the dark closes in; each tale has a dread budget, sound stays off until the first tap, and Gentle and Reduced Motion are one tap away. Violence in *The Baby-Witch Town* is told through darkness and sound and is never drawn.
 - Painted plates are labelled "AI-assisted art".
 - Offline once a tale is cached. No accounts, no analytics, no live checkout (a pricing page and a waitlist only).

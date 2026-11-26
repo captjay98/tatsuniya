@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SHELF_ENTRIES, HAS_READER } from "../../src/lib/shelf-data";
+import { PROVIDER_LABELS } from "../../src/lib/tale-status.js";
 import { groupByTier, comingEntries, freeCount, launchCount } from "../../src/lib/library";
 // @ts-ignore plain JS module without types
 import { LAUNCH_ORDER, STRETCH_ORDER, FREE_TIER } from "../../scripts/lib/catalogue.mjs";
@@ -9,7 +10,7 @@ import { LAUNCH_ORDER, STRETCH_ORDER, FREE_TIER } from "../../scripts/lib/catalo
 const candidates = JSON.parse(fs.readFileSync("corpus/candidates.json", "utf8")) as { id: string; title: string; night: number; minutes: number; launch: string | null; flags: string[] }[];
 
 type Beat = { audio?: { kind?: string; provider?: string } | null };
-const PROVIDER: Record<string, string> = { gemini: "Gemini", spitch: "Spitch" };
+const PROVIDER: Record<string, string> = PROVIDER_LABELS;
 /** The badge a compiled tale's own beats earn (independent re-derivation for the test). */
 function expectedBadge(slug: string): string {
   const file = `public/data/tales/${slug}.json`;
@@ -65,7 +66,7 @@ describe("SHELF_ENTRIES", () => {
     }
     // The derivation is not vacuous: at least one compiled tale carries synthetic Gemini audio and one carries none.
     const badges = SHELF_ENTRIES.map((e) => e.audioBadge);
-    expect(badges).toContain("synthetic voice (Gemini)");
+    expect(badges).toContain("synthetic voice (AI)");
     expect(badges).toContain("Text preview");
     // dodo-magic-door's compiled beats carry synthetic Gemini audio, so the shelf must say so.
     expect(SHELF_ENTRIES.find((e) => e.slug === "dodo-magic-door")?.audioBadge).toBe(expectedBadge("dodo-magic-door"));
@@ -84,7 +85,7 @@ describe("SHELF_ENTRIES", () => {
     const l = landingFor("gizo-greedy-birds")!;
     expect(l.readHref).toBe("/tales/gizo-greedy-birds/read");
     expect(l.status).toBe("Modern Boko draft");
-    expect(l.audioBadge).toBe("synthetic voice (Gemini)");
+    expect(l.audioBadge).toBe("synthetic voice (AI)");
     const tale = JSON.parse(fs.readFileSync("public/data/tales/gizo-greedy-birds.json", "utf8")) as { beats: { audio?: { kind: string; provider: string } }[] };
     expect(tale.beats.every((b) => b.audio?.kind === "synthetic" && b.audio.provider === "gemini")).toBe(true);
   });

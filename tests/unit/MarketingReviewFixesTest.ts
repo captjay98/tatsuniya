@@ -54,7 +54,7 @@ describe("F-9: the synthetic-voice line follows the configured default provider"
   it("names Gemini (config/voices.json lists it first), not Spitch", () => {
     const cfg = JSON.parse(fs.readFileSync("config/voices.json", "utf8"));
     expect(cfg.providers[0]).toBe("gemini");
-    expect(narrationLine(BADGE_SYNTHETIC)).toBe("Synthetic voice (Gemini)");
+    expect(narrationLine(BADGE_SYNTHETIC)).toBe("Synthetic voice (AI)");
   });
 });
 

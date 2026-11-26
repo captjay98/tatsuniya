@@ -1,4 +1,5 @@
 // Word sync for the player (READ-R5.3). Pure.
+import { providerLabel } from "../lib/tale-status.js";
 
 /**
  * The index of the word whose half-open interval [t0, t1) contains t, else -1.
@@ -87,7 +88,7 @@ export function afterBeatEnd({ loop, index, count }) {
 export function badgeFor(beat) {
   const a = beat?.audio;
   if (!a) return "Text preview";
-  if (/\.(synthetic|spitch)\.opus$/.test(a)) return beat.audioProvider === "gemini" ? "synthetic voice (Gemini)" : "synthetic voice";
+  if (/\.(synthetic|spitch)\.opus$/.test(a)) return beat.audioProvider === "gemini" ? `synthetic voice (${providerLabel("gemini")})` : "synthetic voice";
   return "Human narration";
 }
 

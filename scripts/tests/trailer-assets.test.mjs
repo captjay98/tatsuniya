@@ -11,6 +11,7 @@ const exists = (p) => fs.existsSync(path.join(root, p));
 const cfg = read("config/trailer.json");
 const voices = read("config/voices.json");
 const { TRAILER, FEATURES, END_CARD_LABELS } = await import("../../src/content/marketing/trailer.ts");
+const { PROVIDER_LABELS } = await import("../../src/lib/tale-status.js");
 
 test("every plate a shot names exists as AVIF and WebP in public/art", () => {
   const named = cfg.shots.filter((s) => s.plate);
@@ -45,7 +46,7 @@ test("clips come from a tale's pack within budget, and none is named while no cl
 
 test("the end card labels come from the closed list and the voice label follows config/voices.json (MKT-R3.3)", () => {
   const provider = voices.providers[0];
-  const word = { gemini: "Gemini", spitch: "Spitch" }[provider];
+  const word = PROVIDER_LABELS[provider];
   assert.ok(word, `provider ${provider} has a label`);
   assert.deepEqual(cfg.endCard.labels, [...END_CARD_LABELS]);
   assert.ok(cfg.endCard.labels.includes(`synthetic voice (${word})`), `end card voice label for ${provider}`);

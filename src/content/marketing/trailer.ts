@@ -15,7 +15,7 @@ export const FEATURES = {
  * The end card's honest labels (closed list, labels.ts). The voice label is the default provider of config/voices.json
  * (`providers[0]`, today gemini), not a hard-coded one: scripts/tests/trailer-assets.test.mjs checks it. See docs/spec-issues.md, MKT-R3.3 vs D26.
  */
-export const END_CARD_LABELS = ["AI-assisted art", "synthetic voice (Gemini)", "Modern Boko draft"] as const;
+export const END_CARD_LABELS = ["AI-assisted art", "synthetic voice (AI)", "Modern Boko draft"] as const;
 
 /**
  * The voice-over audio. `null` means none has been generated: the trailer is captions and synthesised sound only, and the page claims

@@ -6,7 +6,7 @@ export const LABEL_KINDS = {
   // Painted plates, wherever a plate appears (cards, Open Graph images, the trailer).
   plate: ["AI-assisted art"],
   // A voice is human narration, a synthetic voice named by its provider, or absent ("Text preview").
-  voice: ["Human narration", "synthetic voice (Spitch)", "synthetic voice (Gemini)", "Text preview"],
+  voice: ["Human narration", "synthetic voice (Spitch)", "synthetic voice (AI)", "Text preview"],
   // The Modern Boko respelling and the checks on it. "Agent-checked" is never "reviewed".
   // "Modern Boko" (no "draft") is what provenanceLabel returns for a named, dated human review that is not yet complete.
   text: ["Modern Boko draft", "Modern Boko", "Full main telling", "Agent-checked"],

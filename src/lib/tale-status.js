@@ -1,10 +1,25 @@
 // Honest status labels derived from tale data only (CORP 4.1, 4.2). Plain JS, no Node imports, so the app and scripts share it.
 // Requirements CORP-R4.1, CORP-R4.2, CORP-R4.3, CORP-R5.6. Properties CORP-P9, CORP-P11.
 
+// The one display name of a synthetic-voice provider (owner ruling, 26 Nov 2026: "(AI)", not "(Gemini)").
+// The provider id stays "gemini" in the data (audio.provider, manifest.provider); only what the reader sees changes.
+// It lives here, not in its own module, so the reader's route chunks do not gain a shared chunk (marketing budget).
+// The label still says "synthetic" and never "human" (honesty steering).
+export const PROVIDER_LABELS = { gemini: "AI", spitch: "Spitch" };
+/** The display name for a provider id, or undefined when the id is not a known provider. */
+export const providerLabel = (provider) => (Object.hasOwn(PROVIDER_LABELS, provider ?? "") ? PROVIDER_LABELS[provider] : undefined);
+/** "Synthetic voice (AI)" for a known provider; "Synthetic voice" otherwise. */
+export const syntheticVoiceLabel = (provider) => {
+  const l = providerLabel(provider);
+  return l ? `Synthetic voice (${l})` : "Synthetic voice";
+};
+
 export const DRAFT_LABEL = "Modern Boko draft";
 export const BADGE_HUMAN = "Human narration";
 export const BADGE_SYNTHETIC = "Text + synthetic audio (Spitch)";
-export const BADGE_SYNTHETIC_GEMINI = "Text + synthetic audio (Gemini)";
+// A literal, not built from providerLabel(): a call at module top level is a side effect that stopped the bundler from
+// tree-shaking this module into its callers (it became a shared chunk over the route JS budget). SyntheticLabelTest pins it.
+export const BADGE_SYNTHETIC_GEMINI = "Text + synthetic audio (AI)";
 export const BADGE_PREVIEW = "Text preview";
 
 const named = (s) => typeof s === "string" && s.trim() !== "";
@@ -52,8 +67,6 @@ export function audioBadge(tale) {
   return BADGE_PREVIEW;
 }
 
-const SHELF_PROVIDERS = { gemini: "Gemini", spitch: "Spitch" };
-
 /**
  * The shelf's audio badge, from the beats only, worded as the reader's badge is (src/stage/player.js):
  * all human -> "Human narration"; all synthetic -> "synthetic voice (<Provider>)" when every beat names one known provider,
@@ -69,7 +82,7 @@ export function shelfAudioBadge(tale) {
   if (kinds.every(isSynthetic)) {
     const names = new Set(beats.map((b) => (b?.audio?.kind === "spitch" ? "spitch" : (b?.audio?.provider ?? ""))));
     const only = names.size === 1 ? [...names][0] : undefined;
-    const label = only ? SHELF_PROVIDERS[only] : undefined;
+    const label = only ? providerLabel(only) : undefined;
     return label ? `synthetic voice (${label})` : "synthetic voice";
   }
   return BADGE_PREVIEW;

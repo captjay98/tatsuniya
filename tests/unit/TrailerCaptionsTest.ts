@@ -40,7 +40,7 @@ describe("MKT-P10 captions", () => {
   it("R-1: the end card's voice label is derived: absent while no audio exists, present once it does", () => {
     expect(endCardLabels(null).some((l) => l.startsWith("synthetic voice"))).toBe(false);
     expect(endCardLabels(null)).toEqual(["AI-assisted art", "Modern Boko draft"]);
-    expect(endCardLabels({ dir: "audio/trailer", provider: "gemini", label: "synthetic voice (Gemini)" })).toEqual([...END_CARD_LABELS]);
+    expect(endCardLabels({ dir: "audio/trailer", provider: "gemini", label: "synthetic voice (AI)" })).toEqual([...END_CARD_LABELS]);
     // the page, the press page and the OG image all read this one function; today VOICE_OVER.audio is null
     expect(endCardLabels(VOICE_OVER.audio).join()).not.toMatch(/synthetic voice/);
     // every voice-kind label in the closed list is one the filter drops (the copy-lint rule names the same family)

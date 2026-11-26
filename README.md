@@ -3,11 +3,11 @@
 **1913–1914 Hausa night tales, read beside their archival page scans under lamplight that closes in as the tale darkens.**  
 Kiroween 2026, Costume Contest entry. MIT licence. State of this file: 26 Nov 2026 (numbers measured that day; see `docs/kiro-writeup.md`).
 
-Tatsuniya is an offline-first progressive web reader for Hausa folk-tales collected by R. S. Rattray (told by Malam Shaihu, 1913) and A. J. N. Tremearne (1913 and 1914). Each beat names its printed source page; the Source sheet shows the scan beside the text. The reader pairs a modern-Boko Hausa draft with the printed 1913–1914 Hausa, the printed English and word notes, plays a synthetic voice (Gemini), and moves the lamp, silence and sound with a per-tale **dread budget** (levels Gentle, Night, Full Dark, Nightmare). Gentle and Reduced Motion are one tap away.
+Tatsuniya is an offline-first progressive web reader for Hausa folk-tales collected by R. S. Rattray (told by Malam Shaihu, 1913) and A. J. N. Tremearne (1913 and 1914). Each beat names its printed source page; the Source sheet shows the scan beside the text. The reader pairs a modern-Boko Hausa draft with the printed 1913–1914 Hausa, the printed English and word notes, plays a synthetic voice (AI), and moves the lamp, silence and sound with a per-tale **dread budget** (levels Gentle, Night, Full Dark, Nightmare). Gentle and Reduced Motion are one tap away.
 
 ## What exists today (26 Nov 2026)
 - **Seven launch tales, compiled** (more to come): *Auta da Dodo*, *Gizo and the Greedy Birds*, *The Lion and the Leopard*, *Dodo and the Magic Door*, *The Water of Ladi*, *The Man Who Cheated Death*, *The Baby-Witch Town*. 166 beats in all, and each beat has a synthetic-voice clip (`public/audio/<tale>/manifest.json`, 166 entries).
-- **Voice:** "synthetic voice (Gemini)", model `gemini-3.8-flash-tts`. It is not human narration and not a reviewed reading. Word highlights are **duration-estimated** from each clip's length (`retimeWords` in `scripts/wire-audio.mjs`); they are not forced-aligned.
+- **Voice:** "synthetic voice (AI)", model `gemini-3.8-flash-tts`. It is not human narration and not a reviewed reading. Word highlights are **duration-estimated** from each clip's length (`retimeWords` in `scripts/wire-audio.mjs`); they are not forced-aligned.
 - **Plates:** painted plates are labelled "AI-assisted art".
 - **Hausa text:** every tale is a **"Modern Boko draft"**: `review.needsNativeReview` is `true` in all seven tale files, and **no native Hausa reader has signed any of them**. The print transcripts are "agent-checked" against the scans, not human-proofread.
 - **Checks:** `node scripts/verify-tales.mjs` read 8 files, 0 faults, 1 warning (`dodo-magic-door` has 1 scene). All seven launch tales now have a `tale-auditor` VERDICT: PASS recorded in `docs/RUN-LEDGER.json` (26 Nov; one pass each, and `dodo-magic-door` needed a second round after finding B1, a word change in beat 6 that was reversed). This is an **agent check ("agent-checked")**, not a human review, and the auditor's model name is its own claim, unconfirmed from inside the session. Findings and owner items per tale: `docs/tale-audits.md`. Every tale stays a "Modern Boko draft" with `needsNativeReview: true` until Jamal Ibrahim Umar signs it.
@@ -20,7 +20,7 @@ Shelf, Lamplight Reader, Source sheet, Wordbook, class packet and Exam mode, `/j
 ## Honesty standards
 - No AI-written or AI-"improved" folklore text. Tale text is copied from the transcript; the sources are public-domain editions; `ha` re-spells the print and changes no word.
 - A human check of a transcript needs a named record; an agent check is called "agent-checked". "Complete" needs a named native Hausa reviewer and a matching `haSha256`; none exists.
-- A voice is "human narration", "synthetic voice (Gemini)" or absent. No tale carries human narration.
+- A voice is "human narration", "synthetic voice (AI)" or absent. No tale carries human narration.
 - Hooks: a hook is said to have fired only where `.kiro/hooks/logs/blocks.jsonl` or `sessions.jsonl` shows it. Workflows are said to have run only where a run id is in `docs/RUN-LEDGER.json`.
 
 ## Built with Kiro

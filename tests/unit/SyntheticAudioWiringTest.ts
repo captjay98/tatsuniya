@@ -1,5 +1,5 @@
 // TATSU 1.4 follow-up (gizo-greedy-birds narration wiring). docs/interfaces.md 9.2: BeatAudio.kind is "human" | "synthetic"
-// (legacy "spitch"), with an optional provider so the label can say "synthetic voice (Gemini)" and never name a
+// (legacy "spitch"), with an optional provider so the label can say "synthetic voice (AI)" and never name a
 // provider the audio does not come from.
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
@@ -31,7 +31,7 @@ describe("synthetic audio object in the tale schema", () => {
 
 describe("badges say the provider only when the beats carry it", () => {
   it("shelf badge names Gemini when every beat is synthetic from gemini", () => {
-    expect(audioBadge(wired(gizo()))).toBe("Text + synthetic audio (Gemini)");
+    expect(audioBadge(wired(gizo()))).toBe("Text + synthetic audio (AI)");
   });
   it("a synthetic beat with no provider keeps the legacy Spitch wording", () => {
     const t = wired(gizo());
@@ -48,7 +48,7 @@ describe("the stage takes the audio object and shows the honest label", () => {
   it("stageTale maps src to an asset path and keeps the provider label", () => {
     const s = stageTale(wired(gizo()));
     expect(s.beats[0].audio).toBe("/audio/gizo-greedy-birds/01.synthetic.opus");
-    expect(badgeFor(s.beats[0])).toBe("synthetic voice (Gemini)");
+    expect(badgeFor(s.beats[0])).toBe("synthetic voice (AI)");
   });
   it("a tale with no audio stays a text preview and stageTale never invents audio", () => {
     const t = gizo();

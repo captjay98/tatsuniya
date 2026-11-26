@@ -4,6 +4,7 @@
 // change list's listed word re-spellings applied. Nothing is written, reworded or filled in.
 import { haHash, tokenise } from "./tale-core.js";
 import { levelReplacesAge } from "./cleanup.js";
+import { providerLabel, syntheticVoiceLabel } from "./tale-status.js";
 import { checkBudget } from "../stage/dread-budget.js";
 
 // A space, or a printed paragraph break (blank line) kept inside one clean paragraph, after a sentence end.
@@ -259,11 +260,10 @@ export function retimeWords(words, durationSec) {
 }
 
 const NO_NARRATION = "No narration yet";
-const PROVIDER_NAMES = { gemini: "Gemini", spitch: "Spitch" };
 
 /**
  * The honest narrator credit for a tale, from the audio its beats carry. Only a tale whose every beat has synthetic
- * audio from one known provider is credited ("Synthetic voice (Gemini)"); anything else, human audio included, keeps
+ * audio from one known provider is credited ("Synthetic voice (AI)"); anything else, human audio included, keeps
  * the no-narration wording (a human narrator needs a named person and a written agreement, never derived).
  * @param {{ audio?: { kind?: string, provider?: string } | null }[]} beats
  */
@@ -275,7 +275,7 @@ export function narratorFor(beats) {
   const [kind, provider] = String(k).split(":");
   if (kind !== "synthetic" && kind !== "spitch") return NO_NARRATION;
   const p = kind === "spitch" ? "spitch" : provider;
-  return Object.hasOwn(PROVIDER_NAMES, p ?? "") ? `Synthetic voice (${PROVIDER_NAMES[/** @type {"gemini"|"spitch"} */ (p)]})` : NO_NARRATION;
+  return providerLabel(p) ? syntheticVoiceLabel(p) : NO_NARRATION;
 }
 
 /**

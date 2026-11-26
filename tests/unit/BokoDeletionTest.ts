@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { applyBoko, parseBoko, mergeEnrichment, narratorFor, compileTale } from "../../src/lib/compile-tale.js";
 import { tokenise } from "../../src/lib/tale-core.js";
+import { syntheticVoiceLabel } from "../../src/lib/tale-status.js";
 
 describe("A1: explicit token deletion in the ha change list", () => {
   it("parses `<print> -> ∅` as a deletion and keeps ordinary pairs", () => {
@@ -68,9 +69,9 @@ describe("A2: narrator.name derives from the attached audio", () => {
 
   it("all beats synthetic Gemini: the honest label used by tale-sources.json and the UI", () => {
     const sources = JSON.parse(fs.readFileSync("src/lib/sources/tale-sources.json", "utf8")) as Record<string, { audio: string }>;
-    const label = Object.values(sources).find((s) => /Gemini/.test(s.audio))!.audio;
+    const label = Object.values(sources).find((s) => s.audio === syntheticVoiceLabel("gemini"))!.audio;
     expect(narratorFor([beat(gem), beat(gem)])).toBe(label);
-    expect(label).toBe("Synthetic voice (Gemini)");
+    expect(label).toBe("Synthetic voice (AI)");
   });
 
   it("no audio, partial audio, mixed kinds or human audio keep the no-narration wording (never human narration)", () => {
@@ -83,7 +84,7 @@ describe("A2: narrator.name derives from the attached audio", () => {
   it("mergeEnrichment sets narrator.name from the existing tale's audio", () => {
     const fresh = { narrator: { name: "No narration yet", dialect: null, year: 1914 }, beats: [{ n: 1, ha: "a", colonial1913: "a", en: "a", sourcePage: "p" }] };
     const existing = { beats: [{ n: 1, ha: "a", audio: gem, words: [{ w: "a", t0: 0, t1: 0.3 }] }] };
-    expect(mergeEnrichment(fresh, existing).narrator.name).toBe("Synthetic voice (Gemini)");
+    expect(mergeEnrichment(fresh, existing).narrator.name).toBe("Synthetic voice (AI)");
     expect(mergeEnrichment(fresh, null).narrator.name).toBe("No narration yet");
   });
 

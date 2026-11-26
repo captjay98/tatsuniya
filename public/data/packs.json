@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packs": {
     "auta-dodo": {
-      "bytes": 1741836,
+      "bytes": 1741832,
       "files": [
         {
           "url": "/art/auta-dodo/compound.avif",
@@ -144,7 +144,7 @@
         },
         {
           "url": "/data/tales/auta-dodo.json",
-          "bytes": 75824,
+          "bytes": 75820,
           "kind": "json",
           "lazy": false
         },
@@ -181,7 +181,7 @@
       ]
     },
     "baby-witch-town": {
-      "bytes": 4798565,
+      "bytes": 4798561,
       "files": [
         {
           "url": "/art/baby-witch-town/s1.avif",
@@ -497,7 +497,7 @@
         },
         {
           "url": "/data/tales/baby-witch-town.json",
-          "bytes": 211338,
+          "bytes": 211334,
           "kind": "json",
           "lazy": false
         },
@@ -576,7 +576,7 @@
       ]
     },
     "cheated-death": {
-      "bytes": 3688846,
+      "bytes": 3688842,
       "files": [
         {
           "url": "/art/cheated-death/s1-creature.avif",
@@ -946,7 +946,7 @@
         },
         {
           "url": "/data/tales/cheated-death.json",
-          "bytes": 199370,
+          "bytes": 199366,
           "kind": "json",
           "lazy": false
         },
@@ -1007,7 +1007,7 @@
       ]
     },
     "dodo-magic-door": {
-      "bytes": 1497863,
+      "bytes": 1497859,
       "files": [
         {
           "url": "/art/dodo-magic-door/s1.avif",
@@ -1113,7 +1113,7 @@
         },
         {
           "url": "/data/tales/dodo-magic-door.json",
-          "bytes": 63765,
+          "bytes": 63761,
           "kind": "json",
           "lazy": false
         },
@@ -1156,7 +1156,7 @@
       ]
     },
     "gizo-greedy-birds": {
-      "bytes": 1296239,
+      "bytes": 1296235,
       "files": [
         {
           "url": "/art/gizo-greedy-birds/s1-creature.avif",
@@ -1286,7 +1286,7 @@
         },
         {
           "url": "/data/tales/gizo-greedy-birds.json",
-          "bytes": 47552,
+          "bytes": 47548,
           "kind": "json",
           "lazy": false
         },
@@ -1317,7 +1317,7 @@
       ]
     },
     "lion-leopard": {
-      "bytes": 1079373,
+      "bytes": 1079369,
       "files": [
         {
           "url": "/art/lion-leopard/s1-creature.avif",
@@ -1435,7 +1435,7 @@
         },
         {
           "url": "/data/tales/lion-leopard.json",
-          "bytes": 35989,
+          "bytes": 35985,
           "kind": "json",
           "lazy": false
         },
@@ -1454,7 +1454,7 @@
       ]
     },
     "water-of-ladi": {
-      "bytes": 2565262,
+      "bytes": 2565258,
       "files": [
         {
           "url": "/art/water-of-ladi/s1.avif",
@@ -1620,7 +1620,7 @@
         },
         {
           "url": "/data/tales/water-of-ladi.json",
-          "bytes": 94948,
+          "bytes": 94944,
           "kind": "json",
           "lazy": false
         },

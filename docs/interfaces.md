@@ -136,7 +136,7 @@ Beat {
 }
 Box { left: number, top: number, width: number, height: number }
 Hotspot { id: string, x: number, y: number, r: number, monster?: boolean, label: { ha: string, en: string }, note: string }   // x, y, r in [0,1]
-BeatAudio { src: string, kind: "human" | "synthetic" | "spitch", durationSec: number, voice?: string, provider?: string }   // (added) src starts "audio/<slug>/"; voice is one of the two chosen voices (D10); provider (e.g. "gemini") is set for synthetic audio so the label can say "synthetic voice (Gemini)"; "spitch" is the legacy kind (9.2). The stage receives src as a "/"-rooted URL string (stageTale in src/stage/stage.js)
+BeatAudio { src: string, kind: "human" | "synthetic" | "spitch", durationSec: number, voice?: string, provider?: string }   // (added) src starts "audio/<slug>/"; voice is one of the two chosen voices (D10); provider (e.g. "gemini") is set for synthetic audio so the label can say "synthetic voice (AI)"; "spitch" is the legacy kind (9.2). The stage receives src as a "/"-rooted URL string (stageTale in src/stage/stage.js)
 ```
 
 Errors: a tale that fails this shape is rejected by `verify-tales` (exit 1, one line per fault with file and beat) and by `mountStage` (`InvalidTale`, 4.2). Invariants checked beyond shape: `words.length` equals the token count of `ha`; `haSha256` matches; hooked letters present and NFC; no `age` key; no `fright.shock` key; no `...` in `ha`; every beat names an existing scene and every scene is named by a beat (`CORP-R8`); the events respect the budget (`FRIGHT-R8`); every animation asset exists in the pack and passes `CORP-R10`; the pack is within `config/pack.json` (`CORP-R9`). No fixed number of scenes: a scene per location or dread shift, guideline 5 to 9 and more for monster tales, outside it only a warning.
@@ -158,7 +158,7 @@ IndexEntry {
   source: { collection: string, story: integer }
   frightLevel: "gentle" | "night" | "full-dark"
   status: ReviewStatus
-  audioBadge: "Human narration" | "Text + synthetic audio (Spitch)" | "Text + synthetic audio (Gemini)" | "Text preview"   // Gemini only when every beat's audio.provider is "gemini"
+  audioBadge: "Human narration" | "Text + synthetic audio (Spitch)" | "Text + synthetic audio (AI)" | "Text preview"   // Gemini only when every beat's audio.provider is "gemini"
   provenanceLabel: string                       // "Modern Boko draft" while needsNativeReview
   launch: "locked" | "stretch"                  // from candidates.json; a stretch entry is shown as "Coming", has no Read link and packBytes 0 until built (D22)
   order: integer                                // 1 to 7 launch build order, 8 to 10 stretch order
@@ -636,7 +636,7 @@ Duration rule: durationSec >= words[last].t1 - 0.05
 Raw recordings, WAV masters and spike output stay out of the bundle (.kiroignore, .gitignore)
 ```
 
-Labels shown to the reader: human narration with the narrator's credit; `"synthetic voice"` (or provider-qualified from config, e.g. `"synthetic voice (Gemini)"`) for the other kind; never both unlabelled in one tale. The `beat.audio.voice` value is the voice used; the label never names a voice the beats do not use.
+Labels shown to the reader: human narration with the narrator's credit; `"synthetic voice"` (or provider-qualified from config, e.g. `"synthetic voice (AI)"`) for the other kind; never both unlabelled in one tale. The `beat.audio.voice` value is the voice used; the label never names a voice the beats do not use.
 
 ### 9.3 `RenderAdapter` and `scripts/render-plate.mjs` (D29)
 
