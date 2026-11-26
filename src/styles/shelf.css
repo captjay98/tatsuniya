@@ -54,6 +54,8 @@
 .shelf-dark-notice p { margin: 0; font-size: 1rem; }
 .shelf-note a { color: var(--lamp-hot); min-height: 44px; display: inline-flex; align-items: center; }
 .shelf main > .shelf-read { margin-top: 12px; }
+/* MKT 8.1: no paragraph runs past 66 characters on a wide screen (credit, content notes, dark-tale notice). */
+.shelf main p { max-width: 66ch; }
 
 /* L-1: on the landing page "Read" is the one filled button; Download and the rest stay outlines. */
 .shelf-read.is-primary { background: var(--lamp); color: var(--soot); border-color: var(--lamp); font-weight: 600; }
