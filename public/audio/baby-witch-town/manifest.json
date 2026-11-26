@@ -70,61 +70,351 @@
       "file": "07.synthetic.opus",
       "key": "5c06b3f5419a14ae4e2617e9e9a8721ffc9b75df498a10da7089dc09d8db0da9",
       "chars": 202,
-      "status": "failed",
-      "error": "Gemini 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+      "status": "generated",
+      "bytes": 84498,
+      "sha256": "944b37b819209ac707200bdb607bbfbf1829386415d52d7a0a18a51d8a703ae1"
     },
     {
       "n": 8,
       "file": "08.synthetic.opus",
       "key": "c10f97c521a702c08ff294fdcd938a035700d187ab59beec148fc195214ba95c",
       "chars": 85,
-      "status": "failed",
-      "error": "Gemini 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+      "status": "generated",
+      "bytes": 35516,
+      "sha256": "350812e646a006f1c502fd3b35e0328a1a0751a083e5c345318939448d01e298"
     },
     {
       "n": 9,
       "file": "09.synthetic.opus",
       "key": "095e04542e94507f1224852e2382ed61d45fa1d82caeef24f834b09df7765c5e",
       "chars": 67,
-      "status": "failed",
-      "error": "Gemini 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+      "status": "generated",
+      "bytes": 30144,
+      "sha256": "ac876082c6b2b990ef87a40e86d37760a67c53d54c68a16fe5686d8c23494632"
     },
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+      "n": 10,
+      "file": "10.synthetic.opus",
+      "key": "09c9147fa7b4b0b6ea7dd6c64e998d5b7c026742e7e2372f9ccd238fe0edc61d",
+      "chars": 63,
+      "status": "generated",
+      "bytes": 28494,
+      "sha256": "7e33c11a43ba487c420231bcb5928145717406e8b3c058348b956e3bb80684a4"
+    },
+    {
+      "n": 11,
+      "file": "11.synthetic.opus",
+      "key": "66af6840859e4ff2a0fb7bb0793f58b338019dadc9905ab0be8982492df56eba",
+      "chars": 91,
+      "status": "cached",
+      "bytes": 40742,
+      "sha256": "14f6f5e04e6a4e2bdacdc68dcdde0a6bb5e5002610ebe25535be7e7965c842f6"
+    },
+    {
+      "n": 12,
+      "file": "12.synthetic.opus",
+      "key": "930c5e6a0bd4e484c46a5a99dbc0352218016ee9c38946b41d70f1931db0d885",
+      "chars": 168,
+      "status": "generated",
+      "bytes": 68710,
+      "sha256": "b5cbc5a023da8581b03f9ac40040e23cb9d5535a0cd2ebf9a87c0fd171c7d47d"
+    },
+    {
+      "n": 13,
+      "file": "13.synthetic.opus",
+      "key": "2035d6cd9c55585051d3ddcbf0ff7e08a09c61f7ad6a383e7a7cb10b808f7f60",
+      "chars": 178,
+      "status": "generated",
+      "bytes": 73230,
+      "sha256": "51b67bae6334f2c47bdedb66671f6bf3f574f864f6824d50a2824d93065df01f"
+    },
+    {
+      "n": 14,
+      "file": "14.synthetic.opus",
+      "key": "62439a9d4a1c6d1c7dd556414185b31f1ae8d063360203a8fd258f13f1ecf192",
+      "chars": 190,
+      "status": "generated",
+      "bytes": 72060,
+      "sha256": "45ed051a6405befe8d0808f26adc50863f0b02981b3059f6e9a0122dd1a5f663"
+    },
+    {
+      "n": 15,
+      "file": "15.synthetic.opus",
+      "key": "5e8b81b2da0202465e8b91517fa89ad23f32e0a7ac84196d76ea973a1e435abe",
+      "chars": 219,
+      "status": "cached",
+      "bytes": 85470,
+      "sha256": "e5933936fce7529e31893b9f04e907eb2619172dfdc16febe175eb92233c8012"
+    },
+    {
+      "n": 16,
+      "file": "16.synthetic.opus",
+      "key": "c6e2550e168aeb9b3f3e1c0e108ebe24dd115f8271d57cfac77c5bde2f4c7cca",
+      "chars": 186,
+      "status": "generated",
+      "bytes": 81979,
+      "sha256": "09152a557f535fe092dbe512684eca85ebf943f7c8e717bb3d6f47bbbfbcb992"
+    },
+    {
+      "n": 17,
+      "file": "17.synthetic.opus",
+      "key": "a7fc9e0ae46a77d44051afa6b5bcff5288b42e5286fb6eee6eb8a168c4597fce",
+      "chars": 143,
+      "status": "generated",
+      "bytes": 55568,
+      "sha256": "8ea76a8a35c0e3a98c984ac487d6ed57b3cb93856b8ad9236282d201608da21c"
+    },
+    {
+      "n": 18,
+      "file": "18.synthetic.opus",
+      "key": "95536d6ea6cf421e2d8a03428e3a2b656c43c76b15b6134f5d26e552e92cbb81",
+      "chars": 178,
+      "status": "generated",
+      "bytes": 76204,
+      "sha256": "707fac9abfe3a41c63f4e1c6d50bf929387ddf0165d9936dcb6e799bba39b956"
+    },
+    {
+      "n": 19,
+      "file": "19.synthetic.opus",
+      "key": "3a07aff1e86e4228e6b20866557fc0298e8825b032564a22e28af9b0bfe15833",
+      "chars": 89,
+      "status": "generated",
+      "bytes": 38784,
+      "sha256": "f0841871ea155431a351223db5af9a15df26a57f78e637e4f2db59b550a84409"
+    },
+    {
+      "n": 20,
+      "file": "20.synthetic.opus",
+      "key": "2c313beecd8f69b8bed82917f51fd45e8c082c5a0922c35061dc36ca937949c6",
+      "chars": 87,
+      "status": "cached",
+      "bytes": 35439,
+      "sha256": "04f407878d7d64cdd0f2b11b856038a3b1b8d5eac14bac2ec67e0eff9d992fb8"
+    },
+    {
+      "n": 21,
+      "file": "21.synthetic.opus",
+      "key": "7a52df23952ccdc256207692df506ae5d28d3114982b0a0663cfafb9098a33f4",
+      "chars": 177,
+      "status": "cached",
+      "bytes": 65111,
+      "sha256": "55c8d87d0b5b8cf4d4d6243f1b1294c8671671bbb97cbd2d4048b8a1661d099f"
+    },
+    {
+      "n": 22,
+      "file": "22.synthetic.opus",
+      "key": "c03c57fc1d3bab798cf8ba8b7db0267df94c34b4d49fe69a914cd94331f1685e",
+      "chars": 67,
+      "status": "generated",
+      "bytes": 31040,
+      "sha256": "af44d4cbda375882bb305f2afe5b0d51bb6c5cc36360c60c9b1dba2c31b98400"
+    },
+    {
+      "n": 23,
+      "file": "23.synthetic.opus",
+      "key": "c022c0a7dcf23921a1b98f9e7aa5e2658278ad01ebd9ac9c5874beec1f25c50f",
+      "chars": 458,
+      "status": "generated",
+      "bytes": 181184,
+      "sha256": "d0f9252b3d2fa55fee626e7a0d07f345a37438d6727311d810432dcc706d6a19",
+      "warning": "over 100 KB: re-encode (ffmpeg -ac 1 -ar 24000 -c:a libopus -b:a 28k)"
+    },
+    {
+      "n": 24,
+      "file": "24.synthetic.opus",
+      "key": "b5c9481283712feb625b8dc1dfd0181d061736cf5070fac0fb03c1e6955c3e5b",
+      "chars": 102,
+      "status": "failed",
+      "error": "Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+    },
+    {
+      "n": 25,
+      "file": "25.synthetic.opus",
+      "key": "ba42fca3a75f80c2782d76806db0e178362fd64082625ffb6d687a911f4eecfa",
+      "chars": 154,
+      "status": "failed",
+      "error": "Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+    },
+    {
+      "n": 26,
+      "file": "26.synthetic.opus",
+      "key": "ccd5520b4c8cacaa201357d47026dad0003db733c92cddf57190cd5c8053dc18",
+      "chars": 215,
+      "status": "generated",
+      "bytes": 91506,
+      "sha256": "c5825f9955e5b7b48779a9811bf4c4b1c9f2b1214409c965ce3e0fc0578ce76e"
+    },
+    {
+      "n": 27,
+      "file": "27.synthetic.opus",
+      "key": "5d958ad28240938bf802448bda829cfb00e7805922b2029c1ee4767777ef0c65",
+      "chars": 139,
+      "status": "generated",
+      "bytes": 58278,
+      "sha256": "d974313c8ce649831fb9184c1f8dabfa3f11ffa11ec879fb37dea119daa6e4f1"
+    },
+    {
+      "n": 28,
+      "file": "28.synthetic.opus",
+      "key": "55af058984199166535fd326ed106bc55320c9411181973fd93a525583fea785",
+      "chars": 56,
+      "status": "generated",
+      "bytes": 23026,
+      "sha256": "8ca88b00a5d6b126a2d20a97b88f032774fd299073320d353d476c07b961d483"
+    },
+    {
+      "n": 29,
+      "file": "29.synthetic.opus",
+      "key": "37d112bb8b9c6944cca1f16437e2fb76a1c92410b6e5e1ae7377ca47047aaf03",
+      "chars": 18,
+      "status": "generated",
+      "bytes": 6763,
+      "sha256": "3e7450bc99914d91367b0977364334132e9f050c1fe903e44962caa87d8a1412"
+    },
+    {
+      "n": 30,
+      "file": "30.synthetic.opus",
+      "key": "26f01dcf60ddf02582766ccb1df918cb794e329950402b6970390e3291b681bd",
+      "chars": 244,
+      "status": "generated",
+      "bytes": 104448,
+      "sha256": "d0e4bcf81051eb84582e9b7a9da798a05778e63206fe72cffa7b14febe97e584",
+      "warning": "over 100 KB: re-encode (ffmpeg -ac 1 -ar 24000 -c:a libopus -b:a 28k)"
+    },
+    {
+      "n": 31,
+      "file": "31.synthetic.opus",
+      "key": "aa96afaaaf1a70da8d285a7a76088d532a23d96d29988328d8a56985cdb42ffd",
+      "chars": 125,
+      "status": "generated",
+      "bytes": 51424,
+      "sha256": "2ac976e2cce782c64daf6174838901390da1ab68802d1734879ce2c61c443f15"
+    },
+    {
+      "n": 32,
+      "file": "32.synthetic.opus",
+      "key": "5e84ba5349ec2a35effd16b95d917378a1ddaee74af066affcaa1e783e951991",
+      "chars": 205,
+      "status": "generated",
+      "bytes": 83519,
+      "sha256": "d9e462dde5673b4a5c49ff217757064cccd1004baccdfbea63a80ff29befc276"
+    },
+    {
+      "n": 33,
+      "file": "33.synthetic.opus",
+      "key": "c1b93a2bba08ea8a90c9e71265572dc5054d76348721288f75b8344e7e0f3b1a",
+      "chars": 163,
+      "status": "generated",
+      "bytes": 62516,
+      "sha256": "ddad58d1e71bdff5f44d6bc266c94dda0ce611571fc33977036146149462f309"
+    },
+    {
+      "n": 34,
+      "file": "34.synthetic.opus",
+      "key": "91fc646d78abb8ec415b66d7867133e93e5117cfb59453e4890a0cc4f19664d0",
+      "chars": 49,
+      "status": "generated",
+      "bytes": 22389,
+      "sha256": "64402bfc1d0e0a04a20e2cbbca668330f2bd1ff2d0ec57c2365014521d11b26b"
+    },
+    {
+      "n": 35,
+      "file": "35.synthetic.opus",
+      "key": "a38330dcad8bcc7e6749374ce7757c1b2ff1b357a0f75aff56dd66954f60e5d9",
+      "chars": 386,
+      "status": "generated",
+      "bytes": 172955,
+      "sha256": "b7327571da9cf2bbdbe1e1d572e27ddaf024081278cc36cd23fa8f97f4afdd8b",
+      "warning": "over 100 KB: re-encode (ffmpeg -ac 1 -ar 24000 -c:a libopus -b:a 28k)"
+    },
+    {
+      "n": 36,
+      "file": "36.synthetic.opus",
+      "key": "765b9eb5a0a85380ce0bf5dc499e5dc616dbf9b2b40f05ffb02287a77ce663a5",
+      "chars": 248,
+      "status": "generated",
+      "bytes": 96989,
+      "sha256": "454b2a10bb4b68dbd68ef39f62159078c8087ca7a1a077ce9ad5d0e0d6207dd5"
+    },
+    {
+      "n": 37,
+      "file": "37.synthetic.opus",
+      "key": "aaa9b61d23a6b357916aa16f696baae9ee7e557e1e62a16f0e08aa3ea760730d",
+      "chars": 203,
+      "status": "generated",
+      "bytes": 86721,
+      "sha256": "b6243961a707147acd9f141e3e5361a5ccc0ade6e1e8aa01228c71223f9673d7"
+    },
+    {
+      "n": 38,
+      "file": "38.synthetic.opus",
+      "key": "386dc24748a8e26bd9b93a2f5f2d217777c614434974520682e262dfdfbf303b",
+      "chars": 190,
+      "status": "failed",
+      "error": "Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+    },
+    {
+      "n": 39,
+      "file": "39.synthetic.opus",
+      "key": "0673d5dd70ebc95d6d585b6d9a5c862068e2903e7f34a1f10f77e3b5755e7f5e",
+      "chars": 98,
+      "status": "generated",
+      "bytes": 46148,
+      "sha256": "7ca8217df98f41a9d548bd168bf02632866e68e02a570577484308a4e2dfce28"
+    },
+    {
+      "n": 40,
+      "file": "40.synthetic.opus",
+      "key": "355a93ada34c1e8637f18cd1a09e229d6eb0e740c67ca42ae6fc2e49d65fd8fe",
+      "chars": 201,
+      "status": "generated",
+      "bytes": 77927,
+      "sha256": "930022c4784b46a3fed977ce1a237be748146e247040faccb6f5c4579a2f98f9"
+    },
+    {
+      "n": 41,
+      "file": "41.synthetic.opus",
+      "key": "3352aab663da3d3ede5e4988892435505f03eecfd56a346860c38a0c89a10404",
+      "chars": 15,
+      "status": "generated",
+      "bytes": 9739,
+      "sha256": "62510ce15d6a3e6f3c1e0cda1a160019d62cc96b9863ec384d80d08383eaf652"
+    },
+    {
+      "n": 42,
+      "file": "42.synthetic.opus",
+      "key": "c43bae7455d5a2af1d2e1d557e96012fe36d2fa8714cd2eb316f0ec85af5f40e",
+      "chars": 261,
+      "status": "generated",
+      "bytes": 86827,
+      "sha256": "38dfe81ec8f9523c0965ebeb6ded669f55146fd3dea79983ed4ccf3641224e85"
+    },
+    {
+      "n": 43,
+      "file": "43.synthetic.opus",
+      "key": "ad7848ef8fec949d9224833aac832fa766b8d6809a30ccc1049ae75c9e05b18a",
+      "chars": 113,
+      "status": "generated",
+      "bytes": 58430,
+      "sha256": "c1f578ea0efb18e60c28bc5ab8d87af7c103f906244304ed88a0f3c4ccc86e17"
+    },
+    {
+      "n": 44,
+      "file": "44.synthetic.opus",
+      "key": "d54bb9c660efe42f6038b9fd8d381763b52c0ade0c51b29dfd8a4e0f813adeb0",
+      "chars": 263,
+      "status": "failed",
+      "error": "Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+    },
+    {
+      "n": 45,
+      "file": "45.synthetic.opus",
+      "key": "9233e22a122d944f0008ecf70f165f6ef473939b707be86df8be2e736ff287b7",
+      "chars": 77,
+      "status": "generated",
+      "bytes": 31168,
+      "sha256": "2097a1ee114c5d4e5faac65e57dcd679f27612019fceb4df0d8b2750fcedc5c3"
+    }
   ],
   "skipped": []
 }
