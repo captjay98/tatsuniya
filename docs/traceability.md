@@ -64,9 +64,9 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | LIB-R3 | 5 | 5 | 2 | 2 |  |
 | LIB-R4 | 4 | 4 | 3 | 3 |  |
 | LIB-R5 | 6 | 6 | 2 | 2 |  |
-| LIB-R6 | 7 | 7 | 4 | 3 | LIB 4.5 |
+| LIB-R6 | 7 | 7 | 4 | 4 |  |
 | LIB-R7 | 3 | 3 | 1 | 1 |  |
-| LIB-R8 | 6 | 6 | 3 | 2 | LIB 4.5 |
+| LIB-R8 | 6 | 6 | 3 | 3 |  |
 | LIB-R9 | 4 | 4 | 3 | 1 | LIB 5.2, LIB 5.3 |
 | PACK-R1 | 5 | 5 | 2 | 2 |  |
 | PACK-R2 | 3 | 3 | 1 | 1 |  |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 222 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 223 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|
