@@ -1,12 +1,38 @@
 # Kiro usage tracker
 
-One page for judges: which Kiro features Tatsuniya uses, where they live, what each one enforces, and the evidence. Counts were read on 17 Nov 2026 from the files and from command output named in each row. "Seen live" means a real kiro-cli session was observed doing it; **nothing here is marked that way**, and no `.kiro/hooks/logs/blocks.jsonl` or `sessions.jsonl` exists yet. The per-piece story is `kiro-usage-log.md`; the day-by-day story is `devlog.md`.
+One page for judges: which Kiro features Tatsuniya uses, where they live, what each one enforces, and the evidence. **The block below was measured on 26 Nov 2026 and replaces the 17 Nov counts; the feature table further down still carries its 17 to 20 Nov wording in places (marked "17 Nov" or older) and the 26 Nov block wins where they differ.** The day-by-day story is `devlog.md`.
 
-Generated evidence (written by hooks, not by hand), none of it present yet:
-- `.kiro/hooks/logs/blocks.jsonl`: every write a guard hook refused. Does not exist: no guard has blocked a write inside Kiro.
-- `.kiro/hooks/logs/sessions.jsonl`: one line per finished agent turn (`session-log` hook). Does not exist.
-- `[auto]` entries in `docs/devlog.md`: commit subjects and tasks ticked (`devlog-auto` hook). None yet.
-- `.kiro/hooks/logs/green.json`: the last green fingerprint written by `stop-gate` or `post-task-verify`. It exists but is machine-local and git-ignored; it records that the gate script ran, not that Kiro called it (the earlier steps were run by hand in this session).
+## Measured on 26 Nov 2026 (`date`: Thu Nov 26 15:02:46 WAT 2026)
+
+| Item | Value | Command or file |
+|---|---|---|
+| Gate | `verify: 20 passed, 0 failed, 0 skipped` | `npm run verify` |
+| Unit / e2e / e2e-preview / script tests | 1825 (200 files) / 794 / 5 / 1076, none skipped | steps of `npm run verify` |
+| Hook runner | `1450/1450 checks passed.` | `node .kiro/hooks/tests/run.mjs` |
+| Spec tasks | 226 ticked, 55 open, 10 specs | `grep -cE '^\s*- \[x\]'` and `'- \[ \]'` per spec task list; the last `sessions.jsonl` row reads `ticked 226, open 55` |
+| `blocks.jsonl` | 160 lines (158 at the start of this pass; two more `protect-kiro` blocks came from this pass's own shell commands): `protect-kiro` 134, `tick-gate` 7, `no-secret-read` 7, `a11y-min-target` 4, `reduced-motion-fallback` 3, `stop-gate` 2, `audio-label` 1, `fright-budget` 1, `guard-secrets` 1 | `wc -l`; `grep -o '"hook":"[^"]*"' \| sort \| uniq -c` |
+| `sessions.jsonl` | 1060 lines, 798 distinct session ids | `wc -l`; `grep -o '"session":"[^"]*"' \| sort -u \| wc -l` |
+| `.kiro` inventory | 10 specs, 21 steering files, 22 hook files, 16 agents, 8 workflows, 21 skills, 1 power | `ls` of each folder |
+| Workflow run ids in the ledger | 70 distinct `wf_` ids; 25 verdict rows | `docs/RUN-LEDGER.json` (outputs of each run not re-read this pass) |
+| Commits | 92 on `autopilot/run-1`; 41 since 24 Nov | `git log --oneline \| wc -l`; `git log --since=2026-11-24 --oneline \| wc -l` |
+| Tales | 7 compiled, 166 beats, 166 with synthetic Gemini audio, all `needsNativeReview: true`, `review.by: null` | `public/data/tales/*.json`, `public/audio/*/manifest.json` |
+| Tale audit | `verify-tales`: 8 files, 0 faults, 1 warning. `tale-auditor` PASS rows exist for `auta-dodo` only (3) | `node scripts/verify-tales.mjs`; `docs/RUN-LEDGER.json` |
+| Visual gates | reader d41-r1: NOT APPROVED after 2 rounds (should-fix only, no blockers); marketing d41-r1: APPROVED. Agent-checked | `docs/evidence/visual/ui-d41-*-verdict.md` |
+| Cloudflare | `wrangler deploy --dry-run` reads 497 files; **not deployed** | `npx wrangler deploy --dry-run` |
+
+What is seen live (from the logs): `PreToolUse` blocks by `protect-kiro`, `tick-gate`, `no-secret-read`, `a11y-min-target`, `reduced-motion-fallback`, `audio-label`, `fright-budget`, `guard-secrets` and `stop-gate` (each has a line in `blocks.jsonl`), and the `Stop` hook `session-log` (rows in `sessions.jsonl`). Most `protect-kiro` and `no-secret-read` lines refused the assistant's own shell commands. Still not proven: that Kiro honours a blocking `Stop` result, that `PostTaskExec` fires, and that a hook fires inside a workflow step. A workflow counts as run only where its id is in the ledger.
+
+Not done: native Hausa review (no signature), human narration, forced alignment of words (timings are duration-estimated), a deploy, CI on a remote.
+
+Rows below that say "Spitch", "13 agents", "none has run" or "not seen live" are the 17 to 20 Nov wording. Narration now goes through Gemini 3.8 Flash TTS (`config/voices.json`, manifests label `synthetic`, provider `gemini`); the live calls hit Gemini HTTP 429, then 402, on 26 Nov before `baby-witch-town` finished (devlog, commits bf9fc04 and f091f17).
+
+## Older notes (17 Nov 2026, kept for the record)
+
+Generated evidence (written by hooks, not by hand):
+- `.kiro/hooks/logs/blocks.jsonl`: every write a guard hook refused (now present, see above).
+- `.kiro/hooks/logs/sessions.jsonl`: one line per finished agent turn (`session-log` hook; now present).
+- `[auto]` entries in `docs/devlog.md`: commit subjects and tasks ticked (`devlog-auto` hook).
+- `.kiro/hooks/logs/green.json`: the last green fingerprint written by `stop-gate` or `post-task-verify`. It is machine-local and git-ignored; it records that the gate script ran, not that Kiro called it.
 
 ## Features
 
@@ -33,7 +59,7 @@ Generated evidence (written by hooks, not by hand), none of it present yet:
 
 ## Honest gaps
 
-- Hooks: `.kiro/hooks/logs/blocks.jsonl` had 13 lines (3 `no-secret-read`, 10 `protect-kiro`, all on shell commands the assistant ran) and `sessions.jsonl` had 15 `Stop` rows for session `sess_208c894f-6a14-49ea-b7ea-3fa1cf219c87` (47 rows in all) at 03:11 UTC on 20 Nov 2026, in an interactive Kiro CLI session, so `PreToolUse` blocks (`no-secret-read`, `protect-kiro`) and the `Stop` hooks (`session-log`) are seen firing there (count again with `wc -l` before quoting). Still unproven: that Kiro honours a blocking `Stop` result from `stop-gate`, `PostTaskExec`, and that a hook fires inside a workflow step. No workflow has run, no spec task is ticked, nothing is committed beyond the first repository commit, and there is no application code. Every "Defined" above means the file exists and its script or JSON checks pass, and nothing more.
+- Hooks: see the 26 Nov block at the top for the log counts and what is seen live. Superseded text from 20 Nov removed: it said there was no application code and no ticked task; on 26 Nov application code exists and 226 tasks are ticked. Still unproven: that Kiro honours a blocking `Stop` result from `stop-gate`, `PostTaskExec`, and that a hook fires inside a workflow step. Every "Defined" in the table means the file exists and its script or JSON checks pass, and nothing more.
 - Writes made through the shell skip PreToolUse hooks; record any such write in the Kiro usage log section of `docs/devlog.md`.
 - Hooks fire only when the Kiro workspace root is `tatsuniya/`.
 

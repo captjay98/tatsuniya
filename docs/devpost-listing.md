@@ -1,0 +1,53 @@
+# Devpost listing (draft, 26 Nov 2026)
+
+Draft only. Placeholders to fill by the owner: [live URL], [repo URL], [video URL]. Every figure was measured on 26 Nov 2026 (see `docs/kiro-writeup.md`). Re-measure before pasting. Category: Costume Contest.
+
+## Project name
+Tatsuniya
+
+## Tagline
+Hausa night tales from 1913 and 1914, read beside their page scans, under a lamp that closes in.
+
+## Inspiration
+R. S. Rattray printed Hausa tales told by Malam Shaihu in 1913. A. J. N. Tremearne collected others in 1913 and 1914. The books are in the public domain, and the Hausa is printed in a spelling most readers today cannot read easily. We wanted the tales readable and the source visible: the modern spelling first, the printed page one tap away.
+
+## What it does
+- Seven tales, with more to come: *Auta da Dodo*, *Gizo and the Greedy Birds*, *The Lion and the Leopard*, *Dodo and the Magic Door*, *The Water of Ladi*, *The Man Who Cheated Death* and *The Baby-Witch Town*. 166 beats in all.
+- Each beat names its source page. The Source sheet shows the scan beside the text. The printed English and word notes sit alongside the Hausa.
+- The Hausa shown first is a **modern-Boko draft**: the print re-spelled, same words in the same order. No native Hausa reader has signed any of the seven tales yet, and the app says "Modern Boko draft".
+- Narration is a **synthetic voice (Gemini)**, one clip per beat. It is not a human narrator and not a reviewed reading. Word highlights are estimated from each clip's length; they are not aligned to the audio word by word.
+- The lamp follows your finger. Four levels (Gentle, Night, Full Dark, Nightmare) set how far the dark closes in; each tale has a dread budget, sound stays off until the first tap, and Gentle and Reduced Motion are one tap away. Violence in *The Baby-Witch Town* is told through darkness and sound and is never drawn.
+- Painted plates are labelled "AI-assisted art".
+- Offline once a tale is cached. No accounts, no analytics, no live checkout (a pricing page and a waitlist only).
+
+## How we built it with Kiro
+- Specs: 10 specs; 226 of 281 tasks ticked. Tasks are ticked only by a separate audit lane, and a hook refuses a tick that has not passed.
+- Hooks: 22 hook files; the runner reports 1450 of 1450 checks passed. `blocks.jsonl` holds 160 refused actions, most of them on the assistant's own shell commands, which shows the guard is strict. The shell guard can be bypassed; a hash manifest makes an edit visible after the fact.
+- Steering: 21 files, including an always-on honesty file (what we never claim) and a lessons checklist built from faults we hit.
+- Agents: 16 lanes. Builders and checkers are separate; the audit and review lanes are configured on a stronger model and never check their own work.
+- Gate: `npm run verify` ends `20 passed, 0 failed, 0 skipped` (1825 unit tests, 794 end-to-end, 5 on the built preview, 1076 script tests).
+- Full account, failures included: `docs/kiro-writeup.md`, `docs/kiro-usage-tracker.md`, `docs/devlog.md`.
+
+## Challenges
+- Lane reports that were false until we checked the disk; we now verify every claimed write.
+- Two lanes building at once, and stale builds, cost review rounds.
+- Narration hit a quota error (HTTP 429) and then a credit error (402) before the last tale finished.
+- A visual review found the FAQ saying no tale had a voice while five did; fixed and re-checked.
+
+## What is not done
+- No native Hausa review. Every tale is a draft.
+- No human narration.
+- The reader's visual review is not approved: two rounds, no blockers, six should-fix items open. The marketing pages' review is approved. Both are agent-checked, not human reviews.
+- Not deployed: the Cloudflare dry run reads 497 files and lists its bindings. No live checkout.
+- An independent tale audit is recorded for *Auta da Dodo* only; the other six pass the tale checker (0 faults) and the full gate.
+
+## Built with
+TanStack Start, React, Cloudflare Workers and D1 (dry run only), Vite, Vitest, Playwright, Gemini text-to-speech (`gemini-3.8-flash-tts`) and Gemini image tools for plates, Kiro (specs, steering, hooks, agents, a power, MCP for documentation lookups).
+
+## Credits
+Tales told by Malam Shaihu and translated by R. S. Rattray, *Hausa Folk-Lore, Customs, Proverbs, Etc.* (1913). Collected by A. J. N. Tremearne, *Hausa Superstitions and Customs* (1913) and *Hausa Folk-Tales* (1914). Scans from the Internet Archive. Code under the MIT licence.
+
+## Links
+- Live: [live URL]
+- Repository: [repo URL]
+- Video: [video URL]

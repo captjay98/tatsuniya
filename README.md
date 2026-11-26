@@ -1,23 +1,33 @@
 # Tatsuniya
 
 **1913–1914 Hausa night tales, read beside their archival page scans under lamplight that closes in as the tale darkens.**  
-Kiroween 2026 — **Costume Contest** entry. MIT licence.
+Kiroween 2026, Costume Contest entry. MIT licence. State of this file: 26 Nov 2026 (numbers measured that day; see `docs/kiro-writeup.md`).
 
-Tatsuniya is an offline-first progressive web reader for the unabridged Hausa folklore collected by R. S. Rattray (from Malam Shaihu, 1913) and A. J. N. Tremearne (1914). Every beat links to its printed primary-source page scan, pairs Modern Boko Hausa with English and word notes, plays Hausa narration, and tracks atmospheric intensity through a calibrated **dread budget** with full `Gentle` and `prefers-reduced-motion` safety controls.
+Tatsuniya is an offline-first progressive web reader for Hausa folk-tales collected by R. S. Rattray (told by Malam Shaihu, 1913) and A. J. N. Tremearne (1913 and 1914). Each beat names its printed source page; the Source sheet shows the scan beside the text. The reader pairs a modern-Boko Hausa draft with the printed 1913–1914 Hausa, the printed English and word notes, plays a synthetic voice (Gemini), and moves the lamp, silence and sound with a per-tale **dread budget** (levels Gentle, Night, Full Dark, Nightmare). Gentle and Reduced Motion are one tap away.
 
-## Launch Scope
-- **Seven launch tales** (five late-night horror tales and two gentle tales, with more to come): *Auta da Dodo*, *Gizo and the Greedy Birds*, *The Lion and the Leopard*, *Dodo and the Magic Door*, *The Water of Ladi*, *The Man Who Cheated Death*, and *The Baby-Witch Town*.
-- **Surfaces:** Shelf, Lamplight Reader, Source View (1913–1914 scan beside text), Wordbook, Classroom Packet & Exam Mode, `/judges` (90-second path), and offline PWA support.
+## What exists today (26 Nov 2026)
+- **Seven launch tales, compiled** (more to come): *Auta da Dodo*, *Gizo and the Greedy Birds*, *The Lion and the Leopard*, *Dodo and the Magic Door*, *The Water of Ladi*, *The Man Who Cheated Death*, *The Baby-Witch Town*. 166 beats in all, and each beat has a synthetic-voice clip (`public/audio/<tale>/manifest.json`, 166 entries).
+- **Voice:** "synthetic voice (Gemini)", model `gemini-3.8-flash-tts`. It is not human narration and not a reviewed reading. Word highlights are **duration-estimated** from each clip's length (`retimeWords` in `scripts/wire-audio.mjs`); they are not forced-aligned.
+- **Plates:** painted plates are labelled "AI-assisted art".
+- **Hausa text:** every tale is a **"Modern Boko draft"**: `review.needsNativeReview` is `true` in all seven tale files, and **no native Hausa reader has signed any of them**. The print transcripts are "agent-checked" against the scans, not human-proofread.
+- **Checks:** `node scripts/verify-tales.mjs` read 8 files, 0 faults, 1 warning (`dodo-magic-door` has 1 scene). The independent `tale-auditor` lane recorded PASS rows in `docs/RUN-LEDGER.json` for `auta-dodo` only (3 batch rows); the other six tales have the `verify-tales` result and no separate auditor row there.
+- **Gates:** `npm run verify` on 26 Nov: 20 steps passed, 0 failed, 0 skipped (1825 unit tests, 794 e2e, 5 e2e-preview, 1076 script tests). Visual gate d41-marketing-r1: APPROVED. Visual gate d41-reader-r1: NOT APPROVED after 2 rounds (no blockers; should-fix items F3, F5b, F6, F7, F9, F10 open). Both are agent-checked, not human reviews.
+- **Deploy:** `npx wrangler deploy --dry-run` reads 497 assets and lists the D1 and rate-limit bindings. **It is not deployed.** No live URL exists yet.
 
-## Honesty Standards
-- No AI-written or AI-"improved" folklore text: every tale comes verbatim from the 1913–1914 public-domain editions with exact page citations.
-- A transcript is marked `"proofread"` only with a named human reviewer and matching SHA-256 hash; agent checks are labelled `"agent-checked"`.
-- Every voice track is explicitly labelled `"human narration"`, `"synthetic voice (Spitch)"`, or absent.
-- Painted plates are explicitly labelled `"AI-assisted"`.
+## Surfaces
+Shelf, Lamplight Reader, Source sheet, Wordbook, class packet and Exam mode, `/judges` (90-second path), pricing page and waitlist (no live checkout), an installable offline PWA. No accounts.
+
+## Honesty standards
+- No AI-written or AI-"improved" folklore text. Tale text is copied from the transcript; the sources are public-domain editions; `ha` re-spells the print and changes no word.
+- A human check of a transcript needs a named record; an agent check is called "agent-checked". "Complete" needs a named native Hausa reviewer and a matching `haSha256`; none exists.
+- A voice is "human narration", "synthetic voice (Gemini)" or absent. No tale carries human narration.
+- Hooks: a hook is said to have fired only where `.kiro/hooks/logs/blocks.jsonl` or `sessions.jsonl` shows it. Workflows are said to have run only where a run id is in `docs/RUN-LEDGER.json`.
 
 ## Built with Kiro
-- **Specs & steering:** `.kiro/specs/` (10 specs), `.kiro/steering/` (20 domain/safety rules), `.kiro/hooks/` (22 fail-closed hooks enforcing provenance, dread budget, audio labelling, and tick gating), `.kiro/agents/` (16 lanes), `.kiro/workflows/` (8 workflows), and `powers/tatsuniya/`.
-- **Docs:** [docs/kiro-writeup.md](docs/kiro-writeup.md), [docs/kiro-usage-tracker.md](docs/kiro-usage-tracker.md), [docs/devlog.md](docs/devlog.md), [docs/interfaces.md](docs/interfaces.md).
+Specs (`.kiro/specs/`, 10), steering (`.kiro/steering/`, 21 files), hooks (`.kiro/hooks/`, 22 hook files), agents (`.kiro/agents/`, 16), workflows (`.kiro/workflows/`, 8), skills (`.kiro/skills/`, 21) and a power (`powers/tatsuniya/`). Counts were read with `ls` on 26 Nov. See [docs/kiro-writeup.md](docs/kiro-writeup.md), [docs/kiro-usage-tracker.md](docs/kiro-usage-tracker.md), [docs/devlog.md](docs/devlog.md), [docs/interfaces.md](docs/interfaces.md).
+
+## Sources
+Rattray, *Hausa Folk-Lore, Customs, Proverbs, Etc.* (1913), tales told by Malam Shaihu; Tremearne, *Hausa Superstitions and Customs* (1913) and *Hausa Folk-Tales* (1914). Scans from archive.org (public domain).
 
 ## Licence
-Licensed under the [MIT License](LICENSE).
+Code and docs: [MIT](LICENSE). The 1913–1914 sources are in the public domain. Plates and synthetic audio carry their own tool terms, recorded in `art/briefs/` and `public/audio/*/manifest.json`; commercial-use terms for plates are not confirmed.

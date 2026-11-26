@@ -1,71 +1,92 @@
 # How Tatsuniya was built with Kiro
 
-**Skeleton, not the submission text.** Kiroween 2026, Costume Contest entry. Every sentence below points at a file, a log line or a command you can run, and was read on 17 Nov 2026. Anything that needs a live Kiro session is marked `FILL` and stays empty until a log shows it (no evidence, no sentence). The per-feature table is `docs/kiro-usage-tracker.md`; the record, failures included, is `docs/devlog.md`. Build with the `kiro-writeup` skill (`.kiro/skills/kiro-writeup/SKILL.md`).
+Kiroween 2026, Costume Contest entry. State: **26 Nov 2026** (`date` printed `Thu Nov 26 15:02:46 WAT 2026`). Every number below was measured that day by the command written beside it. Where evidence is missing the text says so. The per-feature table is `docs/kiro-usage-tracker.md`; the record, failures included, is `docs/devlog.md`. This is a draft for the Devpost and README write-up, not the submission text.
 
 ## The project
 
-An offline-first, bilingual Hausa/English shadow-theater reader and scholarly edition of public-domain folk-tales (seven at launch, three more as stretch, D22) from Rattray (1913) and Tremearne (1913, 1914). Planned on TanStack Start; **no application code exists yet**: `src/` is absent. Source plans: `docs/product-and-architecture-plan.md` and `docs/build-plan.md`; since this pass the specs win on conflict (`docs/HANDOVER.md`, open decision pending owner confirmation).
+An offline-first, bilingual Hausa/English reader of Hausa folk-tales from Rattray (1913, told by Malam Shaihu) and Tremearne (1913, 1914). Built on TanStack Start with a Cloudflare Worker for two public writes (waitlist, mistake report). Application code exists (`src/`, `public/`, `scripts/`). Seven launch tales are compiled; more are to come.
+
+## Measured state
+
+| What | Number | Command |
+|---|---|---|
+| Gate | 20 passed, 0 failed, 0 skipped | `npm run verify` (last line `verify: 20 passed, 0 failed, 0 skipped`) |
+| Unit tests | 200 files, 1825 passed | `vitest run` step of `npm run verify` |
+| End-to-end | 794 passed | `playwright test` step |
+| End-to-end, built preview | 5 passed | `playwright test -c playwright.preview.config.ts` step |
+| Script tests | 1076 pass, 0 fail, 0 skipped | `node --test scripts/tests/*.test.mjs` step |
+| Tale check | 8 files, 0 faults, 1 warning | `node scripts/verify-tales.mjs` (warning: `dodo-magic-door` has 1 scene) |
+| Hook runner | 1450/1450 checks passed | `node .kiro/hooks/tests/run.mjs` |
+| Spec tasks | 226 ticked, 55 open | `grep -cE` per spec file; the last `sessions.jsonl` row also reads `ticked 226, open 55` |
+| Hook blocks logged | 160 lines in `blocks.jsonl` (158 at the start of this pass; two more `protect-kiro` blocks came from this pass's own shell commands) | `wc -l .kiro/hooks/logs/blocks.jsonl` |
+| Hook session rows | 1060 lines, 798 distinct session ids | `wc -l` and `grep -o '"session":"[^"]*"' ... \| sort -u \| wc -l` on `sessions.jsonl` |
+| Commits | 92 on `autopilot/run-1`; 41 from 24 Nov to 26 Nov (21f3832 to d74891e) | `git log --oneline \| wc -l`; `git log --since=2026-11-24 --oneline \| wc -l` |
+| Cloudflare | dry run reads 497 files, 1634.37 KiB (393.97 KiB gzip), lists `DB` and `WRITE_LIMITER`; **not deployed** | `npx wrangler deploy --dry-run` |
+
+Open tasks by spec (grep over each spec's task list): class-packet-and-exam-mode 12 ticked, 2 open; corpus-and-tale-pipeline 31, 24; deploy 16, 3; fright-engine 22, 2; interfaces 24, 0; judges-tour-and-pricing 10, 2; library-offline-pwa 18, 2; marketing-site 34, 6; reader-engine 36, 3; tatsuniya (umbrella) 23, 11.
+
+## The seven tales (from `public/data/tales/*.json` and `public/audio/*/manifest.json`)
+
+| Tale | Beats | Scenes | Beats with audio | Fright level | `needsNativeReview` | Status field |
+|---|---|---|---|---|---|---|
+| `auta-dodo` | 16 | 5 | 16 | full-dark | true | retelling-draft |
+| `gizo-greedy-birds` | 10 | 6 | 10 | gentle | true | retelling-draft |
+| `lion-leopard` | 10 | 5 | 10 | gentle | true | retelling-draft |
+| `dodo-magic-door` | 16 | 1 | 16 | full-dark | true | retelling-draft |
+| `water-of-ladi` | 19 | 5 | 19 | night | true | retelling-draft |
+| `cheated-death` | 50 | 7 | 50 | full-dark | true | retelling-draft |
+| `baby-witch-town` | 45 | 7 | 45 | full-dark | true | retelling-draft |
+
+- 166 beats, 166 with audio. Every manifest says: "Synthetic voice (Gemini). Not human narration. Not a reviewed reading." (model `gemini-3.8-flash-tts`, two voice ids across the tales).
+- Word highlights were retimed from each clip's real duration (`retimeWords`, written red first; commit 697ce7a). That is **duration-estimated**, not forced alignment.
+- `review.by` is `null` in all seven files. No native Hausa reviewer has signed any tale. The print transcripts are labelled "agent-checked (agent-vision)", not human-proofread. Five review packs exist in `docs/review-packs/` (`auta-dodo`, `baby-witch-town`, `cheated-death`, `gizo-greedy-birds`, `lion-leopard`); none is a signed review.
+- Independent audit: `docs/RUN-LEDGER.json` holds three `tale-auditor` PASS rows, all for `auta-dodo` (batches `s4-auta-dodo`, `s4-auta-dodo-narration`, `s4-auta-dodo-narration-gemini`). For the other six tales the evidence is `verify-tales` (0 faults) and the verify gate, not a separate auditor row. This write-up does not say they were independently audited.
+- `baby-witch-town` narration first hit HTTP 429 and then 402 on 26 Nov (manifest recorded the failed beats, commit bf9fc04); a later run completed 45 of 45 (commit f091f17).
+
+## Visual gates (D41, agent-checked, not human reviews)
+
+- `docs/evidence/visual/ui-d41-reader-r1-verdict.md`: no blockers at pass 2; `GATE d41-reader-r1: NOT APPROVED after 2 rounds, findings listed: F3, F5b, F6, F7, F9, F10 (should-fix, no blockers).` F8 (vibration checkbox) is "fixed in code, unconfirmed by eye". The first-pass findings were fixed in commit b564327; the visual re-review is the file above.
+- `docs/evidence/visual/ui-d41-marketing-r1-verdict.md`: `GATE d41-marketing-r1: APPROVED`, with should-fix items S-1, S-2, S-3, S-5, S-6, S-7 and not-seen N-1, N-2 logged. Its first round found one blocker (the FAQ said no tale had a voice); it was fixed with a red test and re-captured.
 
 ## Specs
 
-- `.kiro/specs/`: nine specs, each with `requirements.md`, `design.md` and `tasks.md` (`ls .kiro/specs/*/` shows 27 files). The umbrella `tatsuniya` and `reader-engine`, `fright-engine`, `corpus-and-tale-pipeline`, `library-offline-pwa`, `class-packet-and-exam-mode`, `judges-tour-and-pricing`, `deploy`, `interfaces`.
-- Counted now: `grep -cE '^\s*- \[ \]' .kiro/specs/*/tasks.md` sums to 147 open (143 on 17 Nov, plus four plays' tasks on 18 Nov); `'- \[x\]'` sums to 0 ticked. The honest total is **0 of 147**.
-- Contradictions found while writing: `docs/spec-issues.md`, 50 entries (TATSU-SI-1 to SI-50), for example SI-1 (the dual-text decision recorded two opposite ways) and SI-3 (`haSha256` computed two ways).
-- Traceability: `node scripts/traceability.mjs --check` prints `traceability.md is current`. FILL: ticked-task share after the build starts.
-
-## Interfaces
-
-`docs/interfaces.md` (18 sections) and the `interfaces` spec list every boundary with shapes, errors, owner and implementing task. Here the interface document is written before any code.
+`ls .kiro/specs` shows 10 specs (the umbrella `tatsuniya`, `reader-engine`, `fright-engine`, `corpus-and-tale-pipeline`, `library-offline-pwa`, `class-packet-and-exam-mode`, `judges-tour-and-pricing`, `deploy`, `interfaces`, `marketing-site`). Tasks are ticked only by the independent `task-auditor` lane after a green gate (the `tick-gate` hook enforces it; 7 `tick-gate` blocks are in `blocks.jsonl`). Contradictions found while writing: `docs/spec-issues.md` (73 distinct `TATSU-SI-` ids).
 
 ## Steering
 
-19 files in `.kiro/steering/`, four inclusion modes: always 5, fileMatch 8, auto 4, manual 2 (list in the tracker). FILL: one moment a steering rule changed an agent's output, with evidence. None is recorded.
+21 files in `.kiro/steering/` (`ls`). `lessons-learned.md` is a checklist of rules from faults that were rejected or fixed (for example UI-1, a notice inside `#stage-viewport` took no taps and timed out 70 e2e tests). One recorded moment where honesty showed up in output: on 26 Nov the d41-marketing-r1 visual review found the FAQ saying no tale has a voice while five carried "synthetic voice (Gemini)"; it was fixed red first (`docs/devlog.md`, 26 Nov entry). That was caught by the visual-review lane; I cannot show that a steering file loading caused it.
 
 ## Hooks
 
-- 21 hook files, 24 scripts, 13 rule directories of violating and compliant fixtures. `node .kiro/hooks/tests/run.mjs` prints `1132/1132 checks passed.`
-- Guards (PreToolUse, fail closed, exit 2): fright budget, silence check, reduced-motion fallback, provenance lock, no AI-written plot text, no external requests, self-hosting, bundle budget, 44 px targets, secrets, secret reads, `protect-kiro`, `tick-gate`.
-- Lifecycle: `stop-gate` (retry cap 3), `session-log`, `devlog-auto`, `build-state`, `session-rules`, reminders, `post-task-verify`.
-- Limit stated plainly: the shell guard of `protect-kiro` matches text and can be bypassed; the SHA-256 `manifest.lock` makes an edit visible at the end of a turn and does not prevent it (`docs/hook-patches.md`, "Honest limits").
-- **Real blocks: 13 lines in `.kiro/hooks/logs/blocks.jsonl` at 03:11 UTC on 20 Nov 2026 (count with `wc -l` again before publishing).** Three `no-secret-read` blocks were false positives (the words ".env files" inside a script body or a diagnostic command), ten `protect-kiro` blocks stopped commands that named `.kiro/hooks` or a spec `tasks.md` next to an interpreter, most of them read-only. Quote the lines verbatim from the file; say plainly that every one was a block on the assistant's own shell commands, not on a bad tale or a leaked secret, and that they show the guard is strict, sometimes too strict (owner patch 9 addresses the first kind).
+- 22 hook files in `.kiro/hooks/`. Runner: `1450/1450 checks passed.`
+- `blocks.jsonl` has 160 lines: `protect-kiro` 134, `tick-gate` 7, `no-secret-read` 7, `a11y-min-target` 4, `reduced-motion-fallback` 3, `stop-gate` 2, `audio-label` 1, `fright-budget` 1, `guard-secrets` 1 (counted with `grep -o '"hook":"[^"]*"' | sort | uniq -c`). Most of the `protect-kiro` and `no-secret-read` blocks refused the assistant's own shell commands that named a protected path; they show the guard is strict, sometimes too strict, not that a bad tale or a leaked secret was caught.
+- `sessions.jsonl` is the proof of the `Stop` hook (`session-log`) firing: 1060 rows.
+- Limits, said plainly: the `protect-kiro` shell guard matches command text and can be bypassed; the SHA-256 `manifest.lock` makes an edit visible at the end of a turn and does not prevent it. A passing runner proves the scripts, not that Kiro fired them. Not proven: that Kiro honours a blocking `Stop` result from `stop-gate`, and that a hook fires inside a workflow step.
 
 ## Agents, skills, workflows, power
 
-- Thirteen agents, all validating with exit 0 on 18 Nov (`docs/evidence/agent-list.txt` lists the first nine), including an independent `task-auditor` and `tatsuniya-reviewer` and the four play agents `narration-pipeline`, `tatsuniya-qa`, `device-dogfood`, `provenance-checker`. None has run.
-- Fifteen skills; `powers/tatsuniya/` carries fourteen portable ones and was reinstalled with `kiro-cli powers install` on 18 Nov (`Updated power "tatsuniya"`, `diff -r` identical, `docs/evidence/power-install.txt`). Not published.
-- Five workflows (`narrate-a-tale` added), none run. FILL: a run record after one runs.
+- 16 agents (`ls .kiro/agents`), 21 skills, 8 workflows, one power (`powers/tatsuniya/`, installed locally, not published). Builders run on `auto`; the `tale-auditor`, `task-auditor`, `visual-reviewer` and `tatsuniya-reviewer` lanes are configured on `claude-opus-5.5` and never audit their own work.
+- `docs/RUN-LEDGER.json` contains 70 distinct workflow run ids (`grep -o 'wf_[a-f0-9]\{16\}' | sort -u`) and 25 recorded verdict rows. A workflow counts as run only where its id is there; I did not open every run's output, and the ledger's own stages read S0 to S3 done, S4, S7 and S8 running, the rest pending, because the run was not closed out.
+- Failures recorded in the devlog: lane reports that were false until an on-disk check caught them; stale `dist/` builds and two lanes building at once; workflow recipes where a failed audit did not stop later steps; the Gemini 429 then 402 on narration.
 
 ## MCP
 
-Five servers in `.kiro/settings/mcp.json`: three enabled (`playwright`, `context7`, `cloudflare-docs`), two disabled (`aws-docs`, `semgrep`), with reasons in `.kiro/steering/mcp-and-tools.md`. FILL: what each was used for in a session; today, none was used from Kiro. Tatsuniya ships no product MCP server.
+`.kiro/settings/mcp.json`: `playwright`, `context7` and `cloudflare-docs` enabled (3 rows in `kiro-ready`). The product has no MCP server and no AI endpoint at runtime.
 
-## Property tests and the tale pipeline
+## What was not done in Kiro, and what did not work
 
-Each design property becomes a test named in `tasks.md`. Built: none. The only running code is `scripts/check-tale-sync.mjs` (`PASS check-tale-sync: inline===JSON ... Hausa coverage=404/404 (100.0%)`) and the mock reader under `mocks/theater/`.
+- Hausa review: not done. No native reader has signed a tale; `needsNativeReview` is `true` everywhere.
+- Human narration: none exists. The voice is synthetic.
+- Forced alignment: not done; word timing is duration-estimated.
+- Deploy: not done. The dry run is ready; there is no live URL and no live checkout.
+- Reader visual gate: not approved (six should-fix items open).
+- Workflows: ledger ids exist, but this pass did not re-read their outputs. CI on a remote: never run (no remote).
+- `npm run verify` evidence files under `docs/evidence/` are gitignored, so they are on disk but not in a commit.
+- A hook-runner step in `kiro-ready` reports 1 of 2 `references` rows passing (`node scripts/kiro-ready.mjs` section printed inside `npm run verify`); the gate still exits 0.
 
-## What was done outside Kiro, and what did not work
+## Answers to the judges' likely questions (evidence only)
 
-- The `.kiro` layer was written by assistant sessions in workflow steps, not by Kiro agents (`docs/devlog.md` (section Kiro usage log)).
-- Failures recorded in the devlog: a 109-FAIL red run before the hook scripts existed; `kiro-ready.mjs` rejecting correct hooks and MCP entries until patched; a generator that appended an agent limits block twice; a devlog whose header was split by a misplaced entry.
-- Not done: live hook evidence, an agent run, a workflow run, a ticked task, CI on a remote, native Hausa review, a human narrator, deployment.
-
-## The four plays (18 Nov 2026)
-
-Four pieces of work that pair a Kiro skill and agent with a real script. Each script was run by an assistant session, not by the Kiro agent; no agent has run.
-
-- Narration (Spitch): `scripts/narrate.mjs`, 22 tests pass today (22 recorded first, 20 in a mid-pass re-run after the licence-warning tests went, 22 after three licence-gate tests were added; the removal is inferred from the file, not from history), dry run on the mock tale printed 6 beats, 1977 characters, about 167 s. **No live narration run is recorded in this repo**; the licence gate named in earlier versions of this line was removed on 17 Nov 2026 by owner decision, and `scripts/narrate.mjs` still routes real output to `build/narration-review/` because it reads the deleted file (TATSU-SI-54). No audio exists, so there is no duration, alignment or listening score. Evidence: `docs/evidence/narrate-red.txt`, `docs/evidence/narrate-run.txt`.
-- Browser QA: `scripts/qa-matrix.mjs`, 36 combinations on the two mocks. First run PASS 414, FAIL 6, UNVERIFIED 36; after one mock fix (`.step-dot` 24 to 44 px) PASS 420, FAIL 0, UNVERIFIED 36 (`#player-bar` and `#threshold-gate` are absent from the mock). It drove playwright-core 1.65.0 directly; the Playwright MCP server was not called. Evidence: `docs/evidence/qa/`.
-- Android dogfood: agent-device 0.21.36 on a `Pixel_5` emulator (Android 11, Chrome 91). The theater mock rendered blank at 360x640 because `100dvh` has no fallback in Chrome 91 (FAIL); with an injected fallback it still painted black (UNVERIFIED); 31 `.sub-word` taps are under 44 px; compare mock loads. No real phone, no frame rate. Evidence: `docs/evidence/device/README.md`.
-- Provenance: `scripts/check-provenance.mjs` against the public archive.org OCR, 13 tests pass, `--all` printed `TOTAL PASS 19  WARN 1  FAIL 1  UNCITED 82  LOW 10  BLOCKED 0`. The FAIL: the `auta-dodo` English last sentence is on p. 412, outside cited pp. 408-410. Evidence: `docs/evidence/provenance/all.txt`.
-
-## Answers to the judges' questions (drafted only from evidence)
-
-- **Which Kiro surface, and how they differ.** Kiro CLI 3.4.0 is the surface with evidence: `kiro-cli agent list`, `agent validate`, `powers install`, `mcp list` (`docs/evidence/agent-list.txt`, `docs/evidence/power-install.txt`). TODO: the IDE, Web and Crew surfaces have no evidence in this repository; write nothing about how they differ until a session is recorded.
-- **Custom agents.** Thirteen JSON agents with deny rules for `.env*`, keys and raw audio, and deny rules for commit and push; separate builder, auditor and reviewer lanes. All validate. TODO: no agent run is recorded, so the permission rules are untested.
-- **Hooks.** 21 hook files, 22 entries, 13 rule directories of fixtures; last full runner result recorded was `1132/1132 checks passed.` (17 Nov). On 18 Nov `node scripts/kiro-ready.mjs` printed `PASS 157 FAIL 1 MANUAL 3 PLANNED 10`, `NOT READY`; the one FAIL is the hook runner reporting `guard-secrets violating env-file.txt` exiting 0 in three payload shapes, cause not found (see `docs/HANDOVER.md`). TODO: no hook has been seen firing inside Kiro (`blocks.jsonl` absent).
-- **Spec-driven versus vibe coding.** Nine specs, 64 requirement headings, 147 tasks, traceability check current, 0 ticked. The four plays were scripts written red first (narration: `docs/evidence/narrate-red.txt`), but not through `/spec run`. TODO: the share of work done by spec execution is zero until a task is ticked.
-- **Steering.** 19 files in four inclusion modes. TODO: no recorded moment where a steering rule changed an agent's output.
-- **MCP.** Five servers configured, three enabled. None was used from a Kiro session (`.kiro/steering/mcp-and-tools.md`). Tatsuniya has no product MCP server.
-- **Property-based testing, and what it caught.** TODO: none. Properties are named in the specs (133 in `docs/traceability.md`); no property test exists because no application code exists. The unit tests of the plays caught one defect in the first narration run (a tale lookup matching the file name instead of the JSON `id`), found by running the script rather than by a property test.
-- **Powers.** One power, `tatsuniya`, 14 skills, installed and reinstalled locally, not published. TODO: no recorded session in which one of its skills was loaded by Kiro.
-- **Third-party tooling.** Spitch (blocked, no key used), playwright-core 1.65.0, agent-device 0.21.36 with the Android SDK emulator, archive.org OCR files over plain HTTP, Context7 4.7.3 (probed only).
+- **Which Kiro surface.** Kiro CLI; the sessions are in `sessions.jsonl`. No IDE, Web or Crew evidence exists in this repo, so nothing is claimed about them.
+- **Spec-driven versus ad hoc.** 226 of 281 tasks ticked across 10 specs, ticked only through the audit lane and the `tick-gate` hook.
+- **Property tests.** Property files exist under `tests/property/` and are part of the 1825 unit tests; what each caught is in the devlog, not summarised here.
+- **Third-party tooling.** Gemini TTS (`gemini-3.8-flash-tts`) for narration, Gemini image models for plates (`scripts/render-plate.mjs`, and the `agy` CLI for some; tool and model per plate are in `art/briefs/`; commercial-use terms are not confirmed there), Playwright, archive.org scans over plain HTTP, Cloudflare Workers and D1 (dry run only).
