@@ -7,6 +7,7 @@ import { FaqPage, faqEntries, faqJsonLd } from "../../src/lib/marketing/FaqPage"
 import { SHELF_ENTRIES } from "../../src/lib/shelf-data";
 import { PREVIEWS } from "../../src/lib/marketing/TalePreview";
 import { SOURCE_ROWS, PRIVACY } from "../../src/lib/sources/sources-data";
+import { NARRATION_NONE } from "../../src/lib/sources/tale-sources.js";
 import { FREE_TIER } from "../../scripts/lib/catalogue.mjs";
 import { checkHtml } from "../../src/content/marketing/lib/label-guard";
 
@@ -125,7 +126,7 @@ describe("review S-5, S-6, S-9 of marketing-site 6.x: the answers count what exi
   it("'Who reads the tales aloud?' counts launch tales only, and counts a voice on a launch tale", () => {
     const stretch = SHELF_ENTRIES.find((e) => e.launch !== "locked")!;
     const launchSlug = launch[0]!.slug;
-    const withVoice = (slug: string) => SOURCE_ROWS.map((r) => (r.slug === slug ? { ...r, audio: "Synthetic voice (test)" } : r));
+    const withVoice = (slug: string) => SOURCE_ROWS.map((r) => ({ ...r, audio: r.slug === slug ? "Synthetic voice (test)" : NARRATION_NONE }));
     expect(faqEntries(SHELF_ENTRIES, PREVIEWS, withVoice(stretch.slug)).find((e) => e.q === "Who reads the tales aloud?")!.a).toMatch(/^No tale has a voice yet/);
     const a = faqEntries(SHELF_ENTRIES, PREVIEWS, withVoice(launchSlug)).find((e) => e.q === "Who reads the tales aloud?")!.a;
     expect(a).toContain(`1 of ${launch.length} launch tales have a voice`);

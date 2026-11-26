@@ -28,6 +28,9 @@ describe("narration line from tale data (SF-4)", () => {
     expect(narrationLine(BADGE_SYNTHETIC)).toMatch(/synthetic/i);
     expect(narrationLine(BADGE_PREVIEW)).toBe(NARRATION_NONE);
   });
+  it("a Gemini-badged tale is a synthetic voice, never none (d41-marketing-r1 B-1)", () => {
+    expect(narrationLine("Text + synthetic audio (Gemini)")).toMatch(/synthetic voice/i);
+  });
 
   it("auta-dodo has no audio, so its line is none", () => {
     expect(taleSourceFacts(auta).audio).toBe(NARRATION_NONE);
