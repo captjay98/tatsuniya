@@ -252,9 +252,18 @@ config/fright.json {                               // read by the compiler and t
   maxIntensity: 1,              // [0, 1]; the reader may only lower it
   levelThresholds: { nightmare: 0.9, fulldark: 0.5, night: 0.2 },   // below night only Gentle remains (D19 starting values)
   ceilings: { peakThreshold: 4, maxPeaks: 3, maxTotalScore: 18, minRecoverySeconds: 8, maxVibrationPulses: 2 },   // D19 starting values
+  levelScoreCap: { gentle: 0, night: 3, fulldark: 4, nightmare: 5 },   // highest scare score each level lets through (FRIGHT-R9.2)
   firstRunLevel: "night",       // D16 (closes TATSU-SI-24): the first-ever open starts at the lower of this and the tale's level; owner-changeable
   idleSweepSeconds: 4, lampOutMs: 2500, maxDroppedWords: 3, ambientFloor: 0.18,
+  silenceMs: 900, narrowDread: 0.7, creepDread: 0.5, creepBaseRate: 0.025, creepUnlitFactor: 1.35, creepLitBackoff: 4,   // lamp and creep tuning
+  quietStartShare: 0.2, recoveryBeats: 2, fastReadingWps: 4,
+  heartbeat: { minBpm: 50, maxBpm: 140 },
   topLevelEnabled: true         // false hides Nightmare everywhere (D15)
+}
+config/reader.json {                               // read by the reader layout (READ-R19); shares of the viewport height
+  plateShare: { reading: 0.4, listening: 0.5, immersive: 0.5 },
+  chromeShare: 0.5, textBlockShare: 0.45, ambientFloor: 0.05, idleSweepSeconds: 4,
+  phone: { maxWidth: 480, headerHeight: 48, provenanceHeight: 24, playerBarHeight: 56, targetMin: 44 }
 }
 config/voices.json {                               // read by scripts/narrate.mjs; the one place that maps providers, voices, roles and tales (D17, D26, D30, D32; TATSU-SI-61)
   providers: ["gemini", "spitch", "fake"],         // order = fallback order; the first is the default provider (D26). --provider overrides. fake is for tests only
