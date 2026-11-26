@@ -17,7 +17,7 @@
       },
       "frightLevel": "full-dark",
       "status": "retelling-draft",
-      "audioBadge": "Text preview",
+      "audioBadge": "Text + synthetic audio (Gemini)",
       "provenanceLabel": "Modern Boko draft",
       "launch": "locked",
       "order": 1,
@@ -31,7 +31,7 @@
         "marriage/wives",
         "death"
       ],
-      "packBytes": 901991
+      "packBytes": 906825
     },
     {
       "id": "gizo-greedy-birds",
@@ -58,7 +58,7 @@
       "contentNotes": [
         "death"
       ],
-      "packBytes": 485691
+      "packBytes": 486869
     },
     {
       "id": "lion-leopard",
@@ -85,7 +85,7 @@
       "contentNotes": [
         "killing"
       ],
-      "packBytes": 507903
+      "packBytes": 508756
     },
     {
       "id": "dodo-magic-door",
@@ -114,7 +114,7 @@
         "eating people",
         "marriage/wives"
       ],
-      "packBytes": 709738
+      "packBytes": 711344
     },
     {
       "id": "water-of-ladi",
@@ -142,7 +142,7 @@
         "eating people",
         "death"
       ],
-      "packBytes": 1319411
+      "packBytes": 1322278
     },
     {
       "id": "cheated-death",
@@ -173,7 +173,7 @@
         "marriage/wives",
         "death"
       ],
-      "packBytes": 2189006
+      "packBytes": 2193034
     },
     {
       "id": "baby-witch-town",
@@ -191,7 +191,7 @@
       },
       "frightLevel": "full-dark",
       "status": "retelling-draft",
-      "audioBadge": "Text preview",
+      "audioBadge": "Text + synthetic audio (Gemini)",
       "provenanceLabel": "Modern Boko draft",
       "launch": "locked",
       "order": 7,
@@ -202,7 +202,7 @@
         "beating",
         "death"
       ],
-      "packBytes": 747962
+      "packBytes": 3093139
     },
     {
       "id": "goat-hyena",

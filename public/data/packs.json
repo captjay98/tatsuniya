@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packs": {
     "auta-dodo": {
-      "bytes": 911188,
+      "bytes": 1741828,
       "files": [
         {
           "url": "/art/auta-dodo/compound.avif",
@@ -47,8 +47,104 @@
           "lazy": false
         },
         {
+          "url": "/audio/auta-dodo/01.synthetic.opus",
+          "bytes": 57982,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/02.synthetic.opus",
+          "bytes": 68162,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/03.synthetic.opus",
+          "bytes": 41149,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/04.synthetic.opus",
+          "bytes": 47099,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/05.synthetic.opus",
+          "bytes": 23275,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/06.synthetic.opus",
+          "bytes": 57882,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/07.synthetic.opus",
+          "bytes": 65238,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/08.synthetic.opus",
+          "bytes": 55511,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/09.synthetic.opus",
+          "bytes": 78634,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/10.synthetic.opus",
+          "bytes": 64271,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/11.synthetic.opus",
+          "bytes": 74505,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/12.synthetic.opus",
+          "bytes": 26777,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/13.synthetic.opus",
+          "bytes": 58826,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/14.synthetic.opus",
+          "bytes": 26274,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/15.synthetic.opus",
+          "bytes": 31976,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/auta-dodo/16.synthetic.opus",
+          "bytes": 48245,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
           "url": "/data/tales/auta-dodo.json",
-          "bytes": 70982,
+          "bytes": 75816,
           "kind": "json",
           "lazy": false
         },
@@ -85,7 +181,7 @@
       ]
     },
     "baby-witch-town": {
-      "bytes": 2126375,
+      "bytes": 4801636,
       "files": [
         {
           "url": "/art/baby-witch-town/s1.avif",
@@ -130,8 +226,278 @@
           "lazy": false
         },
         {
+          "url": "/audio/baby-witch-town/01.synthetic.opus",
+          "bytes": 62709,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/02.synthetic.opus",
+          "bytes": 44881,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/03.synthetic.opus",
+          "bytes": 42181,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/04.synthetic.opus",
+          "bytes": 54354,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/05.synthetic.opus",
+          "bytes": 35193,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/06.synthetic.opus",
+          "bytes": 78245,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/07.synthetic.opus",
+          "bytes": 84498,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/08.synthetic.opus",
+          "bytes": 35516,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/09.synthetic.opus",
+          "bytes": 30144,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/10.synthetic.opus",
+          "bytes": 28494,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/11.synthetic.opus",
+          "bytes": 40742,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/12.synthetic.opus",
+          "bytes": 68710,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/13.synthetic.opus",
+          "bytes": 73230,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/14.synthetic.opus",
+          "bytes": 72060,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/15.synthetic.opus",
+          "bytes": 85470,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/16.synthetic.opus",
+          "bytes": 81979,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/17.synthetic.opus",
+          "bytes": 55568,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/18.synthetic.opus",
+          "bytes": 76204,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/19.synthetic.opus",
+          "bytes": 38784,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/20.synthetic.opus",
+          "bytes": 35439,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/21.synthetic.opus",
+          "bytes": 65111,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/22.synthetic.opus",
+          "bytes": 31040,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/23.synthetic.opus",
+          "bytes": 93998,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/24.synthetic.opus",
+          "bytes": 50075,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/25.synthetic.opus",
+          "bytes": 64897,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/26.synthetic.opus",
+          "bytes": 91506,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/27.synthetic.opus",
+          "bytes": 58278,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/28.synthetic.opus",
+          "bytes": 23026,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/29.synthetic.opus",
+          "bytes": 6763,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/30.synthetic.opus",
+          "bytes": 81189,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/31.synthetic.opus",
+          "bytes": 51424,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/32.synthetic.opus",
+          "bytes": 83519,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/33.synthetic.opus",
+          "bytes": 62516,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/34.synthetic.opus",
+          "bytes": 22389,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/35.synthetic.opus",
+          "bytes": 99530,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/36.synthetic.opus",
+          "bytes": 96989,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/37.synthetic.opus",
+          "bytes": 86721,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/38.synthetic.opus",
+          "bytes": 76908,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/39.synthetic.opus",
+          "bytes": 46148,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/40.synthetic.opus",
+          "bytes": 77927,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/41.synthetic.opus",
+          "bytes": 9739,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/42.synthetic.opus",
+          "bytes": 86827,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/43.synthetic.opus",
+          "bytes": 58430,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/44.synthetic.opus",
+          "bytes": 79778,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
+          "url": "/audio/baby-witch-town/45.synthetic.opus",
+          "bytes": 31168,
+          "kind": "audio",
+          "lazy": false
+        },
+        {
           "url": "/data/tales/baby-witch-town.json",
-          "bytes": 199445,
+          "bytes": 214409,
           "kind": "json",
           "lazy": false
         },
@@ -210,7 +576,7 @@
       ]
     },
     "cheated-death": {
-      "bytes": 3684810,
+      "bytes": 3688838,
       "files": [
         {
           "url": "/art/cheated-death/s1-creature.avif",
@@ -580,7 +946,7 @@
         },
         {
           "url": "/data/tales/cheated-death.json",
-          "bytes": 195334,
+          "bytes": 199362,
           "kind": "json",
           "lazy": false
         },
@@ -641,7 +1007,7 @@
       ]
     },
     "dodo-magic-door": {
-      "bytes": 1496249,
+      "bytes": 1497855,
       "files": [
         {
           "url": "/art/dodo-magic-door/s1.avif",
@@ -747,7 +1113,7 @@
         },
         {
           "url": "/data/tales/dodo-magic-door.json",
-          "bytes": 62151,
+          "bytes": 63757,
           "kind": "json",
           "lazy": false
         },
@@ -790,7 +1156,7 @@
       ]
     },
     "gizo-greedy-birds": {
-      "bytes": 1295053,
+      "bytes": 1296231,
       "files": [
         {
           "url": "/art/gizo-greedy-birds/s1-creature.avif",
@@ -920,7 +1286,7 @@
         },
         {
           "url": "/data/tales/gizo-greedy-birds.json",
-          "bytes": 46366,
+          "bytes": 47544,
           "kind": "json",
           "lazy": false
         },
@@ -951,7 +1317,7 @@
       ]
     },
     "lion-leopard": {
-      "bytes": 1079138,
+      "bytes": 1079991,
       "files": [
         {
           "url": "/art/lion-leopard/s1-creature.avif",
@@ -1069,7 +1435,7 @@
         },
         {
           "url": "/data/tales/lion-leopard.json",
-          "bytes": 35754,
+          "bytes": 36607,
           "kind": "json",
           "lazy": false
         },
@@ -1088,7 +1454,7 @@
       ]
     },
     "water-of-ladi": {
-      "bytes": 2564176,
+      "bytes": 2567043,
       "files": [
         {
           "url": "/art/water-of-ladi/s1.avif",
@@ -1254,7 +1620,7 @@
         },
         {
           "url": "/data/tales/water-of-ladi.json",
-          "bytes": 93862,
+          "bytes": 96729,
           "kind": "json",
           "lazy": false
         },

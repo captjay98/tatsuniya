@@ -215,9 +215,9 @@
       "key": "c022c0a7dcf23921a1b98f9e7aa5e2658278ad01ebd9ac9c5874beec1f25c50f",
       "chars": 458,
       "status": "cached",
-      "bytes": 181184,
-      "sha256": "d0f9252b3d2fa55fee626e7a0d07f345a37438d6727311d810432dcc706d6a19",
-      "warning": "over 100 KB: re-encode (ffmpeg -ac 1 -ar 24000 -c:a libopus -b:a 28k)"
+      "bytes": 93998,
+      "sha256": "03dfc96512b3656311e7d896b588ebdb71ceb4841fcbe50f635a5fb5514361a8",
+      "note": "re-encoded 2026-11-26 from the 181184 B original at 14k (ffmpeg libopus, mono); duration unchanged; original in .cache/audio/baby-witch-town/originals/"
     },
     {
       "n": 24,
@@ -279,9 +279,9 @@
       "key": "26f01dcf60ddf02582766ccb1df918cb794e329950402b6970390e3291b681bd",
       "chars": 244,
       "status": "cached",
-      "bytes": 104448,
-      "sha256": "d0e4bcf81051eb84582e9b7a9da798a05778e63206fe72cffa7b14febe97e584",
-      "warning": "over 100 KB: re-encode (ffmpeg -ac 1 -ar 24000 -c:a libopus -b:a 28k)"
+      "bytes": 81189,
+      "sha256": "846814dae9dc94dbb00bf33fc3ad1315cedbd588fbaa9f9092694ecd504a17fa",
+      "note": "re-encoded 2026-11-26 from the 104448 B original at 22k (ffmpeg libopus, mono); duration unchanged; original in .cache/audio/baby-witch-town/originals/"
     },
     {
       "n": 31,
@@ -325,9 +325,9 @@
       "key": "a38330dcad8bcc7e6749374ce7757c1b2ff1b357a0f75aff56dd66954f60e5d9",
       "chars": 386,
       "status": "cached",
-      "bytes": 172955,
-      "sha256": "b7327571da9cf2bbdbe1e1d572e27ddaf024081278cc36cd23fa8f97f4afdd8b",
-      "warning": "over 100 KB: re-encode (ffmpeg -ac 1 -ar 24000 -c:a libopus -b:a 28k)"
+      "bytes": 99530,
+      "sha256": "130225c4e8a5e13ec59bd122f57641b1df11f1f6824e49b00349569d22f0ee18",
+      "note": "re-encoded 2026-11-26 from the 172955 B original at 16k (ffmpeg libopus, mono); duration unchanged; original in .cache/audio/baby-witch-town/originals/"
     },
     {
       "n": 36,
@@ -407,8 +407,9 @@
       "key": "d54bb9c660efe42f6038b9fd8d381763b52c0ade0c51b29dfd8a4e0f813adeb0",
       "chars": 263,
       "status": "generated",
-      "bytes": 100309,
-      "sha256": "229279be1f88ee8ddc36656eeee8d9b60f767991cf719867bf0607af069397dc"
+      "bytes": 79778,
+      "sha256": "a7876bbaab96ae8c678ed83f549d3c998803b876a9b2198f51312f2634918005",
+      "note": "re-encoded 2026-11-26 from the 100309 B original at 22k (ffmpeg libopus, mono); duration unchanged; original in .cache/audio/baby-witch-town/originals/"
     },
     {
       "n": 45,

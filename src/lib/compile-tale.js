@@ -154,7 +154,7 @@ export function roman(n) {
 const PLACEHOLDERS = [
   "scenes.s1 (one plate-pending scene; plates and scene splits come from the art tasks)",
   "beats[].sourceSpread boxes (page-wide boxes until set against the scan)",
-  "beats[].words timings (fixed cadence until real alignment)",
+  "beats[].words timings (fixed cadence until real audio; with audio, estimated by character share of the beat duration, not forced-aligned)",
   "fright.dread, silenceBefore, events (neutral until the fright-director proposes them)",
   "narrator (no narration yet)",
   "hikima (the last beat's own words)",
@@ -227,6 +227,24 @@ export function ownedView(tale) {
 }
 
 /**
+ * Word timings scaled to a beat's real audio duration: each word gets a share of the duration proportional to its
+ * character count, contiguous, the last ending at or before `durationSec`. ESTIMATED, not forced-aligned.
+ * @param {{ w: string, t0: number, t1: number }[]} words @param {number} durationSec
+ */
+export function retimeWords(words, durationSec) {
+  const weights = words.map((x) => Math.max(1, [...x.w].length));
+  const total = weights.reduce((a, b) => a + b, 0);
+  const ms = (x) => Math.floor(x * 1000 + 1e-6) / 1000;
+  let cum = 0;
+  return words.map((x, i) => {
+    const t0 = ms((durationSec * cum) / total);
+    cum += weights[i];
+    const end = ms((durationSec * cum) / total);
+    return { w: x.w, t0, t1: end > t0 ? end : t0 + 0.001 };
+  });
+}
+
+/**
  * Fresh compile + the enrichment of the tale already on disk. A beat takes its enrichment from the existing beat
  * with the same n; `words` are kept only while the existing beat's `ha` is the fresh `ha`.
  * @param {any} fresh @param {any} existing
@@ -243,6 +261,8 @@ export function mergeEnrichment(fresh, existing) {
     // images and captions follow the page data; the measured boxes stay
     if (old.sourceSpread && b.sourceSpread) kept.sourceSpread = { ...old.sourceSpread, ...Object.fromEntries(SPREAD_OWNED.map((k) => [k, b.sourceSpread[k]])) };
     if (old.ha !== b.ha) kept.words = b.words;
+    // a beat with real audio: timings follow its duration (estimated by character share, not forced-aligned)
+    if (kept.audio && kept.audio.durationSec > 0) kept.words = retimeWords(kept.words, kept.audio.durationSec);
     // keep the fresh key order where it exists, then any extra enrichment keys
     return { ...b, ...kept };
   });
