@@ -2,7 +2,7 @@
 
 One page for judges: which Kiro features Tatsuniya uses, where they live, what each one enforces, and the evidence. **The block below was measured on 26 Nov 2026 and replaces the 17 Nov counts; the feature table further down still carries its 17 to 20 Nov wording in places (marked "17 Nov" or older) and the 26 Nov block wins where they differ.** The day-by-day story is `devlog.md`.
 
-## Measured on 26 Nov 2026 (`date`: Thu Nov 26 15:02:46 WAT 2026)
+## Measured on 26 Nov 2026 (`date`: Thu Nov 26 17:00:24 WAT 2026; re-measured after the seven tale audits)
 
 | Item | Value | Command or file |
 |---|---|---|
@@ -11,12 +11,12 @@ One page for judges: which Kiro features Tatsuniya uses, where they live, what e
 | Hook runner | `1450/1450 checks passed.` | `node .kiro/hooks/tests/run.mjs` |
 | Spec tasks | 226 ticked, 55 open, 10 specs | `grep -cE '^\s*- \[x\]'` and `'- \[ \]'` per spec task list; the last `sessions.jsonl` row reads `ticked 226, open 55` |
 | `blocks.jsonl` | 160 lines (158 at the start of this pass; two more `protect-kiro` blocks came from this pass's own shell commands): `protect-kiro` 134, `tick-gate` 7, `no-secret-read` 7, `a11y-min-target` 4, `reduced-motion-fallback` 3, `stop-gate` 2, `audio-label` 1, `fright-budget` 1, `guard-secrets` 1 | `wc -l`; `grep -o '"hook":"[^"]*"' \| sort \| uniq -c` |
-| `sessions.jsonl` | 1060 lines, 798 distinct session ids | `wc -l`; `grep -o '"session":"[^"]*"' \| sort -u \| wc -l` |
+| `sessions.jsonl` | 1061 lines, 798 distinct session ids | `wc -l`; `grep -o '"session":"[^"]*"' \| sort -u \| wc -l` |
 | `.kiro` inventory | 10 specs, 21 steering files, 22 hook files, 16 agents, 8 workflows, 21 skills, 1 power | `ls` of each folder |
-| Workflow run ids in the ledger | 70 distinct `wf_` ids; 25 verdict rows | `docs/RUN-LEDGER.json` (outputs of each run not re-read this pass) |
-| Commits | 92 on `autopilot/run-1`; 41 since 24 Nov | `git log --oneline \| wc -l`; `git log --since=2026-11-24 --oneline \| wc -l` |
+| Workflow run ids in the ledger | 66 distinct `wf_` ids (`grep -o 'wf_[a-f0-9]\{8,\}'`); 23 `VERDICT` lines | `docs/RUN-LEDGER.json` (outputs of each run not re-read this pass) |
+| Commits | 93 on `autopilot/run-1` before this pass's two commits; 43 since 24 Nov (`git log --since=2026-11-24`) | `git log --oneline \| wc -l`; `git log --since=2026-11-24 --oneline \| wc -l` |
 | Tales | 7 compiled, 166 beats, 166 with synthetic Gemini audio, all `needsNativeReview: true`, `review.by: null` | `public/data/tales/*.json`, `public/audio/*/manifest.json` |
-| Tale audit | `verify-tales`: 8 files, 0 faults, 1 warning. `tale-auditor` PASS rows exist for `auta-dodo` only (3) | `node scripts/verify-tales.mjs`; `docs/RUN-LEDGER.json` |
+| Tale audit | `verify-tales`: 8 files, 0 faults, 1 warning. `tale-auditor` VERDICT: PASS for all 7 launch tales (`dodo-magic-door` after a round-2 re-check; agent-checked, auditor model self-reported). See `docs/tale-audits.md` | `node scripts/verify-tales.mjs`; `docs/RUN-LEDGER.json` |
 | Visual gates | reader d41-r1: NOT APPROVED after 2 rounds (should-fix only, no blockers); marketing d41-r1: APPROVED. Agent-checked | `docs/evidence/visual/ui-d41-*-verdict.md` |
 | Cloudflare | `wrangler deploy --dry-run` reads 497 files; **not deployed** | `npx wrangler deploy --dry-run` |
 

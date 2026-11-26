@@ -31,7 +31,7 @@ What went wrong is in the devlog. Lane reports claimed files that did not exist 
 - No native Hausa review of any tale.
 - No human narration.
 - The reader's visual review is not approved after two rounds (no blockers, six should-fix items open). The marketing pages' review is approved. Both are agent-checked.
-- An independent tale audit is recorded for *Auta da Dodo*; the other six passed the tale checker with 0 faults.
+- All seven tales passed a `tale-auditor` agent check; one needed a second round after the auditor caught a changed word, which we restored. That is an agent check, not a human review, and every tale stays a "Modern Boko draft" until Jamal Ibrahim Umar signs it.
 - Not deployed. A Cloudflare dry run is ready. There is no live checkout, only a pricing page and a waitlist.
 
 Repository: [repo URL]. Try it: [live URL]. Video: [video URL].

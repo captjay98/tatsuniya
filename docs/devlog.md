@@ -761,3 +761,23 @@ Not run: a fresh QA capture. Not committed.
 - test: heavy-tale zero-error check on the local preview; spec issues and devlog
 
 | 2026-11-26 | tatsuniya-engineer agent; PostFileCreate red-first reminder seen; `protect-kiro` blocked one shell read of a spec tasks.md (block message seen in session) | Committed baby-witch-town audio (f091f17) and the removal of `_tmproot` (dd39a1d). Added `retimeWords`, which estimates word timings from the audio duration (written red first). Added `scripts/wire-audio.mjs` and wired auta-dodo (16) and baby-witch-town (45). Added the Cloudflare assets binding and plugin; `wrangler deploy --dry-run` read 497 files. verify is red at 14/6: four baby-witch-town beats are over 100 KB, and auta-dodo text-only pins and plate-share faults remain (docs/spec-issues.md). Nothing from items 3 to 5 is committed. |
+
+**[auto] 26 Nov 13:44 UTC.** 7 commits, tasks ticked 226 of 281.
+- chore(autopilot): checkpoint 2026-11-26T11:29:15Z
+- chore(autopilot): checkpoint 2026-11-26T11:38:23Z
+- chore(narration): baby-witch-town 45/45 synthetic Gemini beats
+- chore: remove stray docs/drafts/_tmproot
+- feat(tales): wire audio and retimed words for all seven tales; verify 20/20
+- feat(deploy): static assets binding and Cloudflare plugin (MKT 7.9)
+- fix(reader): 360 label row, derive stale audio pins from data, clip e2e on a clip-eligible tale
+
+
+**[live] 26 Nov 2026, submission docs refresh (engineer, docs only, agent-checked).** Re-measured on the day (`date`: Thu Nov 26 15:02:46 WAT 2026) and rewrote `README.md`, `docs/kiro-writeup.md`, `docs/kiro-usage-tracker.md` (a measured block at the top; older rows marked), `docs/demo-script.md`, and drafted `docs/devpost-listing.md`, `docs/blog-post.md`, `docs/social-post.md`. What surprised us: the ledger holds `tale-auditor` PASS rows for `auta-dodo` only, so the docs say "agent-checked, `verify-tales` 0 faults" for the other six, not "independently audited"; `workflows.test.mjs` pins the lowercase phrase "no copyrighted music" in the demo script and `LicenceAndCreditsTest` pins "public-domain" in the README; one e2e (`pointer-capture-clicks`, a 360x800 touch tap on a hotspot) failed once inside a full verify run and passed 3 of 3 alone and in the next full run (flaky under load, not changed). `copy-lint` `lintString` on the new files: no banned-phrase or AI-plot findings; its `unsourced-number` rule flags every measured count, because the rule is built for site copy that takes counts from the catalogue. Ran: `npm run verify` 20 passed, 0 failed, 0 skipped (final run); `node .kiro/hooks/tests/run.mjs` 1450/1450. Not run: any deploy, any live narration, a human review.
+
+**[auto] 26 Nov 14:46 UTC.** 1 commit, tasks ticked 226 of 281.
+- docs: refresh submission docs from Nov 26 evidence (ran: npm run verify, 20 passed, 0 failed, 0 skipped; 1825 unit, 794 e2e, 5 e2e-preview, 1076 script)
+
+
+**[live] 26 Nov 2026, seven tale audits recorded and submission docs refreshed (engineer, docs only, agent-checked).** `date`: Thu Nov 26 17:00:24 WAT 2026. The `tale-auditor` agent returned VERDICT: PASS for all seven launch tales (six in the `s5-*-audit` rows; `dodo-magic-door` after a second round). Surprise: round 1 of `dodo-magic-door` failed on B1, a real word change (`futa` to `fita` in beat 6), which the `tale-compiler` restored; the already-narrated clip `06.synthetic.opus` still carries the old word and is an owner item (live re-narration after the Hausa reader rules; none was made). Committed that fix as d5eb743, then refreshed `README.md`, `docs/kiro-writeup.md`, `docs/kiro-usage-tracker.md`, `docs/demo-script.md`, the three drafts and the new `docs/tale-audits.md`. Re-measured: `npm run verify` 20 passed, 0 failed, 0 skipped (1825 unit, 794 e2e, 5 e2e-preview, 1076 script; unchanged from the morning); hook runner 1450/1450; `verify-tales` 8 files, 0 faults, 1 warning; 226 ticked and 55 open tasks; `blocks.jsonl` 160 lines, `sessions.jsonl` 1061; audio files on disk 166 (16, 45, 50, 16, 10, 10, 19); `wrangler deploy --dry-run` 497 files, 1634.37 KiB (393.97 KiB gzip), not deployed. The auditor's model name is its own report, unconfirmed. Not run: any deploy, any live narration, a human review. Every tale remains a "Modern Boko draft".
+
+| 2026-11-26 | `tale-auditor` agent x7 plus 1 narrow re-check (dodo-magic-door round 2); `tale-compiler` agent x1 (restored `futa`); `tatsuniya-engineer` docs job | Audits and the compile ran as agent lanes (ledger rows `s5-*-audit` in `docs/RUN-LEDGER.json`); outside Kiro: shell runs of verify, the hook runner, `wrangler deploy --dry-run`, two local commits. No hook-fire claim is made from this row. |

@@ -39,7 +39,7 @@ R. S. Rattray printed Hausa tales told by Malam Shaihu in 1913. A. J. N. Tremear
 - No human narration.
 - The reader's visual review is not approved: two rounds, no blockers, six should-fix items open. The marketing pages' review is approved. Both are agent-checked, not human reviews.
 - Not deployed: the Cloudflare dry run reads 497 files and lists its bindings. No live checkout.
-- An independent tale audit is recorded for *Auta da Dodo* only; the other six pass the tale checker (0 faults) and the full gate.
+- All seven tales have a `tale-auditor` PASS (an agent check, not a human review; one tale needed a second round after the auditor found a changed word, which was restored). Every tale is still a "Modern Boko draft" until Jamal Ibrahim Umar signs it. Findings are in `docs/tale-audits.md`.
 
 ## Built with
 TanStack Start, React, Cloudflare Workers and D1 (dry run only), Vite, Vitest, Playwright, Gemini text-to-speech (`gemini-3.8-flash-tts`) and Gemini image tools for plates, Kiro (specs, steering, hooks, agents, a power, MCP for documentation lookups).

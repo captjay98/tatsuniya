@@ -12,6 +12,6 @@ Tatsuniya is a reader for Hausa tales told by Malam Shaihu and collected by R. S
 
 The Hausa is shown in modern spelling as a draft; no native reader has signed it yet. The printed page is one tap away. Narration is a synthetic voice (Gemini), not a person. Plates are AI-assisted art. The lamp, the sound and the silence follow a per-tale dread budget, and Gentle is always one tap away.
 
-Built with Kiro: specs, hooks that refuse unsafe writes, and a separate audit lane. What is not done is written down in the repo: [repo URL]
+Built with Kiro: specs, hooks that refuse unsafe writes, and a separate audit lane that checked all seven tales (an agent check, not a human review). What is not done is written down in the repo: [repo URL]
 
 Video: [video URL] #KiroweenHackathon26

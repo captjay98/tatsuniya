@@ -1,6 +1,6 @@
 # How Tatsuniya was built with Kiro
 
-Kiroween 2026, Costume Contest entry. State: **26 Nov 2026** (`date` printed `Thu Nov 26 15:02:46 WAT 2026`). Every number below was measured that day by the command written beside it. Where evidence is missing the text says so. The per-feature table is `docs/kiro-usage-tracker.md`; the record, failures included, is `docs/devlog.md`. This is a draft for the Devpost and README write-up, not the submission text.
+Kiroween 2026, Costume Contest entry. State: **26 Nov 2026** (`date` printed `Thu Nov 26 17:00:24 WAT 2026` for the re-measure after the seven tale audits; the first pass of the day printed `15:02:46`). Every number below was measured that day by the command written beside it. Where evidence is missing the text says so. The per-feature table is `docs/kiro-usage-tracker.md`; the record, failures included, is `docs/devlog.md`. This is a draft for the Devpost and README write-up, not the submission text.
 
 ## The project
 
@@ -19,8 +19,8 @@ An offline-first, bilingual Hausa/English reader of Hausa folk-tales from Rattra
 | Hook runner | 1450/1450 checks passed | `node .kiro/hooks/tests/run.mjs` |
 | Spec tasks | 226 ticked, 55 open | `grep -cE` per spec file; the last `sessions.jsonl` row also reads `ticked 226, open 55` |
 | Hook blocks logged | 160 lines in `blocks.jsonl` (158 at the start of this pass; two more `protect-kiro` blocks came from this pass's own shell commands) | `wc -l .kiro/hooks/logs/blocks.jsonl` |
-| Hook session rows | 1060 lines, 798 distinct session ids | `wc -l` and `grep -o '"session":"[^"]*"' ... \| sort -u \| wc -l` on `sessions.jsonl` |
-| Commits | 92 on `autopilot/run-1`; 41 from 24 Nov to 26 Nov (21f3832 to d74891e) | `git log --oneline \| wc -l`; `git log --since=2026-11-24 --oneline \| wc -l` |
+| Hook session rows | 1061 lines, 798 distinct session ids | `wc -l` and `grep -o '"session":"[^"]*"' ... \| sort -u \| wc -l` on `sessions.jsonl` |
+| Commits | 93 on `autopilot/run-1` before this pass's two commits; 43 since 24 Nov (`git log --since=2026-11-24`) | `git log --oneline \| wc -l`; `git log --since=2026-11-24 --oneline \| wc -l` |
 | Cloudflare | dry run reads 497 files, 1634.37 KiB (393.97 KiB gzip), lists `DB` and `WRITE_LIMITER`; **not deployed** | `npx wrangler deploy --dry-run` |
 
 Open tasks by spec (grep over each spec's task list): class-packet-and-exam-mode 12 ticked, 2 open; corpus-and-tale-pipeline 31, 24; deploy 16, 3; fright-engine 22, 2; interfaces 24, 0; judges-tour-and-pricing 10, 2; library-offline-pwa 18, 2; marketing-site 34, 6; reader-engine 36, 3; tatsuniya (umbrella) 23, 11.
@@ -40,7 +40,7 @@ Open tasks by spec (grep over each spec's task list): class-packet-and-exam-mode
 - 166 beats, 166 with audio. Every manifest says: "Synthetic voice (Gemini). Not human narration. Not a reviewed reading." (model `gemini-3.8-flash-tts`, two voice ids across the tales).
 - Word highlights were retimed from each clip's real duration (`retimeWords`, written red first; commit 697ce7a). That is **duration-estimated**, not forced alignment.
 - `review.by` is `null` in all seven files. No native Hausa reviewer has signed any tale. The print transcripts are labelled "agent-checked (agent-vision)", not human-proofread. Five review packs exist in `docs/review-packs/` (`auta-dodo`, `baby-witch-town`, `cheated-death`, `gizo-greedy-birds`, `lion-leopard`); none is a signed review.
-- Independent audit: `docs/RUN-LEDGER.json` holds three `tale-auditor` PASS rows, all for `auta-dodo` (batches `s4-auta-dodo`, `s4-auta-dodo-narration`, `s4-auta-dodo-narration-gemini`). For the other six tales the evidence is `verify-tales` (0 faults) and the verify gate, not a separate auditor row. This write-up does not say they were independently audited.
+- Audit by an agent lane: `docs/RUN-LEDGER.json` holds a `tale-auditor` VERDICT: PASS for all seven launch tales (26 Nov rows `s5-*-audit`; `auta-dodo` also has earlier rows). `dodo-magic-door` was NEEDS_CHANGES in round 1 (B1: beat 6 `futa` had been changed to `fita`, a word change); the `tale-compiler` restored `futa`, the new `haSha256` begins `ec79be39`, and round 2 passed. This is "agent-checked", not a human review. The auditor's model is its own report (`claude-opus` or `claude-opus-5.5`), unconfirmed from inside the session. Per-tale findings: `docs/tale-audits.md`. Owner item: `public/audio/dodo-magic-door/06.synthetic.opus` was narrated from the old `fita` text and needs a live re-narration after the Hausa reader rules on `futa`; no live call was made.
 - `baby-witch-town` narration first hit HTTP 429 and then 402 on 26 Nov (manifest recorded the failed beats, commit bf9fc04); a later run completed 45 of 45 (commit f091f17).
 
 ## Visual gates (D41, agent-checked, not human reviews)
@@ -60,7 +60,7 @@ Open tasks by spec (grep over each spec's task list): class-packet-and-exam-mode
 
 - 22 hook files in `.kiro/hooks/`. Runner: `1450/1450 checks passed.`
 - `blocks.jsonl` has 160 lines: `protect-kiro` 134, `tick-gate` 7, `no-secret-read` 7, `a11y-min-target` 4, `reduced-motion-fallback` 3, `stop-gate` 2, `audio-label` 1, `fright-budget` 1, `guard-secrets` 1 (counted with `grep -o '"hook":"[^"]*"' | sort | uniq -c`). Most of the `protect-kiro` and `no-secret-read` blocks refused the assistant's own shell commands that named a protected path; they show the guard is strict, sometimes too strict, not that a bad tale or a leaked secret was caught.
-- `sessions.jsonl` is the proof of the `Stop` hook (`session-log`) firing: 1060 rows.
+- `sessions.jsonl` is the proof of the `Stop` hook (`session-log`) firing: 1061 rows.
 - Limits, said plainly: the `protect-kiro` shell guard matches command text and can be bypassed; the SHA-256 `manifest.lock` makes an edit visible at the end of a turn and does not prevent it. A passing runner proves the scripts, not that Kiro fired them. Not proven: that Kiro honours a blocking `Stop` result from `stop-gate`, and that a hook fires inside a workflow step.
 
 ## Agents, skills, workflows, power
