@@ -137,7 +137,7 @@ const packFaults = checkPackBudget(listPackFiles(finalTale, root, { jsonBytes: B
 if (packFaults.length) fail(`${slug}: pack over budget:\n${packFaults.map((x) => `  ${x.message}`).join("\n")}`);
 
 if (check) {
-  const same = existing !== null && JSON.stringify(ownedView(existing)) === JSON.stringify(ownedView(result.tale));
+  const same = existing !== null && JSON.stringify(ownedView(existing)) === JSON.stringify(ownedView(finalTale));
   if (!same) fail(`${rel} ${existing === null ? "does not exist and" : ""} differs from a fresh compile (compiler-owned fields: colonial1913, en, ha, sourcePage, beat count and order, and every field outside scenes and fright)`);
   process.stdout.write(`compile-tales: ${rel} matches a fresh compile\n`);
   process.exit(0);

@@ -28,7 +28,7 @@
     "editorialNotes": []
   },
   "narrator": {
-    "name": "No narration yet",
+    "name": "Synthetic voice (Gemini)",
     "dialect": null,
     "year": 1913
   },
@@ -36,7 +36,7 @@
     "status": "retelling-draft",
     "by": null,
     "date": null,
-    "haSha256": "c92f2971047b30c3cb1dc8af0707757dae210aecb7879dc0316bbb8d0fd627c1",
+    "haSha256": "c99470c642b9361130194a23cb303be78e23807d312720285455c85744cf4569",
     "needsNativeReview": true,
     "linguistToneReviewed": false,
     "note": "Print transcript records: agent-checked (agent-vision). Agent-checked against the scan, not human-proofread. Modern Boko is a draft awaiting a native Hausa reviewer."
@@ -255,7 +255,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Wanan tatsuniar 1 maya ce. 2 Gatanan, gatanan, ta je, ta komo. Wata tsofua ta ke da yayanta, buduri tara, sai 3 ta je doka daji ta zamna.",
+      "ha": "Wanan tatsuniar maya ce. Gatanan, gatanan, ta je, ta komo. Wata tsofua ta ke da yayanta, buduri tara, sai ta je doka daji ta zamna.",
       "colonial1913": "Wanan tātsūnīar 1 mayā che. 2 Gātanan, gātanan, ta je, ta kōmō. Wata tsōfūa ta ke da yāyanta, budūri tara, sai 3 ta je dōka dāji ta zamna.",
       "en": "This is a story about a witch. A story, a story. Let it go, let it come. A certain old woman had children, nine girls, and she went far into the bush and lived (there).",
       "sourcePage": "HA p. 162 · EN p. 162",
@@ -288,141 +288,126 @@
         {
           "w": "Wanan",
           "t0": 0,
-          "t1": 0.841
+          "t1": 0.865
         },
         {
           "w": "tatsuniar",
-          "t0": 0.841,
-          "t1": 2.356
-        },
-        {
-          "w": "1",
-          "t0": 2.356,
-          "t1": 2.525
+          "t0": 0.865,
+          "t1": 2.422
         },
         {
           "w": "maya",
-          "t0": 2.525,
-          "t1": 3.198
+          "t0": 2.422,
+          "t1": 3.115
         },
         {
           "w": "ce.",
-          "t0": 3.198,
-          "t1": 3.703
-        },
-        {
-          "w": "2",
-          "t0": 3.703,
-          "t1": 3.871
+          "t0": 3.115,
+          "t1": 3.634
         },
         {
           "w": "Gatanan,",
-          "t0": 3.871,
-          "t1": 5.218
+          "t0": 3.634,
+          "t1": 5.018
         },
         {
           "w": "gatanan,",
-          "t0": 5.218,
-          "t1": 6.565
+          "t0": 5.018,
+          "t1": 6.403
         },
         {
           "w": "ta",
-          "t0": 6.565,
-          "t1": 6.901
+          "t0": 6.403,
+          "t1": 6.749
         },
         {
           "w": "je,",
-          "t0": 6.901,
-          "t1": 7.406
+          "t0": 6.749,
+          "t1": 7.268
         },
         {
           "w": "ta",
-          "t0": 7.406,
-          "t1": 7.743
+          "t0": 7.268,
+          "t1": 7.614
         },
         {
           "w": "komo.",
-          "t0": 7.743,
-          "t1": 8.585
+          "t0": 7.614,
+          "t1": 8.479
         },
         {
           "w": "Wata",
-          "t0": 8.585,
-          "t1": 9.258
+          "t0": 8.479,
+          "t1": 9.171
         },
         {
           "w": "tsofua",
-          "t0": 9.258,
-          "t1": 10.268
+          "t0": 9.171,
+          "t1": 10.21
         },
         {
           "w": "ta",
-          "t0": 10.268,
-          "t1": 10.605
+          "t0": 10.21,
+          "t1": 10.556
         },
         {
           "w": "ke",
-          "t0": 10.605,
-          "t1": 10.941
+          "t0": 10.556,
+          "t1": 10.902
         },
         {
           "w": "da",
-          "t0": 10.941,
-          "t1": 11.278
+          "t0": 10.902,
+          "t1": 11.248
         },
         {
           "w": "yayanta,",
-          "t0": 11.278,
-          "t1": 12.625
+          "t0": 11.248,
+          "t1": 12.633
         },
         {
           "w": "buduri",
-          "t0": 12.625,
-          "t1": 13.635
+          "t0": 12.633,
+          "t1": 13.671
         },
         {
           "w": "tara,",
-          "t0": 13.635,
-          "t1": 14.476
+          "t0": 13.671,
+          "t1": 14.536
         },
         {
           "w": "sai",
-          "t0": 14.476,
-          "t1": 14.981
-        },
-        {
-          "w": "3",
-          "t0": 14.981,
-          "t1": 15.15
+          "t0": 14.536,
+          "t1": 15.055
         },
         {
           "w": "ta",
-          "t0": 15.15,
-          "t1": 15.486
+          "t0": 15.055,
+          "t1": 15.401
         },
         {
           "w": "je",
-          "t0": 15.486,
-          "t1": 15.823
+          "t0": 15.401,
+          "t1": 15.748
         },
         {
           "w": "doka",
-          "t0": 15.823,
-          "t1": 16.496
+          "t0": 15.748,
+          "t1": 16.44
         },
         {
           "w": "daji",
-          "t0": 16.496,
-          "t1": 17.17
+          "t0": 16.44,
+          "t1": 17.132
         },
         {
           "w": "ta",
-          "t0": 17.17,
-          "t1": 17.506
+          "t0": 17.132,
+          "t1": 17.478
         },
         {
           "w": "zamna.",
-          "t0": 17.506,
+          "t0": 17.478,
           "t1": 18.517
         }
       ],
@@ -1070,7 +1055,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "samari su-ka zo gidan buduri, su-na-cin abinci, saanan sun zama samarin banza.' Aka ce, ' Gaskia ne.' 4 Wakatin kwana ya zo, sai kowa duka budrua tasa ta yi masa shinfida, su-ka-kwanta, su-na-kwana.",
+      "ha": "samari su-ka zo gidan buduri, su-na-cin abinci, saanan sun zama samarin banza.' Aka ce, ' Gaskia ne.' Wakatin kwana ya zo, sai kowa duka budrua tasa ta yi masa shinfida, su-ka-kwanta, su-na-kwana.",
       "colonial1913": "samāri su-ka zō gidan budūri, su-na-chin abinchi, saanan sun zama samārin banza.' Aka che, ' Gaskīa ne.' 4 Wakatin kwāna ya zō, sai kōwa duka budrua tasa ta yi masa shinfida, su-ka-kwanta, su-na-kwāna.",
       "en": "young men come to the house of maidens and eat food, then they have become worthless young men.' And they said, ' That is true.' The time for sleep came, when for each and all his maiden prepared his couch, and they lay down and were sleeping.",
       "sourcePage": "HA p. 164 · EN p. 164",
@@ -1103,166 +1088,161 @@
         {
           "w": "samari",
           "t0": 0,
-          "t1": 0.809
+          "t1": 0.814
         },
         {
           "w": "su-ka",
-          "t0": 0.809,
-          "t1": 1.484
+          "t0": 0.814,
+          "t1": 1.493
         },
         {
           "w": "zo",
-          "t0": 1.484,
-          "t1": 1.753
+          "t0": 1.493,
+          "t1": 1.764
         },
         {
           "w": "gidan",
-          "t0": 1.753,
-          "t1": 2.428
+          "t0": 1.764,
+          "t1": 2.443
         },
         {
           "w": "buduri,",
-          "t0": 2.428,
-          "t1": 3.373
+          "t0": 2.443,
+          "t1": 3.393
         },
         {
           "w": "su-na-cin",
-          "t0": 3.373,
-          "t1": 4.587
+          "t0": 3.393,
+          "t1": 4.615
         },
         {
           "w": "abinci,",
-          "t0": 4.587,
-          "t1": 5.531
+          "t0": 4.615,
+          "t1": 5.565
         },
         {
           "w": "saanan",
-          "t0": 5.531,
-          "t1": 6.341
+          "t0": 5.565,
+          "t1": 6.379
         },
         {
           "w": "sun",
-          "t0": 6.341,
-          "t1": 6.746
+          "t0": 6.379,
+          "t1": 6.786
         },
         {
           "w": "zama",
-          "t0": 6.746,
-          "t1": 7.285
+          "t0": 6.786,
+          "t1": 7.329
         },
         {
           "w": "samarin",
-          "t0": 7.285,
-          "t1": 8.23
+          "t0": 7.329,
+          "t1": 8.28
         },
         {
           "w": "banza.'",
-          "t0": 8.23,
-          "t1": 9.174
+          "t0": 8.28,
+          "t1": 9.23
         },
         {
           "w": "Aka",
-          "t0": 9.174,
-          "t1": 9.579
+          "t0": 9.23,
+          "t1": 9.637
         },
         {
           "w": "ce,",
-          "t0": 9.579,
-          "t1": 9.984
+          "t0": 9.637,
+          "t1": 10.044
         },
         {
           "w": "'",
-          "t0": 9.984,
-          "t1": 10.119
+          "t0": 10.044,
+          "t1": 10.18
         },
         {
           "w": "Gaskia",
-          "t0": 10.119,
-          "t1": 10.928
+          "t0": 10.18,
+          "t1": 10.994
         },
         {
           "w": "ne.'",
-          "t0": 10.928,
-          "t1": 11.468
-        },
-        {
-          "w": "4",
-          "t0": 11.468,
-          "t1": 11.603
+          "t0": 10.994,
+          "t1": 11.537
         },
         {
           "w": "Wakatin",
-          "t0": 11.603,
-          "t1": 12.547
+          "t0": 11.537,
+          "t1": 12.488
         },
         {
           "w": "kwana",
-          "t0": 12.547,
-          "t1": 13.222
+          "t0": 12.488,
+          "t1": 13.166
         },
         {
           "w": "ya",
-          "t0": 13.222,
-          "t1": 13.492
+          "t0": 13.166,
+          "t1": 13.438
         },
         {
           "w": "zo,",
-          "t0": 13.492,
-          "t1": 13.896
+          "t0": 13.438,
+          "t1": 13.845
         },
         {
           "w": "sai",
-          "t0": 13.896,
-          "t1": 14.301
+          "t0": 13.845,
+          "t1": 14.252
         },
         {
           "w": "kowa",
-          "t0": 14.301,
-          "t1": 14.841
+          "t0": 14.252,
+          "t1": 14.795
         },
         {
           "w": "duka",
-          "t0": 14.841,
-          "t1": 15.381
+          "t0": 14.795,
+          "t1": 15.338
         },
         {
           "w": "budrua",
-          "t0": 15.381,
-          "t1": 16.19
+          "t0": 15.338,
+          "t1": 16.152
         },
         {
           "w": "tasa",
-          "t0": 16.19,
-          "t1": 16.73
+          "t0": 16.152,
+          "t1": 16.695
         },
         {
           "w": "ta",
-          "t0": 16.73,
-          "t1": 17
+          "t0": 16.695,
+          "t1": 16.967
         },
         {
           "w": "yi",
-          "t0": 17,
-          "t1": 17.269
+          "t0": 16.967,
+          "t1": 17.238
         },
         {
           "w": "masa",
-          "t0": 17.269,
-          "t1": 17.809
+          "t0": 17.238,
+          "t1": 17.781
         },
         {
           "w": "shinfida,",
-          "t0": 17.809,
-          "t1": 19.023
+          "t0": 17.781,
+          "t1": 19.003
         },
         {
           "w": "su-ka-kwanta,",
-          "t0": 19.023,
-          "t1": 20.777
+          "t0": 19.003,
+          "t1": 20.768
         },
         {
           "w": "su-na-kwana.",
-          "t0": 20.777,
+          "t0": 20.768,
           "t1": 22.397
         }
       ],
@@ -1280,7 +1260,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Autan samari 5 ya tashi, ya 6 kunce bantu nan waninsu, ya damra ma buduri. Ya fida rigunansu, ya sainya ma buduri, ya dauki fataloli buduri, ya damra ma 7 mazan, ya dauki zannuan 8 matan, ya damra masu.",
+      "ha": "Autan samari ya tashi, ya kunce bantu nan waninsu, ya damra ma buduri. Ya fida rigunansu, ya sainya ma buduri, ya dauki fataloli buduri, ya damra ma mazan, ya dauki zannuan matan, ya damra masu.",
       "colonial1913": "Autan samāri 5 ya tāshi, ya 6 kunche bantu nan waninsu, ya damra ma budūri. Ya fida rigunansu, ya sainya ma budūri, ya dauki fatalōli budūri, ya damra ma 7 mazan, ya dauki zannuan 8 mātan, ya damra masu.",
       "en": "The youngest of the boys got up and unfastened the others' waist-cloths and tied them on the maidens. He took off their cloaks and put them on the maidens, he lifted the kerchiefs of the maidens and tied them on the boys. He took away the dresses of the girls and tied them on (the boys).",
       "sourcePage": "HA p. 164 · EN p. 164",
@@ -1313,196 +1293,176 @@
         {
           "w": "Autan",
           "t0": 0,
-          "t1": 0.738
+          "t1": 0.756
         },
         {
           "w": "samari",
-          "t0": 0.738,
-          "t1": 1.624
-        },
-        {
-          "w": "5",
-          "t0": 1.624,
-          "t1": 1.771
+          "t0": 0.756,
+          "t1": 1.664
         },
         {
           "w": "ya",
-          "t0": 1.771,
-          "t1": 2.067
+          "t0": 1.664,
+          "t1": 1.967
         },
         {
           "w": "tashi,",
-          "t0": 2.067,
-          "t1": 2.953
+          "t0": 1.967,
+          "t1": 2.875
         },
         {
           "w": "ya",
-          "t0": 2.953,
-          "t1": 3.248
-        },
-        {
-          "w": "6",
-          "t0": 3.248,
-          "t1": 3.396
+          "t0": 2.875,
+          "t1": 3.178
         },
         {
           "w": "kunce",
-          "t0": 3.396,
-          "t1": 4.134
+          "t0": 3.178,
+          "t1": 3.935
         },
         {
           "w": "bantu",
-          "t0": 4.134,
-          "t1": 4.872
+          "t0": 3.935,
+          "t1": 4.692
         },
         {
           "w": "nan",
-          "t0": 4.872,
-          "t1": 5.315
+          "t0": 4.692,
+          "t1": 5.146
         },
         {
           "w": "waninsu,",
-          "t0": 5.315,
-          "t1": 6.497
+          "t0": 5.146,
+          "t1": 6.356
         },
         {
           "w": "ya",
-          "t0": 6.497,
-          "t1": 6.792
+          "t0": 6.356,
+          "t1": 6.659
         },
         {
           "w": "damra",
-          "t0": 6.792,
-          "t1": 7.53
+          "t0": 6.659,
+          "t1": 7.416
         },
         {
           "w": "ma",
-          "t0": 7.53,
-          "t1": 7.826
+          "t0": 7.416,
+          "t1": 7.719
         },
         {
           "w": "buduri.",
-          "t0": 7.826,
-          "t1": 8.859
+          "t0": 7.719,
+          "t1": 8.778
         },
         {
           "w": "Ya",
-          "t0": 8.859,
-          "t1": 9.155
+          "t0": 8.778,
+          "t1": 9.081
         },
         {
           "w": "fida",
-          "t0": 9.155,
-          "t1": 9.745
+          "t0": 9.081,
+          "t1": 9.686
         },
         {
           "w": "rigunansu,",
-          "t0": 9.745,
-          "t1": 11.222
+          "t0": 9.686,
+          "t1": 11.2
         },
         {
           "w": "ya",
-          "t0": 11.222,
-          "t1": 11.517
+          "t0": 11.2,
+          "t1": 11.503
         },
         {
           "w": "sainya",
-          "t0": 11.517,
-          "t1": 12.403
+          "t0": 11.503,
+          "t1": 12.411
         },
         {
           "w": "ma",
-          "t0": 12.403,
-          "t1": 12.699
+          "t0": 12.411,
+          "t1": 12.713
         },
         {
           "w": "buduri,",
-          "t0": 12.699,
-          "t1": 13.732
+          "t0": 12.713,
+          "t1": 13.773
         },
         {
           "w": "ya",
-          "t0": 13.732,
-          "t1": 14.028
+          "t0": 13.773,
+          "t1": 14.076
         },
         {
           "w": "dauki",
-          "t0": 14.028,
-          "t1": 14.766
+          "t0": 14.076,
+          "t1": 14.832
         },
         {
           "w": "fataloli",
-          "t0": 14.766,
-          "t1": 15.947
+          "t0": 14.832,
+          "t1": 16.043
         },
         {
           "w": "buduri,",
-          "t0": 15.947,
-          "t1": 16.981
+          "t0": 16.043,
+          "t1": 17.103
         },
         {
           "w": "ya",
-          "t0": 16.981,
-          "t1": 17.276
+          "t0": 17.103,
+          "t1": 17.405
         },
         {
           "w": "damra",
-          "t0": 17.276,
-          "t1": 18.015
+          "t0": 17.405,
+          "t1": 18.162
         },
         {
           "w": "ma",
-          "t0": 18.015,
-          "t1": 18.31
-        },
-        {
-          "w": "7",
-          "t0": 18.31,
-          "t1": 18.458
+          "t0": 18.162,
+          "t1": 18.465
         },
         {
           "w": "mazan,",
-          "t0": 18.458,
-          "t1": 19.344
+          "t0": 18.465,
+          "t1": 19.373
         },
         {
           "w": "ya",
-          "t0": 19.344,
-          "t1": 19.639
+          "t0": 19.373,
+          "t1": 19.676
         },
         {
           "w": "dauki",
-          "t0": 19.639,
-          "t1": 20.377
+          "t0": 19.676,
+          "t1": 20.433
         },
         {
           "w": "zannuan",
-          "t0": 20.377,
-          "t1": 21.411
-        },
-        {
-          "w": "8",
-          "t0": 21.411,
-          "t1": 21.559
+          "t0": 20.433,
+          "t1": 21.492
         },
         {
           "w": "matan,",
-          "t0": 21.559,
-          "t1": 22.445
+          "t0": 21.492,
+          "t1": 22.4
         },
         {
           "w": "ya",
-          "t0": 22.445,
-          "t1": 22.74
+          "t0": 22.4,
+          "t1": 22.703
         },
         {
           "w": "damra",
-          "t0": 22.74,
-          "t1": 23.478
+          "t0": 22.703,
+          "t1": 23.46
         },
         {
           "w": "masu.",
-          "t0": 23.478,
+          "t0": 23.46,
           "t1": 24.217
         }
       ],
@@ -1855,7 +1815,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "rame tun daga 9 dakin da su ke kunce har dakin uwansu. Sai auta ya tada waninsa daga kwana.",
+      "ha": "rame tun daga dakin da su ke kunce har dakin uwansu. Sai auta ya tada waninsa daga kwana.",
       "colonial1913": "rāmē tun daga 9 dākin da su ke kunche har dākin uwansu. Sai auta ya tāda waninsa daga kwāna.",
       "en": "a hole from the house where they were lying to their mother's house. Then the baby of the family wakened the others from sleep.",
       "sourcePage": "HA p. 166 · EN p. 166",
@@ -1888,96 +1848,91 @@
         {
           "w": "rame",
           "t0": 0,
-          "t1": 0.615
+          "t1": 0.623
         },
         {
           "w": "tun",
-          "t0": 0.615,
-          "t1": 1.076
+          "t0": 0.623,
+          "t1": 1.091
         },
         {
           "w": "daga",
-          "t0": 1.076,
-          "t1": 1.691
-        },
-        {
-          "w": "9",
-          "t0": 1.691,
-          "t1": 1.845
+          "t0": 1.091,
+          "t1": 1.715
         },
         {
           "w": "dakin",
-          "t0": 1.845,
-          "t1": 2.614
+          "t0": 1.715,
+          "t1": 2.494
         },
         {
           "w": "da",
-          "t0": 2.614,
-          "t1": 2.922
+          "t0": 2.494,
+          "t1": 2.806
         },
         {
           "w": "su",
-          "t0": 2.922,
-          "t1": 3.229
+          "t0": 2.806,
+          "t1": 3.118
         },
         {
           "w": "ke",
-          "t0": 3.229,
-          "t1": 3.537
+          "t0": 3.118,
+          "t1": 3.43
         },
         {
           "w": "kunce",
-          "t0": 3.537,
-          "t1": 4.306
+          "t0": 3.43,
+          "t1": 4.21
         },
         {
           "w": "har",
-          "t0": 4.306,
-          "t1": 4.767
+          "t0": 4.21,
+          "t1": 4.677
         },
         {
           "w": "dakin",
-          "t0": 4.767,
-          "t1": 5.536
+          "t0": 4.677,
+          "t1": 5.457
         },
         {
           "w": "uwansu.",
-          "t0": 5.536,
-          "t1": 6.613
+          "t0": 5.457,
+          "t1": 6.549
         },
         {
           "w": "Sai",
-          "t0": 6.613,
-          "t1": 7.074
+          "t0": 6.549,
+          "t1": 7.016
         },
         {
           "w": "auta",
-          "t0": 7.074,
-          "t1": 7.689
+          "t0": 7.016,
+          "t1": 7.64
         },
         {
           "w": "ya",
-          "t0": 7.689,
-          "t1": 7.997
+          "t0": 7.64,
+          "t1": 7.952
         },
         {
           "w": "tada",
-          "t0": 7.997,
-          "t1": 8.612
+          "t0": 7.952,
+          "t1": 8.576
         },
         {
           "w": "waninsa",
-          "t0": 8.612,
-          "t1": 9.689
+          "t0": 8.576,
+          "t1": 9.667
         },
         {
           "w": "daga",
-          "t0": 9.689,
-          "t1": 10.304
+          "t0": 9.667,
+          "t1": 10.291
         },
         {
           "w": "kwana.",
-          "t0": 10.304,
+          "t0": 10.291,
           "t1": 11.227
         }
       ],
@@ -1995,7 +1950,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Su-ka-shiga cikin rame, su-ka-tafi gida, su-ka-bar dianta kunce, 10 yankaki. Da gari ya waye, tsofua ta zo. Ta na murna, 11 zaa ta cin nama, sai ta iske dianta yankaki.",
+      "ha": "Su-ka-shiga cikin rame, su-ka-tafi gida, su-ka-bar dianta kunce, yankaki. Da gari ya waye, tsofua ta zo. Ta na murna, zaa ta cin nama, sai ta iske dianta yankaki.",
       "colonial1913": "Su-ka-shiga chikin rāme, su-ka-tafi gida, su-ka-bar dīanta kunche, 10 yankaki. Da gari ya wāye, tsōfūa ta zō. Ta na murna, 11 zaa ta chin nāma, sai ta iske dīanta yankaki.",
       "en": "They entered the hole and went home and left her daughters lying (with their throats) cut. When day dawned the old woman came. She was rejoicing (because) she was about to eat meat, then she came across her daughters (with their throats) cut ; then she ate her hand from vexation.",
       "sourcePage": "HA p. 166 · EN p. 166",
@@ -2028,151 +1983,141 @@
         {
           "w": "Su-ka-shiga",
           "t0": 0,
-          "t1": 1.563
+          "t1": 1.609
         },
         {
           "w": "cikin",
-          "t0": 1.563,
-          "t1": 2.274
+          "t0": 1.609,
+          "t1": 2.341
         },
         {
           "w": "rame,",
-          "t0": 2.274,
-          "t1": 2.984
+          "t0": 2.341,
+          "t1": 3.073
         },
         {
           "w": "su-ka-tafi",
-          "t0": 2.984,
-          "t1": 4.406
+          "t0": 3.073,
+          "t1": 4.536
         },
         {
           "w": "gida,",
-          "t0": 4.406,
-          "t1": 5.116
+          "t0": 4.536,
+          "t1": 5.268
         },
         {
           "w": "su-ka-bar",
-          "t0": 5.116,
-          "t1": 6.396
+          "t0": 5.268,
+          "t1": 6.585
         },
         {
           "w": "dianta",
-          "t0": 6.396,
-          "t1": 7.248
+          "t0": 6.585,
+          "t1": 7.463
         },
         {
           "w": "kunce,",
-          "t0": 7.248,
-          "t1": 8.101
-        },
-        {
-          "w": "10",
-          "t0": 8.101,
-          "t1": 8.386
+          "t0": 7.463,
+          "t1": 8.341
         },
         {
           "w": "yankaki.",
-          "t0": 8.386,
-          "t1": 9.523
+          "t0": 8.341,
+          "t1": 9.512
         },
         {
           "w": "Da",
-          "t0": 9.523,
-          "t1": 9.807
+          "t0": 9.512,
+          "t1": 9.805
         },
         {
           "w": "gari",
-          "t0": 9.807,
-          "t1": 10.375
+          "t0": 9.805,
+          "t1": 10.39
         },
         {
           "w": "ya",
-          "t0": 10.375,
-          "t1": 10.66
+          "t0": 10.39,
+          "t1": 10.683
         },
         {
           "w": "waye,",
-          "t0": 10.66,
-          "t1": 11.37
+          "t0": 10.683,
+          "t1": 11.415
         },
         {
           "w": "tsofua",
-          "t0": 11.37,
-          "t1": 12.223
+          "t0": 11.415,
+          "t1": 12.293
         },
         {
           "w": "ta",
-          "t0": 12.223,
-          "t1": 12.508
+          "t0": 12.293,
+          "t1": 12.585
         },
         {
           "w": "zo.",
-          "t0": 12.508,
-          "t1": 12.934
+          "t0": 12.585,
+          "t1": 13.024
         },
         {
           "w": "Ta",
-          "t0": 12.934,
-          "t1": 13.218
+          "t0": 13.024,
+          "t1": 13.317
         },
         {
           "w": "na",
-          "t0": 13.218,
-          "t1": 13.502
+          "t0": 13.317,
+          "t1": 13.61
         },
         {
           "w": "murna,",
-          "t0": 13.502,
-          "t1": 14.355
-        },
-        {
-          "w": "11",
-          "t0": 14.355,
-          "t1": 14.64
+          "t0": 13.61,
+          "t1": 14.488
         },
         {
           "w": "zaa",
-          "t0": 14.64,
-          "t1": 15.066
+          "t0": 14.488,
+          "t1": 14.927
         },
         {
           "w": "ta",
-          "t0": 15.066,
-          "t1": 15.35
+          "t0": 14.927,
+          "t1": 15.22
         },
         {
           "w": "cin",
-          "t0": 15.35,
-          "t1": 15.777
+          "t0": 15.22,
+          "t1": 15.659
         },
         {
           "w": "nama,",
-          "t0": 15.777,
-          "t1": 16.487
+          "t0": 15.659,
+          "t1": 16.39
         },
         {
           "w": "sai",
-          "t0": 16.487,
-          "t1": 16.914
+          "t0": 16.39,
+          "t1": 16.83
         },
         {
           "w": "ta",
-          "t0": 16.914,
-          "t1": 17.198
+          "t0": 16.83,
+          "t1": 17.122
         },
         {
           "w": "iske",
-          "t0": 17.198,
-          "t1": 17.767
+          "t0": 17.122,
+          "t1": 17.708
         },
         {
           "w": "dianta",
-          "t0": 17.767,
-          "t1": 18.619
+          "t0": 17.708,
+          "t1": 18.586
         },
         {
           "w": "yankaki.",
-          "t0": 18.619,
+          "t0": 18.586,
           "t1": 19.757
         }
       ],
@@ -2190,7 +2135,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai ta cizi hannu, domin haushi, sai ta 12 kyale, ta ce, ' Naa rama.' Wata rana sai ta tafi cikin garin. Ta zama 13 magaria, sai yara, mutun goma sha biar su-ka-hau, su-na-zamne.",
+      "ha": "Sai ta cizi hannu, domin haushi, sai ta kyale, ta ce, ' Naa rama.' Wata rana sai ta tafi cikin garin. Ta zama magaria, sai yara, mutun goma sha biar su-ka-hau, su-na-zamne.",
       "colonial1913": "Sai ta chizi hannu, dōmin haushi, sai ta 12 kyale, ta che, ' Naa rāma.' Wata rāna sai ta tafi chikin garin. Ta zama 13 magarīa, sai yāra, mutun gōma sha bīar su-ka-hau, su-na-zamne.",
       "en": "Then she left off, and said, ' I shall be revenged.' Another day she went into the town (of the young men). (And) she turned herself into a magaria tree, then the boys, fifteen in number, climbed up and were sitting there.",
       "sourcePage": "HA p. 166 · EN p. 166",
@@ -2223,171 +2168,161 @@
         {
           "w": "Sai",
           "t0": 0,
-          "t1": 0.429
+          "t1": 0.441
         },
         {
           "w": "ta",
-          "t0": 0.429,
-          "t1": 0.715
+          "t0": 0.441,
+          "t1": 0.735
         },
         {
           "w": "cizi",
-          "t0": 0.715,
-          "t1": 1.287
+          "t0": 0.735,
+          "t1": 1.324
         },
         {
           "w": "hannu,",
-          "t0": 1.287,
-          "t1": 2.146
+          "t0": 1.324,
+          "t1": 2.207
         },
         {
           "w": "domin",
-          "t0": 2.146,
-          "t1": 2.861
+          "t0": 2.207,
+          "t1": 2.942
         },
         {
           "w": "haushi,",
-          "t0": 2.861,
-          "t1": 3.863
+          "t0": 2.942,
+          "t1": 3.972
         },
         {
           "w": "sai",
-          "t0": 3.863,
-          "t1": 4.292
+          "t0": 3.972,
+          "t1": 4.414
         },
         {
           "w": "ta",
-          "t0": 4.292,
-          "t1": 4.578
-        },
-        {
-          "w": "12",
-          "t0": 4.578,
-          "t1": 4.864
+          "t0": 4.414,
+          "t1": 4.708
         },
         {
           "w": "kyale,",
-          "t0": 4.864,
-          "t1": 5.723
+          "t0": 4.708,
+          "t1": 5.591
         },
         {
           "w": "ta",
-          "t0": 5.723,
-          "t1": 6.009
+          "t0": 5.591,
+          "t1": 5.885
         },
         {
           "w": "ce,",
-          "t0": 6.009,
-          "t1": 6.438
+          "t0": 5.885,
+          "t1": 6.327
         },
         {
           "w": "'",
-          "t0": 6.438,
-          "t1": 6.581
+          "t0": 6.327,
+          "t1": 6.474
         },
         {
           "w": "Naa",
-          "t0": 6.581,
-          "t1": 7.011
+          "t0": 6.474,
+          "t1": 6.915
         },
         {
           "w": "rama.'",
-          "t0": 7.011,
-          "t1": 7.869
+          "t0": 6.915,
+          "t1": 7.798
         },
         {
           "w": "Wata",
-          "t0": 7.869,
-          "t1": 8.441
+          "t0": 7.798,
+          "t1": 8.387
         },
         {
           "w": "rana",
-          "t0": 8.441,
-          "t1": 9.014
+          "t0": 8.387,
+          "t1": 8.975
         },
         {
           "w": "sai",
-          "t0": 9.014,
-          "t1": 9.443
+          "t0": 8.975,
+          "t1": 9.417
         },
         {
           "w": "ta",
-          "t0": 9.443,
-          "t1": 9.729
+          "t0": 9.417,
+          "t1": 9.711
         },
         {
           "w": "tafi",
-          "t0": 9.729,
-          "t1": 10.301
+          "t0": 9.711,
+          "t1": 10.299
         },
         {
           "w": "cikin",
-          "t0": 10.301,
-          "t1": 11.017
+          "t0": 10.299,
+          "t1": 11.035
         },
         {
           "w": "garin.",
-          "t0": 11.017,
-          "t1": 11.875
+          "t0": 11.035,
+          "t1": 11.918
         },
         {
           "w": "Ta",
-          "t0": 11.875,
-          "t1": 12.162
+          "t0": 11.918,
+          "t1": 12.212
         },
         {
           "w": "zama",
-          "t0": 12.162,
-          "t1": 12.734
-        },
-        {
-          "w": "13",
-          "t0": 12.734,
-          "t1": 13.02
+          "t0": 12.212,
+          "t1": 12.801
         },
         {
           "w": "magaria,",
-          "t0": 13.02,
-          "t1": 14.165
+          "t0": 12.801,
+          "t1": 13.978
         },
         {
           "w": "sai",
-          "t0": 14.165,
-          "t1": 14.594
+          "t0": 13.978,
+          "t1": 14.419
         },
         {
           "w": "yara,",
-          "t0": 14.594,
-          "t1": 15.309
+          "t0": 14.419,
+          "t1": 15.155
         },
         {
           "w": "mutun",
-          "t0": 15.309,
-          "t1": 16.025
+          "t0": 15.155,
+          "t1": 15.891
         },
         {
           "w": "goma",
-          "t0": 16.025,
-          "t1": 16.597
+          "t0": 15.891,
+          "t1": 16.479
         },
         {
           "w": "sha",
-          "t0": 16.597,
-          "t1": 17.026
+          "t0": 16.479,
+          "t1": 16.921
         },
         {
           "w": "biar",
-          "t0": 17.026,
-          "t1": 17.599
+          "t0": 16.921,
+          "t1": 17.509
         },
         {
           "w": "su-ka-hau,",
-          "t0": 17.599,
-          "t1": 19.03
+          "t0": 17.509,
+          "t1": 18.981
         },
         {
           "w": "su-na-zamne.",
-          "t0": 19.03,
+          "t0": 18.981,
           "t1": 20.747
         }
       ],
@@ -2645,7 +2580,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Da sania ta komo gida, ta yi kamar mai-ciki. Sai tsofua ta ce saniar nan tawa, ' Idan ki haifu namiji, 14 naa yanka ki, idan ki haifi mace, naa bar ki.' Ananan, ranan, sai ta haifi mace. Ashe auta ne, ya zama dan sania.",
+      "ha": "Da sania ta komo gida, ta yi kamar mai-ciki. Sai tsofua ta ce saniar nan tawa, ' Idan ki haifu namiji, naa yanka ki, idan ki haifi mace, naa bar ki.' Ananan, ranan, sai ta haifi mace. Ashe auta ne, ya zama dan sania.",
       "colonial1913": "Da sānia ta kōmō gida, ta yi kamar mai-chiki. Sai tsōfūa ta che sāniar nan tāwa, ' Idan ki haifu namiji, 14 naa yanka ki, idan ki haifi mache, naa bar ki.' Ananan, ranan, sai ta haifi mache. Ashe auta ne, ya zama dan sānia.",
       "en": "When the cow came home, it was as if in calf. And the old woman said (to) this cow of hers, ' If you give birth to a son, I shall cut your throat ; if you give birth to a daughter I shall leave you alone.' And it came to pass that one day the cow gave birth to a daughter. Now of a truth it was the baby of the family, he had turned into the child of a cow.",
       "sourcePage": "HA p. 168 · EN p. 168",
@@ -2678,226 +2613,221 @@
         {
           "w": "Da",
           "t0": 0,
-          "t1": 0.278
+          "t1": 0.282
         },
         {
           "w": "sania",
-          "t0": 0.278,
-          "t1": 0.975
+          "t0": 0.282,
+          "t1": 0.987
         },
         {
           "w": "ta",
-          "t0": 0.975,
-          "t1": 1.254
+          "t0": 0.987,
+          "t1": 1.269
         },
         {
           "w": "komo",
-          "t0": 1.254,
-          "t1": 1.812
+          "t0": 1.269,
+          "t1": 1.833
         },
         {
           "w": "gida,",
-          "t0": 1.812,
-          "t1": 2.509
+          "t0": 1.833,
+          "t1": 2.538
         },
         {
           "w": "ta",
-          "t0": 2.509,
-          "t1": 2.788
+          "t0": 2.538,
+          "t1": 2.82
         },
         {
           "w": "yi",
-          "t0": 2.788,
-          "t1": 3.067
+          "t0": 2.82,
+          "t1": 3.102
         },
         {
           "w": "kamar",
-          "t0": 3.067,
-          "t1": 3.764
+          "t0": 3.102,
+          "t1": 3.807
         },
         {
           "w": "mai-ciki.",
-          "t0": 3.764,
-          "t1": 5.018
+          "t0": 3.807,
+          "t1": 5.076
         },
         {
           "w": "Sai",
-          "t0": 5.018,
-          "t1": 5.437
+          "t0": 5.076,
+          "t1": 5.499
         },
         {
           "w": "tsofua",
-          "t0": 5.437,
-          "t1": 6.273
+          "t0": 5.499,
+          "t1": 6.346
         },
         {
           "w": "ta",
-          "t0": 6.273,
-          "t1": 6.552
+          "t0": 6.346,
+          "t1": 6.628
         },
         {
           "w": "ce",
-          "t0": 6.552,
-          "t1": 6.831
+          "t0": 6.628,
+          "t1": 6.91
         },
         {
           "w": "saniar",
-          "t0": 6.831,
-          "t1": 7.667
+          "t0": 6.91,
+          "t1": 7.756
         },
         {
           "w": "nan",
-          "t0": 7.667,
-          "t1": 8.085
+          "t0": 7.756,
+          "t1": 8.179
         },
         {
           "w": "tawa,",
-          "t0": 8.085,
-          "t1": 8.782
+          "t0": 8.179,
+          "t1": 8.884
         },
         {
           "w": "'",
-          "t0": 8.782,
-          "t1": 8.922
+          "t0": 8.884,
+          "t1": 9.025
         },
         {
           "w": "Idan",
-          "t0": 8.922,
-          "t1": 9.479
+          "t0": 9.025,
+          "t1": 9.589
         },
         {
           "w": "ki",
-          "t0": 9.479,
-          "t1": 9.758
+          "t0": 9.589,
+          "t1": 9.871
         },
         {
           "w": "haifu",
-          "t0": 9.758,
-          "t1": 10.455
+          "t0": 9.871,
+          "t1": 10.576
         },
         {
           "w": "namiji,",
-          "t0": 10.455,
-          "t1": 11.431
-        },
-        {
-          "w": "14",
-          "t0": 11.431,
-          "t1": 11.71
+          "t0": 10.576,
+          "t1": 11.563
         },
         {
           "w": "naa",
-          "t0": 11.71,
-          "t1": 12.128
+          "t0": 11.563,
+          "t1": 11.986
         },
         {
           "w": "yanka",
-          "t0": 12.128,
-          "t1": 12.825
+          "t0": 11.986,
+          "t1": 12.692
         },
         {
           "w": "ki,",
-          "t0": 12.825,
-          "t1": 13.244
+          "t0": 12.692,
+          "t1": 13.115
         },
         {
           "w": "idan",
-          "t0": 13.244,
-          "t1": 13.801
+          "t0": 13.115,
+          "t1": 13.679
         },
         {
           "w": "ki",
-          "t0": 13.801,
-          "t1": 14.08
+          "t0": 13.679,
+          "t1": 13.961
         },
         {
           "w": "haifi",
-          "t0": 14.08,
-          "t1": 14.777
+          "t0": 13.961,
+          "t1": 14.666
         },
         {
           "w": "mace,",
-          "t0": 14.777,
-          "t1": 15.474
+          "t0": 14.666,
+          "t1": 15.371
         },
         {
           "w": "naa",
-          "t0": 15.474,
-          "t1": 15.892
+          "t0": 15.371,
+          "t1": 15.794
         },
         {
           "w": "bar",
-          "t0": 15.892,
-          "t1": 16.311
+          "t0": 15.794,
+          "t1": 16.217
         },
         {
           "w": "ki.'",
-          "t0": 16.311,
-          "t1": 16.868
+          "t0": 16.217,
+          "t1": 16.781
         },
         {
           "w": "Ananan,",
-          "t0": 16.868,
-          "t1": 17.844
+          "t0": 16.781,
+          "t1": 17.768
         },
         {
           "w": "ranan,",
-          "t0": 17.844,
-          "t1": 18.681
+          "t0": 17.768,
+          "t1": 18.615
         },
         {
           "w": "sai",
-          "t0": 18.681,
-          "t1": 19.099
+          "t0": 18.615,
+          "t1": 19.038
         },
         {
           "w": "ta",
-          "t0": 19.099,
-          "t1": 19.378
+          "t0": 19.038,
+          "t1": 19.32
         },
         {
           "w": "haifi",
-          "t0": 19.378,
-          "t1": 20.075
+          "t0": 19.32,
+          "t1": 20.025
         },
         {
           "w": "mace.",
-          "t0": 20.075,
-          "t1": 20.772
+          "t0": 20.025,
+          "t1": 20.73
         },
         {
           "w": "Ashe",
-          "t0": 20.772,
-          "t1": 21.329
+          "t0": 20.73,
+          "t1": 21.294
         },
         {
           "w": "auta",
-          "t0": 21.329,
-          "t1": 21.887
+          "t0": 21.294,
+          "t1": 21.858
         },
         {
           "w": "ne,",
-          "t0": 21.887,
-          "t1": 22.305
+          "t0": 21.858,
+          "t1": 22.281
         },
         {
           "w": "ya",
-          "t0": 22.305,
-          "t1": 22.584
+          "t0": 22.281,
+          "t1": 22.563
         },
         {
           "w": "zama",
-          "t0": 22.584,
-          "t1": 23.142
+          "t0": 22.563,
+          "t1": 23.127
         },
         {
           "w": "dan",
-          "t0": 23.142,
-          "t1": 23.56
+          "t0": 23.127,
+          "t1": 23.55
         },
         {
           "w": "sania.",
-          "t0": 23.56,
+          "t0": 23.55,
           "t1": 24.397
         }
       ],
@@ -2915,7 +2845,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Su-na nan, sai auta, idan tsofua ta yi wanke korai, sai ya tuma, shi fada aciki, shi farfasa. Ranan ta wanke korainta, ta shainya, sai 15 maraki sania ta tuma, ta fada aciki, ta farfasa.",
+      "ha": "Su-na nan, sai auta, idan tsofua ta yi wanke korai, sai ya tuma, shi fada aciki, shi farfasa. Ranan ta wanke korainta, ta shainya, sai maraki sania ta tuma, ta fada aciki, ta farfasa.",
       "colonial1913": "Su-na nan, sai auta, idan tsōfūa tā yi wanke kōrai, sai ya tuma, shi fāda achiki, shi farfasa. Ranan ta wanke kōrainta, ta shainya, sai 15 maraki sānia ta tuma, ta fāda achiki, ta farfasa.",
       "en": "They were living like this, when the baby of the family (who was now a calf), if the old woman washed her calabashes, jumped and fell among them and smashed them. One day she washed her calabashes and put them in the sun to dry, then the cow's calf jumped and fell on them and smashed them.",
       "sourcePage": "HA p. 168 · EN p. 168",
@@ -2948,176 +2878,171 @@
         {
           "w": "Su-na",
           "t0": 0,
-          "t1": 0.762
+          "t1": 0.772
         },
         {
           "w": "nan,",
-          "t0": 0.762,
-          "t1": 1.372
+          "t0": 0.772,
+          "t1": 1.391
         },
         {
           "w": "sai",
-          "t0": 1.372,
-          "t1": 1.83
+          "t0": 1.391,
+          "t1": 1.854
         },
         {
           "w": "auta,",
-          "t0": 1.83,
-          "t1": 2.593
+          "t0": 1.854,
+          "t1": 2.627
         },
         {
           "w": "idan",
-          "t0": 2.593,
-          "t1": 3.203
+          "t0": 2.627,
+          "t1": 3.246
         },
         {
           "w": "tsofua",
-          "t0": 3.203,
-          "t1": 4.118
+          "t0": 3.246,
+          "t1": 4.173
         },
         {
           "w": "ta",
-          "t0": 4.118,
-          "t1": 4.423
+          "t0": 4.173,
+          "t1": 4.482
         },
         {
           "w": "yi",
-          "t0": 4.423,
-          "t1": 4.728
+          "t0": 4.482,
+          "t1": 4.791
         },
         {
           "w": "wanke",
-          "t0": 4.728,
-          "t1": 5.491
+          "t0": 4.791,
+          "t1": 5.564
         },
         {
           "w": "korai,",
-          "t0": 5.491,
-          "t1": 6.406
+          "t0": 5.564,
+          "t1": 6.492
         },
         {
           "w": "sai",
-          "t0": 6.406,
-          "t1": 6.864
+          "t0": 6.492,
+          "t1": 6.956
         },
         {
           "w": "ya",
-          "t0": 6.864,
-          "t1": 7.169
+          "t0": 6.956,
+          "t1": 7.265
         },
         {
           "w": "tuma,",
-          "t0": 7.169,
-          "t1": 7.932
+          "t0": 7.265,
+          "t1": 8.038
         },
         {
           "w": "shi",
-          "t0": 7.932,
-          "t1": 8.39
+          "t0": 8.038,
+          "t1": 8.501
         },
         {
           "w": "fada",
-          "t0": 8.39,
-          "t1": 9
+          "t0": 8.501,
+          "t1": 9.12
         },
         {
           "w": "aciki,",
-          "t0": 9,
-          "t1": 9.915
+          "t0": 9.12,
+          "t1": 10.047
         },
         {
           "w": "shi",
-          "t0": 9.915,
-          "t1": 10.373
+          "t0": 10.047,
+          "t1": 10.511
         },
         {
           "w": "farfasa.",
-          "t0": 10.373,
-          "t1": 11.593
+          "t0": 10.511,
+          "t1": 11.748
         },
         {
           "w": "Ranan",
-          "t0": 11.593,
-          "t1": 12.356
+          "t0": 11.748,
+          "t1": 12.52
         },
         {
           "w": "ta",
-          "t0": 12.356,
-          "t1": 12.661
+          "t0": 12.52,
+          "t1": 12.83
         },
         {
           "w": "wanke",
-          "t0": 12.661,
-          "t1": 13.424
+          "t0": 12.83,
+          "t1": 13.603
         },
         {
           "w": "korainta,",
-          "t0": 13.424,
-          "t1": 14.796
+          "t0": 13.603,
+          "t1": 14.994
         },
         {
           "w": "ta",
-          "t0": 14.796,
-          "t1": 15.102
+          "t0": 14.994,
+          "t1": 15.303
         },
         {
           "w": "shainya,",
-          "t0": 15.102,
-          "t1": 16.322
+          "t0": 15.303,
+          "t1": 16.54
         },
         {
           "w": "sai",
-          "t0": 16.322,
-          "t1": 16.78
-        },
-        {
-          "w": "15",
-          "t0": 16.78,
-          "t1": 17.085
+          "t0": 16.54,
+          "t1": 17.003
         },
         {
           "w": "maraki",
-          "t0": 17.085,
-          "t1": 18
+          "t0": 17.003,
+          "t1": 17.931
         },
         {
           "w": "sania",
-          "t0": 18,
-          "t1": 18.763
+          "t0": 17.931,
+          "t1": 18.704
         },
         {
           "w": "ta",
-          "t0": 18.763,
-          "t1": 19.068
+          "t0": 18.704,
+          "t1": 19.013
         },
         {
           "w": "tuma,",
-          "t0": 19.068,
-          "t1": 19.83
+          "t0": 19.013,
+          "t1": 19.786
         },
         {
           "w": "ta",
-          "t0": 19.83,
-          "t1": 20.136
+          "t0": 19.786,
+          "t1": 20.095
         },
         {
           "w": "fada",
-          "t0": 20.136,
-          "t1": 20.746
+          "t0": 20.095,
+          "t1": 20.713
         },
         {
           "w": "aciki,",
-          "t0": 20.746,
-          "t1": 21.661
+          "t0": 20.713,
+          "t1": 21.641
         },
         {
           "w": "ta",
-          "t0": 21.661,
-          "t1": 21.966
+          "t0": 21.641,
+          "t1": 21.95
         },
         {
           "w": "farfasa.",
-          "t0": 21.966,
+          "t0": 21.95,
           "t1": 23.187
         }
       ],
@@ -4195,7 +4120,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Da ta gane shi, ya yi kama da auta dianta, sai ta ce, ' Marhabi, marhabi.' Da auta shi kua sai ya rika kuka, shi-na-kuka, shi-na-fadi, ' Laalatatu samari sun zo, sun yi mani zanba, sun kashe mani wani.' Tsofua kua ta-na-ce autan dianta ne, sai ta ce, ' Bari kuka auta, ai mu ma, 16 muu rama.' Ta ce, ' Ai ni ma, ga idanu babansu, 17 na kawo.' Sai auta ta ce, ' Ba ni in gani 18 uma nama in yi wasa da su.' Sai tsofua ta dauki, ta ba shi, ba ta san shi ba ne.",
+      "ha": "Da ta gane shi, ya yi kama da auta dianta, sai ta ce, ' Marhabi, marhabi.' Da auta shi kua sai ya rika kuka, shi-na-kuka, shi-na-fadi, ' Laalatatu samari sun zo, sun yi mani zanba, sun kashe mani wani.' Tsofua kua ta-na-ce autan dianta ne, sai ta ce, ' Bari kuka auta, ai mu ma, muu rama.' Ta ce, ' Ai ni ma, ga idanu babansu, na kawo.' Sai auta ta ce, ' Ba ni in gani uma nama in yi wasa da su.' Sai tsofua ta dauki, ta ba shi, ba ta san shi ba ne.",
       "colonial1913": "Da ta gane shi, ya yi kama da auta dīanta, sai ta che, ' Marhabi, marhabi.' Da auta shi kūa sai ya rika kūka, shi-na-kūka, shi-na-fadi, ' Laalātatu samāri sun zō, sun yi mani zanba, sun kashe mani wani.' Tsōfūa kūa ta-na-che autan dīanta ne, sai ta che, ' Bari kūka auta, ai mu ma, 16 muu rāma.' Ta che, ' Ai ni ma, ga idānu babansu, 17 nā kāwō.' Sai auta ta che, ' Ba ni in gani 18 uma nāma in yi wāsa da su.' Sai tsōfūa ta dauki, ta ba shi, ba ta san shi ba ne.",
       "en": "When she saw him, he was like her (own) youngest daughter, and she said, 'Welcome, welcome.' And the baby of the family he also began to cry, he was weeping and said, ' Bad boys came and sinned against me, they killed my elder sisters.' The old woman too was saying, 'It is the youngest of my daughters.' And she said, ' Cease crying, youngest of my children, as for us, we shall be revenged.' She said, ' As for me, see the eyes of the eldest of them I have brought.' And the baby of the family said, ' Give me that I may see, mother, the meat (eyes), (and) that I may play with them.' So the old woman took them, and gave him, she did not know it was he.",
       "sourcePage": "HA p. 172 · EN p. 172",
@@ -4228,501 +4153,486 @@
         {
           "w": "Da",
           "t0": 0,
-          "t1": 0.291
+          "t1": 0.296
         },
         {
           "w": "ta",
-          "t0": 0.291,
-          "t1": 0.582
+          "t0": 0.296,
+          "t1": 0.592
         },
         {
           "w": "gane",
-          "t0": 0.582,
-          "t1": 1.164
+          "t0": 0.592,
+          "t1": 1.184
         },
         {
           "w": "shi,",
-          "t0": 1.164,
-          "t1": 1.746
+          "t0": 1.184,
+          "t1": 1.776
         },
         {
           "w": "ya",
-          "t0": 1.746,
-          "t1": 2.037
+          "t0": 1.776,
+          "t1": 2.072
         },
         {
           "w": "yi",
-          "t0": 2.037,
-          "t1": 2.328
+          "t0": 2.072,
+          "t1": 2.368
         },
         {
           "w": "kama",
-          "t0": 2.328,
-          "t1": 2.91
+          "t0": 2.368,
+          "t1": 2.96
         },
         {
           "w": "da",
-          "t0": 2.91,
-          "t1": 3.201
+          "t0": 2.96,
+          "t1": 3.256
         },
         {
           "w": "auta",
-          "t0": 3.201,
-          "t1": 3.783
+          "t0": 3.256,
+          "t1": 3.848
         },
         {
           "w": "dianta,",
-          "t0": 3.783,
-          "t1": 4.802
+          "t0": 3.848,
+          "t1": 4.884
         },
         {
           "w": "sai",
-          "t0": 4.802,
-          "t1": 5.239
+          "t0": 4.884,
+          "t1": 5.328
         },
         {
           "w": "ta",
-          "t0": 5.239,
-          "t1": 5.53
+          "t0": 5.328,
+          "t1": 5.624
         },
         {
           "w": "ce,",
-          "t0": 5.53,
-          "t1": 5.966
+          "t0": 5.624,
+          "t1": 6.068
         },
         {
           "w": "'",
-          "t0": 5.966,
-          "t1": 6.112
+          "t0": 6.068,
+          "t1": 6.216
         },
         {
           "w": "Marhabi,",
-          "t0": 6.112,
-          "t1": 7.276
+          "t0": 6.216,
+          "t1": 7.4
         },
         {
           "w": "marhabi.'",
-          "t0": 7.276,
-          "t1": 8.586
+          "t0": 7.4,
+          "t1": 8.732
         },
         {
           "w": "Da",
-          "t0": 8.586,
-          "t1": 8.877
+          "t0": 8.732,
+          "t1": 9.028
         },
         {
           "w": "auta",
-          "t0": 8.877,
-          "t1": 9.459
+          "t0": 9.028,
+          "t1": 9.62
         },
         {
           "w": "shi",
-          "t0": 9.459,
-          "t1": 9.896
+          "t0": 9.62,
+          "t1": 10.064
         },
         {
           "w": "kua",
-          "t0": 9.896,
-          "t1": 10.332
+          "t0": 10.064,
+          "t1": 10.508
         },
         {
           "w": "sai",
-          "t0": 10.332,
-          "t1": 10.769
+          "t0": 10.508,
+          "t1": 10.952
         },
         {
           "w": "ya",
-          "t0": 10.769,
-          "t1": 11.06
+          "t0": 10.952,
+          "t1": 11.248
         },
         {
           "w": "rika",
-          "t0": 11.06,
-          "t1": 11.642
+          "t0": 11.248,
+          "t1": 11.84
         },
         {
           "w": "kuka,",
-          "t0": 11.642,
-          "t1": 12.37
+          "t0": 11.84,
+          "t1": 12.58
         },
         {
           "w": "shi-na-kuka,",
-          "t0": 12.37,
-          "t1": 14.116
+          "t0": 12.58,
+          "t1": 14.356
         },
         {
           "w": "shi-na-fadi,",
-          "t0": 14.116,
-          "t1": 15.863
+          "t0": 14.356,
+          "t1": 16.132
         },
         {
           "w": "'",
-          "t0": 15.863,
-          "t1": 16.008
+          "t0": 16.132,
+          "t1": 16.28
         },
         {
           "w": "Laalatatu",
-          "t0": 16.008,
-          "t1": 17.318
+          "t0": 16.28,
+          "t1": 17.613
         },
         {
           "w": "samari",
-          "t0": 17.318,
-          "t1": 18.191
+          "t0": 17.613,
+          "t1": 18.501
         },
         {
           "w": "sun",
-          "t0": 18.191,
-          "t1": 18.628
+          "t0": 18.501,
+          "t1": 18.945
         },
         {
           "w": "zo,",
-          "t0": 18.628,
-          "t1": 19.065
+          "t0": 18.945,
+          "t1": 19.389
         },
         {
           "w": "sun",
-          "t0": 19.065,
-          "t1": 19.501
+          "t0": 19.389,
+          "t1": 19.833
         },
         {
           "w": "yi",
-          "t0": 19.501,
-          "t1": 19.792
+          "t0": 19.833,
+          "t1": 20.129
         },
         {
           "w": "mani",
-          "t0": 19.792,
-          "t1": 20.374
+          "t0": 20.129,
+          "t1": 20.721
         },
         {
           "w": "zanba,",
-          "t0": 20.374,
-          "t1": 21.248
+          "t0": 20.721,
+          "t1": 21.609
         },
         {
           "w": "sun",
-          "t0": 21.248,
-          "t1": 21.684
+          "t0": 21.609,
+          "t1": 22.053
         },
         {
           "w": "kashe",
-          "t0": 21.684,
-          "t1": 22.412
+          "t0": 22.053,
+          "t1": 22.793
         },
         {
           "w": "mani",
-          "t0": 22.412,
-          "t1": 22.994
+          "t0": 22.793,
+          "t1": 23.385
         },
         {
           "w": "wani.'",
-          "t0": 22.994,
-          "t1": 23.867
+          "t0": 23.385,
+          "t1": 24.273
         },
         {
           "w": "Tsofua",
-          "t0": 23.867,
-          "t1": 24.74
+          "t0": 24.273,
+          "t1": 25.161
         },
         {
           "w": "kua",
-          "t0": 24.74,
-          "t1": 25.177
+          "t0": 25.161,
+          "t1": 25.605
         },
         {
           "w": "ta-na-ce",
-          "t0": 25.177,
-          "t1": 26.341
+          "t0": 25.605,
+          "t1": 26.789
         },
         {
           "w": "autan",
-          "t0": 26.341,
-          "t1": 27.069
+          "t0": 26.789,
+          "t1": 27.529
         },
         {
           "w": "dianta",
-          "t0": 27.069,
-          "t1": 27.942
+          "t0": 27.529,
+          "t1": 28.417
         },
         {
           "w": "ne,",
-          "t0": 27.942,
-          "t1": 28.379
+          "t0": 28.417,
+          "t1": 28.861
         },
         {
           "w": "sai",
-          "t0": 28.379,
-          "t1": 28.815
+          "t0": 28.861,
+          "t1": 29.305
         },
         {
           "w": "ta",
-          "t0": 28.815,
-          "t1": 29.106
+          "t0": 29.305,
+          "t1": 29.601
         },
         {
           "w": "ce,",
-          "t0": 29.106,
-          "t1": 29.543
+          "t0": 29.601,
+          "t1": 30.045
         },
         {
           "w": "'",
-          "t0": 29.543,
-          "t1": 29.689
+          "t0": 30.045,
+          "t1": 30.193
         },
         {
           "w": "Bari",
-          "t0": 29.689,
-          "t1": 30.271
+          "t0": 30.193,
+          "t1": 30.785
         },
         {
           "w": "kuka",
-          "t0": 30.271,
-          "t1": 30.853
+          "t0": 30.785,
+          "t1": 31.377
         },
         {
           "w": "auta,",
-          "t0": 30.853,
-          "t1": 31.581
+          "t0": 31.377,
+          "t1": 32.117
         },
         {
           "w": "ai",
-          "t0": 31.581,
-          "t1": 31.872
+          "t0": 32.117,
+          "t1": 32.413
         },
         {
           "w": "mu",
-          "t0": 31.872,
-          "t1": 32.163
+          "t0": 32.413,
+          "t1": 32.709
         },
         {
           "w": "ma,",
-          "t0": 32.163,
-          "t1": 32.599
-        },
-        {
-          "w": "16",
-          "t0": 32.599,
-          "t1": 32.89
+          "t0": 32.709,
+          "t1": 33.153
         },
         {
           "w": "muu",
-          "t0": 32.89,
-          "t1": 33.327
+          "t0": 33.153,
+          "t1": 33.597
         },
         {
           "w": "rama.'",
-          "t0": 33.327,
-          "t1": 34.2
+          "t0": 33.597,
+          "t1": 34.485
         },
         {
           "w": "Ta",
-          "t0": 34.2,
-          "t1": 34.491
+          "t0": 34.485,
+          "t1": 34.781
         },
         {
           "w": "ce,",
-          "t0": 34.491,
-          "t1": 34.928
+          "t0": 34.781,
+          "t1": 35.226
         },
         {
           "w": "'",
-          "t0": 34.928,
-          "t1": 35.073
+          "t0": 35.226,
+          "t1": 35.374
         },
         {
           "w": "Ai",
-          "t0": 35.073,
-          "t1": 35.364
+          "t0": 35.374,
+          "t1": 35.67
         },
         {
           "w": "ni",
-          "t0": 35.364,
-          "t1": 35.656
+          "t0": 35.67,
+          "t1": 35.966
         },
         {
           "w": "ma,",
-          "t0": 35.656,
-          "t1": 36.092
+          "t0": 35.966,
+          "t1": 36.41
         },
         {
           "w": "ga",
-          "t0": 36.092,
-          "t1": 36.383
+          "t0": 36.41,
+          "t1": 36.706
         },
         {
           "w": "idanu",
-          "t0": 36.383,
-          "t1": 37.111
+          "t0": 36.706,
+          "t1": 37.446
         },
         {
           "w": "babansu,",
-          "t0": 37.111,
-          "t1": 38.275
-        },
-        {
-          "w": "17",
-          "t0": 38.275,
-          "t1": 38.566
+          "t0": 37.446,
+          "t1": 38.63
         },
         {
           "w": "na",
-          "t0": 38.566,
-          "t1": 38.857
+          "t0": 38.63,
+          "t1": 38.926
         },
         {
           "w": "kawo.'",
-          "t0": 38.857,
-          "t1": 39.731
+          "t0": 38.926,
+          "t1": 39.814
         },
         {
           "w": "Sai",
-          "t0": 39.731,
-          "t1": 40.167
+          "t0": 39.814,
+          "t1": 40.258
         },
         {
           "w": "auta",
-          "t0": 40.167,
-          "t1": 40.749
+          "t0": 40.258,
+          "t1": 40.85
         },
         {
           "w": "ta",
-          "t0": 40.749,
-          "t1": 41.04
+          "t0": 40.85,
+          "t1": 41.146
         },
         {
           "w": "ce,",
-          "t0": 41.04,
-          "t1": 41.477
+          "t0": 41.146,
+          "t1": 41.59
         },
         {
           "w": "'",
-          "t0": 41.477,
-          "t1": 41.622
+          "t0": 41.59,
+          "t1": 41.738
         },
         {
           "w": "Ba",
-          "t0": 41.622,
-          "t1": 41.914
+          "t0": 41.738,
+          "t1": 42.034
         },
         {
           "w": "ni",
-          "t0": 41.914,
-          "t1": 42.205
+          "t0": 42.034,
+          "t1": 42.33
         },
         {
           "w": "in",
-          "t0": 42.205,
-          "t1": 42.496
+          "t0": 42.33,
+          "t1": 42.626
         },
         {
           "w": "gani",
-          "t0": 42.496,
-          "t1": 43.078
-        },
-        {
-          "w": "18",
-          "t0": 43.078,
-          "t1": 43.369
+          "t0": 42.626,
+          "t1": 43.218
         },
         {
           "w": "uma",
-          "t0": 43.369,
-          "t1": 43.805
+          "t0": 43.218,
+          "t1": 43.662
         },
         {
           "w": "nama",
-          "t0": 43.805,
-          "t1": 44.388
+          "t0": 43.662,
+          "t1": 44.254
         },
         {
           "w": "in",
-          "t0": 44.388,
-          "t1": 44.679
+          "t0": 44.254,
+          "t1": 44.55
         },
         {
           "w": "yi",
-          "t0": 44.679,
-          "t1": 44.97
+          "t0": 44.55,
+          "t1": 44.846
         },
         {
           "w": "wasa",
-          "t0": 44.97,
-          "t1": 45.552
+          "t0": 44.846,
+          "t1": 45.438
         },
         {
           "w": "da",
-          "t0": 45.552,
-          "t1": 45.843
+          "t0": 45.438,
+          "t1": 45.734
         },
         {
           "w": "su.'",
-          "t0": 45.843,
-          "t1": 46.425
+          "t0": 45.734,
+          "t1": 46.326
         },
         {
           "w": "Sai",
-          "t0": 46.425,
-          "t1": 46.862
+          "t0": 46.326,
+          "t1": 46.77
         },
         {
           "w": "tsofua",
-          "t0": 46.862,
-          "t1": 47.735
+          "t0": 46.77,
+          "t1": 47.658
         },
         {
           "w": "ta",
-          "t0": 47.735,
-          "t1": 48.026
+          "t0": 47.658,
+          "t1": 47.954
         },
         {
           "w": "dauki,",
-          "t0": 48.026,
-          "t1": 48.899
+          "t0": 47.954,
+          "t1": 48.842
         },
         {
           "w": "ta",
-          "t0": 48.899,
-          "t1": 49.19
+          "t0": 48.842,
+          "t1": 49.138
         },
         {
           "w": "ba",
-          "t0": 49.19,
-          "t1": 49.481
+          "t0": 49.138,
+          "t1": 49.434
         },
         {
           "w": "shi,",
-          "t0": 49.481,
-          "t1": 50.063
+          "t0": 49.434,
+          "t1": 50.026
         },
         {
           "w": "ba",
-          "t0": 50.063,
-          "t1": 50.355
+          "t0": 50.026,
+          "t1": 50.322
         },
         {
           "w": "ta",
-          "t0": 50.355,
-          "t1": 50.646
+          "t0": 50.322,
+          "t1": 50.618
         },
         {
           "w": "san",
-          "t0": 50.646,
-          "t1": 51.082
+          "t0": 50.618,
+          "t1": 51.062
         },
         {
           "w": "shi",
-          "t0": 51.082,
-          "t1": 51.519
+          "t0": 51.062,
+          "t1": 51.506
         },
         {
           "w": "ba",
-          "t0": 51.519,
-          "t1": 51.81
+          "t0": 51.506,
+          "t1": 51.802
         },
         {
           "w": "ne.",
-          "t0": 51.81,
+          "t0": 51.802,
           "t1": 52.247
         }
       ],
@@ -5120,7 +5030,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Aka jima, sai yarinya ta zo, tsofua ta ce, ' Kawo idanu, mu dafa.' Yarinya ta ce, ' Ai ba ki ba ni idanu ba.' Sai ta ce, ' 19 La ila autansu ne ya zo ya rude ni, ina-ce ke ce, ama babu laifi naa kama shi.' Ta kyale.",
+      "ha": "Aka jima, sai yarinya ta zo, tsofua ta ce, ' Kawo idanu, mu dafa.' Yarinya ta ce, ' Ai ba ki ba ni idanu ba.' Sai ta ce, ' La ila autansu ne ya zo ya rude ni, ina-ce ke ce, ama babu laifi naa kama shi.' Ta kyale.",
       "colonial1913": "Aka jima, sai yārinya ta zō, tsōfūa ta che, ' Kāwō idānu, mu dafa.' Yārinya ta che, ' Ai ba ki ba ni idānu ba.' Sai ta che, ' 19 La ila autansu ne ya zō ya rūde ni, ina-che ke che, ama bābu laifi naa kāma shi.' Ta kyale.",
       "en": "After a little while then the maiden came, and the old woman said, 'Bring the eyes that we may cook (them).' The maiden said, 'No, you did not give me any eyes.' And she said, 'La ila it is the youngest of their family, he came and deceived me ; I said (thought) it was you, but it cannot be helped, I shall catch him.' She ceased.",
       "sourcePage": "HA p. 174 · EN p. 174",
@@ -5153,251 +5063,246 @@
         {
           "w": "Aka",
           "t0": 0,
-          "t1": 0.477
+          "t1": 0.483
         },
         {
           "w": "jima,",
-          "t0": 0.477,
-          "t1": 1.272
+          "t0": 0.483,
+          "t1": 1.288
         },
         {
           "w": "sai",
-          "t0": 1.272,
-          "t1": 1.749
+          "t0": 1.288,
+          "t1": 1.771
         },
         {
           "w": "yarinya",
-          "t0": 1.749,
-          "t1": 2.863
+          "t0": 1.771,
+          "t1": 2.898
         },
         {
           "w": "ta",
-          "t0": 2.863,
-          "t1": 3.181
+          "t0": 2.898,
+          "t1": 3.22
         },
         {
           "w": "zo,",
-          "t0": 3.181,
-          "t1": 3.658
+          "t0": 3.22,
+          "t1": 3.703
         },
         {
           "w": "tsofua",
-          "t0": 3.658,
-          "t1": 4.613
+          "t0": 3.703,
+          "t1": 4.669
         },
         {
           "w": "ta",
-          "t0": 4.613,
-          "t1": 4.931
+          "t0": 4.669,
+          "t1": 4.991
         },
         {
           "w": "ce,",
-          "t0": 4.931,
-          "t1": 5.408
+          "t0": 4.991,
+          "t1": 5.474
         },
         {
           "w": "'",
-          "t0": 5.408,
-          "t1": 5.567
+          "t0": 5.474,
+          "t1": 5.635
         },
         {
           "w": "Kawo",
-          "t0": 5.567,
-          "t1": 6.204
+          "t0": 5.635,
+          "t1": 6.279
         },
         {
           "w": "idanu,",
-          "t0": 6.204,
-          "t1": 7.158
+          "t0": 6.279,
+          "t1": 7.245
         },
         {
           "w": "mu",
-          "t0": 7.158,
-          "t1": 7.476
+          "t0": 7.245,
+          "t1": 7.567
         },
         {
           "w": "dafa.'",
-          "t0": 7.476,
-          "t1": 8.431
+          "t0": 7.567,
+          "t1": 8.533
         },
         {
           "w": "Yarinya",
-          "t0": 8.431,
-          "t1": 9.544
+          "t0": 8.533,
+          "t1": 9.661
         },
         {
           "w": "ta",
-          "t0": 9.544,
-          "t1": 9.862
+          "t0": 9.661,
+          "t1": 9.983
         },
         {
           "w": "ce,",
-          "t0": 9.862,
-          "t1": 10.34
+          "t0": 9.983,
+          "t1": 10.466
         },
         {
           "w": "'",
-          "t0": 10.34,
-          "t1": 10.499
+          "t0": 10.466,
+          "t1": 10.627
         },
         {
           "w": "Ai",
-          "t0": 10.499,
-          "t1": 10.817
+          "t0": 10.627,
+          "t1": 10.949
         },
         {
           "w": "ba",
-          "t0": 10.817,
-          "t1": 11.135
+          "t0": 10.949,
+          "t1": 11.271
         },
         {
           "w": "ki",
-          "t0": 11.135,
-          "t1": 11.453
+          "t0": 11.271,
+          "t1": 11.593
         },
         {
           "w": "ba",
-          "t0": 11.453,
-          "t1": 11.771
+          "t0": 11.593,
+          "t1": 11.915
         },
         {
           "w": "ni",
-          "t0": 11.771,
-          "t1": 12.089
+          "t0": 11.915,
+          "t1": 12.237
         },
         {
           "w": "idanu",
-          "t0": 12.089,
-          "t1": 12.885
+          "t0": 12.237,
+          "t1": 13.042
         },
         {
           "w": "ba.'",
-          "t0": 12.885,
-          "t1": 13.521
+          "t0": 13.042,
+          "t1": 13.686
         },
         {
           "w": "Sai",
-          "t0": 13.521,
-          "t1": 13.998
+          "t0": 13.686,
+          "t1": 14.169
         },
         {
           "w": "ta",
-          "t0": 13.998,
-          "t1": 14.317
+          "t0": 14.169,
+          "t1": 14.491
         },
         {
           "w": "ce,",
-          "t0": 14.317,
-          "t1": 14.794
+          "t0": 14.491,
+          "t1": 14.974
         },
         {
           "w": "'",
-          "t0": 14.794,
-          "t1": 14.953
-        },
-        {
-          "w": "19",
-          "t0": 14.953,
-          "t1": 15.271
+          "t0": 14.974,
+          "t1": 15.135
         },
         {
           "w": "La",
-          "t0": 15.271,
-          "t1": 15.589
+          "t0": 15.135,
+          "t1": 15.457
         },
         {
           "w": "ila",
-          "t0": 15.589,
-          "t1": 16.066
+          "t0": 15.457,
+          "t1": 15.94
         },
         {
           "w": "autansu",
-          "t0": 16.066,
-          "t1": 17.18
+          "t0": 15.94,
+          "t1": 17.067
         },
         {
           "w": "ne",
-          "t0": 17.18,
-          "t1": 17.498
+          "t0": 17.067,
+          "t1": 17.389
         },
         {
           "w": "ya",
-          "t0": 17.498,
-          "t1": 17.816
+          "t0": 17.389,
+          "t1": 17.712
         },
         {
           "w": "zo",
-          "t0": 17.816,
-          "t1": 18.134
+          "t0": 17.712,
+          "t1": 18.034
         },
         {
           "w": "ya",
-          "t0": 18.134,
-          "t1": 18.453
+          "t0": 18.034,
+          "t1": 18.356
         },
         {
           "w": "rude",
-          "t0": 18.453,
-          "t1": 19.089
+          "t0": 18.356,
+          "t1": 19
         },
         {
           "w": "ni,",
-          "t0": 19.089,
-          "t1": 19.566
+          "t0": 19,
+          "t1": 19.483
         },
         {
           "w": "ina-ce",
-          "t0": 19.566,
-          "t1": 20.521
+          "t0": 19.483,
+          "t1": 20.449
         },
         {
           "w": "ke",
-          "t0": 20.521,
-          "t1": 20.839
+          "t0": 20.449,
+          "t1": 20.771
         },
         {
           "w": "ce,",
-          "t0": 20.839,
-          "t1": 21.316
+          "t0": 20.771,
+          "t1": 21.254
         },
         {
           "w": "ama",
-          "t0": 21.316,
-          "t1": 21.793
+          "t0": 21.254,
+          "t1": 21.737
         },
         {
           "w": "babu",
-          "t0": 21.793,
-          "t1": 22.43
+          "t0": 21.737,
+          "t1": 22.381
         },
         {
           "w": "laifi",
-          "t0": 22.43,
-          "t1": 23.225
+          "t0": 22.381,
+          "t1": 23.186
         },
         {
           "w": "naa",
-          "t0": 23.225,
-          "t1": 23.702
+          "t0": 23.186,
+          "t1": 23.669
         },
         {
           "w": "kama",
-          "t0": 23.702,
-          "t1": 24.338
+          "t0": 23.669,
+          "t1": 24.313
         },
         {
           "w": "shi.'",
-          "t0": 24.338,
-          "t1": 25.134
+          "t0": 24.313,
+          "t1": 25.118
         },
         {
           "w": "Ta",
-          "t0": 25.134,
-          "t1": 25.452
+          "t0": 25.118,
+          "t1": 25.44
         },
         {
           "w": "kyale.",
-          "t0": 25.452,
+          "t0": 25.44,
           "t1": 26.407
         }
       ],
@@ -5765,7 +5670,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai auta dianta ta je wurin auta wanda ke cikin rame, ta ce, ' Auta me ka ke ci ? ' Sai shi kua ya ce, ' Miko 20 hannu(n)ki in ba ki, abinda ni ke ci.' Sai ta mika hannu. Sai auta ya kama hannunta ya ja ta, ya nasa rame. Ta-na-ciki, ta-na-kuka.",
+      "ha": "Sai auta dianta ta je wurin auta wanda ke cikin rame, ta ce, ' Auta me ka ke ci? ' Sai shi kua ya ce, ' Miko hannu(n)ki in ba ki, abinda ni ke ci.' Sai ta mika hannu. Sai auta ya kama hannunta ya ja ta, ya nasa rame. Ta-na-ciki, ta-na-kuka.",
       "colonial1913": "Sai auta dianta ta je wurin auta wanda ke chikin rāme, ta che, ' Auta me ka ke chi ? ' Sai shi kua ya che, ' Mīkō 20 hannu(n)ki in ba ki, abinda ni ke chi.' Sai ta mīka hannu. Sai auta ya kāma hannunta ya ja ta, ya nasa rāme. Ta-na-chiki, ta-na-kūka.",
       "en": "Then her (the witch's) youngest daughter came to the place where the baby of the family was in the pit (and) she said, ' Oh, baby of the family, what are you eating.' And he said, ' Stretch out your hand and I will give you what I am eating.' So she put out her hand, but the baby of the family seized her hand, (and) pulled her, (and) cast her into the pit ; she was inside, she was crying.",
       "sourcePage": "HA p. 176 · EN p. 176",
@@ -5798,271 +5703,261 @@
         {
           "w": "Sai",
           "t0": 0,
-          "t1": 0.469
+          "t1": 0.474
         },
         {
           "w": "auta",
-          "t0": 0.469,
-          "t1": 1.096
+          "t0": 0.474,
+          "t1": 1.108
         },
         {
           "w": "dianta",
-          "t0": 1.096,
-          "t1": 2.036
+          "t0": 1.108,
+          "t1": 2.057
         },
         {
           "w": "ta",
-          "t0": 2.036,
-          "t1": 2.349
+          "t0": 2.057,
+          "t1": 2.374
         },
         {
           "w": "je",
-          "t0": 2.349,
-          "t1": 2.662
+          "t0": 2.374,
+          "t1": 2.69
         },
         {
           "w": "wurin",
-          "t0": 2.662,
-          "t1": 3.445
+          "t0": 2.69,
+          "t1": 3.482
         },
         {
           "w": "auta",
-          "t0": 3.445,
-          "t1": 4.072
+          "t0": 3.482,
+          "t1": 4.115
         },
         {
           "w": "wanda",
-          "t0": 4.072,
-          "t1": 4.855
+          "t0": 4.115,
+          "t1": 4.907
         },
         {
           "w": "ke",
-          "t0": 4.855,
-          "t1": 5.168
+          "t0": 4.907,
+          "t1": 5.223
         },
         {
           "w": "cikin",
-          "t0": 5.168,
-          "t1": 5.952
+          "t0": 5.223,
+          "t1": 6.015
         },
         {
           "w": "rame,",
-          "t0": 5.952,
-          "t1": 6.735
+          "t0": 6.015,
+          "t1": 6.806
         },
         {
           "w": "ta",
-          "t0": 6.735,
-          "t1": 7.048
+          "t0": 6.806,
+          "t1": 7.123
         },
         {
           "w": "ce,",
-          "t0": 7.048,
-          "t1": 7.518
+          "t0": 7.123,
+          "t1": 7.597
         },
         {
           "w": "'",
-          "t0": 7.518,
-          "t1": 7.675
+          "t0": 7.597,
+          "t1": 7.756
         },
         {
           "w": "Auta",
-          "t0": 7.675,
-          "t1": 8.301
+          "t0": 7.756,
+          "t1": 8.389
         },
         {
           "w": "me",
-          "t0": 8.301,
-          "t1": 8.614
+          "t0": 8.389,
+          "t1": 8.706
         },
         {
           "w": "ka",
-          "t0": 8.614,
-          "t1": 8.928
+          "t0": 8.706,
+          "t1": 9.022
         },
         {
           "w": "ke",
-          "t0": 8.928,
-          "t1": 9.241
+          "t0": 9.022,
+          "t1": 9.339
         },
         {
-          "w": "ci",
-          "t0": 9.241,
-          "t1": 9.554
-        },
-        {
-          "w": "?",
-          "t0": 9.554,
-          "t1": 9.711
+          "w": "ci?",
+          "t0": 9.339,
+          "t1": 9.814
         },
         {
           "w": "'",
-          "t0": 9.711,
-          "t1": 9.867
+          "t0": 9.814,
+          "t1": 9.972
         },
         {
           "w": "Sai",
-          "t0": 9.867,
-          "t1": 10.337
+          "t0": 9.972,
+          "t1": 10.447
         },
         {
           "w": "shi",
-          "t0": 10.337,
-          "t1": 10.807
+          "t0": 10.447,
+          "t1": 10.922
         },
         {
           "w": "kua",
-          "t0": 10.807,
-          "t1": 11.277
+          "t0": 10.922,
+          "t1": 11.396
         },
         {
           "w": "ya",
-          "t0": 11.277,
-          "t1": 11.59
+          "t0": 11.396,
+          "t1": 11.713
         },
         {
           "w": "ce,",
-          "t0": 11.59,
-          "t1": 12.06
+          "t0": 11.713,
+          "t1": 12.188
         },
         {
           "w": "'",
-          "t0": 12.06,
-          "t1": 12.217
+          "t0": 12.188,
+          "t1": 12.346
         },
         {
           "w": "Miko",
-          "t0": 12.217,
-          "t1": 12.843
-        },
-        {
-          "w": "20",
-          "t0": 12.843,
-          "t1": 13.157
+          "t0": 12.346,
+          "t1": 12.979
         },
         {
           "w": "hannu(n)ki",
-          "t0": 13.157,
-          "t1": 14.723
+          "t0": 12.979,
+          "t1": 14.562
         },
         {
           "w": "in",
-          "t0": 14.723,
-          "t1": 15.036
+          "t0": 14.562,
+          "t1": 14.879
         },
         {
           "w": "ba",
-          "t0": 15.036,
-          "t1": 15.35
+          "t0": 14.879,
+          "t1": 15.195
         },
         {
           "w": "ki,",
-          "t0": 15.35,
-          "t1": 15.819
+          "t0": 15.195,
+          "t1": 15.67
         },
         {
           "w": "abinda",
-          "t0": 15.819,
-          "t1": 16.759
+          "t0": 15.67,
+          "t1": 16.62
         },
         {
           "w": "ni",
-          "t0": 16.759,
-          "t1": 17.073
+          "t0": 16.62,
+          "t1": 16.937
         },
         {
           "w": "ke",
-          "t0": 17.073,
-          "t1": 17.386
+          "t0": 16.937,
+          "t1": 17.253
         },
         {
           "w": "ci.'",
-          "t0": 17.386,
-          "t1": 18.012
+          "t0": 17.253,
+          "t1": 17.886
         },
         {
           "w": "Sai",
-          "t0": 18.012,
-          "t1": 18.482
+          "t0": 17.886,
+          "t1": 18.361
         },
         {
           "w": "ta",
-          "t0": 18.482,
-          "t1": 18.796
+          "t0": 18.361,
+          "t1": 18.678
         },
         {
           "w": "mika",
-          "t0": 18.796,
-          "t1": 19.422
+          "t0": 18.678,
+          "t1": 19.311
         },
         {
           "w": "hannu.",
-          "t0": 19.422,
-          "t1": 20.362
+          "t0": 19.311,
+          "t1": 20.261
         },
         {
           "w": "Sai",
-          "t0": 20.362,
-          "t1": 20.832
+          "t0": 20.261,
+          "t1": 20.736
         },
         {
           "w": "auta",
-          "t0": 20.832,
-          "t1": 21.458
+          "t0": 20.736,
+          "t1": 21.369
         },
         {
           "w": "ya",
-          "t0": 21.458,
-          "t1": 21.772
+          "t0": 21.369,
+          "t1": 21.685
         },
         {
           "w": "kama",
-          "t0": 21.772,
-          "t1": 22.398
+          "t0": 21.685,
+          "t1": 22.319
         },
         {
           "w": "hannunta",
-          "t0": 22.398,
-          "t1": 23.651
+          "t0": 22.319,
+          "t1": 23.585
         },
         {
           "w": "ya",
-          "t0": 23.651,
-          "t1": 23.964
+          "t0": 23.585,
+          "t1": 23.901
         },
         {
           "w": "ja",
-          "t0": 23.964,
-          "t1": 24.278
+          "t0": 23.901,
+          "t1": 24.218
         },
         {
           "w": "ta,",
-          "t0": 24.278,
-          "t1": 24.748
+          "t0": 24.218,
+          "t1": 24.693
         },
         {
           "w": "ya",
-          "t0": 24.748,
-          "t1": 25.061
+          "t0": 24.693,
+          "t1": 25.009
         },
         {
           "w": "nasa",
-          "t0": 25.061,
-          "t1": 25.687
+          "t0": 25.009,
+          "t1": 25.643
         },
         {
           "w": "rame.",
-          "t0": 25.687,
-          "t1": 26.471
+          "t0": 25.643,
+          "t1": 26.434
         },
         {
           "w": "Ta-na-ciki,",
-          "t0": 26.471,
-          "t1": 28.194
+          "t0": 26.434,
+          "t1": 28.175
         },
         {
           "w": "ta-na-kuka.",
-          "t0": 28.194,
+          "t0": 28.175,
           "t1": 29.917
         }
       ],
@@ -6245,7 +6140,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Ta ce, ' In ji auta bai gudu ba.' Sai ya ce, ' Shi-na-nan, bai gudu ba.' Ta dafa ruan zafi, ya tafasa ta dauki ta ce, ' Dan nema yau 21 shii gani.' Sai ta je wurin rame, ta zuba, sai yarinya, da da ji zafi",
+      "ha": "Ta ce, ' In ji auta bai gudu ba.' Sai ya ce, ' Shi-na-nan, bai gudu ba.' Ta dafa ruan zafi, ya tafasa ta dauki ta ce, ' Dan nema yau shii gani.' Sai ta je wurin rame, ta zuba, sai yarinya, da da ji zafi",
       "colonial1913": "Ta che, ' In ji auta bai gudu ba.' Sai ya che, ' Shi-na-nan, bai gudu ba.' Ta dafa ruan zāfi, ya tafasa ta dauki ta che, ' Dan nema yau 21 shii gani.' Sai ta je wurin rāme, ta zuba, sai yārinya, da da ji zāfi",
       "en": "She said, 'Let me hear that the baby of the family has not run away,' and he replied, ' He is here, he has not run away.' She boiled hot water, it boiled, she took it up, and she said, 'Son of a profligate, to-day he will see.' Then she went to the hole and poured in (the water), and the maiden, when she felt the heat",
       "sourcePage": "HA p. 176 · EN p. 176",
@@ -6278,236 +6173,231 @@
         {
           "w": "Ta",
           "t0": 0,
-          "t1": 0.302
+          "t1": 0.306
         },
         {
           "w": "ce,",
-          "t0": 0.302,
-          "t1": 0.757
+          "t0": 0.306,
+          "t1": 0.766
         },
         {
           "w": "'",
-          "t0": 0.757,
-          "t1": 0.908
+          "t0": 0.766,
+          "t1": 0.92
         },
         {
           "w": "In",
-          "t0": 0.908,
-          "t1": 1.211
+          "t0": 0.92,
+          "t1": 1.226
         },
         {
           "w": "ji",
-          "t0": 1.211,
-          "t1": 1.514
+          "t0": 1.226,
+          "t1": 1.533
         },
         {
           "w": "auta",
-          "t0": 1.514,
-          "t1": 2.119
+          "t0": 1.533,
+          "t1": 2.146
         },
         {
           "w": "bai",
-          "t0": 2.119,
-          "t1": 2.574
+          "t0": 2.146,
+          "t1": 2.607
         },
         {
           "w": "gudu",
-          "t0": 2.574,
-          "t1": 3.179
+          "t0": 2.607,
+          "t1": 3.22
         },
         {
           "w": "ba.'",
-          "t0": 3.179,
-          "t1": 3.785
+          "t0": 3.22,
+          "t1": 3.833
         },
         {
           "w": "Sai",
-          "t0": 3.785,
-          "t1": 4.239
+          "t0": 3.833,
+          "t1": 4.293
         },
         {
           "w": "ya",
-          "t0": 4.239,
-          "t1": 4.542
+          "t0": 4.293,
+          "t1": 4.6
         },
         {
           "w": "ce,",
-          "t0": 4.542,
-          "t1": 4.997
+          "t0": 4.6,
+          "t1": 5.06
         },
         {
           "w": "'",
-          "t0": 4.997,
-          "t1": 5.148
+          "t0": 5.06,
+          "t1": 5.214
         },
         {
           "w": "Shi-na-nan,",
-          "t0": 5.148,
-          "t1": 6.814
+          "t0": 5.214,
+          "t1": 6.901
         },
         {
           "w": "bai",
-          "t0": 6.814,
-          "t1": 7.268
+          "t0": 6.901,
+          "t1": 7.361
         },
         {
           "w": "gudu",
-          "t0": 7.268,
-          "t1": 7.874
+          "t0": 7.361,
+          "t1": 7.974
         },
         {
           "w": "ba.'",
-          "t0": 7.874,
-          "t1": 8.479
+          "t0": 7.974,
+          "t1": 8.587
         },
         {
           "w": "Ta",
-          "t0": 8.479,
-          "t1": 8.782
+          "t0": 8.587,
+          "t1": 8.894
         },
         {
           "w": "dafa",
-          "t0": 8.782,
-          "t1": 9.388
+          "t0": 8.894,
+          "t1": 9.508
         },
         {
           "w": "ruan",
-          "t0": 9.388,
-          "t1": 9.994
+          "t0": 9.508,
+          "t1": 10.121
         },
         {
           "w": "zafi,",
-          "t0": 9.994,
-          "t1": 10.751
+          "t0": 10.121,
+          "t1": 10.888
         },
         {
           "w": "ya",
-          "t0": 10.751,
-          "t1": 11.054
+          "t0": 10.888,
+          "t1": 11.195
         },
         {
           "w": "tafasa",
-          "t0": 11.054,
-          "t1": 11.962
+          "t0": 11.195,
+          "t1": 12.115
         },
         {
           "w": "ta",
-          "t0": 11.962,
-          "t1": 12.265
+          "t0": 12.115,
+          "t1": 12.421
         },
         {
           "w": "dauki",
-          "t0": 12.265,
-          "t1": 13.022
+          "t0": 12.421,
+          "t1": 13.188
         },
         {
           "w": "ta",
-          "t0": 13.022,
-          "t1": 13.325
+          "t0": 13.188,
+          "t1": 13.495
         },
         {
           "w": "ce,",
-          "t0": 13.325,
-          "t1": 13.779
+          "t0": 13.495,
+          "t1": 13.955
         },
         {
           "w": "'",
-          "t0": 13.779,
-          "t1": 13.931
+          "t0": 13.955,
+          "t1": 14.108
         },
         {
           "w": "Dan",
-          "t0": 13.931,
-          "t1": 14.385
+          "t0": 14.108,
+          "t1": 14.568
         },
         {
           "w": "nema",
-          "t0": 14.385,
-          "t1": 14.991
+          "t0": 14.568,
+          "t1": 15.182
         },
         {
           "w": "yau",
-          "t0": 14.991,
-          "t1": 15.445
-        },
-        {
-          "w": "21",
-          "t0": 15.445,
-          "t1": 15.748
+          "t0": 15.182,
+          "t1": 15.642
         },
         {
           "w": "shii",
-          "t0": 15.748,
-          "t1": 16.354
+          "t0": 15.642,
+          "t1": 16.255
         },
         {
           "w": "gani.'",
-          "t0": 16.354,
-          "t1": 17.262
+          "t0": 16.255,
+          "t1": 17.175
         },
         {
           "w": "Sai",
-          "t0": 17.262,
-          "t1": 17.717
+          "t0": 17.175,
+          "t1": 17.636
         },
         {
           "w": "ta",
-          "t0": 17.717,
-          "t1": 18.019
+          "t0": 17.636,
+          "t1": 17.942
         },
         {
           "w": "je",
-          "t0": 18.019,
-          "t1": 18.322
+          "t0": 17.942,
+          "t1": 18.249
         },
         {
           "w": "wurin",
-          "t0": 18.322,
-          "t1": 19.079
+          "t0": 18.249,
+          "t1": 19.016
         },
         {
           "w": "rame,",
-          "t0": 19.079,
-          "t1": 19.837
+          "t0": 19.016,
+          "t1": 19.783
         },
         {
           "w": "ta",
-          "t0": 19.837,
-          "t1": 20.139
+          "t0": 19.783,
+          "t1": 20.089
         },
         {
           "w": "zuba,",
-          "t0": 20.139,
-          "t1": 20.897
+          "t0": 20.089,
+          "t1": 20.856
         },
         {
           "w": "sai",
-          "t0": 20.897,
-          "t1": 21.351
+          "t0": 20.856,
+          "t1": 21.316
         },
         {
           "w": "yarinya,",
-          "t0": 21.351,
-          "t1": 22.562
+          "t0": 21.316,
+          "t1": 22.543
         },
         {
           "w": "da",
-          "t0": 22.562,
-          "t1": 22.865
+          "t0": 22.543,
+          "t1": 22.85
         },
         {
           "w": "da",
-          "t0": 22.865,
-          "t1": 23.168
+          "t0": 22.85,
+          "t1": 23.156
         },
         {
           "w": "ji",
-          "t0": 23.168,
-          "t1": 23.471
+          "t0": 23.156,
+          "t1": 23.463
         },
         {
           "w": "zafi",
-          "t0": 23.471,
+          "t0": 23.463,
           "t1": 24.077
         }
       ],
@@ -6735,7 +6625,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Ta dauko, ta 22 sasare, ta nasa tukunia, ta dafa.",
+      "ha": "Ta dauko, ta sasare, ta nasa tukunia, ta dafa.",
       "colonial1913": "Ta dauko, ta 22 sasāre, ta nasa tukunia, ta dafa.",
       "en": "She (the old woman) lifted her out, cut (her) up in small pieces, put her in a pot and cooked her.",
       "sourcePage": "HA p. 178 · EN p. 178",
@@ -6768,51 +6658,46 @@
         {
           "w": "Ta",
           "t0": 0,
-          "t1": 0.317
+          "t1": 0.334
         },
         {
           "w": "dauko,",
-          "t0": 0.317,
-          "t1": 1.271
+          "t0": 0.334,
+          "t1": 1.338
         },
         {
           "w": "ta",
-          "t0": 1.271,
-          "t1": 1.589
-        },
-        {
-          "w": "22",
-          "t0": 1.589,
-          "t1": 1.907
+          "t0": 1.338,
+          "t1": 1.672
         },
         {
           "w": "sasare,",
-          "t0": 1.907,
-          "t1": 3.019
+          "t0": 1.672,
+          "t1": 2.843
         },
         {
           "w": "ta",
-          "t0": 3.019,
-          "t1": 3.337
+          "t0": 2.843,
+          "t1": 3.178
         },
         {
           "w": "nasa",
-          "t0": 3.337,
-          "t1": 3.973
+          "t0": 3.178,
+          "t1": 3.847
         },
         {
           "w": "tukunia,",
-          "t0": 3.973,
-          "t1": 5.244
+          "t0": 3.847,
+          "t1": 5.185
         },
         {
           "w": "ta",
-          "t0": 5.244,
-          "t1": 5.562
+          "t0": 5.185,
+          "t1": 5.52
         },
         {
           "w": "dafa.",
-          "t0": 5.562,
+          "t0": 5.52,
           "t1": 6.357
         }
       ],
@@ -7305,7 +7190,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai auta ya ce, ' Yau kin cainye dianki duka, sauran ki ci kainki.' Sai ya yada zane, ya ce, ' Kin gane ni, ni ne auta, ba ki ci na.' Sai ya sheka, ya tafo gida, ya gaya ma mutanen gidansu, ya ce, ' Mu gudu.' Sai garin duka 23 ya tashi, su-ka-gudu.",
+      "ha": "Sai auta ya ce, ' Yau kin cainye dianki duka, sauran ki ci kainki.' Sai ya yada zane, ya ce, ' Kin gane ni, ni ne auta, ba ki ci na.' Sai ya sheka, ya tafo gida, ya gaya ma mutanen gidansu, ya ce, ' Mu gudu.' Sai garin duka ya tashi, su-ka-gudu.",
       "colonial1913": "Sai auta ya che, ' Yau kin chainye dīanki duka, sauran ki chi kainki.' Sai ya yāda zane, ya che, ' Kin gane ni, ni ne auta, ba ki chi na.' Sai ya shēka, ya tafō gida, ya gaya ma mutānen gidansu, ya che, ' Mu gudu.' Sai garin duka 23 ya tāshi, su-ka-gudu.",
       "en": "And he who was the youngest of the family said, ' To-day you have eaten up all your daughters, and there only remains for you to eat yourself.' Then he threw aside the cloak (and) said, ' Do you see it is I, the baby of my family, you did not eat me.' Then he ran off, and went home and told the people of his town (saying) ' Flee '. And the whole town rose up and fled.",
       "sourcePage": "HA p. 180 · EN p. 180",
@@ -7338,271 +7223,266 @@
         {
           "w": "Sai",
           "t0": 0,
-          "t1": 0.429
+          "t1": 0.433
         },
         {
           "w": "auta",
-          "t0": 0.429,
-          "t1": 1.001
+          "t0": 0.433,
+          "t1": 1.012
         },
         {
           "w": "ya",
-          "t0": 1.001,
-          "t1": 1.288
+          "t0": 1.012,
+          "t1": 1.301
         },
         {
           "w": "ce,",
-          "t0": 1.288,
-          "t1": 1.717
+          "t0": 1.301,
+          "t1": 1.735
         },
         {
           "w": "'",
-          "t0": 1.717,
-          "t1": 1.86
+          "t0": 1.735,
+          "t1": 1.879
         },
         {
           "w": "Yau",
-          "t0": 1.86,
-          "t1": 2.289
+          "t0": 1.879,
+          "t1": 2.313
         },
         {
           "w": "kin",
-          "t0": 2.289,
-          "t1": 2.719
+          "t0": 2.313,
+          "t1": 2.747
         },
         {
           "w": "cainye",
-          "t0": 2.719,
-          "t1": 3.577
+          "t0": 2.747,
+          "t1": 3.614
         },
         {
           "w": "dianki",
-          "t0": 3.577,
-          "t1": 4.436
+          "t0": 3.614,
+          "t1": 4.482
         },
         {
           "w": "duka,",
-          "t0": 4.436,
-          "t1": 5.152
+          "t0": 4.482,
+          "t1": 5.205
         },
         {
           "w": "sauran",
-          "t0": 5.152,
-          "t1": 6.01
+          "t0": 5.205,
+          "t1": 6.073
         },
         {
           "w": "ki",
-          "t0": 6.01,
-          "t1": 6.296
+          "t0": 6.073,
+          "t1": 6.362
         },
         {
           "w": "ci",
-          "t0": 6.296,
-          "t1": 6.583
+          "t0": 6.362,
+          "t1": 6.651
         },
         {
           "w": "kainki.'",
-          "t0": 6.583,
-          "t1": 7.728
+          "t0": 6.651,
+          "t1": 7.808
         },
         {
           "w": "Sai",
-          "t0": 7.728,
-          "t1": 8.157
+          "t0": 7.808,
+          "t1": 8.241
         },
         {
           "w": "ya",
-          "t0": 8.157,
-          "t1": 8.443
+          "t0": 8.241,
+          "t1": 8.531
         },
         {
           "w": "yada",
-          "t0": 8.443,
-          "t1": 9.016
+          "t0": 8.531,
+          "t1": 9.109
         },
         {
           "w": "zane,",
-          "t0": 9.016,
-          "t1": 9.731
+          "t0": 9.109,
+          "t1": 9.832
         },
         {
           "w": "ya",
-          "t0": 9.731,
-          "t1": 10.017
+          "t0": 9.832,
+          "t1": 10.121
         },
         {
           "w": "ce,",
-          "t0": 10.017,
-          "t1": 10.447
+          "t0": 10.121,
+          "t1": 10.555
         },
         {
           "w": "'",
-          "t0": 10.447,
-          "t1": 10.59
+          "t0": 10.555,
+          "t1": 10.7
         },
         {
           "w": "Kin",
-          "t0": 10.59,
-          "t1": 11.019
+          "t0": 10.7,
+          "t1": 11.133
         },
         {
           "w": "gane",
-          "t0": 11.019,
-          "t1": 11.592
+          "t0": 11.133,
+          "t1": 11.712
         },
         {
           "w": "ni,",
-          "t0": 11.592,
-          "t1": 12.021
+          "t0": 11.712,
+          "t1": 12.146
         },
         {
           "w": "ni",
-          "t0": 12.021,
-          "t1": 12.307
+          "t0": 12.146,
+          "t1": 12.435
         },
         {
           "w": "ne",
-          "t0": 12.307,
-          "t1": 12.593
+          "t0": 12.435,
+          "t1": 12.724
         },
         {
           "w": "auta,",
-          "t0": 12.593,
-          "t1": 13.309
+          "t0": 12.724,
+          "t1": 13.447
         },
         {
           "w": "ba",
-          "t0": 13.309,
-          "t1": 13.595
+          "t0": 13.447,
+          "t1": 13.736
         },
         {
           "w": "ki",
-          "t0": 13.595,
-          "t1": 13.881
+          "t0": 13.736,
+          "t1": 14.025
         },
         {
           "w": "ci",
-          "t0": 13.881,
-          "t1": 14.168
+          "t0": 14.025,
+          "t1": 14.314
         },
         {
           "w": "na.'",
-          "t0": 14.168,
-          "t1": 14.74
+          "t0": 14.314,
+          "t1": 14.893
         },
         {
           "w": "Sai",
-          "t0": 14.74,
-          "t1": 15.169
+          "t0": 14.893,
+          "t1": 15.327
         },
         {
           "w": "ya",
-          "t0": 15.169,
-          "t1": 15.456
+          "t0": 15.327,
+          "t1": 15.616
         },
         {
           "w": "sheka,",
-          "t0": 15.456,
-          "t1": 16.314
+          "t0": 15.616,
+          "t1": 16.483
         },
         {
           "w": "ya",
-          "t0": 16.314,
-          "t1": 16.601
+          "t0": 16.483,
+          "t1": 16.773
         },
         {
           "w": "tafo",
-          "t0": 16.601,
-          "t1": 17.173
+          "t0": 16.773,
+          "t1": 17.351
         },
         {
           "w": "gida,",
-          "t0": 17.173,
-          "t1": 17.889
+          "t0": 17.351,
+          "t1": 18.074
         },
         {
           "w": "ya",
-          "t0": 17.889,
-          "t1": 18.175
+          "t0": 18.074,
+          "t1": 18.363
         },
         {
           "w": "gaya",
-          "t0": 18.175,
-          "t1": 18.747
+          "t0": 18.363,
+          "t1": 18.942
         },
         {
           "w": "ma",
-          "t0": 18.747,
-          "t1": 19.034
+          "t0": 18.942,
+          "t1": 19.231
         },
         {
           "w": "mutanen",
-          "t0": 19.034,
-          "t1": 20.035
+          "t0": 19.231,
+          "t1": 20.243
         },
         {
           "w": "gidansu,",
-          "t0": 20.035,
-          "t1": 21.18
+          "t0": 20.243,
+          "t1": 21.4
         },
         {
           "w": "ya",
-          "t0": 21.18,
-          "t1": 21.466
+          "t0": 21.4,
+          "t1": 21.689
         },
         {
           "w": "ce,",
-          "t0": 21.466,
-          "t1": 21.896
+          "t0": 21.689,
+          "t1": 22.123
         },
         {
           "w": "'",
-          "t0": 21.896,
-          "t1": 22.039
+          "t0": 22.123,
+          "t1": 22.267
         },
         {
           "w": "Mu",
-          "t0": 22.039,
-          "t1": 22.325
+          "t0": 22.267,
+          "t1": 22.556
         },
         {
           "w": "gudu.'",
-          "t0": 22.325,
-          "t1": 23.184
+          "t0": 22.556,
+          "t1": 23.424
         },
         {
           "w": "Sai",
-          "t0": 23.184,
-          "t1": 23.613
+          "t0": 23.424,
+          "t1": 23.858
         },
         {
           "w": "garin",
-          "t0": 23.613,
-          "t1": 24.329
+          "t0": 23.858,
+          "t1": 24.581
         },
         {
           "w": "duka",
-          "t0": 24.329,
-          "t1": 24.901
-        },
-        {
-          "w": "23",
-          "t0": 24.901,
-          "t1": 25.187
+          "t0": 24.581,
+          "t1": 25.159
         },
         {
           "w": "ya",
-          "t0": 25.187,
-          "t1": 25.474
+          "t0": 25.159,
+          "t1": 25.448
         },
         {
           "w": "tashi,",
-          "t0": 25.474,
-          "t1": 26.332
+          "t0": 25.448,
+          "t1": 26.316
         },
         {
           "w": "su-ka-gudu.",
-          "t0": 26.332,
+          "t0": 26.316,
           "t1": 27.907
         }
       ],
@@ -7620,7 +7500,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Da su-ka-tafi, sai baban wansu 24 ya ce ya yada takalminsa, ya ce shi koma, shi 25 dauko. Auta ya ce, kar ka koma. 26 Ya ce, yaa koma . Auta ya ce, ' Bari ni in koma.' Auta ya koma, ya je, ya shiga daki.",
+      "ha": "Da su-ka-tafi, sai baban wansu ya ce ya yada takalminsa, ya ce shi koma, shi dauko. Auta ya ce, kar ka koma. Ya ce, yaa koma. Auta ya ce, ' Bari ni in koma.' Auta ya koma, ya je, ya shiga daki.",
       "colonial1913": "Da su-ka-tafi, sai baban wansu 24 ya che yā yāda tākalminsa, ya che shi kōma, shi 25 daukō. Auta ya che, kar ka kōma. 26 Ya che, yaa kōma . Auta ya che, ' Bari ni in kōma.' Auta ya kōma, ya je, ya shiga dāki.",
       "en": "When they had gone, then their elder brother said he has dropped his slipper ; he said he would turn back and get it. The baby of the family said, ' Do not go back,' (but) he said he would return (for it). The baby of the family said, ' Allow me to return.' The baby of the family returned, he went and entered the house.",
       "sourcePage": "HA p. 180 · EN p. 180",
@@ -7653,231 +7533,211 @@
         {
           "w": "Da",
           "t0": 0,
-          "t1": 0.308
+          "t1": 0.321
         },
         {
           "w": "su-ka-tafi,",
-          "t0": 0.308,
-          "t1": 2.008
+          "t0": 0.321,
+          "t1": 2.087
         },
         {
           "w": "sai",
-          "t0": 2.008,
-          "t1": 2.471
+          "t0": 2.087,
+          "t1": 2.569
         },
         {
           "w": "baban",
-          "t0": 2.471,
-          "t1": 3.243
+          "t0": 2.569,
+          "t1": 3.372
         },
         {
           "w": "wansu",
-          "t0": 3.243,
-          "t1": 4.016
-        },
-        {
-          "w": "24",
-          "t0": 4.016,
-          "t1": 4.325
+          "t0": 3.372,
+          "t1": 4.174
         },
         {
           "w": "ya",
-          "t0": 4.325,
-          "t1": 4.634
+          "t0": 4.174,
+          "t1": 4.496
         },
         {
           "w": "ce",
-          "t0": 4.634,
-          "t1": 4.943
+          "t0": 4.496,
+          "t1": 4.817
         },
         {
           "w": "ya",
-          "t0": 4.943,
-          "t1": 5.252
+          "t0": 4.817,
+          "t1": 5.138
         },
         {
           "w": "yada",
-          "t0": 5.252,
-          "t1": 5.87
+          "t0": 5.138,
+          "t1": 5.78
         },
         {
           "w": "takalminsa,",
-          "t0": 5.87,
-          "t1": 7.569
+          "t0": 5.78,
+          "t1": 7.546
         },
         {
           "w": "ya",
-          "t0": 7.569,
-          "t1": 7.878
+          "t0": 7.546,
+          "t1": 7.868
         },
         {
           "w": "ce",
-          "t0": 7.878,
-          "t1": 8.187
+          "t0": 7.868,
+          "t1": 8.189
         },
         {
           "w": "shi",
-          "t0": 8.187,
-          "t1": 8.65
+          "t0": 8.189,
+          "t1": 8.67
         },
         {
           "w": "koma,",
-          "t0": 8.65,
-          "t1": 9.422
+          "t0": 8.67,
+          "t1": 9.473
         },
         {
           "w": "shi",
-          "t0": 9.422,
-          "t1": 9.886
-        },
-        {
-          "w": "25",
-          "t0": 9.886,
-          "t1": 10.195
+          "t0": 9.473,
+          "t1": 9.955
         },
         {
           "w": "dauko.",
-          "t0": 10.195,
-          "t1": 11.122
+          "t0": 9.955,
+          "t1": 10.918
         },
         {
           "w": "Auta",
-          "t0": 11.122,
-          "t1": 11.74
+          "t0": 10.918,
+          "t1": 11.561
         },
         {
           "w": "ya",
-          "t0": 11.74,
-          "t1": 12.049
+          "t0": 11.561,
+          "t1": 11.882
         },
         {
           "w": "ce,",
-          "t0": 12.049,
-          "t1": 12.512
+          "t0": 11.882,
+          "t1": 12.364
         },
         {
           "w": "kar",
-          "t0": 12.512,
-          "t1": 12.975
+          "t0": 12.364,
+          "t1": 12.845
         },
         {
           "w": "ka",
-          "t0": 12.975,
-          "t1": 13.284
+          "t0": 12.845,
+          "t1": 13.166
         },
         {
           "w": "koma.",
-          "t0": 13.284,
-          "t1": 14.057
-        },
-        {
-          "w": "26",
-          "t0": 14.057,
-          "t1": 14.366
+          "t0": 13.166,
+          "t1": 13.969
         },
         {
           "w": "Ya",
-          "t0": 14.366,
-          "t1": 14.675
+          "t0": 13.969,
+          "t1": 14.29
         },
         {
           "w": "ce,",
-          "t0": 14.675,
-          "t1": 15.138
+          "t0": 14.29,
+          "t1": 14.772
         },
         {
           "w": "yaa",
-          "t0": 15.138,
-          "t1": 15.601
+          "t0": 14.772,
+          "t1": 15.254
         },
         {
-          "w": "koma",
-          "t0": 15.601,
-          "t1": 16.219
-        },
-        {
-          "w": ".",
-          "t0": 16.219,
-          "t1": 16.374
+          "w": "koma.",
+          "t0": 15.254,
+          "t1": 16.057
         },
         {
           "w": "Auta",
-          "t0": 16.374,
-          "t1": 16.992
+          "t0": 16.057,
+          "t1": 16.699
         },
         {
           "w": "ya",
-          "t0": 16.992,
-          "t1": 17.301
+          "t0": 16.699,
+          "t1": 17.02
         },
         {
           "w": "ce,",
-          "t0": 17.301,
-          "t1": 17.764
+          "t0": 17.02,
+          "t1": 17.502
         },
         {
           "w": "'",
-          "t0": 17.764,
-          "t1": 17.919
+          "t0": 17.502,
+          "t1": 17.662
         },
         {
           "w": "Bari",
-          "t0": 17.919,
-          "t1": 18.536
+          "t0": 17.662,
+          "t1": 18.305
         },
         {
           "w": "ni",
-          "t0": 18.536,
-          "t1": 18.845
+          "t0": 18.305,
+          "t1": 18.626
         },
         {
           "w": "in",
-          "t0": 18.845,
-          "t1": 19.154
+          "t0": 18.626,
+          "t1": 18.947
         },
         {
           "w": "koma.'",
-          "t0": 19.154,
-          "t1": 20.081
+          "t0": 18.947,
+          "t1": 19.91
         },
         {
           "w": "Auta",
-          "t0": 20.081,
-          "t1": 20.699
+          "t0": 19.91,
+          "t1": 20.553
         },
         {
           "w": "ya",
-          "t0": 20.699,
-          "t1": 21.008
+          "t0": 20.553,
+          "t1": 20.874
         },
         {
           "w": "koma,",
-          "t0": 21.008,
-          "t1": 21.78
+          "t0": 20.874,
+          "t1": 21.677
         },
         {
           "w": "ya",
-          "t0": 21.78,
-          "t1": 22.089
+          "t0": 21.677,
+          "t1": 21.998
         },
         {
           "w": "je,",
-          "t0": 22.089,
-          "t1": 22.553
+          "t0": 21.998,
+          "t1": 22.48
         },
         {
           "w": "ya",
-          "t0": 22.553,
-          "t1": 22.862
+          "t0": 22.48,
+          "t1": 22.801
         },
         {
           "w": "shiga",
-          "t0": 22.862,
-          "t1": 23.634
+          "t0": 22.801,
+          "t1": 23.604
         },
         {
           "w": "daki.",
-          "t0": 23.634,
+          "t0": 23.604,
           "t1": 24.407
         }
       ],
@@ -8145,7 +8005,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "masa idanu. Shi kua, akwai 27 tunka wurinsa nikake, sai ya watsa mata ga idanu, sai ta rufe idanu.",
+      "ha": "masa idanu. Shi kua, akwai tunka wurinsa nikake, sai ya watsa mata ga idanu, sai ta rufe idanu.",
       "colonial1913": "masa idānū. Shi kūa, akwai 27 tunka wurinsa nikake, sai ya wātsa mata ga idānu, sai ta rufe idānu.",
       "en": "her eyes at him. As for him, he had ground peppers with him, so he cast (them) at her eyes, and she closed (them) the eyes.",
       "sourcePage": "HA p. 182 · EN p. 182",
@@ -8178,96 +8038,91 @@
         {
           "w": "masa",
           "t0": 0,
-          "t1": 0.661
+          "t1": 0.678
         },
         {
           "w": "idanu.",
-          "t0": 0.661,
-          "t1": 1.653
+          "t0": 0.678,
+          "t1": 1.695
         },
         {
           "w": "Shi",
-          "t0": 1.653,
-          "t1": 2.149
+          "t0": 1.695,
+          "t1": 2.204
         },
         {
           "w": "kua,",
-          "t0": 2.149,
-          "t1": 2.81
+          "t0": 2.204,
+          "t1": 2.882
         },
         {
           "w": "akwai",
-          "t0": 2.81,
-          "t1": 3.637
-        },
-        {
-          "w": "27",
-          "t0": 3.637,
-          "t1": 3.968
+          "t0": 2.882,
+          "t1": 3.73
         },
         {
           "w": "tunka",
-          "t0": 3.968,
-          "t1": 4.794
+          "t0": 3.73,
+          "t1": 4.578
         },
         {
           "w": "wurinsa",
-          "t0": 4.794,
-          "t1": 5.952
+          "t0": 4.578,
+          "t1": 5.765
         },
         {
           "w": "nikake,",
-          "t0": 5.952,
-          "t1": 7.109
+          "t0": 5.765,
+          "t1": 6.952
         },
         {
           "w": "sai",
-          "t0": 7.109,
-          "t1": 7.605
+          "t0": 6.952,
+          "t1": 7.461
         },
         {
           "w": "ya",
-          "t0": 7.605,
-          "t1": 7.936
+          "t0": 7.461,
+          "t1": 7.8
         },
         {
           "w": "watsa",
-          "t0": 7.936,
-          "t1": 8.762
+          "t0": 7.8,
+          "t1": 8.648
         },
         {
           "w": "mata",
-          "t0": 8.762,
-          "t1": 9.424
+          "t0": 8.648,
+          "t1": 9.326
         },
         {
           "w": "ga",
-          "t0": 9.424,
-          "t1": 9.754
+          "t0": 9.326,
+          "t1": 9.665
         },
         {
           "w": "idanu,",
-          "t0": 9.754,
-          "t1": 10.746
+          "t0": 9.665,
+          "t1": 10.683
         },
         {
           "w": "sai",
-          "t0": 10.746,
-          "t1": 11.242
+          "t0": 10.683,
+          "t1": 11.192
         },
         {
           "w": "ta",
-          "t0": 11.242,
-          "t1": 11.573
+          "t0": 11.192,
+          "t1": 11.531
         },
         {
           "w": "rufe",
-          "t0": 11.573,
-          "t1": 12.234
+          "t0": 11.531,
+          "t1": 12.209
         },
         {
           "w": "idanu.",
-          "t0": 12.234,
+          "t0": 12.209,
           "t1": 13.227
         }
       ],
@@ -8285,7 +8140,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Ya sabko, zaa shi fita, sai ta kama kafansa, sai ya ce, ' Wawa, kin kama itace, ki-na-ce kafa na.' Sai ta sake kafafunsa, ta kama itace. Sai ya fita ya kama 28 kyaure, ya 29 kuble ya cuna ma daki wuta.",
+      "ha": "Ya sabko, zaa shi fita, sai ta kama kafansa, sai ya ce, ' Wawa, kin kama itace, ki-na-ce kafa na.' Sai ta sake kafafunsa, ta kama itace. Sai ya fita ya kama kyaure, ya kuble ya cuna ma daki wuta.",
       "colonial1913": "Ya sabkō, zāa shi fita, sai ta kāma kafansa, sai ya che, ' Wāwa, kin kāma itāche, ki-na-che kafa na.' Sai ta sake kafafunsa, ta kāma itāche. Sai ya fita ya kāma 28 kyaure, ya 29 kuble ya chūna ma dāki wuta.",
       "en": "He came down, and as he was about to go outside, she caught his foot. But he said, ' Fool, you have caught a stick, and you think it is my foot.' Then she let go his foot and caught hold of a post ; and he came out, seized the door, shut it (and) set fire to the house.",
       "sourcePage": "HA p. 182 · EN p. 182",
@@ -8318,211 +8173,201 @@
         {
           "w": "Ya",
           "t0": 0,
-          "t1": 0.277
+          "t1": 0.285
         },
         {
           "w": "sabko,",
-          "t0": 0.277,
-          "t1": 1.111
+          "t0": 0.285,
+          "t1": 1.14
         },
         {
           "w": "zaa",
-          "t0": 1.111,
-          "t1": 1.528
+          "t0": 1.14,
+          "t1": 1.567
         },
         {
           "w": "shi",
-          "t0": 1.528,
-          "t1": 1.945
+          "t0": 1.567,
+          "t1": 1.995
         },
         {
           "w": "fita,",
-          "t0": 1.945,
-          "t1": 2.64
+          "t0": 1.995,
+          "t1": 2.708
         },
         {
           "w": "sai",
-          "t0": 2.64,
-          "t1": 3.057
+          "t0": 2.708,
+          "t1": 3.135
         },
         {
           "w": "ta",
-          "t0": 3.057,
-          "t1": 3.335
+          "t0": 3.135,
+          "t1": 3.421
         },
         {
           "w": "kama",
-          "t0": 3.335,
-          "t1": 3.891
+          "t0": 3.421,
+          "t1": 3.991
         },
         {
           "w": "kafansa,",
-          "t0": 3.891,
-          "t1": 5.003
+          "t0": 3.991,
+          "t1": 5.131
         },
         {
           "w": "sai",
-          "t0": 5.003,
-          "t1": 5.42
+          "t0": 5.131,
+          "t1": 5.559
         },
         {
           "w": "ya",
-          "t0": 5.42,
-          "t1": 5.698
+          "t0": 5.559,
+          "t1": 5.844
         },
         {
           "w": "ce,",
-          "t0": 5.698,
-          "t1": 6.115
+          "t0": 5.844,
+          "t1": 6.271
         },
         {
           "w": "'",
-          "t0": 6.115,
-          "t1": 6.254
+          "t0": 6.271,
+          "t1": 6.414
         },
         {
           "w": "Wawa,",
-          "t0": 6.254,
-          "t1": 6.949
+          "t0": 6.414,
+          "t1": 7.127
         },
         {
           "w": "kin",
-          "t0": 6.949,
-          "t1": 7.366
+          "t0": 7.127,
+          "t1": 7.554
         },
         {
           "w": "kama",
-          "t0": 7.366,
-          "t1": 7.921
+          "t0": 7.554,
+          "t1": 8.125
         },
         {
           "w": "itace,",
-          "t0": 7.921,
-          "t1": 8.755
+          "t0": 8.125,
+          "t1": 8.98
         },
         {
           "w": "ki-na-ce",
-          "t0": 8.755,
-          "t1": 9.867
+          "t0": 8.98,
+          "t1": 10.12
         },
         {
           "w": "kafa",
-          "t0": 9.867,
-          "t1": 10.423
+          "t0": 10.12,
+          "t1": 10.69
         },
         {
           "w": "na.'",
-          "t0": 10.423,
-          "t1": 10.979
+          "t0": 10.69,
+          "t1": 11.261
         },
         {
           "w": "Sai",
-          "t0": 10.979,
-          "t1": 11.396
+          "t0": 11.261,
+          "t1": 11.688
         },
         {
           "w": "ta",
-          "t0": 11.396,
-          "t1": 11.674
+          "t0": 11.688,
+          "t1": 11.973
         },
         {
           "w": "sake",
-          "t0": 11.674,
-          "t1": 12.23
+          "t0": 11.973,
+          "t1": 12.543
         },
         {
           "w": "kafafunsa,",
-          "t0": 12.23,
-          "t1": 13.62
+          "t0": 12.543,
+          "t1": 13.969
         },
         {
           "w": "ta",
-          "t0": 13.62,
-          "t1": 13.898
+          "t0": 13.969,
+          "t1": 14.254
         },
         {
           "w": "kama",
-          "t0": 13.898,
-          "t1": 14.454
+          "t0": 14.254,
+          "t1": 14.824
         },
         {
           "w": "itace.",
-          "t0": 14.454,
-          "t1": 15.287
+          "t0": 14.824,
+          "t1": 15.679
         },
         {
           "w": "Sai",
-          "t0": 15.287,
-          "t1": 15.704
+          "t0": 15.679,
+          "t1": 16.107
         },
         {
           "w": "ya",
-          "t0": 15.704,
-          "t1": 15.982
+          "t0": 16.107,
+          "t1": 16.392
         },
         {
           "w": "fita",
-          "t0": 15.982,
-          "t1": 16.538
+          "t0": 16.392,
+          "t1": 16.962
         },
         {
           "w": "ya",
-          "t0": 16.538,
-          "t1": 16.816
+          "t0": 16.962,
+          "t1": 17.247
         },
         {
           "w": "kama",
-          "t0": 16.816,
-          "t1": 17.372
-        },
-        {
-          "w": "28",
-          "t0": 17.372,
-          "t1": 17.65
+          "t0": 17.247,
+          "t1": 17.818
         },
         {
           "w": "kyaure,",
-          "t0": 17.65,
-          "t1": 18.623
+          "t0": 17.818,
+          "t1": 18.815
         },
         {
           "w": "ya",
-          "t0": 18.623,
-          "t1": 18.901
-        },
-        {
-          "w": "29",
-          "t0": 18.901,
-          "t1": 19.179
+          "t0": 18.815,
+          "t1": 19.101
         },
         {
           "w": "kuble",
-          "t0": 19.179,
-          "t1": 19.874
+          "t0": 19.101,
+          "t1": 19.813
         },
         {
           "w": "ya",
-          "t0": 19.874,
-          "t1": 20.152
+          "t0": 19.813,
+          "t1": 20.098
         },
         {
           "w": "cuna",
-          "t0": 20.152,
-          "t1": 20.708
+          "t0": 20.098,
+          "t1": 20.669
         },
         {
           "w": "ma",
-          "t0": 20.708,
-          "t1": 20.986
+          "t0": 20.669,
+          "t1": 20.954
         },
         {
           "w": "daki",
-          "t0": 20.986,
-          "t1": 21.542
+          "t0": 20.954,
+          "t1": 21.524
         },
         {
           "w": "wuta.",
-          "t0": 21.542,
+          "t0": 21.524,
           "t1": 22.237
         }
       ],
@@ -8900,7 +8745,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "komi duka na dunia dari dari. 30 Ya ce ya ba shi rabin gari, abin nan da aka tara duka sarki ya ce ya baiwa auta.",
+      "ha": "komi duka na dunia dari dari. Ya ce ya ba shi rabin gari, abin nan da aka tara duka sarki ya ce ya baiwa auta.",
       "colonial1913": "kōmi duka na dūnīa dari dari. 30 Ya che yā ba shi rabin gari, abin nan da aka tāra duka sarki ya che yā baiwa auta.",
       "en": "of everything in the world one hundred of each. He said he gave him half his town (and) all the things which had been brought, the chief said he gave to the baby of the family.",
       "sourcePage": "HA p. 184 · EN p. 184",
@@ -8933,131 +8778,126 @@
         {
           "w": "komi",
           "t0": 0,
-          "t1": 0.725
+          "t1": 0.742
         },
         {
           "w": "duka",
-          "t0": 0.725,
-          "t1": 1.451
+          "t0": 0.742,
+          "t1": 1.485
         },
         {
           "w": "na",
-          "t0": 1.451,
-          "t1": 1.814
+          "t0": 1.485,
+          "t1": 1.856
         },
         {
           "w": "dunia",
-          "t0": 1.814,
-          "t1": 2.721
+          "t0": 1.856,
+          "t1": 2.784
         },
         {
           "w": "dari",
-          "t0": 2.721,
-          "t1": 3.447
+          "t0": 2.784,
+          "t1": 3.527
         },
         {
           "w": "dari.",
-          "t0": 3.447,
-          "t1": 4.354
-        },
-        {
-          "w": "30",
-          "t0": 4.354,
-          "t1": 4.717
+          "t0": 3.527,
+          "t1": 4.455
         },
         {
           "w": "Ya",
-          "t0": 4.717,
-          "t1": 5.08
+          "t0": 4.455,
+          "t1": 4.827
         },
         {
           "w": "ce",
-          "t0": 5.08,
-          "t1": 5.443
+          "t0": 4.827,
+          "t1": 5.198
         },
         {
           "w": "ya",
-          "t0": 5.443,
-          "t1": 5.806
+          "t0": 5.198,
+          "t1": 5.569
         },
         {
           "w": "ba",
-          "t0": 5.806,
-          "t1": 6.169
+          "t0": 5.569,
+          "t1": 5.941
         },
         {
           "w": "shi",
-          "t0": 6.169,
-          "t1": 6.713
+          "t0": 5.941,
+          "t1": 6.498
         },
         {
           "w": "rabin",
-          "t0": 6.713,
-          "t1": 7.62
+          "t0": 6.498,
+          "t1": 7.426
         },
         {
           "w": "gari,",
-          "t0": 7.62,
-          "t1": 8.527
+          "t0": 7.426,
+          "t1": 8.354
         },
         {
           "w": "abin",
-          "t0": 8.527,
-          "t1": 9.253
+          "t0": 8.354,
+          "t1": 9.097
         },
         {
           "w": "nan",
-          "t0": 9.253,
-          "t1": 9.797
+          "t0": 9.097,
+          "t1": 9.654
         },
         {
           "w": "da",
-          "t0": 9.797,
-          "t1": 10.16
+          "t0": 9.654,
+          "t1": 10.025
         },
         {
           "w": "aka",
-          "t0": 10.16,
-          "t1": 10.705
+          "t0": 10.025,
+          "t1": 10.582
         },
         {
           "w": "tara",
-          "t0": 10.705,
-          "t1": 11.43
+          "t0": 10.582,
+          "t1": 11.325
         },
         {
           "w": "duka",
-          "t0": 11.43,
-          "t1": 12.156
+          "t0": 11.325,
+          "t1": 12.068
         },
         {
           "w": "sarki",
-          "t0": 12.156,
-          "t1": 13.063
+          "t0": 12.068,
+          "t1": 12.996
         },
         {
           "w": "ya",
-          "t0": 13.063,
-          "t1": 13.426
+          "t0": 12.996,
+          "t1": 13.367
         },
         {
           "w": "ce",
-          "t0": 13.426,
-          "t1": 13.789
+          "t0": 13.367,
+          "t1": 13.739
         },
         {
           "w": "ya",
-          "t0": 13.789,
-          "t1": 14.152
+          "t0": 13.739,
+          "t1": 14.11
         },
         {
           "w": "baiwa",
-          "t0": 14.152,
-          "t1": 15.059
+          "t0": 14.11,
+          "t1": 15.038
         },
         {
           "w": "auta.",
-          "t0": 15.059,
+          "t0": 15.038,
           "t1": 15.967
         }
       ],
@@ -9075,7 +8915,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai auta ya ce, ' Sarki, gari, idan ba shi da 31 tsari, banza ne, ka bari agina birni, tun mutane ba su watse ba.' Sarki ya ce, ' Babu wanda ya iya ginin birni.' Auta ya ce, ' Ni naa gina, kai kadai ka taimake ni da mutane.' Sarki ya amsa, sai auta ya gina birni.",
+      "ha": "Sai auta ya ce, ' Sarki, gari, idan ba shi da tsari, banza ne, ka bari agina birni, tun mutane ba su watse ba.' Sarki ya ce, ' Babu wanda ya iya ginin birni.' Auta ya ce, ' Ni naa gina, kai kadai ka taimake ni da mutane.' Sarki ya amsa, sai auta ya gina birni.",
       "colonial1913": "Sai auta ya che, ' Sarki, gari, idan ba shi da 31 tsari, banza ne, ka bari agina birni, tun mutāne ba su wātse ba.' Sarki ya che, ' Bābu wanda ya iya ginin birni.' Auta ya che, ' Ni naa gina, kai kadai ka taimake ni da mutāne.' Sarki ya amsa, sai auta ya gina birni.",
       "en": "And the baby of the family said, 'Chief, a town, if it has not a protection, is worthless. Let a wall be built before the people have dispersed.' And the chief said, 'There is no one able to build a walled town.' And the baby of the family said, ' I shall build it ; do you only give me assistance with the men.' The chief consented, so the baby of the family built a walled town.",
       "sourcePage": "HA p. 184 · EN p. 184",
@@ -9108,286 +8948,281 @@
         {
           "w": "Sai",
           "t0": 0,
-          "t1": 0.415
+          "t1": 0.419
         },
         {
           "w": "auta",
-          "t0": 0.415,
-          "t1": 0.969
+          "t0": 0.419,
+          "t1": 0.978
         },
         {
           "w": "ya",
-          "t0": 0.969,
-          "t1": 1.246
+          "t0": 0.978,
+          "t1": 1.258
         },
         {
           "w": "ce,",
-          "t0": 1.246,
-          "t1": 1.661
+          "t0": 1.258,
+          "t1": 1.678
         },
         {
           "w": "'",
-          "t0": 1.661,
-          "t1": 1.8
+          "t0": 1.678,
+          "t1": 1.817
         },
         {
           "w": "Sarki,",
-          "t0": 1.8,
-          "t1": 2.631
+          "t0": 1.817,
+          "t1": 2.656
         },
         {
           "w": "gari,",
-          "t0": 2.631,
-          "t1": 3.323
+          "t0": 2.656,
+          "t1": 3.356
         },
         {
           "w": "idan",
-          "t0": 3.323,
-          "t1": 3.877
+          "t0": 3.356,
+          "t1": 3.915
         },
         {
           "w": "ba",
-          "t0": 3.877,
-          "t1": 4.154
+          "t0": 3.915,
+          "t1": 4.195
         },
         {
           "w": "shi",
-          "t0": 4.154,
-          "t1": 4.57
+          "t0": 4.195,
+          "t1": 4.614
         },
         {
           "w": "da",
-          "t0": 4.57,
-          "t1": 4.847
-        },
-        {
-          "w": "31",
-          "t0": 4.847,
-          "t1": 5.124
+          "t0": 4.614,
+          "t1": 4.894
         },
         {
           "w": "tsari,",
-          "t0": 5.124,
-          "t1": 5.954
+          "t0": 4.894,
+          "t1": 5.733
         },
         {
           "w": "banza",
-          "t0": 5.954,
-          "t1": 6.647
+          "t0": 5.733,
+          "t1": 6.432
         },
         {
           "w": "ne,",
-          "t0": 6.647,
-          "t1": 7.062
+          "t0": 6.432,
+          "t1": 6.852
         },
         {
           "w": "ka",
-          "t0": 7.062,
-          "t1": 7.339
+          "t0": 6.852,
+          "t1": 7.131
         },
         {
           "w": "bari",
-          "t0": 7.339,
-          "t1": 7.893
+          "t0": 7.131,
+          "t1": 7.691
         },
         {
           "w": "agina",
-          "t0": 7.893,
-          "t1": 8.586
+          "t0": 7.691,
+          "t1": 8.39
         },
         {
           "w": "birni,",
-          "t0": 8.586,
-          "t1": 9.417
+          "t0": 8.39,
+          "t1": 9.229
         },
         {
           "w": "tun",
-          "t0": 9.417,
-          "t1": 9.832
+          "t0": 9.229,
+          "t1": 9.648
         },
         {
           "w": "mutane",
-          "t0": 9.832,
-          "t1": 10.663
+          "t0": 9.648,
+          "t1": 10.487
         },
         {
           "w": "ba",
-          "t0": 10.663,
-          "t1": 10.94
+          "t0": 10.487,
+          "t1": 10.767
         },
         {
           "w": "su",
-          "t0": 10.94,
-          "t1": 11.217
+          "t0": 10.767,
+          "t1": 11.047
         },
         {
           "w": "watse",
-          "t0": 11.217,
-          "t1": 11.909
+          "t0": 11.047,
+          "t1": 11.746
         },
         {
           "w": "ba.'",
-          "t0": 11.909,
-          "t1": 12.463
+          "t0": 11.746,
+          "t1": 12.305
         },
         {
           "w": "Sarki",
-          "t0": 12.463,
-          "t1": 13.156
+          "t0": 12.305,
+          "t1": 13.005
         },
         {
           "w": "ya",
-          "t0": 13.156,
-          "t1": 13.433
+          "t0": 13.005,
+          "t1": 13.284
         },
         {
           "w": "ce,",
-          "t0": 13.433,
-          "t1": 13.848
+          "t0": 13.284,
+          "t1": 13.704
         },
         {
           "w": "'",
-          "t0": 13.848,
-          "t1": 13.987
+          "t0": 13.704,
+          "t1": 13.844
         },
         {
           "w": "Babu",
-          "t0": 13.987,
-          "t1": 14.541
+          "t0": 13.844,
+          "t1": 14.403
         },
         {
           "w": "wanda",
-          "t0": 14.541,
-          "t1": 15.233
+          "t0": 14.403,
+          "t1": 15.102
         },
         {
           "w": "ya",
-          "t0": 15.233,
-          "t1": 15.51
+          "t0": 15.102,
+          "t1": 15.382
         },
         {
           "w": "iya",
-          "t0": 15.51,
-          "t1": 15.926
+          "t0": 15.382,
+          "t1": 15.801
         },
         {
           "w": "ginin",
-          "t0": 15.926,
-          "t1": 16.618
+          "t0": 15.801,
+          "t1": 16.501
         },
         {
           "w": "birni.'",
-          "t0": 16.618,
-          "t1": 17.587
+          "t0": 16.501,
+          "t1": 17.479
         },
         {
           "w": "Auta",
-          "t0": 17.587,
-          "t1": 18.141
+          "t0": 17.479,
+          "t1": 18.039
         },
         {
           "w": "ya",
-          "t0": 18.141,
-          "t1": 18.418
+          "t0": 18.039,
+          "t1": 18.318
         },
         {
           "w": "ce,",
-          "t0": 18.418,
-          "t1": 18.834
+          "t0": 18.318,
+          "t1": 18.738
         },
         {
           "w": "'",
-          "t0": 18.834,
-          "t1": 18.972
+          "t0": 18.738,
+          "t1": 18.878
         },
         {
           "w": "Ni",
-          "t0": 18.972,
-          "t1": 19.249
+          "t0": 18.878,
+          "t1": 19.157
         },
         {
           "w": "naa",
-          "t0": 19.249,
-          "t1": 19.665
+          "t0": 19.157,
+          "t1": 19.577
         },
         {
           "w": "gina,",
-          "t0": 19.665,
-          "t1": 20.357
+          "t0": 19.577,
+          "t1": 20.276
         },
         {
           "w": "kai",
-          "t0": 20.357,
-          "t1": 20.773
+          "t0": 20.276,
+          "t1": 20.696
         },
         {
           "w": "kadai",
-          "t0": 20.773,
-          "t1": 21.465
+          "t0": 20.696,
+          "t1": 21.395
         },
         {
           "w": "ka",
-          "t0": 21.465,
-          "t1": 21.742
+          "t0": 21.395,
+          "t1": 21.675
         },
         {
           "w": "taimake",
-          "t0": 21.742,
-          "t1": 22.712
+          "t0": 21.675,
+          "t1": 22.653
         },
         {
           "w": "ni",
-          "t0": 22.712,
-          "t1": 22.988
+          "t0": 22.653,
+          "t1": 22.933
         },
         {
           "w": "da",
-          "t0": 22.988,
-          "t1": 23.265
+          "t0": 22.933,
+          "t1": 23.213
         },
         {
           "w": "mutane.'",
-          "t0": 23.265,
-          "t1": 24.373
+          "t0": 23.213,
+          "t1": 24.331
         },
         {
           "w": "Sarki",
-          "t0": 24.373,
-          "t1": 25.066
+          "t0": 24.331,
+          "t1": 25.031
         },
         {
           "w": "ya",
-          "t0": 25.066,
-          "t1": 25.343
+          "t0": 25.031,
+          "t1": 25.31
         },
         {
           "w": "amsa,",
-          "t0": 25.343,
-          "t1": 26.035
+          "t0": 25.31,
+          "t1": 26.01
         },
         {
           "w": "sai",
-          "t0": 26.035,
-          "t1": 26.451
+          "t0": 26.01,
+          "t1": 26.429
         },
         {
           "w": "auta",
-          "t0": 26.451,
-          "t1": 27.005
+          "t0": 26.429,
+          "t1": 26.988
         },
         {
           "w": "ya",
-          "t0": 27.005,
-          "t1": 27.282
+          "t0": 26.988,
+          "t1": 27.268
         },
         {
           "w": "gina",
-          "t0": 27.282,
-          "t1": 27.836
+          "t0": 27.268,
+          "t1": 27.827
         },
         {
           "w": "birni.",
-          "t0": 27.836,
+          "t0": 27.827,
           "t1": 28.667
         }
       ],
@@ -9405,7 +9240,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Mafarin ginin birni ke nan, auta ya fara, kowa ya gani. 32 Kungurus kan kusu.",
+      "ha": "Mafarin ginin birni ke nan, auta ya fara, kowa ya gani. Kungurus kan kusu.",
       "colonial1913": "Mafārin ginin birni ke nan, auta ya fāra, kōwa ya gani. 32 Kungurus kan kūsu.",
       "en": "And that was the origin of walled towns, the baby of the family began that every one might see. Off with the rat's head.",
       "sourcePage": "HA p. 184 · EN p. 184",
@@ -9438,76 +9273,71 @@
         {
           "w": "Mafarin",
           "t0": 0,
-          "t1": 0.999
+          "t1": 1.032
         },
         {
           "w": "ginin",
-          "t0": 0.999,
-          "t1": 1.713
+          "t0": 1.032,
+          "t1": 1.769
         },
         {
           "w": "birni",
-          "t0": 1.713,
-          "t1": 2.427
+          "t0": 1.769,
+          "t1": 2.507
         },
         {
           "w": "ke",
-          "t0": 2.427,
-          "t1": 2.713
+          "t0": 2.507,
+          "t1": 2.802
         },
         {
           "w": "nan,",
-          "t0": 2.713,
-          "t1": 3.284
+          "t0": 2.802,
+          "t1": 3.392
         },
         {
           "w": "auta",
-          "t0": 3.284,
-          "t1": 3.855
+          "t0": 3.392,
+          "t1": 3.982
         },
         {
           "w": "ya",
-          "t0": 3.855,
-          "t1": 4.141
+          "t0": 3.982,
+          "t1": 4.277
         },
         {
           "w": "fara,",
-          "t0": 4.141,
-          "t1": 4.855
+          "t0": 4.277,
+          "t1": 5.014
         },
         {
           "w": "kowa",
-          "t0": 4.855,
-          "t1": 5.426
+          "t0": 5.014,
+          "t1": 5.604
         },
         {
           "w": "ya",
-          "t0": 5.426,
-          "t1": 5.712
+          "t0": 5.604,
+          "t1": 5.899
         },
         {
           "w": "gani.",
-          "t0": 5.712,
-          "t1": 6.426
-        },
-        {
-          "w": "32",
-          "t0": 6.426,
-          "t1": 6.712
+          "t0": 5.899,
+          "t1": 6.637
         },
         {
           "w": "Kungurus",
-          "t0": 6.712,
-          "t1": 7.854
+          "t0": 6.637,
+          "t1": 7.817
         },
         {
           "w": "kan",
-          "t0": 7.854,
-          "t1": 8.282
+          "t0": 7.817,
+          "t1": 8.259
         },
         {
           "w": "kusu.",
-          "t0": 8.282,
+          "t0": 8.259,
           "t1": 8.997
         }
       ],
@@ -9516,7 +9346,7 @@
     }
   ],
   "hikima": {
-    "ha": "Mafarin ginin birni ke nan, auta ya fara, kowa ya gani. 32 Kungurus kan kusu.",
+    "ha": "Mafarin ginin birni ke nan, auta ya fara, kowa ya gani. Kungurus kan kusu.",
     "en": "And that was the origin of walled towns, the baby of the family began that every one might see. Off with the rat's head.",
     "provenance": "EN pp. 162-184 · HA pp. 162-184 (the closing beat of the telling, copied, not written)"
   },

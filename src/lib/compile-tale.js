@@ -109,7 +109,9 @@ export function parseBoko(md) {
         const p = /^\s*(.+?)\s*->\s*(.+?)\s*$/.exec(part);
         if (!p) throw new Error(`change list beat ${n}: cannot read ${JSON.stringify(part.trim())}`);
         if (/\s/.test(p[1])) throw new Error(`change list beat ${n}: print form ${JSON.stringify(p[1])} must be one word`);
-        pairs.push({ print: p[1], modern: p[2] });
+        // `<print> -> ∅` is the one explicit deletion form (a printed footnote marker); an empty target never deletes.
+        if (p[2] === DELETE_MARK) pairs.push({ print: p[1], modern: "", remove: true });
+        else pairs.push({ print: p[1], modern: p[2] });
       }
     }
     beats.push(pairs);
@@ -117,6 +119,9 @@ export function parseBoko(md) {
   return beats;
 }
 
+/** The explicit deletion target in a change list: "<print> -> ∅". */
+const DELETE_MARK = "\u2205";
+const BRACKETS = /[()[\]]/g;
 const LEAD = /^[^\p{L}\p{N}]*/u;
 const TRAIL = /[^\p{L}\p{N}]*$/u;
 
@@ -128,6 +133,7 @@ const TRAIL = /[^\p{L}\p{N}]*$/u;
  */
 export function applyBoko(print, pairs, beatN) {
   const used = new Set();
+  let deleted = false;
   const tokens = print.split(" ").map((tok) => {
     const lead = LEAD.exec(tok)?.[0] ?? "";
     const trail = TRAIL.exec(tok.slice(lead.length))?.[0] ?? "";
@@ -135,12 +141,20 @@ export function applyBoko(print, pairs, beatN) {
     const hit = pairs.findIndex((p) => p.print === core);
     if (hit < 0) return tok;
     used.add(hit);
+    if (pairs[hit].remove) {
+      // drop the word and its brackets; its sentence punctuation and quotes stay and close up below
+      deleted = true;
+      return lead.replace(BRACKETS, "") + trail.replace(BRACKETS, "");
+    }
     return lead + pairs[hit].modern + trail;
   });
   pairs.forEach((p, i) => {
-    if (!used.has(i)) throw new Error(`beat ${beatN}: change "${p.print} -> ${p.modern}" matches no word of the print`);
+    if (!used.has(i)) throw new Error(`beat ${beatN}: change "${p.print} -> ${p.remove ? DELETE_MARK : p.modern}" matches no word of the print`);
   });
-  return tokens.join(" ").normalize("NFC");
+  let ha = tokens.join(" ");
+  // only a beat with a deletion is re-spaced: no double space, no space before , . ; : ? ! or a closing quote
+  if (deleted) ha = ha.replace(/ {2,}/g, " ").replace(/ +([,.;:?!\u201D\u2019])/g, "$1").trim();
+  return ha.normalize("NFC");
 }
 
 const ROMAN = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
@@ -244,6 +258,26 @@ export function retimeWords(words, durationSec) {
   });
 }
 
+const NO_NARRATION = "No narration yet";
+const PROVIDER_NAMES = { gemini: "Gemini", spitch: "Spitch" };
+
+/**
+ * The honest narrator credit for a tale, from the audio its beats carry. Only a tale whose every beat has synthetic
+ * audio from one known provider is credited ("Synthetic voice (Gemini)"); anything else, human audio included, keeps
+ * the no-narration wording (a human narrator needs a named person and a written agreement, never derived).
+ * @param {{ audio?: { kind?: string, provider?: string } | null }[]} beats
+ */
+export function narratorFor(beats) {
+  if (!Array.isArray(beats) || beats.length === 0) return NO_NARRATION;
+  const kinds = new Set(beats.map((b) => (b.audio ? `${b.audio.kind}:${b.audio.provider ?? ""}` : "none")));
+  if (kinds.size !== 1) return NO_NARRATION;
+  const [k] = kinds;
+  const [kind, provider] = String(k).split(":");
+  if (kind !== "synthetic" && kind !== "spitch") return NO_NARRATION;
+  const p = kind === "spitch" ? "spitch" : provider;
+  return Object.hasOwn(PROVIDER_NAMES, p ?? "") ? `Synthetic voice (${PROVIDER_NAMES[/** @type {"gemini"|"spitch"} */ (p)]})` : NO_NARRATION;
+}
+
 /**
  * Fresh compile + the enrichment of the tale already on disk. A beat takes its enrichment from the existing beat
  * with the same n; `words` are kept only while the existing beat's `ha` is the fresh `ha`.
@@ -266,6 +300,7 @@ export function mergeEnrichment(fresh, existing) {
     // keep the fresh key order where it exists, then any extra enrichment keys
     return { ...b, ...kept };
   });
+  out.narrator = { ...fresh.narrator, name: narratorFor(out.beats) };
   return out;
 }
 

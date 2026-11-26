@@ -31,7 +31,7 @@
         "marriage/wives",
         "death"
       ],
-      "packBytes": 906825
+      "packBytes": 906833
     },
     {
       "id": "gizo-greedy-birds",
@@ -58,7 +58,7 @@
       "contentNotes": [
         "death"
       ],
-      "packBytes": 486869
+      "packBytes": 486877
     },
     {
       "id": "lion-leopard",
@@ -85,7 +85,7 @@
       "contentNotes": [
         "killing"
       ],
-      "packBytes": 508756
+      "packBytes": 508138
     },
     {
       "id": "dodo-magic-door",
@@ -114,7 +114,7 @@
         "eating people",
         "marriage/wives"
       ],
-      "packBytes": 711344
+      "packBytes": 711352
     },
     {
       "id": "water-of-ladi",
@@ -142,7 +142,7 @@
         "eating people",
         "death"
       ],
-      "packBytes": 1322278
+      "packBytes": 1320497
     },
     {
       "id": "cheated-death",
@@ -173,7 +173,7 @@
         "marriage/wives",
         "death"
       ],
-      "packBytes": 2193034
+      "packBytes": 2193042
     },
     {
       "id": "baby-witch-town",
@@ -202,7 +202,7 @@
         "beating",
         "death"
       ],
-      "packBytes": 2889140
+      "packBytes": 2886069
     },
     {
       "id": "goat-hyena",
