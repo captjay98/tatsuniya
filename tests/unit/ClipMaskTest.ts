@@ -41,6 +41,7 @@ async function mount(tale: ReturnType<typeof demoTale>, settings: Record<string,
   h.on("error", (e: { code: string; message: string }) => errors.push(e));
   h.on("clip", (e: { sceneId: string; state: string }) => clips.push(e));
   await h.ready;
+  document.dispatchEvent(new Event("pointerdown")); // the reader's first tap: the lazy plan (LIB-R8.1) holds clips until it
   return { h, errors, clips };
 }
 const settle = () => vi.advanceTimersByTimeAsync(50);

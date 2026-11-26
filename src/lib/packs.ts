@@ -43,7 +43,10 @@ export interface PackDeps {
   /** `fresh` asks the network for the newest list; without it a cached copy is fine (offline card states). */
   loadManifest: (fresh: boolean) => Promise<PackManifest | null>;
   storage?: StorageManagerLike | undefined;
+  /** True when the browser reports data saving: clips are then left out unless the download is told `includeClips`. */
+  saveData?: (() => boolean) | undefined;
 }
+export interface DownloadOptions { includeClips?: boolean }
 
 export const packCacheName = (slug: string): string => `tatsuniya-tale-${slug}-v2`;
 export const formatMB = (bytes: number): string => `${(bytes / 1_000_000).toFixed(1)} MB`;
@@ -126,13 +129,15 @@ export function createPacks(deps: PackDeps) {
     } catch { /* a refusal or an error never stops a download */ }
   }
 
-  async function run(slug: string, onProgress: ((p: PackProgress) => void) | undefined, signal: AbortSignal | undefined, live: { pct: number }): Promise<DownloadResult> {
+  async function run(slug: string, onProgress: ((p: PackProgress) => void) | undefined, signal: AbortSignal | undefined, live: { pct: number }, opts: DownloadOptions = {}): Promise<DownloadResult> {
     await askPersistence();
     let manifest: PackManifest | null = null;
     try { manifest = await deps.loadManifest(true); } catch { manifest = null; }
     if (manifest) list = manifest;
     const pack = manifest?.packs[slug];
     if (!pack) return "retry"; // no list: nothing to fetch, so say retry; "partial" is for a missing lazy file
+    // Data saving on and no yes to the clips: they are not fetched (LIB-R8.4). They stay in the list, so the card reads partial.
+    const skipClips = deps.saveData?.() === true && opts.includeClips !== true;
 
     if (!deps.caches) return "no-space";
     // Look at an existing pack cache without creating one: a pack that cannot fit must leave nothing behind.
@@ -150,7 +155,7 @@ export function createPacks(deps: PackDeps) {
         const hit = await existing?.match(f.url);
         ok = !!hit && (await sizeOf(hit)) === f.bytes;
       } catch { ok = false; }
-      if (ok) received += f.bytes; else need.push(f);
+      if (ok) received += f.bytes; else if (skipClips && f.kind === "clip") continue; else need.push(f);
     }
 
     const needBytes = need.reduce((a, f) => a + f.bytes, 0);
@@ -237,16 +242,17 @@ export function createPacks(deps: PackDeps) {
     if (signal?.aborted) return "partial";
     if (left.some((f) => !f.lazy)) return "retry";
     if (failed || left.length > 0) return "partial";
+    if (skipClips && pack.files.some((f) => f.kind === "clip")) return "partial";
     // A list entry whose size differs from the file served is reported by `state(slug).stale`, not hidden.
     return "ready";
   }
 
-  function download(slug: string, onProgress?: (p: PackProgress) => void, signal?: AbortSignal): Promise<DownloadResult> {
+  function download(slug: string, onProgress?: (p: PackProgress) => void, signal?: AbortSignal, opts?: DownloadOptions): Promise<DownloadResult> {
     const existing = running.get(slug);
     if (existing) return existing.promise;
     noSpace.delete(slug);
     const live = { pct: 0, promise: undefined as unknown as Promise<DownloadResult> };
-    live.promise = run(slug, onProgress, signal, live).then(
+    live.promise = run(slug, onProgress, signal, live, opts).then(
       (r) => { running.delete(slug); if (r === "no-space") noSpace.add(slug); return r; },
       () => { running.delete(slug); return "retry" as const; },
     );
@@ -261,7 +267,13 @@ export function createPacks(deps: PackDeps) {
     try { return await deps.caches.delete(packCacheName(slug)); } catch { return false; }
   }
 
-  return { download, remove, state };
+  /** Bytes of the clip files in this tale's pack (0 when there are none or no list), for the data-saving question. */
+  async function clipBytesOf(slug: string): Promise<number> {
+    const m = await currentList();
+    return (m?.packs[slug]?.files ?? []).reduce((a, f) => a + (f.kind === "clip" ? f.bytes : 0), 0);
+  }
+
+  return { download, remove, state, clipBytesOf };
 }
 
 async function loadBrowserManifest(fresh: boolean): Promise<PackManifest | null> {
@@ -283,10 +295,12 @@ export function browserPackManager(): ReturnType<typeof createPacks> {
     caches: typeof caches === "undefined" ? undefined : (caches as unknown as CacheStorageLike),
     loadManifest: loadBrowserManifest,
     storage: typeof navigator === "undefined" ? undefined : navigator.storage,
+    saveData: () => typeof navigator !== "undefined" && (navigator as unknown as { connection?: { saveData?: boolean } }).connection?.saveData === true,
   });
   return browserPacks;
 }
 
-export const download = (slug: string, onProgress?: (p: PackProgress) => void, signal?: AbortSignal): Promise<DownloadResult> => browserPackManager().download(slug, onProgress, signal);
+export const download = (slug: string, onProgress?: (p: PackProgress) => void, signal?: AbortSignal, opts?: DownloadOptions): Promise<DownloadResult> => browserPackManager().download(slug, onProgress, signal, opts);
+export const clipBytesOf = (slug: string): Promise<number> => browserPackManager().clipBytesOf(slug);
 export const remove = (slug: string): Promise<boolean> => browserPackManager().remove(slug);
 export const state = (slug: string): Promise<PackState> => browserPackManager().state(slug);

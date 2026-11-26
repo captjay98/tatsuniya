@@ -10,7 +10,7 @@ import { coverCrop, plateToView, clampPin, plateLift } from "./geometry.js";
 import { ritualForClock, GATE_CALL, GATE_REPLY, TSINKE_NOTICE } from "./gate.js";
 import { renderTokens, markCurrent, tokenAt, badgeFor, renderCaptions, afterBeatEnd, cadenceDuration } from "./player.js";
 import { createNotePopover } from "./note-popover.js";
-import { renderSourceSheet } from "./source-sheet.js";
+import { renderSourceSheet, brandCredit, sourceTitle } from "./source-sheet.js";
 import { densityFor, revealedCount, DENSITIES } from "./density.js";
 import { createIdleTimer, firstBeatPath, idleSweep } from "./lamp-motion.js";
 import { startLevel, goDarker, LEVELS, normLevel, levelCeiling, levelCap, levelRank } from "./first-run.js";
@@ -20,9 +20,11 @@ import { createContentNotice } from "./content-notice.js";
 import { placeMenu } from "./place-menu.js";
 import { planeDepths, layersFrozen, parallaxOffset, mountLayerImages, hasThreatCutout } from "./layers.js";
 import { interactiveBeat, skipLabel, skipAriaLabel } from "./interactive.js";
+import { clipMode } from "../lib/lazy-plan";
 import { createCreepLoop } from "./creep-loop.js";
 import { createStonesBar } from "./stones-bar.js";
 import { hideSoundSwitchIfUnavailable } from "./audio-bed.js";
+import { dragHintHidden } from "./hint-rules.js";
 import { createSoundFirst, headphonesPromptNeeded } from "./sound-first.js";
 import { effectsFor } from "./fright-policy.js";
 import { createLampDeath, lampLook, shouldKillLamp, wordDropFor } from "./lamp-death.js";
@@ -503,13 +505,21 @@ function frightReasonText() {
 function refreshLightLamp() {
   // Shown while the lamp is out (FRIGHT-R12.2) and, under Reduced Motion, until the reader lights it (READ-R12.5).
   if (els.btnLightLamp) els.btnLightLamp.hidden = !((state.reducedMotion && !extra.lampLit) || lampDeath.isOut());
+  refreshDragHint(); // F5b: the two hints never show together
 }
 
 /* "Drag the lamp" (READ-R12.2): at a Full Dark or darker open, until the first drag or tap on the stage, never under Reduced Motion. */
 function refreshDragHint() {
   const el = document.getElementById("drag-hint");
   if (!el) return;
-  el.hidden = extra.hintDone || state.reducedMotion || levelRank(state.fright) < levelRank("fulldark");
+  const hp = document.getElementById("headphones-prompt");
+  el.hidden = dragHintHidden({
+    hintDone: Boolean(extra.hintDone),
+    reducedMotion: state.reducedMotion,
+    fright: state.fright,
+    lightLampShown: Boolean(els.btnLightLamp && !els.btnLightLamp.hidden)
+  });
+  el.classList.toggle("is-below-prompt", Boolean(hp && !hp.hidden));
 }
 function dismissDragHint() {
   if (extra.hintDone) return;
@@ -560,6 +570,7 @@ function setFrightLevel(level, { explicit = false, why } = {}) {
   syncParallaxFreeze();
   if (explicit) store.set(KEY.choice, lv);
   refreshFrightUi();
+  syncVibrationUi();
   if (state.tale && els.subBoko) applyDensity();
   if (started && from !== lv) emit({ type: "level", from, to: lv, why: reason });
   if (started) {
@@ -751,6 +762,15 @@ const hapticsFor = () => {
   return haptics;
 };
 const setHapticSwitch = (on) => { hapticSwitch = Boolean(on); haptics?.setSwitch(hapticSwitch); };
+/** F8 (d41-reader-r1): Gentle and Reduced Motion never vibrate, so the switch is shown disabled there, with the reason. */
+function syncVibrationUi() {
+  const chk = document.getElementById("chk-vibration");
+  if (!chk) return;
+  const off = state.fright === "gentle" || state.reducedMotion;
+  chk.disabled = off;
+  const lbl = document.getElementById("lbl-vibration");
+  if (lbl) lbl.title = off ? "Off in Gentle and under Reduced Motion" : "";
+}
 let creatureView = null; // { canvas, stop }
 function dropCreatureView() {
   creatureView?.stop();
@@ -1063,15 +1083,21 @@ function applySceneLayers(scene) {
    (Reduced Motion, Gentle, baby-witch-town); the limits come from config/pack.json. */
 let clipKey = "";
 let dropClip = () => {};
+let lastClipBeat = null;
+let lastClipScene = null;
 function syncClip(beat, scene) {
+  lastClipBeat = beat;
+  lastClipScene = scene;
   const clip = (Array.isArray(scene?.clips) ? scene.clips : []).find((c) => c?.beat === beat?.n);
-  const mode = parallaxFrozen() ? "poster" : "play";
-  const key = clip ? `${scene.id}|${clip.src}|${mode}` : "";
+  // The lazy plan (LIB-R8.1): "none" before the first gesture (no request), "poster" for Gentle, Reduced Motion and frozen
+  // tales, "play" otherwise.
+  const mode = clipMode({ gentle: parallaxFrozen() || state.fright === "gentle", reducedMotion: state.reducedMotion, gestureSeen: hasGesture });
+  const key = clip && mode !== "none" ? `${scene.id}|${clip.src}|${mode}` : "";
   if (key === clipKey) return;
   dropClip();
   dropClip = () => {};
   clipKey = key;
-  if (!clip) return;
+  if (!clip || mode === "none") return;
   const sceneId = scene.id;
   import("./clips.js").then(({ clipValid, clipProblem, mountClip }) => {
     if (disposed || clipKey !== key) return;
@@ -1190,6 +1216,7 @@ function renderSteps() {
     btn.addEventListener("click", () => goBeat(idx));
     els.steps.appendChild(btn);
   });
+  els.steps.querySelector(".is-current")?.scrollIntoView?.({ block: "nearest", inline: "center" });
 }
 
 function renderStones(beat) {
@@ -1221,14 +1248,14 @@ function renderBeat({ fromSettings = false } = {}) {
   // F1/F2: the header and the Source sheet title carry this tale's own number.
   const num = state.tale?.number;
   const brandSub = document.getElementById("brand-sub");
-  if (brandSub) {
-    if (!brandSub.dataset.base) brandSub.dataset.base = brandSub.textContent.replace(/\s*·\s*Story\s*\d+\s*$/, "");
-    brandSub.textContent = num ? `${brandSub.dataset.base} · Story ${num}` : brandSub.dataset.base;
+  if (brandSub && state.tale) {
+    const base = brandCredit(state.tale);
+    brandSub.textContent = num ? `${base} · Story ${num}` : base;
   }
   const srcTitle = document.getElementById("source-title");
-  if (srcTitle) {
-    if (!srcTitle.dataset.base) srcTitle.dataset.base = srcTitle.textContent.replace(/\s*\(No\.\s*\d+\)\s*$/, "");
-    srcTitle.textContent = num ? `${srcTitle.dataset.base} (No. ${num})` : srcTitle.dataset.base;
+  if (srcTitle && state.tale) {
+    const base = sourceTitle(state.tale);
+    srcTitle.textContent = num ? `${base} (No. ${num})` : base;
   }
   els.storyKicker.textContent = "";
   els.storyKicker.append(`${creditLine()} · `, `${beat.sourcePage}`);
@@ -1405,6 +1432,7 @@ function wireEvents() {
     lampDeath.relight("input"); // FRIGHT-R12.2: any tap or key relights the lamp at once
     if (hasGesture) return;
     hasGesture = true;
+    if (lastClipBeat) syncClip(lastClipBeat, lastClipScene); // the lazy plan: a clip waits for the first gesture
     if (state.soundWanted) { soundFirst.start(); ambient.setEnabled(true); } // the bed first: the ambient layer shares its context
   };
   track(document, "pointerdown", onGesture, true);
@@ -1759,6 +1787,7 @@ function wireEvents() {
     chkVib.checked = soundFirst.prefs().vibration;
     setHapticSwitch(chkVib.checked);
     chkVib.addEventListener("change", (e) => { soundFirst.setVibration(e.target.checked); setHapticSwitch(e.target.checked); });
+    syncVibrationUi();
   }
   // FRIGHT-R10.1: "Best with headphones" before a night-or-above tale, until the reader answers it.
   const hp = document.getElementById("headphones-prompt");
@@ -1766,12 +1795,13 @@ function wireEvents() {
   // stacking context, so a notice there sat under the HUD on a phone and its button took no taps.
   const contentNotice = createContentNotice({ before: document.getElementById("stones-bar"), tale: state.tale ?? tale, store });
   contentNoticeHandle = contentNotice;
-  const closeHp = () => { if (hp) hp.hidden = true; };
+  const closeHp = () => { if (hp) hp.hidden = true; refreshDragHint(); };
   document.getElementById("btn-headphones-on")?.addEventListener("click", () => { setSoundWanted(true); closeHp(); });
   document.getElementById("btn-headphones-skip")?.addEventListener("click", closeHp);
   showHeadphonesPrompt = () => {
     if (!hp || disposed || state.soundWanted || !soundFirst.available() || !headphonesPromptNeeded(state.fright)) return;
     hp.hidden = false;
+    refreshDragHint();
   };
   // FRIGHT-R6.3: the content notice comes first, once per full-dark or nightmare tale; the headphones prompt follows its tap.
   const afterGate = showHeadphonesPrompt;

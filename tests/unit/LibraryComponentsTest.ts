@@ -13,10 +13,16 @@ vi.mock("../../src/lib/storage", () => ({
     update: async (_n: string, fn: (c: Record<string, unknown>) => Record<string, unknown>) => { store.settings = fn(store.settings); return { ok: true, value: store.settings }; },
   }),
 }));
-const packs = vi.hoisted(() => ({ result: "ready" as string, after: { kind: "not-downloaded" } as { kind: string } }));
+const packs = vi.hoisted(() => ({
+  result: "ready" as string,
+  after: { kind: "not-downloaded" } as { kind: string },
+  clipBytes: 0,
+  calls: [] as Array<{ includeClips?: boolean } | undefined>,
+}));
 vi.mock("../../src/lib/packs", async (orig) => ({
   ...(await orig<typeof import("../../src/lib/packs")>()),
-  download: vi.fn(async () => packs.result),
+  download: vi.fn(async (_s: string, _p?: unknown, _sig?: unknown, opts?: { includeClips?: boolean }) => { packs.calls.push(opts); return packs.result; }),
+  clipBytesOf: vi.fn(async () => packs.clipBytes),
   remove: vi.fn(async () => true),
   state: vi.fn(async () => packs.after),
 }));
@@ -91,6 +97,63 @@ describe("PackControls rendered", () => {
     await flush();
     expect(host.querySelector("[data-pack-state]")?.getAttribute("data-pack-state")).toBe("no-space");
     expect(host.textContent).toMatch(/Free some space/);
+  });
+  describe("LIB 4.5 data saving question (LIB-R8.4)", () => {
+    const setSaveData = (on: boolean | undefined) => {
+      Object.defineProperty(navigator, "connection", { value: on === undefined ? undefined : { saveData: on }, configurable: true });
+    };
+    beforeEach(() => { packs.calls = []; packs.clipBytes = 2_000_000; packs.result = "ready"; packs.after = { kind: "ready" }; });
+    afterEach(() => setSaveData(undefined));
+    const click = async (sel: string) => { await act(async () => { btn(sel)?.click(); }); await flush(); };
+
+    it("with data saving on, Download asks first and starts nothing", async () => {
+      setSaveData(true);
+      await mount(createElement(PackControls, { slug: "auta-dodo" }));
+      await click('[data-pack-action="download"]');
+      expect(packs.calls.length).toBe(0);
+      expect(host.textContent).toMatch(/Download the moving pictures too\? They use more data\./);
+      for (const sel of ['[data-pack-clips="yes"]', '[data-pack-clips="no"]']) {
+        const b = btn(sel);
+        expect(b, sel).not.toBeNull();
+        expect(b?.tagName).toBe("BUTTON");
+        expect(b?.disabled).toBe(false);
+      }
+      expect(btn('[data-pack-clips="yes"]')?.textContent).toBe("Yes");
+      expect(btn('[data-pack-clips="no"]')?.textContent).toBe("Text and plates only");
+    });
+    it("Text and plates only downloads without clips and the pack reads partial", async () => {
+      setSaveData(true);
+      packs.result = "partial";
+      packs.after = { kind: "partial" };
+      await mount(createElement(PackControls, { slug: "auta-dodo" }));
+      await click('[data-pack-action="download"]');
+      await click('[data-pack-clips="no"]');
+      expect(packs.calls).toEqual([{ includeClips: false }]);
+      expect(host.querySelector("[data-pack-state]")?.getAttribute("data-pack-state")).toBe("partial");
+      expect(btn('[data-pack-clips="no"]')).toBeNull();
+    });
+    it("Yes downloads with the clips", async () => {
+      setSaveData(true);
+      await mount(createElement(PackControls, { slug: "auta-dodo" }));
+      await click('[data-pack-action="download"]');
+      await click('[data-pack-clips="yes"]');
+      expect(packs.calls).toEqual([{ includeClips: true }]);
+    });
+    it("with data saving off there is no question", async () => {
+      setSaveData(false);
+      await mount(createElement(PackControls, { slug: "auta-dodo" }));
+      await click('[data-pack-action="download"]');
+      expect(host.textContent).not.toMatch(/moving pictures/);
+      expect(packs.calls.length).toBe(1);
+    });
+    it("with data saving on but no clips in the pack there is no question", async () => {
+      setSaveData(true);
+      packs.clipBytes = 0;
+      await mount(createElement(PackControls, { slug: "auta-dodo" }));
+      await click('[data-pack-action="download"]');
+      expect(host.textContent).not.toMatch(/moving pictures/);
+      expect(packs.calls.length).toBe(1);
+    });
   });
   it("a successful download shows Ready offline and Remove", async () => {
     packs.result = "ready";

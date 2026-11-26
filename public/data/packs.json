@@ -790,7 +790,7 @@
       ]
     },
     "gizo-greedy-birds": {
-      "bytes": 1247743,
+      "bytes": 1295053,
       "files": [
         {
           "url": "/art/gizo-greedy-birds/s1-creature.avif",
@@ -848,6 +848,12 @@
         },
         {
           "url": "/art/gizo-greedy-birds/s5.avif",
+          "bytes": 46794,
+          "kind": "plate",
+          "lazy": false
+        },
+        {
+          "url": "/art/gizo-greedy-birds/s6.avif",
           "bytes": 46794,
           "kind": "plate",
           "lazy": false
@@ -914,7 +920,7 @@
         },
         {
           "url": "/data/tales/gizo-greedy-birds.json",
-          "bytes": 45850,
+          "bytes": 46366,
           "kind": "json",
           "lazy": false
         },
@@ -945,7 +951,7 @@
       ]
     },
     "lion-leopard": {
-      "bytes": 1079136,
+      "bytes": 1079138,
       "files": [
         {
           "url": "/art/lion-leopard/s1-creature.avif",
@@ -1063,7 +1069,7 @@
         },
         {
           "url": "/data/tales/lion-leopard.json",
-          "bytes": 35752,
+          "bytes": 35754,
           "kind": "json",
           "lazy": false
         },

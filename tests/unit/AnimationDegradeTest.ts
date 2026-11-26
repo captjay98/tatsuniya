@@ -41,6 +41,7 @@ async function mountBroken(mod: typeof import("../../src/stage/stage.js")) {
   h.on("error", (e: { code: string; message: string }) => errors.push(e));
   h.on("beat", (e: { index: number }) => beats.push(e.index));
   await h.ready;
+  document.dispatchEvent(new Event("pointerdown")); // the reader's first tap: the lazy plan (LIB-R8.1) holds clips until it
   await vi.advanceTimersByTimeAsync(50);
   breakAssets();
   await vi.advanceTimersByTimeAsync(50);
