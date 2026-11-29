@@ -1,0 +1,289 @@
+{
+  "auta-dodo": {
+    "print": "Wanni Dodo ya zo gari, yana kuka, yana chewa “A garin nan wane ni?” Duk gari sun boya. Sai dare ya yi kuma, su duk sun boya achikkin rafoniya.",
+    "scans": [
+      {
+        "img": "scans/auta-dodo/hausa-folk-tales-p151.webp",
+        "caption": "Tremearne · Hausa Folk-Tales (1914) · No. 86, p. 151 (Hausa)"
+      },
+      {
+        "img": "scans/auta-dodo/tremearne-p408.webp",
+        "caption": "Tremearne · Hausa Superstitions (1913) · No. 86, p. 408 (English)"
+      }
+    ],
+    "changes": [
+      {
+        "from": "Wanni",
+        "to": "Wani"
+      },
+      {
+        "from": "chewa",
+        "to": "cewa"
+      },
+      {
+        "from": "boya",
+        "to": "ɓuya"
+      },
+      {
+        "from": "achikkin",
+        "to": "a cikin"
+      }
+    ],
+    "proofread": {
+      "by": "agent-checked (agent-vision)",
+      "date": "2026-11-23",
+      "against": "scan cu31924026919518 leaf 166 (HA p. 151) & cu31924026472278 leaf 455 (EN p. 408)"
+    }
+  },
+  "baby-witch-town": {
+    "print": "Wanan tātsūnīar 1 mayā che. 2 Gātanan, gātanan, ta je, ta kōmō. Wata tsōfūa ta ke da yāyanta, budūri tara, sai 3 ta je dōka dāji ta zamna.",
+    "scans": [
+      {
+        "img": "scans/baby-witch-town/rattray-v1-p162.webp",
+        "caption": "Rattray · Hausa Folk-Lore (1913) · vol 1, No. 8, p. 162 (Hausa)"
+      }
+    ],
+    "changes": [
+      {
+        "from": "1",
+        "to": "∅"
+      },
+      {
+        "from": "2",
+        "to": "∅"
+      },
+      {
+        "from": "3",
+        "to": "∅"
+      },
+      {
+        "from": "tātsūnīar",
+        "to": "tatsuniyar"
+      },
+      {
+        "from": "mayā",
+        "to": "maya"
+      },
+      {
+        "from": "che",
+        "to": "ce"
+      },
+      {
+        "from": "Gātanan",
+        "to": "Gatanan"
+      },
+      {
+        "from": "gātanan",
+        "to": "gatanan"
+      },
+      {
+        "from": "kōmō",
+        "to": "komo"
+      },
+      {
+        "from": "tsōfūa",
+        "to": "tsohuwa"
+      },
+      {
+        "from": "yāyanta",
+        "to": "yayanta"
+      },
+      {
+        "from": "budūri",
+        "to": "buduri"
+      },
+      {
+        "from": "dōka",
+        "to": "doka"
+      },
+      {
+        "from": "dāji",
+        "to": "daji"
+      }
+    ],
+    "proofread": {
+      "by": "agent-checked (agent-vision)",
+      "date": "2026-11-24",
+      "against": "scan .cache/scans/hausafolklorecus01rattuoft/leaf-0191.jpg (HA p. 162)"
+    }
+  },
+  "cheated-death": {
+    "print": "Wanni ke nan mai-kurdi da gaski, duk gari ya fi kowa dukiya. Yana da da.",
+    "scans": [
+      {
+        "img": "scans/cheated-death/hausa-folk-tales-p164.webp",
+        "caption": "Tremearne · Hausa Folk-Tales (1914) · No. 96, p. 164 (Hausa)"
+      },
+      {
+        "img": "scans/cheated-death/tremearne-p441.webp",
+        "caption": "Tremearne · Hausa Superstitions (1913) · No. 96, p. 441 (English)"
+      }
+    ],
+    "changes": [
+      {
+        "from": "Wanni",
+        "to": "Wani"
+      }
+    ],
+    "proofread": {
+      "by": "agent-checked (agent-vision)",
+      "date": "2026-11-24",
+      "against": "scan .cache/scans/cu31924026919518/leaf-0179.jpg (HA p. 164) & .cache/scans/cu31924026472278/leaf-0492.jpg (EN p. 441)"
+    }
+  },
+  "dodo-magic-door": {
+    "print": "Dodo ke nan, shina nan, shina yawo, shina neman mutane a dauji.",
+    "scans": [
+      {
+        "img": "scans/dodo-magic-door/hausa-folk-tales-p63.webp",
+        "caption": "Tremearne · Hausa Folk-Tales (1914) · No. 14, p. 63 (Hausa)"
+      },
+      {
+        "img": "scans/dodo-magic-door/tremearne-p209.webp",
+        "caption": "Tremearne · Hausa Superstitions (1913) · No. 14, p. 209 (English)"
+      }
+    ],
+    "changes": [],
+    "proofread": {
+      "by": "agent-checked (agent-vision)",
+      "date": "2026-11-24",
+      "against": "scan .cache/scans/cu31924026919518/leaf-0078.jpg (HA p. 63) & .cache/scans/cu31924026472278/leaf-0246.jpg; .cache/scans/cu31924026472278/leaf-0247.jpg (EN pp. 209-210)"
+    }
+  },
+  "gizo-greedy-birds": {
+    "print": "Waddanan tsuntsaye ne, su hankaki. Shi ke nan, sai suna taffiya tsakkan kogi, sai suna zuwa sai suna samu abinchi achikkin tabo, dan kadainiya. Shi ke nan, kullum kullum suna zuwa.",
+    "scans": [
+      {
+        "img": "scans/gizo-greedy-birds/hausa-folk-tales-p88.webp",
+        "caption": "Tremearne · Hausa Folk-Tales (1914) · No. 36, p. 88 (Hausa)"
+      },
+      {
+        "img": "scans/gizo-greedy-birds/tremearne-p265.webp",
+        "caption": "Tremearne · Hausa Superstitions (1913) · No. 36, p. 265 (English)"
+      }
+    ],
+    "changes": [
+      {
+        "from": "taffiya",
+        "to": "tafiya"
+      },
+      {
+        "from": "abinchi",
+        "to": "abinci"
+      },
+      {
+        "from": "achikkin",
+        "to": "a cikin"
+      },
+      {
+        "from": "dan",
+        "to": "ɗan"
+      }
+    ],
+    "proofread": {
+      "by": "agent-checked (agent-vision)",
+      "date": "2026-11-24",
+      "against": "scan .cache/scans/cu31924026919518/leaf-0103.jpg (HA p. 88) & .cache/scans/cu31924026472278/leaf-0306.jpg; .cache/scans/cu31924026472278/leaf-0307.jpg (EN p. 265 to p. 266)"
+    }
+  },
+  "lion-leopard": {
+    "print": "Wanan tātsunīar zāki che da dāmisa. 1 Gātanan, gātanan, ta je, ta kōmō. Zāki, da shi, da dāmisa, su-ka-gamu wurin farauta.",
+    "scans": [
+      {
+        "img": "scans/lion-leopard/rattray-v2-p10.webp",
+        "caption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 22, p. 10 (Hausa)"
+      }
+    ],
+    "changes": [
+      {
+        "from": "1",
+        "to": "∅"
+      },
+      {
+        "from": "tātsunīar",
+        "to": "tatsuniyar"
+      },
+      {
+        "from": "zāki",
+        "to": "zaki"
+      },
+      {
+        "from": "che",
+        "to": "ce"
+      },
+      {
+        "from": "dāmisa",
+        "to": "damisa"
+      },
+      {
+        "from": "Gātanan",
+        "to": "Gatanan"
+      },
+      {
+        "from": "gātanan",
+        "to": "gatanan"
+      },
+      {
+        "from": "kōmō",
+        "to": "komo"
+      },
+      {
+        "from": "Zāki",
+        "to": "Zaki"
+      },
+      {
+        "from": "su-ka-gamu",
+        "to": "suka gamu"
+      }
+    ],
+    "proofread": {
+      "by": "agent-checked (agent-vision)",
+      "date": "2026-11-24",
+      "against": "scan .cache/scans/hausafolklorecus02rattuoft/leaf-0015.jpg (p. 10)"
+    }
+  },
+  "water-of-ladi": {
+    "print": "Wanan tātsuniar ruan Lādi. che. Wani mahalbi 1 ya yi gida tsakar dāji. Ya haifi diansa bīū.",
+    "scans": [
+      {
+        "img": "scans/water-of-ladi/rattray-v2-p14.webp",
+        "caption": "Rattray · Hausa Folk-Lore (1913) · vol 2, No. 23, p. 14 (Hausa)"
+      }
+    ],
+    "changes": [
+      {
+        "from": "1",
+        "to": "∅"
+      },
+      {
+        "from": "tātsuniar",
+        "to": "tatsuniyar"
+      },
+      {
+        "from": "=Lādi.",
+        "to": "Ladi"
+      },
+      {
+        "from": "ruan",
+        "to": "ruwan"
+      },
+      {
+        "from": "dāji",
+        "to": "daji"
+      },
+      {
+        "from": "bīū",
+        "to": "biyu"
+      },
+      {
+        "from": "che",
+        "to": "ce"
+      }
+    ],
+    "proofread": {
+      "by": "agent-checked (agent-vision)",
+      "date": "2026-11-24",
+      "against": "scan .cache/scans/hausafolklorecus02rattuoft/leaf-0019.jpg (HA p. 14) & .cache/scans/hausafolklorecus02rattuoft/leaf-0019.jpg (EN p. 14)"
+    }
+  }
+}

@@ -50,7 +50,7 @@ export const TRAILER = {
   voiceAbsent: "Voice-over not recorded yet: captions only.",
   ember: "The trailer is playing. Black, with one ember.",
   // Shot 5 steps through the four levels of the reader's level control (src/stage/fright-policy.js, first-run.js).
-  levels: ["Gentle", "Night", "Full Dark", "Nightmare"],
+  levels: ["Gentle", "Night", "Full Dark", "Nightmare (tsoro)"], // D15: the top level's label (visual review r1 S-17)
   // The voice-over script. English lines are also the captions (MKT-R3.3); `Ga ta nan.` is the traditional opener of the product's
   // own opening ritual (MKT-R3.8), spoken in shot 3 and captioned with lang="ha".
   lines: [

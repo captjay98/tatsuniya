@@ -19,10 +19,10 @@ const FILTERS = ["All", "Dusk", "Evening", "Late Night"] as const;
 
 describe("LIB-P1: shelf grouping is a partition", () => {
   it("every visible launch tale appears in exactly one group, the one named by its night", () => {
-    fc.assert(fc.property(catalogue, fc.boolean(), (entries, family) => {
-      const groups = groupByTier(entries, family, "All");
-      expect(groups.map((g) => g.night)).toEqual([1, 2, 3]);
-      const visible = entries.filter((e) => e.launch === "locked" && !(family && e.frightLevel === "full-dark"));
+    fc.assert(fc.property(catalogue, (entries) => {
+      const groups = groupByTier(entries, "All");
+      expect(groups.map((g) => g.night)).toEqual([3, 2, 1]);
+      const visible = entries.filter((e) => e.launch === "locked");
       const flat = groups.flatMap((g) => g.entries.map((e) => e.slug));
       expect([...flat].sort()).toEqual(visible.map((e) => e.slug).sort());
       expect(new Set(flat).size).toBe(flat.length);
@@ -30,39 +30,29 @@ describe("LIB-P1: shelf grouping is a partition", () => {
     }));
   });
 
-  it("Family Mode removes exactly the full-dark tales", () => {
-    fc.assert(fc.property(catalogue, (entries) => {
-      const on = groupByTier(entries, true).flatMap((g) => g.entries);
-      const off = groupByTier(entries, false).flatMap((g) => g.entries);
-      expect(on.some((e) => e.frightLevel === "full-dark")).toBe(false);
-      expect(off.filter((e) => e.frightLevel !== "full-dark").map((e) => e.slug)).toEqual(on.map((e) => e.slug).sort((a, b) => off.findIndex((x) => x.slug === a) - off.findIndex((x) => x.slug === b)));
-    }));
-  });
-
   it("a filter shows one tier, and All is the union of the three", () => {
-    fc.assert(fc.property(catalogue, fc.boolean(), (entries, family) => {
-      const all = groupByTier(entries, family, "All").flatMap((g) => g.entries.map((e) => e.slug));
-      const byFilter = FILTERS.slice(1).flatMap((f) => groupByTier(entries, family, f as "Dusk").flatMap((g) => g.entries.map((e) => e.slug)));
+    fc.assert(fc.property(catalogue, (entries) => {
+      const all = groupByTier(entries, "All").flatMap((g) => g.entries.map((e) => e.slug));
+      const byFilter = FILTERS.slice(1).flatMap((f) => groupByTier(entries, f as "Dusk").flatMap((g) => g.entries.map((e) => e.slug)));
       expect([...byFilter].sort()).toEqual([...all].sort());
-      expect(groupByTier(entries, family, "Dusk").every((g) => g.night === 1)).toBe(true);
-      expect(groupByTier(entries, family, "Evening").every((g) => g.night === 2)).toBe(true);
-      expect(groupByTier(entries, family, "Late Night").every((g) => g.night === 3)).toBe(true);
+      expect(groupByTier(entries, "Dusk").every((g) => g.night === 1)).toBe(true);
+      expect(groupByTier(entries, "Evening").every((g) => g.night === 2)).toBe(true);
+      expect(groupByTier(entries, "Late Night").every((g) => g.night === 3)).toBe(true);
     }));
   });
 
   it("each group is in build order and a stretch tale is never in a group", () => {
     fc.assert(fc.property(catalogue, (entries) => {
-      for (const g of groupByTier([...entries].reverse(), false)) {
+      for (const g of groupByTier([...entries].reverse())) {
         expect(g.entries.map((e) => e.order)).toEqual([...g.entries.map((e) => e.order)].sort((a, b) => a - b));
         expect(g.entries.every((e) => e.launch === "locked")).toBe(true);
       }
     }));
   });
 
-  it("fails closed in Family Mode on a level it does not know", () => {
+  it("shows a launch tale whatever its fright level, including one it does not know", () => {
     const odd = { slug: "x", night: 1, frightLevel: "nightmare", launch: "locked", order: 1, free: false, audioBadge: "Text preview", provenanceLabel: "Modern Boko draft", packBytes: 0 } as unknown as ShelfEntry;
-    expect(groupByTier([odd], true).flatMap((g) => g.entries)).toEqual([]);
-    expect(groupByTier([odd], false).flatMap((g) => g.entries)).toEqual([odd]);
+    expect(groupByTier([odd]).flatMap((g) => g.entries)).toEqual([odd]);
   });
 });
 

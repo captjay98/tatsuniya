@@ -18,7 +18,7 @@ test.describe("a tale with text", () => {
     await expect(plate).toBeVisible();
     const [ny, py] = [(await notes.boundingBox())!.y, (await plate.boundingBox())!.y];
     expect(ny).toBeLessThan(py);
-    await expect(plate).toContainText("AI-assisted art");
+    await expect(plate).toHaveAttribute("data-mkt-label", "AI-assisted art");
     await expect(page.locator("[data-tale-preview] [lang=ha]")).toHaveText(tale.beats[0].ha);
     await expect(page.locator("[data-tale-preview]")).toContainText("Modern Boko draft");
     await expect(page.locator("[data-tale-preview] .mkt-preview-en")).toContainText(tale.beats[0].en.slice(0, 40));

@@ -21,7 +21,7 @@ describe("clearMyData", () => {
     const s = createStorage({ backends: [a, b] });
     await saveWord(s, { w: "x", pos: "n", gloss: "g", diff1913: "", taleId: "auta-dodo", beat: 1, sourcePage: "p" });
     await recordProgress(s, "auta-dodo", { beatIdx: 2 }, new Date());
-    await s.put("settings", { familyMode: true, filter: "Dusk" });
+    await s.put("settings", { sound: true, filter: "Dusk" });
     b.data.set(STORE_KEYS.bookmarks, "[]"); // a stray copy in the second backend
     const r = await clearMyData({ storage: s, caches: fakeCaches([]), local: fakeLocal({}) });
     expect(r.ok).toBe(true);

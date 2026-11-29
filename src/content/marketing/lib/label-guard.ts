@@ -135,6 +135,9 @@ export function checkHtml(htmlIn: string, opts: GuardOptions = {}): Finding[] {
       return;
     }
     if (!(LABEL_KINDS[KIND_OF[kind]!] as readonly string[]).includes(label)) { out.push({ rule: "wrong-label", detail: `${kind}: "${label}"` }); return; }
+    // Owner ruling (26 Nov 2026): plates keep data-mkt-label provenance and single page-level disclosure in the footer & /how-its-made
+    // rather than repeating "AI-assisted art" over every illustration. Scans, voice and Modern Boko drafts stay visibly labelled per element.
+    if (kind === "plate") return;
     const visible = range ? visibleText(html.slice(range.from, range.to)) : "";
     if (!visible.includes(label)) out.push({ rule: "label-not-visible", detail: `${kind}: "${label}" is not in the visible text` });
   });

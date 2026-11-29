@@ -15,9 +15,9 @@ export interface ShelfEntry {
   packBytes: number;
 }
 
-export const FILTERS = ["All", "Dusk", "Evening", "Late Night"] as const;
+export const FILTERS = ["All", "Late Night", "Evening", "Dusk"] as const;
 export type ShelfFilter = (typeof FILTERS)[number];
-const FILTER_NIGHT: Record<Exclude<ShelfFilter, "All">, 1 | 2 | 3> = { Dusk: 1, Evening: 2, "Late Night": 3 };
+const FILTER_NIGHT: Record<Exclude<ShelfFilter, "All">, 1 | 2 | 3> = { "Late Night": 3, Evening: 2, Dusk: 1 };
 export const TIER_LABEL: Record<1 | 2 | 3, string> = { 1: "Dusk", 2: "Evening", 3: "Late Night" };
 
 export interface TierGroup<E extends ShelfEntry> { night: 1 | 2 | 3; label: string; entries: E[] }
@@ -25,13 +25,12 @@ export interface TierGroup<E extends ShelfEntry> { night: 1 | 2 | 3; label: stri
 const byOrder = (a: ShelfEntry, b: ShelfEntry): number => a.order - b.order;
 
 /**
- * The seven launch tales grouped by `night`, each group in build order. Stretch tales are never in a group
- * (see `comingEntries`). Family Mode keeps only tales known to be gentle or night, so an unknown level fails closed.
- * A filter keeps one tier. The result always has the groups the filter selects, possibly empty.
+ * The seven launch tales grouped by `night` — darkest folk-horror (`Late Night`) showcased first, lighter fables (`Dusk`)
+ * behind — each group in build order. Stretch tales are never in a group (see `comingEntries`).
  */
-export function groupByTier<E extends ShelfEntry>(entries: readonly E[], familyMode: boolean, filter: ShelfFilter = "All"): TierGroup<E>[] {
-  const nights: (1 | 2 | 3)[] = filter === "All" || !(filter in FILTER_NIGHT) ? [1, 2, 3] : [FILTER_NIGHT[filter] as 1 | 2 | 3];
-  const visible = entries.filter((e) => e.launch === "locked" && (!familyMode || e.frightLevel === "gentle" || e.frightLevel === "night"));
+export function groupByTier<E extends ShelfEntry>(entries: readonly E[], filter: ShelfFilter = "All"): TierGroup<E>[] {
+  const nights: (1 | 2 | 3)[] = filter === "All" || !(filter in FILTER_NIGHT) ? [3, 2, 1] : [FILTER_NIGHT[filter] as 1 | 2 | 3];
+  const visible = entries.filter((e) => e.launch === "locked");
   return nights.map((night) => ({
     night,
     label: TIER_LABEL[night],
@@ -94,13 +93,12 @@ export function continueCandidate(progress: Progress, knownSlugs?: Iterable<stri
 }
 
 /**
- * The Continue banner's tale: `continueCandidate` limited to readable tales the shelf is showing. With Family Mode on, a
- * full-dark tale is never offered (LIB-R1.4), even when it is the most recent one.
+ * The Continue banner's tale: `continueCandidate` limited to readable launch tales the shelf is showing.
  */
-export function bannerCandidate(progress: Progress, entries: readonly ShelfEntry[], readableSlugs: Iterable<string>, familyMode: boolean): ContinueCandidate | null {
+export function bannerCandidate(progress: Progress, entries: readonly ShelfEntry[], readableSlugs: Iterable<string>): ContinueCandidate | null {
   const readable = new Set(readableSlugs);
   const allowed = entries
-    .filter((e) => readable.has(e.slug) && e.launch === "locked" && (!familyMode || e.frightLevel === "gentle" || e.frightLevel === "night"))
+    .filter((e) => readable.has(e.slug) && e.launch === "locked")
     .map((e) => e.slug);
   return continueCandidate(progress, allowed);
 }

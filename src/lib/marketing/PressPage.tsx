@@ -52,7 +52,9 @@ function Shot({ s }: { s: PressShot }) {
 export function PressPage(props: PressProps) {
   const { facts = FACTS, assets = ASSETS as PressAssets, config = CONFIG as Config, entries = SHELF_ENTRIES } = props;
   const m = pressModel(entries, facts, assets, config);
-  const voices = LABEL_KINDS.voice.filter((v) => v.startsWith("synthetic voice"));
+  // The voice label the tales carry (owner ruling 26 Nov 2026, "(AI)"). "synthetic voice (Spitch)" stays in labels.ts for the .spitch file
+  // path but no tale uses it, so Press does not list it (visual review r1 B-1).
+  const voices = LABEL_KINDS.voice.filter((v) => v === "synthetic voice (AI)");
   return (
     <MarketingLayout current="press">
       <article className="mkt-article mkt-press" data-page="press">
@@ -78,7 +80,7 @@ export function PressPage(props: PressProps) {
             <li><strong>AI-assisted art</strong>: every painted plate. The tool and prompt are recorded in its brief.</li>
             <li><strong>Modern Boko draft</strong>: the modern Hausa respelling, until a named Hausa reader signs it.</li>
             <li><strong>Agent-checked</strong>: a check made by an agent. It is never called reviewed.</li>
-            <li><strong>{voices.join(" or ")}</strong>: a synthesised voice, named by its provider. A tale with no voice says text only.</li>
+            <li><strong>{voices.join(" or ")}</strong>: a synthesised voice (owner ruling 26 Nov 2026: one label, whatever the provider). A tale with no voice says text only.</li>
           </ul>
         </section>
 

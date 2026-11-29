@@ -85,9 +85,12 @@ describe("iface:stores pin: schemas", () => {
     expect(OutboxSchema.safeParse({ ...o, ts: "now" }).success).toBe(false);
   });
 
-  it("settings has exactly the block's fifteen fields; reducedMotion is boolean or 'system'", () => {
-    expect(shapeKeys(SettingsSchema)).toEqual(fieldsOf(/^tatsuniya\.settings\.v2/).sort());
-    expect(shapeKeys(SettingsSchema)).toHaveLength(15);
+  it("settings has the block's fields except `familyMode` (DRIFT, owner ruling 28 Nov 2026); reducedMotion is boolean or 'system'", () => {
+    const blockFields = fieldsOf(/^tatsuniya\.settings\.v2/).sort();
+    expect(blockFields).toContain("familyMode"); // the block still lists it until the spec builder withdraws it
+    expect(shapeKeys(SettingsSchema)).toEqual(blockFields.filter((f) => f !== "familyMode"));
+    expect(shapeKeys(SettingsSchema)).toHaveLength(14);
+    expect(ISSUES).toMatch(/IFACE 6\.3 DRIFT familyMode/);
     expect(SettingsSchema.safeParse({ reducedMotion: "system" }).success).toBe(true);
     expect(SettingsSchema.safeParse({ reducedMotion: "yes" }).success).toBe(false);
     expect(SettingsSchema.safeParse({ firstRunDone: true, seenDragHint: false, seenFullDarkNotice: ["auta-dodo"] }).success).toBe(true);

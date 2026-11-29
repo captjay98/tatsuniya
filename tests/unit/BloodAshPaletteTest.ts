@@ -50,11 +50,11 @@ describe("D41 palette", () => {
     expect(m.background_color).toBe("#030304");
   });
 
-  it("the reader's ambient floor is near black (0.03 to 0.05) outside the lamp", () => {
+  it("the reader's ambient floor keeps moody chiaroscuro art visible outside the lamp (0.30 to 0.55)", () => {
     const cfg = JSON.parse(read("config/reader.json"));
-    expect(cfg.ambientFloor).toBeGreaterThanOrEqual(0.03);
-    expect(cfg.ambientFloor).toBeLessThanOrEqual(0.05);
-    expect(read("src/stage/reader-phone.css")).toMatch(/--ambient-floor:\s*0\.0[345]\b/);
+    expect(cfg.ambientFloor).toBeGreaterThanOrEqual(0.3);
+    expect(cfg.ambientFloor).toBeLessThanOrEqual(0.55);
+    expect(read("src/stage/reader-phone.css")).toMatch(/--ambient-floor:\s*0\.[345]\d?\b/);
   });
 });
 

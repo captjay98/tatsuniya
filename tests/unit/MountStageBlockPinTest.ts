@@ -109,13 +109,13 @@ describe("iface:mount-stage pin", () => {
     expect(ISSUES).toMatch(/IFACE 4\.1[^\n]*`ready`/);
   });
 
-  it("DRIFT 2 (pinned, same entry): the seam reads settings keys the block does not list: skipGate, familyMode, topLevelEnabled", () => {
+  it("DRIFT 2 (pinned, same entry): the seam reads settings keys the block does not list: skipGate, topLevelEnabled", () => {
     const src = stageSrc + engineSrc;
-    for (const k of ["skipGate", "familyMode", "topLevelEnabled"]) {
+    for (const k of ["skipGate", "topLevelEnabled"]) {
       expect(src, k).toMatch(new RegExp(`settings\\.${k}\\b`));
       expect(settingKeys, k).not.toContain(k);
     }
-    expect(ISSUES).toMatch(/IFACE 4\.1[^\n]*skipGate[^\n]*familyMode[^\n]*topLevelEnabled/);
+    expect(ISSUES).toMatch(/IFACE 4\.1[^\n]*skipGate[^\n]*topLevelEnabled/);
   });
 
   it("DRIFT 3 (pinned, same entry): `vibration` is in the block but the engine never reads settings.vibration (the switch is the stored sound-first pref)", () => {

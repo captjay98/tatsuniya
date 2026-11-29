@@ -9,6 +9,7 @@ import { waitlistSend } from "../lib/marketing/waitlist-send";
 import { HowItWorks, HomeTales, HomeTiers, HomeClosing } from "../lib/marketing/HomeSections";
 import { Deferred } from "../lib/marketing/Deferred";
 import { HeroStatic, TrailerStatic } from "../lib/marketing/HomeStatic";
+import { NightHead } from "../lib/marketing/NightHead";
 import { HERO } from "../content/marketing/hero";
 
 // Marketing home (D18 MKT-OP1). The server renders the Calm hero and the trailer poster (HomeStatic). The trailer code loads only after
@@ -28,7 +29,7 @@ const heroCopy = (
 export const Route = createFileRoute("/")({
   head: () => seoHead({ ...SEO_PAGES["/"]!, jsonLd: [websiteLd(), organizationLd()] }, undefined, "/"),
   component: () => (
-    <MarketingLayout send={send}>
+    <MarketingLayout send={send} head={<NightHead />}>
       <Deferred when="idle" fallback={<HeroStatic>{heroCopy}</HeroStatic>} load={loadHero} render={(LampHero) => <LampHero>{heroCopy}</LampHero>} />
       <Deferred nearId="trailer" fallback={<TrailerStatic />} load={loadTrailer} render={(TrailerPlayer) => <TrailerPlayer />} />
       <HowItWorks />

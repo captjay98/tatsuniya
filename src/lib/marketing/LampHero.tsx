@@ -194,19 +194,23 @@ export function LampHero({ children }: { children?: ReactNode }) {
         <p className="mkt-hero-hint" ref={hintRef} aria-hidden="true" hidden>{HERO.hint}</p>
         {ready && (
           <div className="mkt-hero-tools">
-            {live && <button type="button" className="mkt-ghost" onClick={lightLamp}>{HERO.light}</button>}
+            {live && (
+              <button type="button" className="mkt-ghost" onClick={lightLamp}>
+                <span className="mkt-flame" aria-hidden="true" />
+                {HERO.light}
+              </button>
+            )}
+            {live && canSound && (
+              <button type="button" className="mkt-ghost" aria-pressed={soundOn} onClick={toggleSound}>{soundOn ? HERO.soundOff : HERO.soundOn}</button>
+            )}
             <button type="button" className="mkt-ghost" aria-pressed={reason !== null} disabled={forced} onClick={toggleCalm}>{HERO.calm}</button>
           </div>
         )}
-        <figcaption className="mkt-hero-label">{HERO.plateLabel}</figcaption>
       </figure>
       <div className="mkt-hero-copy">
         {children}
         <div className="mkt-hero-actions">
           <a className="mkt-button" href="/shelf">{HERO.primary}</a>
-          {live && canSound && (
-            <button type="button" className="mkt-ghost" aria-pressed={soundOn} onClick={toggleSound}>{soundOn ? HERO.soundOff : HERO.soundOn}</button>
-          )}
         </div>
         <p className="mkt-hero-notes">{HERO.levelNote} {HERO.notesLead} {HERO.notes.join(", ")}.</p>
         {why && <p className="mkt-hero-calmwhy" role="status">{why}</p>}

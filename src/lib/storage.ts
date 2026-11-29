@@ -48,7 +48,7 @@ export const OutboxSchema = z.object({
 
 /**
  * `tatsuniya.settings.v2` (docs/interfaces.md section 8). Every field is optional: a record holds only what the reader
- * chose. Unknown keys are dropped, so nothing outside section 8 is stored (LIB-R2.5). The shelf uses `filter` and `familyMode`.
+ * chose. Unknown keys are dropped, so nothing outside section 8 is stored (LIB-R2.5). The shelf uses `filter`.
  */
 export const SettingsSchema = z.object({
   frightMode: FrightModeSchema.optional(),
@@ -62,7 +62,6 @@ export const SettingsSchema = z.object({
   showEnglish: z.boolean().optional(),
   exam: z.boolean().optional(),
   sound: z.boolean().optional(),
-  familyMode: z.boolean().optional(),
   filter: z.enum(["All", "Dusk", "Evening", "Late Night"]).optional(),
   seenFullDarkNotice: z.array(z.string()).optional(),
   seenDragHint: z.boolean().optional(),

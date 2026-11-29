@@ -40,7 +40,7 @@ test.describe("stretch cards with JavaScript disabled", () => {
 });
 
 test.describe("stretch cards with JavaScript enabled", () => {
-  test("three Coming cards after the seven, with no link or download, and still so after a filter and Family Mode", async ({ page }) => {
+  test("three Coming cards after the seven, with no link or download, and still so after a filter", async ({ page }) => {
     await page.goto("/shelf");
     await expect(page.locator(".shelf[data-ready=true]")).toBeVisible();
     await checkComing(page);

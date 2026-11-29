@@ -1,73 +1,344 @@
-/* /judges, /sources and /pricing (docs/ui/screens.md S13 to S15). Uses the stage tokens of tokens.css; adds none.
-   Controls are at least 44x44 px and text at least 12 px. The judge-drawer rules are ported from mocks/theater/motion-theater.css
-   (.judge-drawer, .judge-head, .judge-steps, .judge-jump) and laid out in the page flow instead of floating. */
-.pub { background: var(--soot); color: var(--bone); min-height: 100vh; font-family: "Gentium Plus", Georgia, serif; line-height: 1.5; }
+/* /judges, /sources, /pricing, /how-its-made, /faq, /press (docs/ui/screens.md S13–S15) — Blood & Ash Archival Folio (D41).
+   Uses tokens.css stage tokens; adds none. Controls >= 44x44 px, text >= 12 px, reading measure <= 75 ch. */
+.pub {
+  background: var(--soot);
+  color: var(--bone);
+  min-height: 100vh;
+  font-family: "Gentium Plus", Georgia, serif;
+  line-height: 1.55;
+}
 .pub * { box-sizing: border-box; }
 .pub a { color: var(--lamp-hot); }
-.pub a:focus-visible, .pub button:focus-visible, .pub input:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
+.pub a:focus-visible,
+.pub button:focus-visible,
+.pub input:focus-visible {
+  outline: 2px solid var(--lamp-hot);
+  outline-offset: 2px;
+}
 
-.pub-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 12px 16px; border-bottom: 1px solid var(--ink-line); }
-.pub-brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-.pub-nav { display: flex; flex-wrap: wrap; gap: 8px; }
-.pub-pill { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid var(--ochre); border-radius: 22px; color: var(--bone) !important; text-decoration: none; font-size: 0.9375rem; }
-.pub-pill[aria-current="page"] { background: var(--lamp); color: var(--soot) !important; border-color: var(--lamp); }
+/* Header: borderless uppercase Cormorant masthead + eroded crimson-ash relief band */
+.pub-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ink-line);
+}
+.pub-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 5px;
+  background-image:
+    repeating-linear-gradient(45deg, var(--ink-line) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-45deg, var(--blood) 0 1px, transparent 1px 11px);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.pub-brand {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.375rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone) !important;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.pub-pill {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--bone-dim) !important;
+  text-decoration: none;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.9375rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.pub-pill:hover {
+  color: var(--bone) !important;
+  border-bottom-color: var(--ink-line);
+}
+.pub-pill[aria-current="page"] {
+  background: transparent;
+  color: var(--bone) !important;
+  border-bottom-color: var(--blood-text);
+  font-weight: 600;
+}
 
-.pub-main { max-width: 760px; margin: 0 auto; }
-.pub h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; font-weight: 600; margin: 8px 0 4px; line-height: 1.2; }
-.pub h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; font-weight: 600; margin: 32px 0 8px; color: var(--ochre); }
-.pub h3 { font-size: 1.125rem; margin: 0 0 6px; font-weight: 600; }
+/* Main archival reading column */
+.pub-main {
+  max-width: 760px;
+  margin: 0 auto;
+}
+/* .mkt-main owns the page padding (16px sides and top, 48px bottom); the extra
+   20px above the h1 and 16px below the last block keep the old 36/64 rhythm. */
+.pub-main > h1:first-child { margin-top: 28px; }
+.pub-main > :last-child { margin-bottom: 16px; }
+.pub h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.35rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 8px 0 12px;
+  line-height: 1.05;
+  color: var(--bone);
+}
+@media (min-width: 720px) {
+  .pub h1 { font-size: 3.1rem; }
+}
+.pub h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 40px 0 14px;
+  color: var(--blood-text);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pub h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ink-line);
+}
+.pub h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  margin: 0 0 8px;
+  color: var(--bone);
+}
 .pub p, .pub li { font-size: 1rem; max-width: 66ch; }
-.pub-lede { color: var(--bone-dim); margin: 0 0 16px; }
+.pub-lede {
+  color: var(--bone);
+  font-style: italic;
+  font-size: 1.125rem;
+  margin: 0 0 24px;
+  opacity: 0.88;
+}
 .pub-muted { color: var(--bone-dim); font-size: 0.9375rem; }
 .pub code { font-size: 0.9375rem; color: var(--lamp-hot); overflow-wrap: anywhere; }
-.pub-note { border: 1px solid var(--lamp); background: var(--soot-2); border-radius: 8px; padding: 12px 16px; }
+.pub-note {
+  border: 0;
+  border-left: 3px solid var(--blood);
+  border-top: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
+  background: var(--soot-2);
+  border-radius: var(--edge);
+  padding: 14px 18px;
+}
 .pub-sub { margin-top: 24px; color: var(--bone-dim); }
 
-.pub-button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 20px; border-radius: 22px; border: 1px solid var(--lamp); background: var(--lamp); color: var(--soot) !important; font: inherit; font-size: 1rem; cursor: pointer; text-decoration: none; }
+/* Chipped dried arterial crimson primary action (matches / and /shelf CTAs) */
+.pub-button {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px;
+  border-radius: var(--edge);
+  border: 0;
+  background-color: transparent;
+  background-image:
+    linear-gradient(135deg, transparent 6px, var(--blood) 0),
+    linear-gradient(-135deg, transparent 6px, var(--blood) 0),
+    linear-gradient(45deg, transparent 6px, var(--blood) 0),
+    linear-gradient(-45deg, transparent 6px, var(--blood) 0);
+  background-position: top left, top right, bottom left, bottom right;
+  background-size: 51% 51%;
+  background-repeat: no-repeat;
+  color: var(--bone) !important;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 160ms ease;
+}
+.pub-button:hover { filter: brightness(1.18); }
 /* The reader's phone stylesheet hides #btn-judge-tour in the reader header (reader-phone.css). On this page it is the drawer's opener. */
 .pub #btn-judge-tour { display: inline-flex; }
-.pub-button:disabled { opacity: 0.7; cursor: progress; }
+.pub-button:disabled { opacity: 0.65; cursor: progress; }
 
-.pub-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 720px) { .pub-cards { grid-template-columns: 1fr 1fr; } }
-.pub-card { border: 1px solid var(--ink-line); border-radius: 8px; background: var(--soot-2); padding: 12px 16px; }
+/* Archival ledger entries (left-ruled slabs instead of generic rounded cards) */
+.pub-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 720px) { .pub-cards { grid-template-columns: 1fr 1fr; gap: 20px; } }
+.pub-card {
+  border: 0;
+  border-top: 1px solid var(--ink-line);
+  border-left: 2px solid var(--blood);
+  border-radius: var(--edge);
+  background: var(--soot-2);
+  padding: 16px 18px;
+}
 .pub-dl { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 0; }
-.pub-dl dt { color: var(--bone-dim); font-size: 0.875rem; margin-top: 8px; }
+.pub-dl dt {
+  color: var(--blood-text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
 .pub-dl dd { margin: 0; overflow-wrap: anywhere; }
 .pub-links { list-style: none; margin: 0; padding: 0; }
 .pub-links a { min-height: 44px; display: inline-flex; align-items: center; }
-.pub-credits li { margin: 4px 0; }
+.pub-credits li { margin: 6px 0; }
 
-.pub-counts, .pub-gate { list-style: none; margin: 0 0 12px; padding: 0; }
-.pub-counts { display: flex; flex-wrap: wrap; gap: 8px; }
-.pub-counts li { border: 1px solid var(--ink-line); border-radius: 4px; padding: 2px 10px; font-size: 0.9375rem; }
-.pub-gate li { padding: 2px 0; overflow-wrap: anywhere; }
-.pub-end { border-top: 1px solid var(--ink-line); margin-top: 32px; }
+.pub-counts, .pub-gate { list-style: none; margin: 0 0 14px; padding: 0; }
+.pub-counts { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.pub-counts li {
+  border: 0;
+  border-right: 1px solid var(--ink-line);
+  padding: 2px 14px 2px 0;
+  font-size: 0.9375rem;
+  color: var(--bone-dim);
+}
+.pub-counts li:last-child { border-right: 0; padding-right: 0; }
+.pub-gate li { padding: 3px 0; overflow-wrap: anywhere; }
+.pub-end { border-top: 1px solid var(--ink-line); margin-top: 36px; padding-top: 16px; }
 
-/* Forms. Status is words plus an "Error:" prefix, never colour alone. */
-.pub-form { border: 1px solid var(--ink-line); border-radius: 8px; background: var(--soot-2); padding: 16px; display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
-.pub-field { display: flex; flex-direction: column; gap: 4px; }
-.pub-field label { font-size: 0.9375rem; color: var(--bone-dim); }
-.pub-field input { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--ochre); background: var(--soot); color: var(--bone); font: inherit; font-size: 1rem; }
+/* Forms: obsidian incised ledger inputs */
+.pub-form {
+  border: 0;
+  border-top: 1px solid var(--ink-line);
+  border-left: 2px solid var(--blood);
+  border-radius: var(--edge);
+  background: var(--soot-2);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 16px 0;
+}
+.pub-field { display: flex; flex-direction: column; gap: 6px; }
+.pub-field label {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.9375rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.pub-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--edge);
+  border: 1px solid var(--ink-line);
+  background: var(--soot);
+  color: var(--bone);
+  font: inherit;
+  font-size: 1rem;
+}
+.pub-field input:focus { border-color: var(--lamp-hot); }
 .pub-field input[aria-invalid="true"] { border: 2px solid var(--blood-text); }
-.pub-err { margin: 0; color: var(--bone); font-size: 0.9375rem; border-left: 3px solid var(--danger); padding-left: 8px; }
+.pub-err { margin: 0; color: var(--bone); font-size: 0.9375rem; border-left: 3px solid var(--danger); padding-left: 10px; }
 .pub-status { margin: 0; min-height: 1.5em; font-size: 0.9375rem; }
-.pub-form[data-state="success"] .pub-status { border-left: 3px solid var(--lamp); padding-left: 8px; }
+.pub-form[data-state="success"] .pub-status { border-left: 3px solid var(--lamp); padding-left: 10px; }
 .pub-form .pub-button { align-self: flex-start; }
 
-/* The walkthrough drawer, ported from the mock. */
-.judge-drawer { margin: 16px 0; padding: 14px; border-radius: 14px; border: 1px solid rgba(200, 125, 50, 0.45); background: rgba(16, 12, 9, 0.96); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72); }
+/* The walkthrough drawer, ported from the mock — Blood & Ash dossier */
+.judge-drawer {
+  margin: 18px 0 24px;
+  padding: 18px 20px;
+  border-radius: var(--edge);
+  border: 1px solid var(--ink-line);
+  border-left: 3px solid var(--blood);
+  background: var(--soot-2);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.82);
+}
 .judge-drawer[hidden] { display: none; }
-.judge-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.pub .judge-head h2 { margin: 0; font-family: inherit; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--lamp); }
-.icon-close { min-width: 44px; min-height: 44px; border-radius: 22px; border: 1px solid var(--ink-line); background: transparent; color: var(--bone); font-size: 1.5rem; cursor: pointer; }
+.judge-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid var(--ink-line); padding-bottom: 8px; }
+.pub .judge-head h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--blood-text);
+}
+.pub .judge-head h2::after { display: none; }
+.icon-close {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--edge);
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--bone-dim);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.625rem;
+  cursor: pointer;
+}
+.icon-close:hover { color: var(--bone); border-bottom-color: var(--blood-text); }
 .judge-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.judge-jump { display: flex; align-items: center; width: 100%; min-height: 44px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); font-size: 1rem; line-height: 1.42; color: var(--bone) !important; text-decoration: none; }
-.judge-jump:hover { border-color: var(--lamp); background: rgba(200, 125, 50, 0.1); }
+.judge-jump {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: var(--edge);
+  border: 1px solid var(--ink-line);
+  background: var(--soot);
+  font-size: 1rem;
+  line-height: 1.42;
+  color: var(--bone) !important;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.judge-jump:hover {
+  border-color: var(--lamp-hot);
+  background: rgba(166, 30, 23, 0.14);
+}
 .judge-skip { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
 
-@media (prefers-reduced-motion: reduce) { .pub *, .pub *::before, .pub *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
-html[data-reduced-motion="true"] .pub *, html[data-reduced-motion="true"] .pub *::before, html[data-reduced-motion="true"] .pub *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .pub *, .pub *::before, .pub *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+html[data-reduced-motion="true"] .pub *,
+html[data-reduced-motion="true"] .pub *::before,
+html[data-reduced-motion="true"] .pub *::after { animation: none !important; transition: none !important; }
 
 /* D41 edges: sharp chrome instead of pills (docs/decisions.md D41). */
 html .pub-pill, html .pub-button, html .judge-drawer, html .judge-jump { border-radius: var(--edge); }

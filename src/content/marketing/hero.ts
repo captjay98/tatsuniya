@@ -11,9 +11,9 @@ export const HERO = {
   soundOn: "Sound on (best with headphones)",
   soundOff: "Sound off",
   calm: "Calm",
-  // Shown before any sound starts (MKT-R17.3): the hero is capped at the Night level.
-  levelNote: "Night level here; the tale goes darker.",
-  notesLead: "Content notes for Auta and the Dodo:",
+  // Shown before any sound starts (MKT-R17.3): the hero is capped at the Night level. Short on purpose (owner, 27 Nov).
+  levelNote: "Night level.",
+  notesLead: "Content notes:",
   plateLabel: "AI-assisted art",
   lampGroup: "The lamp. Drag it, or use the arrow keys, to see what the light finds.",
   calmWhy: {

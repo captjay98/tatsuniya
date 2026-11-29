@@ -1,44 +1,25 @@
-import { SHELF_ENTRIES, type ShelfCard } from "../shelf-data";
-import { SOURCE_ROWS, type ScanLink, type SourceRow } from "../sources/sources-data";
-import { PREVIEWS, type Preview } from "./TalePreview";
+import { SHELF_ENTRIES, landingFor } from "../shelf-data";
+import { SOURCE_ROWS, type ScanLink } from "../sources/sources-data";
+import { PREVIEWS } from "./TalePreview";
 import { MarketingLayout } from "./MarketingLayout";
+import FACTS from "../judges/judge-facts.json";
+import { JOURNEYS } from "./journeys";
+import { NOT_RECORDED, howItsMadeModel } from "./how-model";
+
+export { NOT_RECORDED, howItsMadeModel, type HowRow, type HowModel } from "./how-model";
+export { JOURNEYS, type Journey } from "./journeys";
+
+const KIRO_ITEMS = [
+  ["specs", "specs"],
+  ["steering", "steering files"],
+  ["hooks", "hooks"],
+  ["agents", "specialist agents"],
+  ["skills", "skills"],
+  ["workflows", "workflows"],
+] as const;
 
 // MKT 6.4 (MKT-R6.1 to R6.7; MKT-P17). How the edition is made. Every count and status is derived from the catalogue, the compiled
-// tales' review fields and the source rows; anything with no source prints "not recorded". Server markup only.
-
-export const NOT_RECORDED = "not recorded";
-
-export interface HowRow { slug: string; title: string; launch: ShelfCard["launch"]; text: string; pages: string; reviewer: string; brief: string; narration: string }
-export interface HowModel { launchCount: number; withTextCount: number; namedReviewers: number; rows: HowRow[]; scans: ScanLink[] }
-
-export function howItsMadeModel(entries: readonly ShelfCard[], previews: Record<string, Preview>, sources: readonly SourceRow[]): HowModel {
-  const rows: HowRow[] = entries.map((e) => {
-    const p = previews[e.slug];
-    const s = sources.find((x) => x.slug === e.slug);
-    const by = p?.review.by?.trim() || null;
-    return {
-      slug: e.slug,
-      title: e.title.en,
-      launch: e.launch,
-      text: !p ? "Coming" : by ? "Hausa reviewed" : "Modern Boko draft",
-      pages: p && s?.pages ? s.pages : NOT_RECORDED,
-      reviewer: by ?? NOT_RECORDED,
-      brief: p?.plate?.brief ?? NOT_RECORDED,
-      narration: s?.audio ?? NOT_RECORDED,
-    };
-  });
-  const launch = rows.filter((r) => r.launch === "locked");
-  const seen = new Set<string>();
-  const scans: ScanLink[] = [];
-  for (const s of sources) for (const l of s.scans) if (!seen.has(l.href) && l.href.includes("/details/")) { seen.add(l.href); scans.push(l); }
-  return {
-    launchCount: launch.length,
-    withTextCount: launch.filter((r) => r.text !== "Coming").length,
-    namedReviewers: launch.filter((r) => r.reviewer !== NOT_RECORDED).length,
-    rows,
-    scans,
-  };
-}
+// tales' review fields and the source rows (how-model.ts); anything with no source prints "not recorded". Server markup only.
 
 const SCAN_NAMES: Record<string, string> = {
   cu31924026472278: "Tremearne, Hausa Superstitions and Customs (1913): page scans on the Internet Archive",
@@ -49,6 +30,109 @@ const SCAN_NAMES: Record<string, string> = {
 /** A name for a scan link that tells the volumes apart; an id with no name here keeps the label the source rows gave it. */
 const scanName = (l: ScanLink): string => SCAN_NAMES[l.href.split("/").pop() ?? ""] ?? l.label;
 
+/** A line with the given words marked, each found left to right after the last (the change list follows the line's own order). A mark
+ *  covers the whole token, punctuation included, so its edges sit on spaces: the label guard and screen readers read the line unbroken. */
+function Marked({ line, words }: { line: string; words: readonly string[] }) {
+  const parts: (string | { w: string })[] = [];
+  let at = 0;
+  for (const w of words) {
+    let i = line.indexOf(w, at);
+    if (i < 0 || !w) continue;
+    let end = i + w.length;
+    while (i > at && !/\s/.test(line[i - 1]!)) i--;
+    while (end < line.length && !/\s/.test(line[end]!)) end++;
+    if (i > at) parts.push(line.slice(at, i));
+    parts.push({ w: line.slice(i, end) });
+    at = end;
+  }
+  parts.push(line.slice(at));
+  return <>{parts.map((x, i) => (typeof x === "string" ? x : <mark key={i}>{x.w}</mark>))}</>;
+}
+
+/** One beat's journey from the printed page to the lamp (owner, 28 Nov 2026): beat 1 of the first launch tale in build order. Each step
+ *  shows the thing itself and the record on file for it, and says so when nothing is on file. */
+function Journey() {
+  const lead = SHELF_ENTRIES.find((e) => e.launch === "locked");
+  const p = lead ? PREVIEWS[lead.slug] : undefined;
+  if (!lead || !p) return null;
+  const fb = { ...p.firstBeat, ...(JOURNEYS[lead.slug] ?? { print: null, scans: [], changes: [], proofread: null }) };
+  const en = fb.page.match(/EN p\. (\d+)/)?.[1];
+  const read = landingFor(lead.slug)?.readHref ?? null;
+  const pr = fb.proofread;
+  return (
+    <section aria-labelledby="hm-journey" className="mkt-journey" data-journey data-journey-tale={lead.slug}>
+      <h2 id="hm-journey">One line, from the page to the lamp</h2>
+      <p className="mkt-journey-lede">The first line of {lead.title.en}, followed through every step. What you see here is what is on file.</p>
+      <ol className="mkt-journey-steps">
+        <li data-step="page">
+          <p className="mkt-journey-n">I · The page</p>
+          <div className="mkt-journey-scans">
+            {(fb.scans ?? []).map((s) => (
+              <figure key={s.img} data-mkt-media="scan" data-mkt-label="Public domain scan">
+                <img src={`/${s.img}`} alt={`A printed page: ${s.caption}.`} loading="lazy" decoding="async" />
+                <figcaption>{s.caption}. <span className="mkt-label">Public domain scan</span></figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mkt-journey-record">Scanned by the Internet Archive. In the public domain.</p>
+        </li>
+        <li data-step="print">
+          <p className="mkt-journey-n">II · The print, as printed</p>
+          {fb.print && (
+            <div data-mkt-media="modern-boko" data-mkt-label="Agent-checked">
+              <blockquote className="mkt-journey-line" lang="ha"><Marked line={fb.print} words={(fb.changes ?? []).map((c) => c.from)} /></blockquote>
+              <p className="mkt-label">Agent-checked</p>
+            </div>
+          )}
+          <p className="mkt-journey-record">{pr ? `Checked against the scan: ${pr.by}, ${pr.date}. Not proofread by a person yet.` : `Proofread record: ${NOT_RECORDED}.`} Source page {fb.page}.</p>
+        </li>
+        <li data-step="modern">
+          <p className="mkt-journey-n">III · The same words, modern spelling</p>
+          <div data-mkt-media="modern-boko" data-mkt-label="Modern Boko draft">
+            <blockquote className="mkt-journey-line" lang="ha"><Marked line={fb.ha} words={(fb.changes ?? []).map((c) => c.to)} /></blockquote>
+            <p className="mkt-label">Modern Boko draft</p>
+          </div>
+          <p className="mkt-journey-record">
+            {fb.changes && fb.changes.length > 0 ? `${fb.changes.length} spellings changed, marked in both lines.` : `Change list: ${NOT_RECORDED}.`}{" "}
+            Spelling and word division only: no word added, dropped or moved. {p.review.by ? `Signed by ${p.review.by}.` : "No named Hausa reviewer yet."}
+          </p>
+        </li>
+        <li data-step="english">
+          <p className="mkt-journey-n">IV · The printed English</p>
+          <blockquote className="mkt-journey-line" lang="en">{fb.en}</blockquote>
+          <p className="mkt-journey-record">The 1913 translation, as printed{en ? `, p. ${en}` : ""}. Not rewritten.</p>
+        </li>
+        {p.plate && (
+          <li data-step="plate">
+            <p className="mkt-journey-n">V · The plate</p>
+            <figure className="mkt-journey-plate" data-mkt-media="plate" data-mkt-label="AI-assisted art">
+              <picture>
+                <source srcSet={`/${p.plate.avif}`} type="image/avif" />
+                <img src={`/${p.plate.webp}`} alt={p.plate.alt} loading="lazy" decoding="async" />
+              </picture>
+              <figcaption><span className="mkt-label">AI-assisted art</span></figcaption>
+            </figure>
+            <p className="mkt-journey-record">Tool, prompt, date and terms: {p.plate.brief ?? NOT_RECORDED}.</p>
+          </li>
+        )}
+        {p.plate && (
+          <li data-step="lamp">
+            <p className="mkt-journey-n">VI · The lamp</p>
+            <figure className="mkt-journey-plate is-lamp" data-mkt-media="plate" data-mkt-label="AI-assisted art">
+              <picture>
+                <source srcSet={`/${p.plate.avif}`} type="image/avif" />
+                <img src={`/${p.plate.webp}`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption><span className="mkt-label">AI-assisted art</span></figcaption>
+            </figure>
+            <p className="mkt-journey-record">In the reader the plate stays dark until you carry the lamp across it. {read && <a href={read}>Read this line by lamplight</a>}</p>
+          </li>
+        )}
+      </ol>
+    </section>
+  );
+}
+
 export function HowItsMadePage() {
   const m = howItsMadeModel(SHELF_ENTRIES, PREVIEWS, SOURCE_ROWS);
   return (
@@ -57,6 +141,7 @@ export function HowItsMadePage() {
         <h1>How it&apos;s made</h1>
         <p>Each step below says what was done and what is on file. Where nothing is on file it says &quot;{NOT_RECORDED}&quot;.</p>
 
+        <Journey />
         <section aria-labelledby="hm-sources">
           <h2 id="hm-sources">The sources</h2>
           <p>The tales come from R. S. Rattray, Hausa Folk-Lore (1913), told by Malam Shaihu, and A. J. N. Tremearne, Hausa Superstitions and Customs (1913) and Hausa Folk-Tales (1914). The 1913 and 1914 texts and scans are in the public domain.</p>
@@ -83,7 +168,7 @@ export function HowItsMadePage() {
 
         <section aria-labelledby="hm-narration">
           <h2 id="hm-narration">The narration</h2>
-          <p>Narration is synthetic unless a tale has a human narrator with a written agreement. A synthetic voice is always labelled with its provider, and a tale with no voice says text only. Synthetic Hausa speech is not a Hausa speaker&apos;s voice until a Hausa reviewer says so.</p>
+          <p>Narration is synthetic unless a tale has a human narrator with a written agreement. A synthetic voice is always labelled synthetic voice (AI), and a tale with no voice says text only. Synthetic Hausa speech is not a Hausa speaker&apos;s voice until a Hausa reviewer says so.</p>
         </section>
 
         <section aria-labelledby="hm-sound">
@@ -94,6 +179,30 @@ export function HowItsMadePage() {
         <section aria-labelledby="hm-people">
           <h2 id="hm-people">Who decides</h2>
           <p>No AI writes, improves or extends a tale. A person decides disputes and reviews the Hausa, and is named here only where a review names one. Notes and glosses are labelled as ours.</p>
+        </section>
+
+        <section aria-labelledby="hm-kiro" data-kiro-section>
+          <h2 id="hm-kiro">Built with Kiro</h2>
+          <p>
+            The edition is specified, steered and verified through <code>.kiro/</code> in the public repository (counted by{" "}
+            <code>scripts/judge-facts.mjs</code>):{" "}
+            {KIRO_ITEMS.map(([key, label], idx) => {
+              const raw = (FACTS?.counts as Record<string, unknown> | undefined)?.[key];
+              const val = Number.isInteger(raw) ? String(raw) : NOT_RECORDED;
+              return (
+                <span key={key}>
+                  {idx > 0 ? ", " : ""}
+                  <strong data-hm-kiro={key}>{val}</strong> {label}
+                </span>
+              );
+            })}
+            .
+          </p>
+          <ul className="mkt-list">
+            <li><strong>Specs (<code>.kiro/specs/</code>):</strong> requirements, correctness properties and task graphs across the 2.5D reader stage, fright levels, offline PWA packs, classroom packets and provenance labels.</li>
+            <li><strong>Steering (<code>.kiro/steering/</code>):</strong> domain rules for 1913–1914 Hausa orthography, cultural respect, dread budgets and zero runtime AI calls.</li>
+            <li><strong>Hooks (<code>.kiro/hooks/</code>):</strong> deterministic checks that hold each tale file to its corpus transcript and its dread budget, block edits to the owner-only hook files, keep controls at 44 px and text at 12 px or more, and hold the reader&apos;s script under 200 KB.</li>
+          </ul>
         </section>
 
         <section aria-labelledby="hm-licence">

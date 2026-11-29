@@ -103,10 +103,35 @@ describe("audio and privacy are derived (JUDGE-P6)", () => {
 
 describe("honest counts", () => {
   it("never says ten tales", () => {
+    expect(text).not.toMatch(/named by its provider/); // visual review r1 B-1: the tales carry "synthetic voice (AI)"
     expect(text).not.toMatch(/\b(?:ten|10)\s+(?:launch\s+)?(?:hausa\s+)?(?:folk[-\s])?(?:tales|stories)\b/i);
   });
   it("is a prerendered page with a main landmark and no script tag", () => {
     expect(html).toContain("<main");
     expect(html).not.toContain("<script");
+  });
+});
+
+// Owner, 28 Nov 2026: each launch tale's card shows its own first page scan beside the credit, so the proof is in view without a click;
+// the Coming tales sit on one compact line.
+describe("the proof in view", async () => {
+  const { JOURNEYS } = await import("../../src/lib/marketing/journeys");
+  it("each compiled launch tale's card shows its first beat's first scan, labelled as a public domain scan, and the file exists", () => {
+    for (const r of SOURCE_ROWS.filter((x) => x.launch === "locked")) {
+      const card = html.split(`data-tale="${r.slug}"`)[1]!.split("</li>")[0]!;
+      const s = JOURNEYS[r.slug]?.scans[0];
+      if (!s) { expect(card, r.slug).not.toContain("<img"); continue; }
+      expect(card, r.slug).toContain(`src="/${s.img}"`);
+      expect(card, r.slug).toContain('data-mkt-label="Public domain scan"');
+      expect(fs.existsSync(path.join(ROOT, "public", s.img)), s.img).toBe(true);
+    }
+  });
+  it("the Coming tales are one compact line, not cards, and still name each tale, its book and its scan link", () => {
+    const line = html.split("data-coming-line")[1]!.split("</ul>")[0]!;
+    for (const r of SOURCE_ROWS.filter((x) => x.launch !== "locked")) {
+      expect(html).not.toContain(`<li class="pub-card" data-tale="${r.slug}"`);
+      expect(line.replace(/&#x27;/g, "'").replace(/&amp;/g, "&"), r.slug).toContain(r.title);
+      for (const s of r.scans) expect(line, r.slug).toContain(`href="${s.href}"`);
+    }
   });
 });

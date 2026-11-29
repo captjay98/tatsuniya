@@ -74,7 +74,7 @@ for (const vp of SIZES) {
       }
     });
 
-    test("SF-2: Family Mode removes a full-dark tale from the Continue banner, and turning it off brings it back", async ({ page }) => {
+    test("SF-2: the Continue banner offers a full-dark tale, and there is no Family Mode switch (removed 28 Nov 2026)", async ({ page }) => {
       await page.addInitScript(() => {
         if (localStorage.getItem("tatsuniya.progress.v2")) return;
         localStorage.setItem("tatsuniya.progress.v2", JSON.stringify({ lastTaleId: "auta-dodo", tales: { "auta-dodo": { beatIdx: 2, frightMode: "night", completed: false, updatedAt: "2026-11-23T20:00:00.000Z" } } }));
@@ -82,11 +82,7 @@ for (const vp of SIZES) {
       await page.goto("/shelf");
       await expect(page.locator(".shelf[data-ready=true]")).toBeVisible();
       await expect(page.locator("[data-continue]")).toBeVisible();
-      const sw = page.getByRole("switch", { name: /family mode/i });
-      await sw.click();
-      await expect(page.locator("[data-continue]")).toHaveCount(0);
-      await sw.click();
-      await expect(page.locator("[data-continue]")).toBeVisible();
+      await expect(page.getByRole("switch", { name: /family mode/i })).toHaveCount(0);
     });
 
     test("SF-6: the level the tale opens at (Full Dark after the first run) is stored when the reader is ready, with no interaction", async ({ page }) => {

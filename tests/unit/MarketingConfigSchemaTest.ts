@@ -15,7 +15,7 @@ describe("config/marketing.json", () => {
     const m = marketingConfigSchema.parse(cfg);
     // D39: owner-accepted exception (24 Nov 2026), 129,725 B measured against the original 70,000 B budget; amended 25 Nov 2026
     // (conductor ruling under the owner's standing budget instruction) to 132,000 for the MKT-R12 head tags (131,210 B measured).
-    expect(m.budgets.homeJsGzipBytes).toBe(132000);
+    expect(m.budgets.homeJsGzipBytes).toBe(133000); // 28 Nov 2026: owner raised it from 132,000 for the home night head (eyes, lamp row)
     expect(m.budgets.otherJsGzipBytes).toBe(130000);
     expect(m.heroTale).toBe("auta-dodo");
     expect(m.heroMaxLevel).toBe("night");

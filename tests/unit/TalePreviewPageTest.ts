@@ -5,7 +5,8 @@ import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import { TalePreview, PREVIEWS, darkSentence, TalesList } from "../../src/lib/marketing/TalePreview";
-import { buildPreviews } from "../../scripts/lib/tale-previews.mjs";
+import { buildJourneys, buildPreviews } from "../../scripts/lib/tale-previews.mjs";
+import { JOURNEYS } from "../../src/lib/marketing/HowItsMadePage";
 import { SHELF_ENTRIES, landingFor } from "../../src/lib/shelf-data";
 import { checkHtml } from "../../src/content/marketing/lib/label-guard";
 
@@ -27,6 +28,25 @@ describe("the preview data is the compiled tale (drift check)", () => {
     expect(p.plate!.alt).toBe(tale.scenes[tale.beats[0].sceneId].alt);
     expect(p.plate!.avif).toBe(tale.scenes[tale.beats[0].sceneId].src);
   });
+  it("tale-journeys.json equals what buildJourneys writes, and holds the 1913 print line, the change list and the proofread record, as on file", () => {
+    expect(JOURNEYS).toEqual(buildJourneys("."));
+    const j = JOURNEYS["auta-dodo"]!;
+    expect(j.print).toBe(tale.beats[0].colonial1913);
+    const clean = JSON.parse(fs.readFileSync("corpus/clean/auta-dodo.json", "utf8"));
+    expect(j.proofread).toEqual(clean.paragraphs.find((x: { n: number }) => x.n === 1).proofread);
+    const line = fs.readFileSync("corpus/clean/auta-dodo.boko.md", "utf8").split("\n").find((l) => l.startsWith("1:"))!;
+    expect(j.changes).toEqual(line.slice(2).split(";").map((s) => s.trim()).filter(Boolean).map((s) => { const [from, to] = s.split("->").map((x) => x.trim()); return { from, to }; }));
+    expect(j.changes.length).toBeGreaterThan(0);
+  });
+  it("every first beat carries its own page scans (the reader's source spread), each file on disk, the same page once; the preview keeps the first", () => {
+    for (const slug of Object.keys(PREVIEWS)) {
+      const t = JSON.parse(fs.readFileSync(`public/data/tales/${slug}.json`, "utf8"));
+      const sp = t.beats.find((b: { n: number }) => b.n === 1).sourceSpread;
+      const want = [{ img: sp.ajamiImg, caption: sp.leftCaption }, { img: sp.textImg, caption: sp.rightCaption }].filter((s, i, a) => s.img && a.findIndex((x) => x.img === s.img) === i);
+      expect(JOURNEYS[slug]!.scans, slug).toEqual(want);
+      for (const s of want) expect(fs.existsSync(`public/${s.img}`), s.img).toBe(true);
+    }
+  });
   it("only compiled tales have a preview (the set is the files in public/data/tales)", () => {
     const compiled = fs.readdirSync("public/data/tales").filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.replace(/\.json$/, "")).sort();
     expect(Object.keys(PREVIEWS).sort()).toEqual(compiled);
@@ -45,7 +65,7 @@ describe("a plate and its AI-assisted label only when the plate file exists", ()
       const html = render(slug);
       const has = plateExists(slug);
       expect(html.includes('data-mkt-media="plate"')).toBe(has);
-      expect(text(html).includes("AI-assisted art")).toBe(has);
+      expect(html.includes('data-mkt-label="AI-assisted art"')).toBe(has);
       if (!has) expect(html).not.toMatch(/Plate not yet made/i);
       expect(PREVIEWS[slug]?.plate != null).toBe(has);
     });
@@ -54,9 +74,9 @@ describe("a plate and its AI-assisted label only when the plate file exists", ()
 
 describe("MKT-R5.1, R5.2: a tale with text", () => {
   const html = render("auta-dodo");
-  it("shows the preview plate with the AI-assisted label and the first beat in Hausa and English, with the draft label", () => {
+  it("shows the preview plate with provenance attribute and the first beat in Hausa and English, with the draft label", () => {
     expect(html).toContain('data-mkt-media="plate"');
-    expect(text(html)).toContain("AI-assisted art");
+    expect(html).toContain('data-mkt-label="AI-assisted art"');
     expect(html).toContain('lang="ha"');
     expect(text(html)).toContain(tale.beats[0].en.replace(/\s+/g, " "));
     expect(text(html)).toContain("Modern Boko draft");

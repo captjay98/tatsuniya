@@ -1,4 +1,4 @@
-// Review S-2 of marketing 7.1 to 7.4 (TE-1, UI-12, UI-13). When the shelf cannot save a filter or Family Mode choice
+// Review S-2 of marketing 7.1 to 7.4 (TE-1, UI-12, UI-13). When the shelf cannot save a filter choice
 // (storage.update gives { ok: false } or the storage import fails), it says so in a live region that was already in the page,
 // so a screen reader announces it. Storage is made unusable before the page scripts run: IndexedDB.open throws and
 // localStorage.setItem throws (what a locked-down private window does).

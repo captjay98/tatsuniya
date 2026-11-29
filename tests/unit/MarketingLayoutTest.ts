@@ -17,12 +17,17 @@ describe("MarketingLayout header and skip link (MKT-R15.1)", () => {
     expect(html).toMatch(/<main id="main"/);
   });
 
-  it("has the mark, exactly the five header items, and a Read free button", () => {
+  it("has the call, the eyes, and exactly the five pages plus home in the sheet: no mark, no bar, no button", () => {
     expect(NAV_LINKS.map((l) => l.label)).toEqual(["Tales", "How it's made", "Pricing", "FAQ", "Sources"]);
-    const nav = html.split("<nav")[1]!.split("</nav>")[0]!;
-    expect((nav.match(/class="mkt-link/g) ?? []).length).toBe(5);
-    expect(html).toContain('class="mkt-brand" href="/"');
-    expect(html).toMatch(/<a class="mkt-button" href="\/shelf">Read free<\/a>/);
+    const head = html.split("<header")[1]!.split("</header>")[0]!;
+    expect(head).toContain('class="mkt-night mkt-night-page"');
+    expect(head).toContain("Ga ta nan.");
+    const nav = head.split("<nav")[1]!.split("</nav>")[0]!;
+    expect((nav.match(/<a /g) ?? []).length).toBe(6);
+    expect(nav).toMatch(/<a href="\/">Tatsuniya<\/a>/);
+    expect(html).not.toContain("mkt-brand");
+    expect(html).not.toContain("mkt-head");
+    expect(html).not.toContain("Read free");
   });
 
   it("links a route only once its file exists, and shows an unbuilt one as text (no dead link for the crawler)", () => {
@@ -65,7 +70,7 @@ describe("the public pages sit in the same shell (MKT-R10.3)", () => {
     it(`${page}: same skip link, header, main and footer`, () => {
       const out = renderToStaticMarkup(createElement(PublicShell, { page, title: "T", lede: "L", children: createElement("p", null, "x") }));
       expect(out).toContain('class="mkt-skip"');
-      expect(out).toContain('class="mkt-head"');
+      expect(out).toContain('class="mkt-night mkt-night-page"');
       expect(out).toMatch(/<main id="main"/);
       expect(out).toContain('class="mkt-foot"');
       expect([...out.matchAll(/href="(\/judges[^"]*)"/g)]).toEqual([]);

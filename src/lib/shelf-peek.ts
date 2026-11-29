@@ -24,13 +24,12 @@ async function peekJson(key: string, backends: readonly KV[]): Promise<unknown |
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
-/** The shelf's two settings (`filter`, `familyMode`), or an empty object when the record is missing or unreadable. */
-export async function peekShelfSettings(backends: readonly KV[] = browserBackends()): Promise<Pick<Settings, "filter" | "familyMode">> {
+/** The shelf's one setting (`filter`), or an empty object when the record is missing or unreadable. */
+export async function peekShelfSettings(backends: readonly KV[] = browserBackends()): Promise<Pick<Settings, "filter">> {
   const raw = await peekJson(SETTINGS_KEY, backends);
-  const out: Pick<Settings, "filter" | "familyMode"> = {};
+  const out: Pick<Settings, "filter"> = {};
   if (!isObj(raw)) return out;
   if ((FILTER_NAMES as readonly unknown[]).includes(raw.filter)) out.filter = raw.filter as NonNullable<Settings["filter"]>;
-  if (typeof raw.familyMode === "boolean") out.familyMode = raw.familyMode;
   return out;
 }
 

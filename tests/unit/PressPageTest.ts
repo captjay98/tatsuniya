@@ -53,7 +53,8 @@ describe("/press content", () => {
 
   it("lists the honest labels and passes the label guard", () => {
     for (const l of ["AI-assisted art", "Modern Boko draft", "Agent-checked"]) expect(text).toContain(l);
-    expect(text).toMatch(/synthetic voice \((Gemini|Spitch)\)/);
+    expect(text).toContain("synthetic voice (AI)"); // owner ruling 26 Nov 2026: the label every tale carries (visual review r1 B-1)
+    expect(text).not.toMatch(/synthetic voice \(Spitch\)|named by its provider/);
     expect(checkHtml(html)).toEqual([]);
   });
 

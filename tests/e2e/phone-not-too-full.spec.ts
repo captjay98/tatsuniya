@@ -74,19 +74,23 @@ for (const vp of PHONES) {
       const kicker = (await visibleRects(page, "#story-kicker"))[0]!;
       expect(kicker.h, "provenance is one line").toBeLessThanOrEqual(24);
       const tops = [];
-      for (const id of ["btn-prev", "btn-play", "btn-next", "btn-more"]) {
+      // Ruling 2 (27 Nov): Source sits on the phone bottom bar; only Settings stays in the overflow sheet.
+      for (const id of ["btn-prev", "btn-play", "btn-next", "btn-source", "btn-more"]) {
         const b = await page.locator(`#${id}`).boundingBox();
         expect(b && b.width >= 44 && b.height >= 44, `${id} ${JSON.stringify(b)}`).toBe(true);
         tops.push(b!.y);
       }
       expect(Math.max(...tops) - Math.min(...tops), "one row").toBeLessThanOrEqual(8);
-      for (const id of ["btn-source", "btn-settings"]) expect((await visibleRects(page, `#${id}`)).length, `${id} is not a stage button on a phone`).toBe(0);
+      expect((await visibleRects(page, "#btn-settings")).length, "btn-settings is not a stage button on a phone").toBe(0);
       await page.locator("#btn-more").click();
-      for (const id of ["act-source", "act-settings", "act-share", "act-packet", "act-bookmark", "act-report"]) {
+      expect((await visibleRects(page, "#act-source")).length, "Source is not duplicated in the overflow sheet").toBe(0);
+      for (const id of ["act-settings", "act-share", "act-packet", "act-bookmark", "act-report"]) {
         const b = await page.locator(`#${id}`).boundingBox();
         expect(b && b.height >= 44, `${id} ${JSON.stringify(b)}`).toBe(true);
       }
-      await page.locator("#act-source").click();
+      await page.keyboard.press("Escape");
+      await expect(page.locator("#more-popover")).toBeHidden();
+      await page.locator("#btn-source").click();
       await expect(page.locator("#source-dialog")).toBeVisible();
       expect(problems).toEqual([]);
     });

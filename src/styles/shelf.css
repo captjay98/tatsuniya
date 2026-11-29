@@ -1,64 +1,760 @@
-/* Edition Shelf (docs/ui/screens.md S1). Uses the stage tokens of tokens.css. Controls are at least 44x44, text at least 12 px. */
-.shelf { background: var(--soot); color: var(--bone); min-height: 100vh; font-family: "Gentium Plus", Georgia, serif; }
+/* Edition Shelf (docs/ui/screens.md S1) — The Zaure Corridor of Arched Doors (Blood & Ash Folk-Horror).
+   NOT a dark-mode card grid: open folio spreads, arched Northern mud doorways swallowed in soot,
+   hidden creature silhouettes emerging as your oil lamp approaches, and incised manuscript typography.
+   Uses ONLY tokens declared in tokens.css / motion-theater.css (LIB-P24). Controls >= 44x44, text >= 12px. */
+.shelf {
+  position: relative;
+  background: var(--soot);
+  color: var(--bone);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Gentium Plus", Georgia, serif;
+}
+/* Heavy organic soot vignette around the edges of the corridor */
+.shelf::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background: radial-gradient(ellipse at center, transparent 40%, var(--soot) 100%);
+  opacity: 0.82;
+}
+/* Interactive oil-lamp beam following the reader through the dark shelf (gutters after 4s idle) */
+.shelf-lamp-wash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  background: radial-gradient(circle 280px at var(--lx) var(--ly), var(--ink-line) 0%, transparent 72%);
+  opacity: 0.26;
+  mix-blend-mode: screen;
+  transition: opacity 1800ms ease;
+}
+.shelf[data-wick="guttering"] .shelf-lamp-wash {
+  opacity: 0.07;
+}
+/* Peripheral watcher eyes in the outer dark margins (desktop, non-gentle, non-reduced-motion) */
+.shelf-watchers {
+  display: none;
+}
+@media (min-width: 1240px) and (hover: hover) {
+  .shelf-watchers {
+    display: block;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 42;
+  }
+}
+@keyframes shelf-watcher-blink {
+  0%, 42%, 46%, 100% { opacity: 0.52; transform: scaleY(1); }
+  44% { opacity: 0.04; transform: scaleY(0.1); }
+}
+.shelf-watcher {
+  position: absolute;
+  display: inline-flex;
+  gap: 7px;
+  animation: shelf-watcher-blink 7.5s ease-in-out infinite;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+.shelf-watcher.is-left { left: 2.2vw; }
+.shelf-watcher.is-right { right: 2.2vw; animation-delay: 2.8s; }
+.shelf-watcher[data-snapped="true"] {
+  opacity: 0 !important;
+  transform: scaleY(0.05);
+}
+.shelf-watcher-eye {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--bone);
+  box-shadow: 0 0 8px 2px var(--danger);
+}
+.shelf-watchers,
+html[data-fright="gentle"] .shelf-watchers,
+html[data-reduced-motion="true"] .shelf-watchers {
+  display: none;
+}
 .shelf * { box-sizing: border-box; }
-.shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--ink-line); }
-.shelf-brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; color: var(--lamp-hot); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-.shelf-pill { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; gap: 0.3em; padding: 0 16px; border: 1px solid var(--ochre); border-radius: 22px; color: var(--bone); text-decoration: none; font-size: 0.9375rem; }
-.shelf main { max-width: 960px; margin: 0 auto; padding: 16px; }
-.shelf h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; margin: 8px 0 4px; font-weight: 600; }
-.shelf-lede { color: var(--bone-dim); margin: 0 0 16px; font-size: 1rem; }
-.shelf-count { color: var(--bone-dim); font-size: 0.9375rem; margin: 0 0 16px; }
 
-.shelf-continue { border: 1px solid var(--lamp); background: var(--soot-2); border-radius: 8px; padding: 12px 16px; margin: 0 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-.shelf-continue p { margin: 0; font-size: 1rem; }
-.shelf-continue strong { color: var(--lamp-hot); }
+/* Header: borderless archival masthead + Dagin Arewa sigil + eroded blood-ash relief */
+.shelf-head {
+  position: relative;
+  z-index: 50;
+  background: var(--soot);
+}
+.shelf-head-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 16px;
+}
+.shelf-head::after,
+.shelf-foot::before {
+  content: "";
+  display: block;
+  height: 6px;
+  border-top: 1px solid var(--ink-line);
+  background-image:
+    repeating-linear-gradient(45deg, var(--ink-line) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-45deg, var(--danger) 0 1px, transparent 1px 11px);
+  opacity: 0.85;
+}
+.shelf-brand {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .shelf-brand { font-size: 1.5rem; letter-spacing: 0.22em; }
+}
+.shelf-brand .arewa-sigil {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  background-color: #e0584c;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M24 4l6 8-6 8-6-8zM44 24l-8 6-8-6 8-6zM24 44l-6-8 6-8 6 8zM4 24l8-6 8 6-8 6zM24 14l10 10-10 10-10-10z'/%3E%3Cpath d='M12 12l24 24M36 12L12 36' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M24 4l6 8-6 8-6-8zM44 24l-8 6-8-6 8-6zM24 44l-6-8 6-8 6 8zM4 24l8-6 8 6-8 6zM24 14l10 10-10 10-10-10z'/%3E%3Cpath d='M12 12l24 24M36 12L12 36' stroke-width='1.4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.shelf-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* The night head draws over the top of the page (marketing.css .shelf-night); Settings and the tour sit in a row beneath its call. */
+.shelf-night + .shelf-head .shelf-head-inner { justify-content: flex-start; padding-top: 56px; }
+/* Borderless margin utilities (kills corporate dark-mode boxes) */
+.shelf-pill {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0 8px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--bone-dim);
+  text-decoration: none;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.9375rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.shelf-pill:hover { color: var(--bone); border-bottom-color: #e0584c; }
 
-.shelf-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }
-.shelf-filter, .shelf-switch, .shelf-read { min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--ochre); background: transparent; color: var(--bone); font: inherit; font-size: 0.9375rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-.shelf-filter[aria-pressed="true"], .shelf-switch[aria-checked="true"] { background: var(--lamp); color: var(--soot); border-color: var(--lamp); }
+/* Main column */
+.shelf main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 16px 64px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Forbidden folio masthead */
+.shelf-masthead {
+  padding-bottom: 24px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--ink-line);
+}
+.shelf-kicker {
+  margin: 0 0 8px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #e0584c;
+}
+.shelf h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 0.98;
+  margin: 0 0 12px;
+  font-weight: 500;
+  color: var(--bone);
+}
+@media (min-width: 900px) {
+  .shelf h1 { font-size: 4.5rem; }
+}
+.shelf-lede {
+  color: var(--bone);
+  font-style: italic;
+  margin: 0 0 8px;
+  font-size: 1.1875rem;
+  opacity: 0.9;
+}
+.shelf-count {
+  color: var(--bone-dim);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+/* Continue reading blood-lined strip */
+.shelf-continue {
+  border-left: 3px solid var(--danger);
+  border-top: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
+  background: var(--soot-2);
+  padding: 14px 20px;
+  margin: 0 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.shelf-continue p { margin: 0; font-size: 1.0625rem; }
+.shelf-continue strong { color: #e0584c; font-weight: 600; }
+
+/* Incised borderless chapter index tabs (zero pill/dashboard chrome) */
+.shelf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  align-items: center;
+  padding-bottom: 14px;
+  margin: 0 0 36px;
+  border-bottom: 1px solid var(--ink-line);
+}
+.shelf-filter,
+.shelf-switch {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--bone-dim);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.shelf-filter:hover,
+.shelf-switch:hover {
+  color: var(--bone);
+  border-bottom-color: var(--ink-line);
+}
+.shelf-filter[aria-pressed="true"],
+.shelf-switch[aria-checked="true"] {
+  color: var(--bone);
+  border-bottom-color: #e0584c;
+  font-weight: 600;
+}
 .shelf-switch { gap: 8px; margin-left: auto; }
-.shelf-filter:focus-visible, .shelf-switch:focus-visible, .shelf-read:focus-visible, .shelf a:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
+/* On-state dot: a diamond drawn as four hard-stop triangles in the background of the 44 px switch,
+   left of the label, so no sub-44 px box exists. */
+.shelf-switch[aria-checked="true"] {
+  padding-left: 22px;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  background-position:
+    6px calc(50% - 2px),
+    10px calc(50% - 2px),
+    6px calc(50% + 2px),
+    10px calc(50% + 2px);
+  background-image:
+    linear-gradient(to bottom right, transparent 50%, var(--lamp-hot) 50%),
+    linear-gradient(to bottom left, transparent 50%, var(--lamp-hot) 50%),
+    linear-gradient(to top right, transparent 50%, var(--lamp-hot) 50%),
+    linear-gradient(to top left, transparent 50%, var(--lamp-hot) 50%);
+}
+.shelf-filter:focus-visible,
+.shelf-switch:focus-visible,
+.shelf-read:focus-visible,
+.shelf-clear:focus-visible,
+.shelf a:focus-visible {
+  outline: 2px solid var(--lamp-hot);
+  outline-offset: 2px;
+}
 
-.shelf-tier h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.375rem; margin: 20px 0 8px; color: var(--ochre); font-weight: 600; }
-.shelf-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 720px) { .shelf-list { grid-template-columns: 1fr 1fr; } }
-.shelf-card { border: 1px solid var(--ink-line); border-radius: 8px; background: var(--soot-2); padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; height: 100%; }
-.shelf-card h3 { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
-.shelf-card h3 a { color: var(--bone); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+/* Chapter tier headers */
+.shelf-tier { margin-top: 48px; }
+.shelf-tier:first-of-type { margin-top: 0; }
+.shelf-tier h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.125rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+  color: #e0584c;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.shelf-tier h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ink-line);
+}
+
+/* CORRIDOR OF ARCHED DOORS: 1-column cinematic folio spreads (NO 3-col SaaS grid!) */
+.shelf-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.shelf-card {
+  position: relative;
+  border: 0;
+  border-bottom: 1px solid var(--ink-line);
+  background: transparent;
+  padding: 32px 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.shelf-card:first-child { padding-top: 8px; }
+@media (min-width: 820px) {
+  .shelf-card {
+    grid-template-columns: 1.08fr 1fr;
+    gap: 44px;
+    padding: 40px 0;
+  }
+  /* Alternate doorway left/right down the corridor like stepping past opposing chambers */
+  .shelf-card:nth-child(even) .shelf-door { order: 2; }
+  .shelf-card:nth-child(even) .shelf-card-body { order: 1; }
+}
+
+/* Physical Northern mud-arch doorway frame (sharp polygon arch, zero round pill border-radius) */
+.shelf-door {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--soot);
+  clip-path: polygon(0% 100%, 0% 28%, 4% 14%, 13% 5%, 28% 1%, 50% 0%, 72% 1%, 87% 5%, 96% 14%, 100% 28%, 100% 100%);
+  border-bottom: 2px solid var(--ink-line);
+}
+.shelf-door-bg,
+.shelf-door-creature,
+.shelf-door-bg img,
+.shelf-door-creature img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Clearly visible chiaroscuro at rest so the horror art hits immediately on scroll, flaring brighter on approach */
+.shelf-door-bg img {
+  filter: brightness(0.8) contrast(1.22) saturate(0.84);
+  transform: scale(1.01);
+  transition: filter 480ms ease, transform 680ms ease;
+}
+.shelf-card:hover .shelf-door-bg img,
+.shelf-card:focus-within .shelf-door-bg img {
+  filter: brightness(0.98) contrast(1.18) saturate(0.95);
+  transform: scale(1.05);
+}
+/* Hidden creature lurking inside the dark arch — immediately ominous at rest, lunging forward on approach */
+.shelf-door-creature img {
+  opacity: 0.68;
+  filter: brightness(0.82) contrast(1.34) saturate(0.72);
+  transform: scale(0.98);
+  transition: opacity 440ms ease, filter 480ms ease, transform 680ms ease;
+}
+.shelf-card:hover .shelf-door-creature img,
+.shelf-card:focus-within .shelf-door-creature img {
+  opacity: 1;
+  filter: brightness(1) contrast(1.28) saturate(0.86);
+  transform: scale(1.04);
+}
+.shelf-door-shadow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.42;
+  transform: scale(0.97);
+  transition: opacity 440ms ease, transform 680ms ease;
+}
+.shelf-card:hover .shelf-door-shadow,
+.shelf-card:focus-within .shelf-door-shadow {
+  opacity: 0.94;
+  transform: scale(1.04);
+}
+@media (hover: none) {
+  .shelf-door-bg img { filter: brightness(0.72) contrast(1.26) saturate(0.78); }
+  .shelf-door-creature img { opacity: 0.72; filter: brightness(0.84) contrast(1.35) saturate(0.7); }
+}
+/* Heavy dark portal edge + bottom sink inside the arch */
+.shelf-door-arch {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 38%, var(--soot) 100%),
+    linear-gradient(to bottom, transparent 62%, var(--soot) 100%);
+}
+/* Twin pinpoint eyes + arterial threshold glow pulsing in the pitch black */
+@keyframes shelf-door-ember {
+  0%, 100% { opacity: 0.38; }
+  50% { opacity: 0.96; }
+}
+.shelf-door-ember {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 48% at 50% 44%, var(--ink-line) 0%, transparent 72%),
+    radial-gradient(circle 3px at 47.4% 36%, var(--bone) 0%, var(--danger) 58%, transparent 100%),
+    radial-gradient(circle 3px at 52.6% 36%, var(--bone) 0%, var(--danger) 58%, transparent 100%);
+  animation: shelf-door-ember 3.2s ease-in-out infinite;
+}
+.shelf-card.is-dark .shelf-door {
+  border-bottom-color: var(--danger);
+}
+
+/* Archival dossier beside the doorway */
+.shelf-card-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 0;
+}
+.shelf-roman {
+  position: absolute;
+  top: -18px;
+  right: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 4.5rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ochre);
+  opacity: 0.7; /* 28 Nov 2026: was --danger at 0.16 (1.2:1, failing axe on every shelf and tale page). Large text needs 3:1: ochre at 0.7 is about 3.5:1 on soot. Mock tokens only (LIB-P24). */
+  pointer-events: none;
+  user-select: none;
+}
+.shelf-folio-kicker {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e0584c;
+}
+/* Reviewer 27 Nov: the big numeral sat on the folio line (phone and desktop). Smaller, lifted, and the line sits below it. */
+.shelf-roman { font-size: 2.25rem; top: -26px; }
+.shelf-folio-kicker { margin-top: 12px; }
+.shelf-card h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  color: var(--bone);
+}
+@media (min-width: 900px) {
+  .shelf-card h3 { font-size: 2.35rem; }
+}
+.shelf-card h3 a {
+  color: var(--bone);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 160ms ease;
+}
 .shelf-card h3 a:hover { color: var(--lamp-hot); }
-.shelf-ha { margin: 0; font-style: italic; color: var(--lamp-hot); font-size: 1rem; }
-.shelf-source { margin: 0; color: var(--bone-dim); font-size: 0.875rem; }
-.shelf-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.shelf-badge { border: 1px solid var(--ink-line); border-radius: 4px; padding: 2px 8px; font-size: 0.8125rem; color: var(--bone); }
-.shelf-badge.is-free { border-color: var(--lamp); color: var(--lamp-hot); }
-.shelf-badge.is-coming { border-style: dashed; color: var(--bone-dim); }
-.shelf-card .shelf-read { align-self: flex-start; margin-top: auto; }
-.shelf-card.is-coming { opacity: 0.92; }
-.shelf-empty { border: 1px dashed var(--ochre); border-radius: 8px; padding: 16px; color: var(--bone-dim); }
-.shelf-note { color: var(--bone-dim); font-size: 0.875rem; margin-top: 24px; }
-.shelf-skip { position: absolute; left: 8px; top: 0; z-index: 10; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; background: var(--lamp); color: var(--soot); border-radius: 6px; transform: translateY(-120%); }
+.shelf-ha {
+  margin: 0;
+  font-style: italic;
+  color: var(--lamp-hot);
+  font-size: 1.0625rem;
+}
+.shelf-source {
+  margin: 0;
+  color: var(--bone-dim);
+  font-size: 0.9375rem;
+}
+
+/* Raw inline manuscript annotations (zero boxed badges) */
+.shelf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 6px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.shelf-badge {
+  border: 0;
+  border-right: 1px solid var(--ink-line);
+  padding: 0 12px 0 0;
+  font-size: 0.875rem;
+  color: var(--bone-dim);
+}
+.shelf-badge:last-child { border-right: 0; padding-right: 0; }
+.shelf-badge.is-fright { color: #e0584c; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-family: "Cormorant Garamond", Georgia, serif; }
+.shelf-badge.is-free { color: var(--lamp-hot); font-weight: 600; }
+.shelf-badge.is-coming { color: var(--bone-dim); font-style: italic; }
+
+/* Action row: chipped arterial crimson Read CTA + quiet pack controls */
+.shelf-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+.shelf-read {
+  min-height: 44px;
+  min-width: 112px;
+  padding: 0 24px;
+  border-radius: 2px;
+  border: 0;
+  background-color: transparent;
+  background-image:
+    linear-gradient(135deg, transparent 7px, var(--danger) 0),
+    linear-gradient(-135deg, transparent 7px, var(--danger) 0),
+    linear-gradient(45deg, transparent 7px, var(--danger) 0),
+    linear-gradient(-45deg, transparent 7px, var(--danger) 0);
+  background-position: top left, top right, bottom left, bottom right;
+  background-size: 51% 51%;
+  background-repeat: no-repeat;
+  color: var(--bone);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: filter 160ms ease, transform 140ms ease;
+}
+.shelf-read:hover { filter: brightness(1.18); }
+.shelf-read:active { transform: translateY(1px); }
+
+/* Coming tales: compact archival ledger row below the playable chambers */
+.shelf-list.is-coming-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 820px) {
+  .shelf-list.is-coming-list { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
+.shelf-card.is-coming {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 0;
+  border-bottom: 1px dashed var(--ink-line);
+}
+/* 28 Nov 2026: a Coming card was dimmed with opacity 0.72, which put its folio line, source line and numeral under contrast (axe).
+   It now reads as Coming by its dashed rule, its smaller italic title and the Coming badge, not by fading its words. */
+.shelf-card.is-coming h3 { font-size: 1.375rem; font-style: italic; color: var(--bone-dim); }
+
+
+/* Tale landing (S2) primary Read button compatibility */
+.shelf-read.is-primary {
+  background-image:
+    linear-gradient(135deg, transparent 7px, var(--danger) 0),
+    linear-gradient(-135deg, transparent 7px, var(--danger) 0),
+    linear-gradient(45deg, transparent 7px, var(--danger) 0),
+    linear-gradient(-45deg, transparent 7px, var(--danger) 0);
+  color: var(--bone);
+  font-weight: 600;
+}
+
+.shelf-empty {
+  border: 1px dashed var(--ink-line);
+  border-radius: 2px;
+  padding: 20px;
+  color: var(--bone-dim);
+}
+.shelf-utility {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ink-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.shelf-note {
+  color: var(--bone-dim);
+  font-size: 0.875rem;
+  margin: 0;
+}
+.shelf-skip {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  z-index: 60;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  background: var(--lamp);
+  color: var(--soot);
+  border-radius: 2px;
+  transform: translateY(-120%);
+}
 .shelf-skip:focus { transform: none; }
-.shelf-foot { padding: 0 16px 24px; max-width: 60rem; margin: 0 auto; }
-.shelf-foot .shelf-note { display: flex; flex-wrap: wrap; gap: 0 8px; }
-.shelf-foot .shelf-note a { min-width: 44px; justify-content: center; padding: 0 8px; }
-.shelf-clear { margin-top: 16px; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--danger); background: transparent; color: var(--bone); font: inherit; font-size: 0.9375rem; cursor: pointer; }
-.shelf-clear:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
+
+.shelf-foot {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  z-index: 10;
+}
+.shelf-foot .shelf-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.shelf-foot .shelf-note a {
+  color: var(--bone-dim);
+  text-decoration: none;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.shelf-foot .shelf-note a:hover { color: var(--bone); }
+
+.shelf-clear {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border-radius: 2px;
+  border: 1px solid var(--ink-line);
+  background: transparent;
+  color: var(--bone-dim);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+.shelf-clear:hover,
+.shelf-clear.is-danger {
+  border-color: var(--danger);
+  color: var(--bone);
+}
+.shelf-confirm {
+  border: 1px solid var(--danger);
+  background: var(--soot-2);
+  padding: 14px 16px;
+  border-radius: 2px;
+  max-width: 48ch;
+}
+.shelf-confirm p { margin: 0 0 10px; font-size: 0.9375rem; }
+.shelf-confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .shelf-status { color: var(--bone-dim); font-size: 0.9375rem; margin: 8px 0 0; }
 
-/* No card entrance animation and no banner slide exist; the rule below keeps it that way if one is added. */
-@media (prefers-reduced-motion: reduce) { .shelf *, .shelf *::before, .shelf *::after { animation: none !important; transition: none !important; } }
-
-/* Tale landing (S2): the page is `.shelf > header + main`, so the `.shelf main` rule above gives it its padding. */
-.shelf-dark-notice { border: 1px solid var(--lamp); background: var(--soot-2); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
-.shelf-dark-notice h2 { margin: 0 0 4px; font-size: 1.125rem; color: var(--lamp-hot); }
-.shelf-dark-notice p { margin: 0; font-size: 1rem; }
+/* Tale landing (S2) shared styles — Blood & Ash dossier */
+.shelf-landing-head {
+  position: relative;
+}
+.shelf-dark-notice {
+  border: 0;
+  border-left: 3px solid var(--danger);
+  border-top: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
+  background: var(--soot-2);
+  border-radius: 2px;
+  padding: 16px 20px;
+  margin: 20px 0 24px;
+}
+.shelf-dark-notice h2 {
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e0584c;
+}
+.shelf-dark-notice p { margin: 0; font-size: 1rem; color: var(--bone); }
+.shelf-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 18px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--ink-line);
+  color: var(--bone-dim);
+  text-decoration: none;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.9375rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.shelf-back:hover {
+  color: var(--bone);
+  border-bottom-color: #e0584c;
+}
 .shelf-note a { color: var(--lamp-hot); min-height: 44px; display: inline-flex; align-items: center; }
 .shelf main > .shelf-read { margin-top: 12px; }
-/* MKT 8.1: no paragraph runs past 66 characters on a wide screen (credit, content notes, dark-tale notice). */
 .shelf main p { max-width: 66ch; }
 
-/* L-1: on the landing page "Read" is the one filled button; Download and the rest stay outlines. */
-.shelf-read.is-primary { background: var(--lamp); color: var(--soot); border-color: var(--lamp); font-weight: 600; }
-
-/* D41 edges: sharp chrome instead of pills (docs/decisions.md D41). */
-html .shelf-pill, html .shelf-filter, html .shelf-switch, html .shelf-read, html .shelf-clear { border-radius: 2px; } /* --edge; LIB-P24 keeps this sheet to the mock's tokens */
+/* Reduced motion & Gentle: zero animation on cards, doorways, lamp wash or embers (LIB-R / shelf.spec.ts) */
+@media (prefers-reduced-motion: reduce) {
+  .shelf *, .shelf *::before, .shelf *::after { animation: none !important; transition: none !important; }
+  .shelf-lamp-wash, .shelf-watchers { display: none; }
+  .shelf-door-bg img { filter: brightness(0.62) contrast(1.18); transform: none; }
+  .shelf-door-creature img { opacity: 0.55; transform: none; }
+  .shelf-door-shadow { opacity: 0.55; transform: none; }
+  .shelf-door-ember { opacity: 0.35; }
+}
+html[data-reduced-motion="true"] .shelf-door-ember,
+html[data-fright="gentle"] .shelf-door-ember { animation: none; opacity: 0.2; }
+html[data-reduced-motion="true"] .shelf-lamp-wash,
+html[data-fright="gentle"] .shelf-lamp-wash { display: none; }

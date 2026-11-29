@@ -54,6 +54,7 @@ describe("MKT-R8.2: review state and voice come from the catalogue", () => {
     expect(a).toMatch(/1 of 7/);
   });
   it("'Who reads the tales aloud?' uses the badge text and never says natural or native", () => {
+    expect(entries.map((e) => e.a).join(" ")).not.toMatch(/with its provider/); // visual review r1 B-1
     const a = byQ("Who reads the tales aloud?").a;
     expect(a).toMatch(/text only/i);
     for (const e of entries) expect(e.a, e.q).not.toMatch(/\b(natural|native)\b/i);
@@ -130,5 +131,26 @@ describe("review S-5, S-6, S-9 of marketing-site 6.x: the answers count what exi
     expect(faqEntries(SHELF_ENTRIES, PREVIEWS, withVoice(stretch.slug)).find((e) => e.q === "Who reads the tales aloud?")!.a).toMatch(/^No tale has a voice yet/);
     const a = faqEntries(SHELF_ENTRIES, PREVIEWS, withVoice(launchSlug)).find((e) => e.q === "Who reads the tales aloud?")!.a;
     expect(a).toContain(`1 of ${launch.length} launch tales have a voice`);
+  });
+});
+
+// Owner, 28 Nov 2026: the questions are grouped under three headings and open in place. The entries (and so the JSON-LD) keep their order.
+describe("grouped, and opening in place", () => {
+  const groups = [...html.matchAll(/<section[^>]*data-faq-group="([^"]+)"[\s\S]*?<\/section>/g)];
+  it("has three groups, in order, and every question sits in exactly one", () => {
+    expect(groups.map((g) => g[1])).toEqual(["real", "dark", "using"]);
+    for (const e of entries) {
+      const n = groups.filter((g) => text(g[0]).includes(e.q)).length;
+      expect(n, e.q).toBe(1);
+    }
+  });
+  it("each question is a details whose summary is the question, with the answer inside it", () => {
+    const details = [...html.matchAll(/<details class="mkt-faq-item"[^>]*>([\s\S]*?)<\/details>/g)].map((d) => text(d[1]!).trim());
+    expect(details.length).toBe(entries.length);
+    for (const e of entries) expect(details.some((d) => d.startsWith(e.q) && d.includes(e.a)), e.q).toBe(true);
+  });
+  it("the scary question, alone, carries a pair of ember eyes, hidden from assistive tech", () => {
+    expect((html.match(/class="mkt-faq-eyes"/g) ?? []).length).toBe(1);
+    expect(html).toMatch(/<summary[^>]*>(?:(?!<\/summary>)[\s\S])*How scary is it(?:(?!<\/summary>)[\s\S])*class="mkt-faq-eyes" aria-hidden="true"/);
   });
 });

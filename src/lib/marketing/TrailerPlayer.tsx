@@ -114,14 +114,10 @@ export function TrailerPlayer() {
             </Suspense>
           </StageBoundary>
         ) : (
-          <>
-            <picture className="mkt-trailer-poster">
-              <source srcSet={`/${TRAILER.poster.avif}`} type="image/avif" />
-              <img src={`/${TRAILER.poster.webp}`} alt={TRAILER.poster.alt} draggable={false} decoding="async" loading="lazy" />
-            </picture>
-            {/* While playing, the stage draws its own label on painted shots only (S-4). */}
-            <figcaption className="mkt-trailer-label">{TRAILER.plateLabel}</figcaption>
-          </>
+          <picture className="mkt-trailer-poster">
+            <source srcSet={`/${TRAILER.poster.avif}`} type="image/avif" />
+            <img src={`/${TRAILER.poster.webp}`} alt={TRAILER.poster.alt} draggable={false} decoding="async" loading="lazy" />
+          </picture>
         )}
       </figure>
       {failed && <p className="mkt-trailer-failed" role="status">{TRAILER.loadFailed}</p>}

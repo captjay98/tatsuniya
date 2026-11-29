@@ -4,11 +4,12 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
-import { HowItsMadePage, howItsMadeModel } from "../../src/lib/marketing/HowItsMadePage";
+import { HowItsMadePage, howItsMadeModel, JOURNEYS } from "../../src/lib/marketing/HowItsMadePage";
 import { SHELF_ENTRIES } from "../../src/lib/shelf-data";
 import { PREVIEWS } from "../../src/lib/marketing/TalePreview";
 import { SOURCE_ROWS } from "../../src/lib/sources/sources-data";
 import { checkHtml } from "../../src/content/marketing/lib/label-guard";
+import FACTS from "../../src/lib/judges/judge-facts.json";
 
 const html = renderToStaticMarkup(createElement(HowItsMadePage));
 const text = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/\s+/g, " ");
@@ -106,11 +107,77 @@ describe("MKT-R6.7 and MKT-P17: derived from the catalogue and the review fields
   });
 });
 
+describe("Built with Kiro visibility", () => {
+  it("prints the live .kiro/ counts from judge-facts.json and names specs, steering and hooks", () => {
+    expect(html).toContain("data-kiro-section");
+    for (const [k, v] of Object.entries(FACTS.counts)) {
+      expect(html, k).toContain(`data-hm-kiro="${k}">${v}<`);
+    }
+    expect(t).toContain(".kiro/specs/");
+    expect(t).toContain(".kiro/steering/");
+    expect(t).toContain(".kiro/hooks/");
+  });
+});
+
 describe("the page is honest and labelled", () => {
+  it("visual review r1 B-1, B-2 (28 Nov 2026): says the voice label the tales carry, and claims nothing for the hooks that is not on file", () => {
+    expect(t).not.toMatch(/(labelled|named) (with|by) its provider/);
+    expect(t).toContain("synthetic voice (AI)");
+    expect(t).not.toMatch(/WCAG AA contrast/);
+    expect(t).not.toMatch(/verified 1913/);
+  });
   it("passes the label guard and has one h1 and no price or hype", () => {
-    expect(checkHtml(html)).toEqual([]);
+    const fb = [...Object.values(PREVIEWS).map((p) => p.firstBeat.ha), ...Object.values(JOURNEYS).map((j) => j.print ?? "")].filter(Boolean);
+    expect(checkHtml(html, { catalogueHausa: fb })).toEqual([]);
     expect((html.match(/<h1[ >]/g) ?? []).length).toBe(1);
     expect(t).not.toMatch(/\bten tales\b/i);
     expect(t).not.toMatch(/proofread by (an? )?(agent|AI)\b/i);
+  });
+});
+
+// Owner, 28 Nov 2026: the page opens on the journey of one real beat, from the printed page to the lamp. Beat 1 of the first launch tale
+// in build order (PR-9: derived, not hard-coded). Every step shows the thing itself and the record on file for it.
+describe("one beat's journey", () => {
+  const lead = SHELF_ENTRIES.find((e) => e.launch === "locked")!;
+  const p = PREVIEWS[lead.slug]!;
+  const j = JOURNEYS[lead.slug]!;
+  const journey = html.split("data-journey=")[1]?.split("</section>")[0] ?? "";
+  const jt = text(journey);
+  it("comes first, before the required steps, for the lead tale", () => {
+    expect(html.indexOf("data-journey")).toBeGreaterThan(-1);
+    expect(html.indexOf("data-journey")).toBeLessThan(html.indexOf('id="hm-sources"'));
+    expect(html).toContain(`data-journey-tale="${lead.slug}"`);
+  });
+  it("walks page, print, modern spelling, English, plate and lamp, in that order", () => {
+    const steps = [...html.matchAll(/data-step="([a-z]+)"/g)].map((m) => m[1]);
+    expect(steps).toEqual(["page", "print", "modern", "english", "plate", "lamp"]);
+  });
+  it("shows the first beat's own page scans, labelled as public domain scans", () => {
+    const step = journey.split('data-step="page"')[1]!.split('data-step="print"')[0]!;
+    const srcs = [...step.matchAll(/src="\/(scans\/[^"]+)"/g)].map((m) => m[1]);
+    expect(srcs).toEqual(j.scans.map((s) => s.img));
+    for (const s of srcs) expect(fs.existsSync(`public/${s}`), s).toBe(true);
+    expect(step).toContain('data-mkt-label="Public domain scan"');
+  });
+  it("prints the 1913 line, the modern line and the English exactly as on file, with the page", () => {
+    expect(jt).toContain(text(j.print!));
+    expect(jt).toContain(text(p.firstBeat.ha));
+    expect(jt).toContain(text(p.firstBeat.en));
+    expect(jt).toContain(p.firstBeat.page);
+  });
+  it("marks every print-to-modern change in both lines, and names the proofread record with its date", () => {
+    const marks = (step: string) => [...(journey.split(`data-step="${step}"`)[1] ?? "").split("</li>")[0]!.matchAll(/<mark[^>]*>([^<]+)<\/mark>/g)].map((m) => m[1]!);
+    const from = marks("print"), to = marks("modern");
+    expect(from.length).toBe(j.changes.length);
+    expect(to.length).toBe(j.changes.length);
+    j.changes.forEach((c, k) => { expect(from[k]).toContain(c.from); expect(to[k]).toContain(c.to); });
+    expect(jt).toContain(`${j.changes.length} spellings changed`);
+    expect(jt).toContain(j.proofread!.by);
+    expect(jt).toContain(j.proofread!.date);
+    expect(jt).toMatch(/Modern Boko draft/);
+    expect(jt).toMatch(/0 of|not signed|no named Hausa reviewer/i);
+  });
+  it("labels the plate as AI-assisted art", () => {
+    expect(journey).toContain('data-mkt-label="AI-assisted art"');
   });
 });

@@ -53,9 +53,9 @@ describe("FRIGHT-P14 the first-entry notice", () => {
   });
   it("records into tatsuniya.settings.v2 without losing other keys, and survives bad storage", () => {
     const s = memory();
-    s.set(SETTINGS_KEY, JSON.stringify({ familyMode: true, seenFullDarkNotice: ["a"] }));
+    s.set(SETTINGS_KEY, JSON.stringify({ sound: true, seenFullDarkNotice: ["a"] }));
     writeSeen(s, markSeen(readSeen(s), "b"));
-    expect(JSON.parse(s.m.get(SETTINGS_KEY)!)).toEqual({ familyMode: true, seenFullDarkNotice: ["a", "b"] });
+    expect(JSON.parse(s.m.get(SETTINGS_KEY)!)).toEqual({ sound: true, seenFullDarkNotice: ["a", "b"] });
     const bad = memory();
     bad.set(SETTINGS_KEY, "{not json");
     expect(readSeen(bad)).toEqual([]);

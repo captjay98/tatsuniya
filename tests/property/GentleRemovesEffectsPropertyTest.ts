@@ -1,10 +1,9 @@
 // TATSU 3.3. Property TATSU-P9. Requirement TATSU-R6.2.
-// With Gentle or Family Mode on, for every compiled tale and every beat: no scare event, no vibration, no creep.
+// With Gentle or a reader cap of 0 on, for every compiled tale and every beat: no scare event, no vibration, no creep.
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { effectsFor } from "../../src/stage/fright-policy.js";
-import { familyCap } from "../../src/lib/family-mode.js";
 import cfg from "../../config/fright.json";
 
 const dir = path.resolve(__dirname, "../../public/data/tales");
@@ -35,8 +34,8 @@ describe("TATSU-P9 Gentle removes every effect", () => {
     }
   });
 
-  it("Family Mode (cap 0) forces the same, whatever mode is requested", () => {
-    const cap = familyCap(true, undefined);
+  it("a reader cap of 0 forces Gentle, whatever mode is requested", () => {
+    const cap = 0;
     for (const t of tales) {
       for (let i = 0; i < t.beats.length; i++) {
         for (const mode of MODES) {

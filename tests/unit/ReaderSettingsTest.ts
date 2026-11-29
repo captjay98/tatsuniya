@@ -29,6 +29,6 @@ describe("readerSettings", () => {
   });
 
   it("drops keys the stage does not read", () => {
-    expect(Object.keys(readerSettings({ filter: "Dusk", familyMode: true, frightMode: "night" }))).toEqual(["frightMode"]);
+    expect(Object.keys(readerSettings({ filter: "Dusk", seenDragHint: true, frightMode: "night" }))).toEqual(["frightMode"]);
   });
 });

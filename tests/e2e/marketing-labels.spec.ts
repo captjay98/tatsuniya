@@ -20,10 +20,11 @@ const rows = block
 // A routed page with a param is visited at one real slug; 404 and the offline page are visited by their own paths.
 const visit = (u: string) => (u === "/tales/:slug" ? "/tales/auta-dodo" : u === "404" ? "/no-such-page" : u);
 
-// The catalogue's own Hausa (MKT 6.3): the beat lines of the compiled tales. A tale page may quote its first beat as a Modern Boko draft.
+// The catalogue's own Hausa (MKT 6.3): the beat lines of the compiled tales, the modern line and the 1913 print line (28 Nov 2026: How
+// it's made quotes beat 1 as printed, labelled Agent-checked). Both are the tale's own text; nothing outside the tales is allowed.
 const catalogueHausa = fs.readdirSync("public/data/tales").filter((f) => f.endsWith(".json")).flatMap((f) => {
   const t = JSON.parse(fs.readFileSync(path.join("public/data/tales", f), "utf8"));
-  return Array.isArray(t?.beats) ? t.beats.map((b: { ha?: string }) => b.ha ?? "").filter(Boolean) : [];
+  return Array.isArray(t?.beats) ? t.beats.flatMap((b: { ha?: string; colonial1913?: string }) => [b.ha ?? "", b.colonial1913 ?? ""]).filter(Boolean) : [];
 });
 
 test.use({ viewport: { width: 360, height: 800 } });
@@ -37,9 +38,13 @@ for (const r of rows.filter((x) => x.status === "built")) {
   });
 }
 
+// Owner ruling 26 Nov 2026 (label-guard.ts): a plate needs its wrapper and label attribute but no visible label on each picture (the
+// disclosure is page-level, in the footer and /how-its-made). So the fixture proves the rules that still stand: a bare image, a scan with
+// no visible label, and Hausa that is not the tales' own.
 test("the guard fails a page whose plate has no label (it is not vacuous)", async ({ page }) => {
-  await page.setContent(`<main><figure data-mkt-media="plate" data-mkt-label="AI-assisted art"><img src="data:," alt=""></figure><p lang="ha">Not ours to write</p></main>`);
+  await page.setContent(`<main><img src="data:," alt=""><figure data-mkt-media="scan" data-mkt-label="Public domain scan"><img src="data:," alt=""></figure><p lang="ha">Not ours to write</p></main>`);
   const rules = checkHtml(await page.content()).map((f) => f.rule);
+  expect(rules).toContain("bare-media");
   expect(rules).toContain("label-not-visible");
   expect(rules).toContain("hausa-not-allowed");
 });

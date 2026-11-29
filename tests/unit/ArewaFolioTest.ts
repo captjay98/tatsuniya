@@ -59,10 +59,10 @@ describe("the Dagin Arewa sigil and relief borders", () => {
     expect(rule).not.toMatch(/url\("?(https?:|\/)/);
   });
 
-  it("the marketing header carries it beside the brand, and header and footer have the relief border", () => {
+  it("the footer has the relief border; the pages' header is the night head, not the old bar", () => {
     const html = renderToStaticMarkup(createElement(MarketingLayout, { children: "x" }));
-    expect(html).toMatch(/<a class="mkt-brand" href="\/"><span class="arewa-sigil" aria-hidden="true"><\/span>Tatsuniya<\/a>/);
-    expect(html).toMatch(/<header class="mkt-head">/);
+    expect(html).not.toContain("mkt-brand");
+    expect(html).toMatch(/<header class="mkt-night mkt-night-page">/);
     expect(html).toMatch(/<footer class="mkt-foot">/);
     const css = fs.readFileSync("src/styles/marketing.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     expect(css).toMatch(/\.mkt-head::after,\s*\.mkt-foot::before\s*\{[^}]*content:\s*""/);

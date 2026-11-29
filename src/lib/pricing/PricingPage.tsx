@@ -7,15 +7,21 @@ import type { WaitlistSend } from "./waitlist-form";
 const tier = (id: string) => TIERS.find((t) => t.id === id)!;
 
 /** Pricing and waitlist (docs/ui/screens.md S15). No price, no checkout: two forms that send an email (JUDGE-R3).
- *  The tier sentences come from src/content/marketing/tiers.ts, the module the home page reads too (MKT 6.1, 6.5). */
+ *  The tier sentences come from src/content/marketing/tiers.ts, the module the home page reads too (MKT 6.1, 6.5).
+ *  Owner, 28 Nov 2026: one page that says each thing once. "Nothing is charged." opens it, the Night Edition leads, the free tales and the
+ *  Course Licence follow as short rows, and the no-JavaScript sentence is one quiet line at the end (it is still in the page for a
+ *  visitor without JavaScript: tests/e2e/marketing-pricing.spec.ts). */
 export function PricingPage({ send }: { send: WaitlistSend }) {
   const free = SHELF_ENTRIES.filter((e) => e.launch === "locked" && e.free);
   return (
-    <PublicShell page="pricing" title="Pricing and waitlist" lede="Nothing is charged today. Tell us you are interested and we will write when there is something to buy.">
-      <p className="pub-note" role="note"><strong>{NOTHING_CHARGED}</strong> There is no checkout, no payment and no price on this page. No price is set yet.</p>
-      <p className="pub-muted" data-no-js-note>You can read this page without JavaScript. Sending a form needs JavaScript and a connection.</p>
+    <PublicShell page="pricing" title="Pricing" lede={`${NOTHING_CHARGED} No price is set yet.`}>
+      <section aria-labelledby="night" className="pub-tier is-lead" data-tier="night-edition">
+        <h2 id="night">{tier("night-edition").name}</h2>
+        <p>{tier("night-edition").includes}</p>
+        <WaitlistForm tier="night-edition" send={send} />
+      </section>
 
-      <section aria-labelledby="free">
+      <section aria-labelledby="free" className="pub-tier" data-tier="free">
         <h2 id="free">{tier("free").name}</h2>
         <p>{tier("free").includes}</p>
         <ul className="pub-cards" aria-label="Free tales">
@@ -31,19 +37,14 @@ export function PricingPage({ send }: { send: WaitlistSend }) {
         </ul>
       </section>
 
-      <section aria-labelledby="night">
-        <h2 id="night">{tier("night-edition").name}</h2>
-        <p>{tier("night-edition").includes}</p>
-        <WaitlistForm tier="night-edition" send={send} />
-      </section>
-
-      <section aria-labelledby="course">
+      <section aria-labelledby="course" className="pub-tier" data-tier="course-licence">
         <h2 id="course">{tier("course-licence").name}</h2>
         <p>{tier("course-licence").includes}</p>
         <WaitlistForm tier="course-licence" send={send} />
       </section>
 
       <p className="pub-muted">We keep the email, the tier and, for a Course Licence, the institution you type. Nothing else. See <a href="/sources#privacy">Sources and privacy</a>.</p>
+      <p className="pub-muted" data-no-js-note>Sending a form needs JavaScript and a connection.</p>
     </PublicShell>
   );
 }

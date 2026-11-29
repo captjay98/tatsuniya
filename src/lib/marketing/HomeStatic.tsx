@@ -33,7 +33,6 @@ export function HeroStatic({ children }: { children?: ReactNode }) {
           </div>
         </div>
         <p className="mkt-hero-hint" aria-hidden="true" hidden>{HERO.hint}</p>
-        <figcaption className="mkt-hero-label">{HERO.plateLabel}</figcaption>
       </figure>
       <div className="mkt-hero-copy">
         {children}
@@ -55,7 +54,6 @@ export function TrailerStatic() {
           <source srcSet={`/${TRAILER.poster.avif}`} type="image/avif" />
           <img src={`/${TRAILER.poster.webp}`} alt={TRAILER.poster.alt} draggable={false} decoding="async" loading="lazy" />
         </picture>
-        <figcaption className="mkt-trailer-label">{TRAILER.plateLabel}</figcaption>
       </figure>
       <p className="mkt-trailer-notes">{TRAILER.levelNote} {TRAILER.notesLead} {HERO.notes.join(", ")}. {TRAILER.headphones}</p>
       <div className="mkt-trailer-actions">

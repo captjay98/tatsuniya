@@ -16,7 +16,7 @@ test("/judges is noindex and uses the marketing shell", async ({ page }) => {
   await page.goto("/judges");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
   await expect(page.locator("a.mkt-skip")).toHaveAttribute("href", "#main");
-  await expect(page.locator("header.mkt-head")).toBeVisible();
+  await expect(page.locator("header.mkt-night")).toBeVisible();
   await expect(page.locator("main#main")).toBeVisible();
   await expect(page.locator("footer.mkt-foot")).toBeVisible();
   await expect(page.locator("h1")).toHaveCount(1);
@@ -24,9 +24,9 @@ test("/judges is noindex and uses the marketing shell", async ({ page }) => {
 
 test("/sources uses the shell and its footer links Sources; the header links it too", async ({ page }) => {
   await page.goto("/sources");
-  await expect(page.locator("header.mkt-head")).toBeVisible();
+  await expect(page.locator("header.mkt-night")).toBeVisible();
   await expect(page.locator('footer.mkt-foot a[href="/sources"]')).toHaveCount(1);
-  await expect(page.locator('header.mkt-head a[href="/sources"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('header.mkt-night a[href="/sources"]')).toHaveAttribute("aria-current", "page");
 });
 
 test("the shell does not scroll sideways at 360x800", async ({ page }) => {
@@ -41,18 +41,18 @@ test("the shell does not scroll sideways at 360x800", async ({ page }) => {
 test("/how-its-made and /faq link /sources from the page, the header and the footer, in the marketing shell", async ({ page }) => {
   for (const p of ["/how-its-made", "/faq"]) {
     await page.goto(p);
-    await expect(page.locator("header.mkt-head")).toBeVisible();
+    await expect(page.locator("header.mkt-night")).toBeVisible();
     await expect(page.locator("footer.mkt-foot")).toBeVisible();
     await expect(page.locator("h1"), p).toHaveCount(1);
     await expect(page.locator('main#main a[href="/sources"]').first(), `${p} body`).toBeVisible();
-    await expect(page.locator('header.mkt-head a[href="/sources"]'), `${p} header`).toHaveCount(1);
+    await expect(page.locator('header.mkt-night a[href="/sources"]'), `${p} header`).toHaveCount(1);
     await expect(page.locator('footer.mkt-foot a[href="/sources"]'), `${p} footer`).toHaveCount(1);
-    await expect(page.locator("header.mkt-head [data-soon]"), `${p}: no nav item is left as "(soon)" for these two routes`).toHaveCount(0);
+    await expect(page.locator("header.mkt-night [data-soon]"), `${p}: no nav item is left as "(soon)" for these two routes`).toHaveCount(0);
   }
   await page.goto("/how-its-made");
-  await expect(page.locator('header.mkt-head a[href="/how-its-made"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('header.mkt-night a[href="/how-its-made"]')).toHaveAttribute("aria-current", "page");
   await page.goto("/faq");
-  await expect(page.locator('header.mkt-head a[href="/faq"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('header.mkt-night a[href="/faq"]')).toHaveAttribute("aria-current", "page");
 });
 
 test("the /sources link in the body of How it's made and the FAQ opens the Sources page", async ({ page }) => {

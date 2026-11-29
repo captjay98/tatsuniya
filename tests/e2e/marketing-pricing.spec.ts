@@ -4,12 +4,12 @@ import fs from "node:fs";
 
 test("/pricing is in the marketing shell with one h1 and its nav item current", async ({ page }) => {
   await page.goto("/pricing");
-  await expect(page.locator("header.mkt-head")).toBeVisible();
+  await expect(page.locator("header.mkt-night")).toBeVisible();
   await expect(page.locator("a.mkt-skip")).toHaveAttribute("href", "#main");
   await expect(page.locator("main#main")).toBeVisible();
   await expect(page.locator("footer.mkt-foot")).toBeVisible();
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator('header.mkt-head a[href="/pricing"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('header.mkt-night a[href="/pricing"]')).toHaveAttribute("aria-current", "page");
 });
 
 test("the two forms are the JUDGE forms: same ids, same fields, one server function", async ({ page }) => {
@@ -37,7 +37,7 @@ test.describe("with JavaScript off", () => {
   test.use({ javaScriptEnabled: false });
   test("the page reads in full and says that sending a form needs JavaScript and a connection", async ({ page }) => {
     await page.goto("/pricing");
-    const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
+    const text = ((await page.locator("main").textContent()) ?? "").replace(/\s+/g, " "); // textContent: the words in the page, not their CSS upper-casing
     for (const s of ["Free", "Night Edition", "Course Licence", "Nothing is charged."]) expect(text).toContain(s);
     expect(text).toMatch(/Sending a form needs JavaScript and a connection\./);
     await expect(page.locator("[data-no-js-note]")).toBeVisible();

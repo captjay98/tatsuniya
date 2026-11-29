@@ -28,16 +28,12 @@ for (const vp of [{ width: 360, height: 640 }, { width: 390, height: 844 }]) {
   });
 }
 
-test("the plate is labelled 'AI-assisted art' in plain sight, with the compiled alt text, and the guard passes", async ({ page }) => {
+test("the hero plate keeps AI-assisted provenance in DOM and footer disclosure, with compiled alt text, and the guard passes", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto("/");
   const fig = page.locator(".mkt-hero-plate[data-mkt-media=plate]");
   await expect(fig).toHaveAttribute("data-mkt-label", "AI-assisted art");
-  const label = fig.locator(".mkt-hero-label");
-  await expect(label).toBeVisible();
-  await expect(label).toHaveText("AI-assisted art");
-  const fs = parseFloat(await label.evaluate((e) => getComputedStyle(e).fontSize));
-  expect(fs).toBeGreaterThanOrEqual(12);
+  await expect(page.locator("footer")).toContainText("AI-assisted art");
   const tale = JSON.parse(readFileSync("public/data/tales/auta-dodo.json", "utf8"));
   await expect(fig.locator(".mkt-hero-lit img").first()).toHaveAttribute("alt", tale.scenes.lair.alt);
   expect(checkHtml(await page.content())).toEqual([]);

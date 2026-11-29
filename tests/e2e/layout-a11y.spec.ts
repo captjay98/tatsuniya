@@ -67,12 +67,14 @@ for (const vp of VIEWPORTS) {
       test(`${d.name}: keyboard open, Tab stays inside, Escape closes, focus returns, close button, no side scroll`, async ({ page }) => {
         await openReader(page);
         const phone = vp.width < 700;
-        const opener = page.locator(phone && d.panel !== "#more-popover" ? "#btn-more" : d.opener);
+        // On a phone Settings lives in the More menu; Source sits on the bottom bar (owner ruling 2, 27 Nov 2026,
+        // phone-not-too-full.spec.ts: #btn-source on the bar at 44x44 or more, only btn-settings in overflow).
+        const viaMore = phone && d.opener === "#btn-settings";
+        const opener = page.locator(viaMore ? "#btn-more" : d.opener);
         await opener.focus();
         await page.keyboard.press("Enter");
-        if (phone && d.panel !== "#more-popover") {
-          // on a phone Source and Settings live in the More menu
-          await page.locator(d.opener === "#btn-source" ? "#act-source" : "#act-settings").focus();
+        if (viaMore) {
+          await page.locator("#act-settings").focus();
           await page.keyboard.press("Enter");
         }
         const panel = page.locator(d.panel);
@@ -115,7 +117,7 @@ for (const vp of VIEWPORTS) {
         await page.keyboard.press("Escape");
         await expect(panel).toBeHidden();
         expect(await page.evaluate(() => document.activeElement?.id), "focus returns to the opener").toBe(
-          phone && d.panel !== "#more-popover" ? "btn-more" : d.opener.slice(1),
+          viaMore ? "btn-more" : d.opener.slice(1),
         );
       });
     }

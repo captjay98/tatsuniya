@@ -9,16 +9,29 @@
   --mkt-space-6: 24px;
   --mkt-space-8: 32px;
   --mkt-space-12: 48px;
-  --mkt-h1: 2rem;
-  --mkt-h2: 1.75rem;
+  --mkt-h1: 2.25rem;
+  --mkt-h2: 2.125rem;
   --mkt-label-col: 12rem;
-  --mkt-step-img: 14rem;
+  --mkt-step-img: 15.5rem;
   --mkt-target: 44px;
+  --mkt-rail-cue:
+    linear-gradient(to right, var(--soot) 30%, transparent) left center / 36px 100% no-repeat local,
+    linear-gradient(to left, var(--soot) 30%, transparent) right center / 36px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.7), transparent) left center / 16px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(150, 140, 125, 0.28), transparent) right center / 16px 100% no-repeat scroll;
+  --mkt-hero-pad: 40px;
+  --mkt-vignette: radial-gradient(ellipse at center, transparent 56%, var(--soot) 100%);
+  --mkt-hero-sink: linear-gradient(to bottom, transparent 64%, var(--soot) 100%);
+  --mkt-door-eyes:
+    radial-gradient(circle 48% at 50% 42%, var(--ink-line) 0%, transparent 72%),
+    radial-gradient(circle 4px at 46% 38%, var(--bone) 0%, var(--blood) 55%, transparent 100%),
+    radial-gradient(circle 4px at 54% 38%, var(--bone) 0%, var(--blood) 55%, transparent 100%);
+  --mkt-soot-fade: linear-gradient(to bottom, transparent 42%, var(--soot-2) 100%);
   --mkt-mask-ink: #000; /* mask alpha only: the opaque stop of the preview plate's lamp-reveal (MKT-R5.2) */
-  --mkt-measure: 66ch;
-  --mkt-page: 960px;
+  --mkt-measure: 58ch;
+  --mkt-page: 1180px;
   --mkt-radius: 2px; /* D41: sharp edges, no pill chrome */
-  --mkt-chip: 7px; /* D41 A: the chipped corner of a call to action */
+  --mkt-chip: 8px; /* D41 A: the chipped corner of a call to action */
   --mkt-stamp: 0.8125rem; /* D41 B: folio stamp text, 13 px */
   --mkt-sigil: 28px;
   --mkt-relief-h: 6px;
@@ -26,10 +39,11 @@
   --mkt-small: 0.9375rem;
   --mkt-brand-size: 1.5rem;
   --mkt-form: 480px;
-  --mkt-lede: 1.125rem;
+  --mkt-lede: 1.1875rem;
 }
 
-.mkt { background: var(--soot); color: var(--bone); min-height: 100vh; display: flex; flex-direction: column; font-family: "Gentium Plus", Georgia, serif; font-size: var(--mkt-text); line-height: 1.5; }
+.mkt { position: relative; background: var(--soot); color: var(--bone); min-height: 100vh; display: flex; flex-direction: column; font-family: "Gentium Plus", Georgia, serif; font-size: var(--mkt-text); line-height: 1.5; }
+.mkt::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40; background: var(--mkt-vignette); opacity: 0.65; }
 .mkt *, .mkt *::before, .mkt *::after { box-sizing: border-box; }
 .mkt a { color: var(--lamp-hot); }
 .mkt a:focus-visible, .mkt button:focus-visible, .mkt input:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
@@ -37,22 +51,46 @@
 .mkt-skip { position: absolute; left: var(--mkt-space-2); top: 0; z-index: 10; min-height: var(--mkt-target); display: inline-flex; align-items: center; padding: 0 var(--mkt-space-4); background: var(--lamp); color: var(--soot) !important; border-radius: var(--mkt-radius); transform: translateY(-120%); }
 .mkt-skip:focus { transform: none; }
 
-.mkt-head { border-bottom: 1px solid var(--ink-line); }
-.mkt-head-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--mkt-space-2) var(--mkt-space-3); padding: var(--mkt-space-3) var(--mkt-space-4); max-width: var(--mkt-page); width: 100%; margin: 0 auto; }
+.mkt-head { position: relative; z-index: 50; border-bottom: 1px solid var(--ink-line); background: var(--soot); }
+.mkt-head-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--mkt-space-2) var(--mkt-space-4); padding: var(--mkt-space-3) var(--mkt-space-4); max-width: var(--mkt-page); width: 100%; margin: 0 auto; }
 /* Inside the marketing shell the page column is .mkt-main's; a second, narrower centred column would shift the h1 off the brand's edge. */
 .mkt-main .pub-main { max-width: none; margin: 0; }
-.mkt-brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--mkt-brand-size); text-decoration: none; min-height: var(--mkt-target); display: inline-flex; align-items: center; }
-.mkt-nav { display: flex; flex-wrap: wrap; gap: var(--mkt-space-2); order: 3; width: 100%; }
-.mkt-link { min-height: var(--mkt-target); min-width: var(--mkt-target); display: inline-flex; align-items: center; justify-content: center; padding: 0 var(--mkt-space-3); border: 1px solid var(--ochre); border-radius: var(--mkt-radius); color: var(--bone) !important; text-decoration: none; font-size: var(--mkt-small); }
-.mkt-link[aria-current="page"] { background: var(--lamp); color: var(--soot) !important; border-color: var(--lamp); }
+.mkt-brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--mkt-brand-size); letter-spacing: 0.18em; text-transform: uppercase; color: var(--bone) !important; text-decoration: none; min-height: var(--mkt-target); display: inline-flex; align-items: center; }
+.mkt-nav { display: flex; flex-wrap: wrap; gap: var(--mkt-space-1) var(--mkt-space-3); order: 3; width: 100%; }
+.mkt-link { min-height: var(--mkt-target); min-width: var(--mkt-target); display: inline-flex; align-items: center; justify-content: center; padding: 0 var(--mkt-space-1); border: 0; border-bottom: 1px solid transparent; border-radius: 0; color: var(--bone-dim) !important; font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--mkt-small); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: color 160ms ease, border-color 160ms ease; }
+@media (min-width: 900px) { .mkt-link { letter-spacing: 0.14em; padding: 0 var(--mkt-space-2); } }
+.mkt-link:hover { color: var(--bone) !important; border-bottom-color: var(--ink-line); }
+.mkt-link[aria-current="page"] { background: transparent; color: var(--bone) !important; border-bottom-color: var(--blood-text); }
 .mkt-link.is-soon { border: 0; min-height: 0; min-width: 0; padding: 0 var(--mkt-space-1); color: var(--bone-dim) !important; }
 .mkt-soon { font-size: var(--mkt-small); margin-left: var(--mkt-space-1); }
-.mkt-button { min-height: var(--mkt-target); min-width: var(--mkt-target); display: inline-flex; align-items: center; justify-content: center; padding: 0 var(--mkt-space-4); border-radius: var(--mkt-radius); border: 1px solid var(--lamp); background: var(--lamp); color: var(--soot) !important; font: inherit; font-size: var(--mkt-text); text-decoration: none; }
+.mkt-button {
+  min-height: var(--mkt-target);
+  min-width: var(--mkt-target);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--mkt-space-6);
+  border-radius: var(--mkt-radius);
+  border: 1px solid var(--blood);
+  background: var(--blood);
+  color: var(--bone) !important;
+  font: inherit;
+  font-size: var(--mkt-text);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+}
 @media (min-width: 900px) { .mkt-nav { order: 0; width: auto; flex: 1; justify-content: center; } }
 
 .mkt-main { flex: 1; width: 100%; max-width: var(--mkt-page); margin: 0 auto; padding: var(--mkt-space-4) var(--mkt-space-4) var(--mkt-space-12); }
 
-.mkt-foot { border-top: 1px solid var(--ink-line); padding: var(--mkt-space-6) var(--mkt-space-4); display: flex; flex-direction: column; gap: var(--mkt-space-3); max-width: var(--mkt-page); width: 100%; margin: 0 auto; font-family: "Gentium Plus", Georgia, serif; color: var(--bone); line-height: 1.5; }
+.mkt-foot { position: relative; z-index: 45; border-top: 1px solid var(--ink-line); padding: var(--mkt-space-8) var(--mkt-space-4); display: grid; grid-template-columns: 100%; gap: var(--mkt-space-4); max-width: var(--mkt-page); width: 100%; margin: 0 auto; font-family: "Gentium Plus", Georgia, serif; color: var(--bone); line-height: 1.5; }
+@media (min-width: 900px) {
+  .mkt-foot { grid-template-columns: 1fr 1fr; align-items: start; gap: var(--mkt-space-3) var(--mkt-space-8); }
+  .mkt-foot::before { grid-column: 1 / -1; }
+  .mkt-foot .pub-form { grid-row: span 3; }
+}
 .mkt-foot *, .mkt-foot *::before, .mkt-foot *::after { box-sizing: border-box; }
 .mkt-foot a { color: var(--lamp-hot); }
 .mkt-foot .mkt-link { color: var(--bone) !important; }
@@ -73,11 +111,11 @@
    only, and a bare mention in a comment made its observer rewrite the stylesheet forever.) */
 .mkt-hero {
   --mkt-vh: 100vh;
-  --mkt-head: 12.5rem;
-  --mkt-hero-min: 20rem;
+  --mkt-head: 15.5rem;
+  --mkt-hero-min: 16rem;
   --mkt-aperture: 9rem;
   --mkt-breath: 1;
-  --mkt-hero-title: 2.25rem;
+  --mkt-hero-title: 1.875rem;
   --mkt-note: 0.8125rem;
   --mkt-hint-size: 1.125rem;
 }
@@ -89,47 +127,72 @@
 }
 @media (min-width: 900px) {
   .mkt-hero {
-    --mkt-aperture: 15rem;
-    --mkt-head: 5.5rem;
-    --mkt-hero-title: 3rem;
+    --mkt-aperture: 22rem;
+    --mkt-head: 5.75rem;
+    --mkt-hero-title: 4.75rem;
   }
 }
 
-.mkt-hero { display: flex; flex-direction: column; gap: var(--mkt-space-3); height: calc(var(--mkt-vh) - var(--mkt-head)); min-height: var(--mkt-hero-min); }
-.mkt-hero-plate { position: relative; flex: 1 1 0; min-height: 0; margin: 0; overflow: hidden; border-radius: var(--mkt-radius); background: var(--soot-2); border: 1px solid var(--ink-line); }
-.mkt-hero-stage { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; cursor: grab; background: var(--soot); }
+.mkt-hero { position: relative; display: flex; flex-direction: column; gap: var(--mkt-space-3); height: calc(var(--mkt-vh) - var(--mkt-head)); min-height: var(--mkt-hero-min); }
+.mkt-hero-plate { position: relative; flex: 1 1 0; min-height: 0; margin: 0; overflow: hidden; border-radius: var(--mkt-radius); background: var(--soot); border: 1px solid var(--ink-line); }
+.mkt-hero-plate::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; background: var(--mkt-hero-sink); }
+.mkt-hero-stage { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; cursor: crosshair; background: var(--soot); }
 .mkt-hero-stage[data-live="true"] { touch-action: none; }
 .mkt-hero-stage[data-live="false"] { cursor: default; }
 .mkt-hero-stage:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: -2px; }
 .mkt-hero-dark, .mkt-hero-lit { position: absolute; inset: 0; pointer-events: none; }
-.mkt-hero-dark { opacity: 0.22; }
+.mkt-hero-dark { opacity: 0.54; filter: contrast(1.12); }
 .mkt-hero-lit {
-  filter: brightness(var(--mkt-breath));
-  -webkit-mask-image: radial-gradient(circle var(--mkt-aperture) at var(--lx) var(--ly), var(--soot) 0, var(--soot) 55%, transparent 100%);
-  mask-image: radial-gradient(circle var(--mkt-aperture) at var(--lx) var(--ly), var(--soot) 0, var(--soot) 55%, transparent 100%);
+  filter: contrast(1.16) brightness(calc(1.15 * var(--mkt-breath))) saturate(0.92);
+  -webkit-mask-image: radial-gradient(circle var(--mkt-aperture) at var(--lx) var(--ly), var(--soot) 0, var(--soot) 58%, transparent 100%);
+  mask-image: radial-gradient(circle var(--mkt-aperture) at var(--lx) var(--ly), var(--soot) 0, var(--soot) 58%, transparent 100%);
 }
 .mkt-hero-stage picture { position: absolute; inset: 0; display: block; }
-.mkt-hero-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; user-select: none; -webkit-user-drag: none; }
+.mkt-hero-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; user-select: none; -webkit-user-drag: none; }
 /* The creature is the lair scene's own cutout, drawn only inside the lit (masked) layer and dimmed as the reader dims it (R4 N1). */
-.mkt-hero-creature img { filter: brightness(0.5) saturate(0.7); }
+.mkt-hero-creature img { filter: brightness(0.55) saturate(0.72) contrast(1.15); }
 
 .mkt-hero-label { position: absolute; left: var(--mkt-space-2); bottom: var(--mkt-space-2); margin: 0; padding: var(--mkt-space-1) var(--mkt-space-2); border-radius: var(--mkt-radius); background: var(--soot); color: var(--bone); font-size: var(--mkt-small); line-height: 1.3; pointer-events: none; }
-.mkt-hero-hint { position: absolute; left: 0; right: 0; bottom: var(--mkt-space-12); margin: 0; text-align: center; color: var(--bone); font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--mkt-hint-size); pointer-events: none; }
+.mkt-hero-hint { position: absolute; left: 0; right: 0; top: var(--mkt-space-8); z-index: 6; margin: 0; text-align: center; color: var(--lamp-hot); font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: var(--mkt-hint-size); letter-spacing: 0.06em; pointer-events: none; }
 .mkt-hero-hint[hidden] { display: none; }
-.mkt-hero-tools { position: absolute; top: var(--mkt-space-2); left: var(--mkt-space-2); right: var(--mkt-space-2); display: flex; justify-content: space-between; gap: var(--mkt-space-2); pointer-events: none; }
-.mkt-hero-tools > * { pointer-events: auto; }
+.mkt-hero-tools { position: absolute; top: var(--mkt-space-3); left: var(--mkt-space-3); right: var(--mkt-space-3); z-index: 8; display: flex; justify-content: space-between; gap: var(--mkt-space-2); pointer-events: none; }
+.mkt-hero-tools > * { pointer-events: auto; opacity: 0.82; }
+.mkt-hero-tools > *:hover { opacity: 1; }
 .mkt-hero-tools > :only-child { margin-left: auto; }
 
-.mkt-ghost { min-height: var(--mkt-target); min-width: var(--mkt-target); display: inline-flex; align-items: center; justify-content: center; padding: 0 var(--mkt-space-4); border-radius: var(--mkt-radius); border: 1px solid var(--ochre); background: var(--soot); color: var(--bone); font: inherit; font-size: var(--mkt-small); cursor: pointer; }
-.mkt-ghost[aria-pressed="true"] { background: var(--lamp); color: var(--soot); border-color: var(--lamp); }
-.mkt-ghost:disabled { cursor: default; color: var(--bone-dim); }
-.mkt-ghost[aria-pressed="true"]:disabled { color: var(--soot); }
+.mkt-ghost { min-height: var(--mkt-target); min-width: var(--mkt-target); display: inline-flex; align-items: center; justify-content: center; padding: 0 var(--mkt-space-4); border-radius: var(--mkt-radius); border: 1px solid var(--ink-line); background: var(--soot-2); color: var(--bone); font: inherit; font-size: var(--mkt-small); cursor: pointer; transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease; }
+.mkt-ghost:hover { border-color: var(--blood-text); color: var(--bone); }
+.mkt-ghost[aria-pressed="true"] { background: var(--blood); color: var(--bone); border-color: var(--blood); }
+.mkt-ghost:disabled { cursor: default; color: var(--bone-dim); opacity: 0.55; }
+.mkt-ghost[aria-pressed="true"]:disabled { color: var(--bone); }
 
 .mkt-hero-copy { display: flex; flex-direction: column; gap: var(--mkt-space-2); }
-.mkt-hero-copy h1 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--mkt-hero-title); line-height: 1.05; font-weight: 600; }
-.mkt-hero-sentence { margin: 0; font-size: var(--mkt-lede); max-width: var(--mkt-measure); }
-.mkt-hero-actions { display: flex; flex-wrap: wrap; gap: var(--mkt-space-2); }
+.mkt-hero-copy h1 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--mkt-hero-title); line-height: 0.96; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bone); }
+.mkt-hero-sentence { margin: 0; font-size: var(--mkt-text); font-style: italic; color: var(--bone); max-width: var(--mkt-measure); }
+@media (min-width: 900px) { .mkt-hero-sentence { font-size: var(--mkt-lede); } }
+.mkt-hero-actions { display: flex; flex-wrap: wrap; gap: var(--mkt-space-3); margin-top: var(--mkt-space-1); }
 .mkt-hero-notes, .mkt-hero-calmwhy { margin: 0; color: var(--bone-dim); font-size: var(--mkt-note); line-height: 1.35; max-width: var(--mkt-measure); }
+
+@media (min-width: 900px) {
+  .mkt-hero-copy {
+    position: absolute;
+    left: var(--mkt-hero-pad);
+    right: var(--mkt-hero-pad);
+    bottom: var(--mkt-hero-pad);
+    z-index: 8;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: end;
+    gap: var(--mkt-space-2) var(--mkt-space-8);
+    pointer-events: none;
+  }
+  .mkt-hero-copy > * { pointer-events: auto; }
+  .mkt-hero-copy h1 { grid-column: 1; grid-row: 1; }
+  .mkt-hero-sentence { grid-column: 1; grid-row: 2; }
+  .mkt-hero-actions { grid-column: 2; grid-row: 1 / span 2; justify-content: flex-end; align-self: end; margin-top: 0; }
+  .mkt-hero-notes { grid-column: 1 / -1; grid-row: 3; margin-top: var(--mkt-space-2); }
+  .mkt-hero-calmwhy { grid-column: 1 / -1; grid-row: 4; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .mkt-hero-hint { display: none; }
@@ -142,6 +205,132 @@
   .mkt-hero-lit { filter: none; }
   .mkt *, .mkt *::before, .mkt *::after { animation: none !important; transition: none !important; }
   .mkt-preview-plate picture { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* Home without a header bar (owner ruling 27 Nov 2026, docs/spec-issues.md "Home without a header bar"; NightHead.tsx,
+   tests/e2e/home-night-head.spec.ts). The storyteller's call and one sentence sit over the top of the hero plate, the eyes in its top
+   right corner. Order of arrival: the words (from --mkt-night-say-at), then the eyes. Every reveal
+   starts from its final state, so Reduced Motion (the rule near the top of this file removes all animation) shows everything at once.
+   The eyes blink only while the hero is live (Calm, Gentle and Reduced Motion keep #hero-stage at data-live="false"). */
+.mkt[data-head="own"] {
+  --mkt-night-pad: var(--mkt-space-3);
+  --mkt-half: 50%;
+  --mkt-night-round: 50%;
+  --mkt-night-rule: 1px;
+  --mkt-night-eyes-w: 4.5rem;
+  --mkt-night-eyes-h: 3rem;
+  --mkt-night-eye-w: 0.5rem;
+  --mkt-night-eye-h: 0.25rem;
+  --mkt-night-eye-top: calc(50% - 0.125rem);
+  --mkt-night-eye-gap: 0.875rem;
+  --mkt-night-call: 0.8125rem;
+  --mkt-night-say: 1.0625rem;
+  --mkt-night-say-w: 34rem;
+  --mkt-night-sheet-link: 1.875rem;
+  --mkt-night-sheet-row: 3.25rem;
+  --mkt-night-sheet-top: 6rem;
+  --mkt-night-say-at: 1.1s;
+  --mkt-night-eyes-at: 0.2s;
+  --mkt-night-cue-at: 1.4s;
+  --mkt-night-wait-1: 20s;
+  --mkt-night-wait-2: 34s;
+  --mkt-night-icon: 1rem;
+  --mkt-w1-x: 22%;
+  --mkt-w1-y: 30vh;
+  --mkt-w2-x: 58%;
+  --mkt-w2-y: 38vh;
+  --mkt-night-sink: linear-gradient(to bottom, rgba(3, 3, 4, 0.86), rgba(3, 3, 4, 0.4) 42%, transparent 62%);
+  --mkt-night-ink: 0 1px 8px rgba(3, 3, 4, 0.95);
+  --mkt-night-flame: 0 0 18px rgba(226, 154, 79, 0.45);
+  --mkt-night-ember: 0 0 22px rgba(166, 30, 23, 0.9);
+  --mkt-eye-core: radial-gradient(circle, var(--lamp-hot), var(--blood-text));
+  --mkt-eye-glow: 0 0 5px 2px rgba(224, 88, 76, 0.85), 0 0 20px 7px rgba(166, 30, 23, 0.5);
+  --mkt-night-sheet-bg: radial-gradient(circle at calc(100% - 4rem) 3rem, rgba(90, 14, 10, 0.35), rgba(3, 3, 4, 0.95) 30%, rgba(3, 3, 4, 0.985));
+}
+.mkt-sr { position: absolute; width: var(--mkt-night-rule); height: var(--mkt-night-rule); margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.mkt[data-head="own"] .mkt-main { position: relative; }
+.mkt[data-head="own"] .mkt-hero { --mkt-head: var(--mkt-space-8); }
+.mkt[data-head="own"] .mkt-hero-plate::before { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: var(--mkt-night-sink); }
+.mkt[data-head="own"] .mkt-hero-tools { top: auto; bottom: var(--mkt-space-2); flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0 var(--mkt-space-3); }
+.mkt[data-head="own"] .mkt-hero-tools > * { opacity: 1; }
+.mkt[data-head="own"] .mkt-hero-tools > :last-child:not(:only-child) { margin-left: auto; }
+/* One quiet row: words with a thin rule under them, not boxes. A pressed switch gets a heavier rule (never colour alone). */
+.mkt[data-head="own"] .mkt-hero-tools .mkt-ghost { padding: 0 var(--mkt-space-2); border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: transparent; color: var(--ash); text-shadow: var(--mkt-night-ink); }
+.mkt[data-head="own"] .mkt-hero-tools .mkt-ghost:hover { color: var(--bone); border-bottom-color: var(--blood-text); }
+.mkt[data-head="own"] .mkt-hero-tools .mkt-ghost[aria-pressed="true"] { background: transparent; color: var(--bone); border-bottom: 2px solid var(--blood-text); }
+.mkt[data-head="own"] .mkt-hero-tools .mkt-ghost:disabled { color: var(--ash); opacity: 1; }
+.mkt-flame {
+  --mkt-flame-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='20 4 24 30'%3E%3Cpath d='M32 6c5 8 8 12 8 18a8 8 0 0 1-16 0c0-4 2-6 4-9 0 3 1 4 3 4-1-5-1-9 1-13z'/%3E%3C/svg%3E");
+  display: inline-block; width: var(--mkt-night-icon); height: var(--mkt-night-icon); margin-right: var(--mkt-space-2); background: var(--lamp-hot); flex: none;
+  -webkit-mask: var(--mkt-flame-shape) center / contain no-repeat; mask: var(--mkt-flame-shape) center / contain no-repeat;
+}
+.mkt[data-head="own"] .mkt-hero-hint { top: auto; bottom: calc(var(--mkt-target) + var(--mkt-target) + var(--mkt-space-6)); }
+
+.mkt-night { position: absolute; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; }
+.mkt-night-inner { position: relative; width: 100%; max-width: var(--mkt-page); margin: 0 auto; padding: calc(var(--mkt-space-4) + var(--mkt-night-pad)) calc(var(--mkt-space-4) + var(--mkt-night-pad)) 0; }
+.mkt-night-say { margin: 0 calc(var(--mkt-night-eyes-w) + var(--mkt-space-2)) 0 0; color: var(--bone); font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: var(--mkt-night-say); line-height: 1.7; text-shadow: var(--mkt-night-ink); }
+.mkt-night-call { display: block; margin: 0 0 var(--mkt-space-1); font-style: normal; font-size: var(--mkt-night-call); line-height: 1.6; letter-spacing: 0.16em; white-space: nowrap; text-transform: uppercase; color: var(--lamp-hot); text-shadow: var(--mkt-night-flame); animation: mkt-night-in 1400ms ease backwards; animation-delay: var(--mkt-night-say-at); }
+@keyframes mkt-night-in { from { opacity: 0; } }
+
+.mkt-eyes { position: absolute; top: calc(var(--mkt-space-4) + var(--mkt-space-2)); right: calc(var(--mkt-space-4) + var(--mkt-space-2)); pointer-events: auto; }
+.mkt-eyes-summary { position: relative; z-index: 2; display: block; width: var(--mkt-night-eyes-w); height: var(--mkt-night-eyes-h); list-style: none; cursor: pointer; animation: mkt-night-in 1200ms ease backwards; animation-delay: var(--mkt-night-eyes-at); }
+.mkt-eyes-summary::-webkit-details-marker { display: none; }
+.mkt-eyes-summary:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; animation: none; }
+.mkt-eyes-pair { position: absolute; inset: 0; transition: transform 500ms ease-out; }
+.mkt-eye { position: absolute; top: var(--mkt-night-eye-top); width: var(--mkt-night-eye-w); height: var(--mkt-night-eye-h); border-radius: var(--mkt-night-round); background: var(--mkt-eye-core); box-shadow: var(--mkt-eye-glow); }
+.mkt-eye:first-child { left: calc(var(--mkt-half) - var(--mkt-night-eye-gap)); }
+.mkt-eye:last-child { left: calc(var(--mkt-half) + var(--mkt-night-eye-gap) - var(--mkt-night-eye-w)); }
+.mkt[data-head="own"]:has(#hero-stage[data-live="true"]) .mkt-eye { animation: mkt-night-blink 7300ms infinite; }
+@keyframes mkt-night-blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+/* The cue under the eyes (owner, 28 Nov 2026, review O-2): "Pages" while shut, "Close" while open, so a judge knows the eyes are a menu. */
+.mkt-eyes-cue { position: absolute; top: var(--mkt-night-eyes-h); right: 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: var(--mkt-night-call); letter-spacing: 0.1em; color: var(--ash); text-shadow: var(--mkt-night-ink); pointer-events: none; }
+.mkt-eyes-cue { animation: mkt-cue-in 1ms linear var(--mkt-night-cue-at) backwards; }
+@keyframes mkt-cue-in { from { visibility: hidden; } } /* hidden until the eyes have finished opening: never read mid-fade */
+.mkt-eyes[open] .mkt-eyes-cue { font-size: 0; }
+.mkt-eyes[open] .mkt-eyes-cue::after { content: "Close"; font-size: var(--mkt-night-call); }
+.mkt-eyes-summary:hover .mkt-eyes-cue, .mkt-eyes-summary:focus-visible .mkt-eyes-cue { color: var(--bone); }
+
+.mkt-eyes-sheet { position: fixed; inset: 0; z-index: 1; overflow-y: auto; padding: var(--mkt-night-sheet-top) calc(var(--mkt-space-8) + var(--mkt-space-2)) var(--mkt-space-8) var(--mkt-space-4); background: var(--mkt-night-sheet-bg); animation: mkt-night-in 600ms ease; }
+.mkt-eyes-sheet ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-end; }
+.mkt-eyes-sheet li { animation: mkt-night-whisper 900ms ease backwards; }
+.mkt-eyes-sheet li:nth-child(1) { animation-delay: 200ms; }
+.mkt-eyes-sheet li:nth-child(2) { animation-delay: 550ms; margin-right: var(--mkt-space-12); }
+.mkt-eyes-sheet li:nth-child(3) { animation-delay: 900ms; margin-right: var(--mkt-space-4); }
+.mkt-eyes-sheet li:nth-child(4) { animation-delay: 1250ms; margin-right: calc(var(--mkt-space-12) + var(--mkt-space-8)); }
+.mkt-eyes-sheet li:nth-child(5) { animation-delay: 1600ms; margin-right: var(--mkt-space-8); }
+@keyframes mkt-night-whisper { from { opacity: 0; filter: blur(6px); transform: translateY(-6px); } }
+.mkt-eyes-sheet a { display: inline-flex; align-items: center; min-height: var(--mkt-night-sheet-row); font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: var(--mkt-night-sheet-link); letter-spacing: 0.04em; color: var(--ash) !important; text-decoration: none; transition: color 300ms ease, text-shadow 300ms ease; }
+.mkt-eyes-sheet a:hover, .mkt-eyes-sheet a:focus-visible { color: var(--blood-text) !important; text-shadow: var(--mkt-night-ember); }
+
+/* The eyes shut while the lamp is on them (night-watch.ts toggles is-shut; they stay where they are, they are the menu). */
+.mkt-eyes-summary { transition: filter 300ms ease; }
+.mkt-eyes.is-shut .mkt-eyes-summary { filter: opacity(0.25); }
+
+/* Two more pairs wait in the dark. Armed by CSS alone, only while the hero is live: after a while with no input the second pair opens,
+   then the third. night-watch.ts takes is-wait off at any movement (they shut) and puts it back 1.5 s after the last one, which
+   restarts the wait. A pair the lamp comes near shuts (is-shut) and opens elsewhere. They are decorative and never take a tap. */
+.mkt-watchers { position: absolute; inset: 0; pointer-events: none; }
+.mkt-watch {
+  --mkt-wx: var(--mkt-w1-x);
+  --mkt-wy: var(--mkt-w1-y);
+  position: absolute; left: var(--mkt-wx); top: var(--mkt-wy); width: var(--mkt-night-eyes-w); height: var(--mkt-night-eyes-h); opacity: 0; pointer-events: none; transition: filter 300ms ease, transform 300ms ease;
+}
+.mkt-watch[data-w="2"] { --mkt-wx: var(--mkt-w2-x); --mkt-wy: var(--mkt-w2-y); }
+.mkt-watch.is-shut { filter: opacity(0); transform: scaleY(0.1); }
+.mkt[data-head="own"]:has(#hero-stage[data-live="true"]) .mkt-watchers.is-wait .mkt-watch { animation: mkt-night-watch 1600ms ease forwards; animation-delay: var(--mkt-night-wait-1); }
+.mkt[data-head="own"]:has(#hero-stage[data-live="true"]) .mkt-watchers.is-wait .mkt-watch[data-w="2"] { animation-delay: var(--mkt-night-wait-2); }
+@keyframes mkt-night-watch { from { opacity: 0; } to { opacity: 1; } }
+
+@media (min-width: 900px) {
+  .mkt[data-head="own"] { --mkt-night-pad: var(--mkt-hero-pad); --mkt-night-say: 1.375rem; --mkt-night-sheet-link: 2.375rem; }
+  .mkt-night-say { margin: 0; max-width: var(--mkt-night-say-w); }
+  .mkt-night-call { font-size: var(--mkt-small); letter-spacing: 0.3em; }
+  .mkt[data-head="own"] .mkt-hero-tools { left: auto; justify-content: flex-end; }
+  .mkt[data-head="own"] .mkt-hero-tools > :last-child:not(:only-child) { margin-left: 0; }
+  .mkt[data-head="own"] .mkt-hero-copy { bottom: calc(var(--mkt-hero-pad) + var(--mkt-target)); }
+  .mkt[data-head="own"] .mkt-hero-hint { top: var(--mkt-space-8); bottom: auto; }
+  .mkt-eyes-sheet { padding: var(--mkt-night-sheet-top) calc(var(--mkt-space-12) + var(--mkt-space-6)) var(--mkt-space-8) var(--mkt-space-4); }
 }
 
 /* The trailer (MKT 5.4; MKT-R3.5, R3.6, R17.2). A poster first; the stage is drawn by TrailerStage only after a press. The live cut lights
@@ -201,8 +390,8 @@
 
 /* Home sections, tale preview, /tales list, how it's made and FAQ (MKT 6.1 to 6.6). One column at 360; steps, /tales cards and tiers are a two-column grid from 900, and the home tale rail stays a scrolling row. Images never exceed their box.
    The preview classes are also used on the tale page, outside .mkt, so they carry their own colours. */
-.mkt-section { display: flex; flex-direction: column; gap: var(--mkt-space-3); padding: var(--mkt-space-6) 0; border-top: 1px solid var(--ink-line); }
-.mkt-section h1, .mkt-section h2, .mkt-article h1, .mkt-article h2 { font-family: "Cormorant Garamond", Georgia, serif; margin: 0; font-weight: 600; }
+.mkt-section { display: flex; flex-direction: column; gap: var(--mkt-space-4); padding: var(--mkt-space-8) 0; border-top: 1px solid var(--ink-line); }
+.mkt-section h1, .mkt-section h2, .mkt-article h1, .mkt-article h2 { font-family: "Cormorant Garamond", Georgia, serif; margin: 0; font-weight: 600; letter-spacing: 0.04em; }
 .mkt-section h2, .mkt-article h2 { font-size: var(--mkt-h2); }
 .mkt-section h1, .mkt-article h1 { font-size: var(--mkt-h1); }
 .mkt-section p, .mkt-article p { margin: 0; max-width: var(--mkt-measure); }
@@ -260,11 +449,17 @@ html[data-fright="gentle"] .mkt-preview-plate picture { animation: none; -webkit
 
 /* Each home section is at most one phone screen tall (MKT-R2.7): on a narrow screen a list of steps, cards or tiers is a rail that scrolls
    inside its own box, so the page itself never scrolls sideways. From 900 px the same lists are a grid. */
-.mkt-rail { display: flex; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; gap: var(--mkt-space-3); padding-bottom: var(--mkt-space-2); }
+.mkt-rail { display: flex; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; gap: var(--mkt-space-3); padding-bottom: var(--mkt-space-2); scrollbar-width: thin; scrollbar-color: var(--ink-line) transparent; }
 .mkt-rail > li { flex: 0 0 82%; scroll-snap-align: start; }
 .mkt-rail:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
-.mkt-rail .mkt-step-media img { max-height: var(--mkt-step-img); object-fit: cover; }
-.mkt-table-wrap { overflow-x: auto; max-width: 100%; }
+/* Scroll cue (reviewer 27 Nov): a lamp-lit glow on the edge that still has more cards, covered by the soot at the end it is scrolled to. */
+.mkt-rail { background: var(--mkt-rail-cue); }
+@media (min-width: 900px) { .mkt-rail { background: none; } }
+.mkt-rail .mkt-step-media { position: relative; }
+.mkt-rail .mkt-step-media picture { width: 100%; height: var(--mkt-step-img); aspect-ratio: 1376 / 768; }
+.mkt-rail .mkt-step-media img { width: 100%; height: 100%; max-height: var(--mkt-step-img); object-fit: cover; object-position: center top; }
+.mkt-rail .mkt-step-media figcaption { position: absolute; left: var(--mkt-space-2); bottom: var(--mkt-space-2); padding: var(--mkt-space-1) var(--mkt-space-2); background: var(--soot); border: 1px solid var(--ink-line); border-radius: var(--mkt-radius); color: var(--bone); font-size: var(--mkt-stamp); line-height: 1.2; }
+.mkt-table-wrap { overflow-x: auto; max-width: 100%; background: var(--mkt-rail-cue); } /* the same edge fade as the rails: it shows the table scrolls (review S-1) */
 .mkt-table { border-collapse: collapse; width: 100%; font-size: var(--mkt-small); }
 .mkt-table th, .mkt-table td { text-align: left; vertical-align: top; padding: var(--mkt-space-2) var(--mkt-space-3); border-bottom: 1px solid var(--ink-line); }
 .mkt-table th[scope="row"] { font-weight: 600; min-width: var(--mkt-label-col); }
@@ -300,16 +495,71 @@ html[data-fright="gentle"] .mkt-preview-plate picture { animation: none; -webkit
 .mkt-button {
   border-color: transparent;
   background-color: transparent;
+  color: var(--bone) !important;
   background-image:
-    linear-gradient(135deg, transparent var(--mkt-chip), var(--lamp) 0),
-    linear-gradient(-135deg, transparent var(--mkt-chip), var(--lamp) 0),
-    linear-gradient(45deg, transparent var(--mkt-chip), var(--lamp) 0),
-    linear-gradient(-45deg, transparent var(--mkt-chip), var(--lamp) 0);
+    linear-gradient(135deg, transparent var(--mkt-chip), var(--blood) 0),
+    linear-gradient(-135deg, transparent var(--mkt-chip), var(--blood) 0),
+    linear-gradient(45deg, transparent var(--mkt-chip), var(--blood) 0),
+    linear-gradient(-45deg, transparent var(--mkt-chip), var(--blood) 0);
   background-position: top left, top right, bottom left, bottom right;
   background-size: 51% 51%;
   background-repeat: no-repeat;
+  transition: filter 160ms ease, transform 140ms ease;
 }
+.mkt-button:hover { filter: brightness(1.16); }
+.mkt-button:active { transform: translateY(1px); }
 .mkt-button:focus-visible { outline: 2px solid var(--lamp-hot); outline-offset: 2px; }
+
+/* Blood & Ash hybrid visuals (26 Nov 2026): visual-first haunted doorways with active unhovered ember pulse,
+   compact hairline metadata, and deeper soot vignette while keeping D41 sigil, relief bands and folio stamps. */
+.mkt-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--mkt-space-1) var(--mkt-space-4); }
+.mkt-card > .mkt-ghost { margin-top: auto; align-self: flex-start; }
+#closing .mkt-button { align-self: flex-start; }
+.mkt-hero-plate { box-shadow: inset 0 0 0 1px var(--ink-line), inset 0 -48px 64px -24px var(--soot); }
+
+.mkt-door-card { padding: 0; overflow: hidden; background: var(--soot-2); border-color: var(--ink-line); transition: border-color 220ms ease, transform 220ms ease; }
+.mkt-door-card:hover { border-color: var(--blood-text); transform: translateY(-2px); }
+.mkt-door-card.is-coming { padding: var(--mkt-space-4); border-style: dashed; }
+.mkt-door-art { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: var(--soot); }
+.mkt-door-art picture, .mkt-door-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 420ms ease, filter 320ms ease; filter: brightness(0.76) contrast(1.06); }
+.mkt-door-card:hover .mkt-door-art img { transform: scale(1.04); filter: brightness(0.92) contrast(1.08); }
+.mkt-door-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--mkt-soot-fade);
+}
+@keyframes mkt-door-ember {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 0.78; }
+}
+.mkt-door-ember {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--mkt-door-eyes);
+  animation: mkt-door-ember 4.2s ease-in-out infinite;
+}
+.mkt-door-body { display: flex; flex-direction: column; gap: var(--mkt-space-1); padding: var(--mkt-space-2) var(--mkt-space-3) var(--mkt-space-3); }
+.mkt-door-body h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--mkt-lede); line-height: 1.15; }
+.mkt-door-credit { font-size: var(--mkt-stamp); }
+.mkt-door-notes { font-size: var(--mkt-stamp); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mkt-door-card .mkt-badges { gap: var(--mkt-space-1); }
+.mkt-door-card .mkt-badge { border: 0; border-right: 1px solid var(--ink-line); padding: 0 var(--mkt-space-2) 0 0; font-size: var(--mkt-stamp); color: var(--bone-dim); }
+.mkt-door-card .mkt-badge:last-child { border-right: 0; padding-right: 0; }
+.mkt-door-card .mkt-badge[data-fright] { color: var(--blood-text); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mkt-door-ember { animation: none; opacity: 0.45; }
+  .mkt-door-card:hover { transform: none; }
+  .mkt-door-card:hover .mkt-door-art img { transform: none; }
+}
+@media (prefers-reduced-data: reduce) {
+  .mkt-door-ember { animation: none; opacity: 0.35; }
+}
+html[data-reduced-motion="true"] .mkt-door-ember,
+html[data-fright="gentle"] .mkt-door-ember { animation: none; opacity: 0.2; }
 .mkt-preview-beat { border-left-color: var(--blood); position: relative; }
 .folio-stamp {
   align-self: flex-start;
@@ -346,3 +596,247 @@ html[data-fright="gentle"] .mkt-preview-plate picture { animation: none; -webkit
 .lamp-out { color: var(--bone-dim); }
 .lamp-out-ember { fill: var(--blood); }
 .mkt-not-found-links { display: flex; flex-wrap: wrap; gap: var(--mkt-space-3); }
+.mkt-not-found .mkt-button, .mkt-not-found .mkt-ghost { transition: none; }
+
+/* The home sections below the hero (owner, 28 Nov 2026): the header's pattern carried down the page. Nothing is boxed. Words sit in the dark,
+   a thread of ember divides one section from the next, plates are dim until the lamp (hover or focus) reaches them, and each of the trailer
+   and the closing call keeps one pair of eyes. Home only (data-head="own"); /shelf and the other pages keep their own layout. All of it is
+   CSS, so it adds no script to the first load. The eyes blink only while the hero lamp is live (never in Calm, Gentle or Reduced Motion),
+   and every plate is back to near full brightness for a visitor who asked for stillness. Tests: tests/e2e/home-dark-sections.spec.ts. */
+.mkt[data-head="own"] {
+  --mkt-dim: brightness(0.55) contrast(1.1) saturate(0.85);
+  --mkt-warm: brightness(1) contrast(1.05) saturate(1);
+  --mkt-still: brightness(0.9);
+  --mkt-thread: linear-gradient(to right, transparent, var(--blood) 30%, var(--lamp-hot) 50%, var(--blood) 70%, transparent);
+  --mkt-thread-h: 1px;
+  --mkt-thread-w: 14rem;
+  --mkt-section-pad: 4.5rem;
+  --mkt-whisper: 0.8125rem;
+  --mkt-fade-art: linear-gradient(to bottom, var(--soot) 0%, transparent 22%, transparent 55%, var(--soot) 100%);
+  --mkt-fade-edge: radial-gradient(ellipse at center, transparent 48%, var(--soot) 100%);
+  --mkt-ember-line: 2px;
+  --mkt-eye-a-x: 14%;
+  --mkt-eye-a-y: 14%;
+  --mkt-eye-gap: 1.75rem;
+  --mkt-eye-wait: 600ms;
+}
+.mkt[data-head="own"] .mkt-section { position: relative; align-items: flex-start; border-top: 0; padding: var(--mkt-section-pad) 0 var(--mkt-space-6); }
+.mkt[data-head="own"] .mkt-section > .mkt-rail { align-self: stretch; min-width: 0; max-width: 100%; }
+.mkt[data-head="own"] .mkt-section::before { content: ""; position: absolute; top: 0; left: 0; width: var(--mkt-thread-w); height: var(--mkt-thread-h); background: var(--mkt-thread); opacity: 0.8; }
+.mkt[data-head="own"] .mkt-section h2 { font-style: italic; font-weight: 500; color: var(--bone); }
+.mkt[data-head="own"] .mkt-section-head { flex-direction: column; align-items: flex-start; gap: var(--mkt-space-1); }
+.mkt[data-head="own"] .mkt-section-head .mkt-muted { color: var(--ash); font-size: var(--mkt-whisper); letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* Eyes: two ember points, no face. Only on the trailer's poster and above the closing call, and never over text a visitor must read. */
+.mkt[data-head="own"] .mkt-trailer-frame::before,
+.mkt[data-head="own"] .mkt-trailer-frame::after,
+.mkt[data-head="own"] #closing::before,
+.mkt[data-head="own"] #closing::after { content: ""; position: absolute; z-index: 5; width: var(--mkt-night-eye-w); height: var(--mkt-night-eye-h); border-radius: var(--mkt-night-round); background: var(--mkt-eye-core); box-shadow: var(--mkt-eye-glow); pointer-events: none; animation: none; transition: transform var(--mkt-eye-wait) ease; }
+.mkt[data-head="own"] .mkt-trailer-frame:not([data-state="poster"])::before,
+.mkt[data-head="own"] .mkt-trailer-frame:not([data-state="poster"])::after { display: none; }
+.mkt[data-head="own"] .mkt-trailer-frame::before { top: var(--mkt-eye-a-y); right: calc(var(--mkt-eye-a-x) + var(--mkt-eye-gap)); }
+.mkt[data-head="own"] .mkt-trailer-frame::after { top: var(--mkt-eye-a-y); right: var(--mkt-eye-a-x); }
+.mkt[data-head="own"] #closing::before { top: var(--mkt-space-6); left: calc(var(--mkt-half) - var(--mkt-eye-gap)); max-width: none; height: var(--mkt-night-eye-h); }
+.mkt[data-head="own"] #closing::after { top: var(--mkt-space-6); left: var(--mkt-half); }
+.mkt[data-head="own"]:has(#hero-stage[data-live="true"]) .mkt-trailer-frame::before,
+.mkt[data-head="own"]:has(#hero-stage[data-live="true"]) .mkt-trailer-frame::after,
+.mkt[data-head="own"]:has(#hero-stage[data-live="true"]) #closing::before,
+.mkt[data-head="own"]:has(#hero-stage[data-live="true"]) #closing::after { animation: mkt-night-blink 7300ms infinite; }
+.mkt[data-head="own"] .mkt-trailer-frame:hover::before, .mkt[data-head="own"] .mkt-trailer-frame:hover::after,
+.mkt[data-head="own"] #closing:hover::before, .mkt[data-head="own"] #closing:hover::after { transform: scaleY(0.08); }
+
+/* Trailer: no frame, a plate in the dark that fades at its edges. Controls become words with a rule, like the hero's row. */
+.mkt[data-head="own"] .mkt-trailer { padding: var(--mkt-section-pad) 0 var(--mkt-space-6); position: relative; }
+.mkt[data-head="own"] .mkt-trailer h2 { font-style: italic; font-weight: 500; }
+.mkt[data-head="own"] .mkt-trailer-frame { border: 0; border-radius: 0; background: transparent; }
+.mkt[data-head="own"] .mkt-trailer-poster::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--mkt-fade-edge); }
+.mkt[data-head="own"] .mkt-trailer-notes, .mkt[data-head="own"] .mkt-trailer-calmwhy, .mkt[data-head="own"] .mkt-trailer-voice { color: var(--ash); font-size: var(--mkt-small); letter-spacing: 0.02em; }
+.mkt[data-head="own"] .mkt-trailer-actions .mkt-ghost { padding: 0 var(--mkt-space-2); border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: transparent; color: var(--ash); }
+.mkt[data-head="own"] .mkt-trailer-actions .mkt-ghost:hover { color: var(--bone); border-bottom-color: var(--blood-text); }
+.mkt[data-head="own"] .mkt-trailer-actions .mkt-ghost[aria-pressed="true"] { background: transparent; color: var(--bone); border-bottom: var(--mkt-ember-line) solid var(--blood-text); }
+.mkt[data-head="own"] .mkt-trailer-transcript summary { color: var(--ash); font-size: var(--mkt-whisper); }
+
+/* How it works: four plates in the dark, lit under the lamp. */
+.mkt[data-head="own"] .mkt-step-media picture { position: relative; filter: var(--mkt-dim); transition: filter 700ms ease; }
+.mkt[data-head="own"] .mkt-step:hover .mkt-step-media picture, .mkt[data-head="own"] .mkt-step:focus-within .mkt-step-media picture { filter: var(--mkt-warm); }
+.mkt[data-head="own"] .mkt-step-media picture::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--mkt-fade-art); }
+.mkt[data-head="own"] .mkt-rail .mkt-step-media figcaption { position: static; padding: var(--mkt-space-1) 0 0; background: transparent; border: 0; color: var(--ash); font-size: var(--mkt-small); }
+/* The notes lines carry the content warnings, so they are the brightest small text on the page: ash on soot, 15 px, over the plate with an ink shadow. */
+.mkt[data-head="own"] .mkt-hero-notes, .mkt[data-head="own"] .mkt-trailer-notes, .mkt[data-head="own"] .mkt-door-notes { color: var(--ash); font-size: var(--mkt-small); line-height: 1.4; text-shadow: var(--mkt-night-ink); }
+.mkt[data-head="own"] .mkt-step h3 { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; }
+.mkt[data-head="own"] .mkt-step-n { color: var(--blood-text); letter-spacing: 0.12em; text-transform: uppercase; font-size: var(--mkt-whisper); }
+.mkt[data-head="own"] .mkt-step p { color: var(--bone-dim); }
+
+/* The tales: plates fade into the dark; the card is a plate and a name, not a box. A Full Dark tale carries a thread of ember under its plate. */
+.mkt[data-head="own"] .mkt-card { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.mkt[data-head="own"] .mkt-door-card:hover { transform: none; }
+.mkt[data-head="own"] .mkt-door-card.is-coming { padding: 0; border: 0; opacity: 0.7; }
+.mkt[data-head="own"] .mkt-door-art::after { background: var(--mkt-fade-art); }
+.mkt[data-head="own"] .mkt-door-card[data-level="Full Dark"] .mkt-door-art::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: var(--mkt-ember-line); background: var(--mkt-thread); }
+.mkt[data-head="own"] .mkt-door-body { padding: var(--mkt-space-2) 0 var(--mkt-space-3); }
+.mkt[data-head="own"] .mkt-door-body h3 { font-style: italic; font-weight: 500; }
+.mkt[data-head="own"] .mkt-door-card .mkt-badges { text-transform: uppercase; letter-spacing: 0.1em; }
+.mkt[data-head="own"] .mkt-door-card .mkt-badge { font-size: var(--mkt-whisper); }
+
+/* What costs what: three quiet columns. Free is the one that is lit. */
+.mkt[data-head="own"] .mkt-card[data-tier] { gap: var(--mkt-space-3); padding: var(--mkt-space-3) 0 0; position: relative; }
+.mkt[data-head="own"] .mkt-card[data-tier]::before { content: ""; position: absolute; top: 0; left: 0; width: var(--mkt-space-12); height: var(--mkt-thread-h); background: var(--blood); }
+.mkt[data-head="own"] .mkt-card[data-tier] h3 { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; color: var(--bone); }
+.mkt[data-head="own"] .mkt-card[data-tier="free"] h3 { color: var(--lamp-hot); }
+.mkt[data-head="own"] .mkt-card[data-tier] p { color: var(--bone-dim); }
+.mkt[data-head="own"] .mkt-card[data-tier] .mkt-ghost { padding: 0 var(--mkt-space-2) 0 0; border: 0; border-bottom: 1px solid var(--blood); border-radius: 0; background: transparent; color: var(--bone); }
+
+/* The closing call: alone in the dark under a pair of eyes. */
+.mkt[data-head="own"] #closing { align-items: center; text-align: center; padding-top: calc(var(--mkt-section-pad) + var(--mkt-space-6)); padding-bottom: var(--mkt-section-pad); }
+.mkt[data-head="own"] #closing h2 { font-size: var(--mkt-h1); }
+.mkt[data-head="own"] #closing p { color: var(--bone-dim); }
+.mkt[data-head="own"] #closing .mkt-button { align-self: center; }
+
+@media (min-width: 900px) {
+  .mkt[data-head="own"] { --mkt-section-pad: 6.5rem; --mkt-eye-gap: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mkt[data-head="own"] .mkt-step-media picture { filter: var(--mkt-still); }
+}
+html[data-reduced-motion="true"] .mkt[data-head="own"] .mkt-step-media picture,
+html[data-fright="gentle"] .mkt[data-head="own"] .mkt-step-media picture { filter: var(--mkt-still); }
+
+/* Inner pages (everything but home) share the night head: the call top left, the eyes top right, the pages in the dark sheet. The head sits
+   over the top of the page, so main leaves room for it. There is no hero lamp here, so the eyes blink on their own, and the in-app Gentle
+   level and Reduced Motion hold them still (the media query is handled by the rule near the top of this file). Tests: tests/e2e/inner-pages-night-head.spec.ts. */
+.mkt[data-page="inner"] {
+  --mkt-page-top: 5.5rem;
+  --mkt-night-pad: 0px;
+}
+.mkt[data-page="inner"] .mkt-main { padding-top: var(--mkt-page-top); }
+.mkt[data-page="inner"] .mkt-eye { animation: mkt-night-blink 7300ms infinite; }
+html[data-reduced-motion="true"] .mkt[data-page="inner"] .mkt-eye,
+html[data-fright="gentle"] .mkt[data-page="inner"] .mkt-eye { animation: none; }
+@media (min-width: 900px) {
+  .mkt[data-page="inner"] { --mkt-page-top: 7.5rem; }
+}
+
+/* Inner page bodies: the home sections' pattern. Nothing boxed, a thread of ember at the top, italic headings. Done from here, over the
+   public pages' own rules (public-pages.css is left as it is). A form field keeps its border: it must look like a field. */
+.mkt[data-page="inner"] .mkt-article { position: relative; }
+.mkt[data-page="inner"] .mkt-article::before { content: ""; position: absolute; top: 0; left: 0; width: var(--mkt-thread-w); height: var(--mkt-thread-h); background: var(--mkt-thread); opacity: 0.8; }
+.mkt[data-page="inner"] .mkt-article h1, .mkt[data-page="inner"] .mkt-article h2 { font-style: italic; font-weight: 500; }
+.mkt[data-page="inner"] .mkt-article h1 { padding-top: var(--mkt-space-4); }
+.mkt[data-page="inner"] .mkt-article section > h2 { color: var(--bone); }
+.mkt[data-page="inner"] .mkt-faq section { gap: var(--mkt-space-2); padding: var(--mkt-space-2) 0 var(--mkt-space-4); }
+.mkt[data-page="inner"] .mkt-article p, .mkt[data-page="inner"] .mkt-article li { color: var(--bone); }
+.mkt[data-page="inner"] .mkt-table th { color: var(--ash); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: var(--mkt-whisper); }
+.mkt[data-page="inner"] .mkt-quote { background: transparent; }
+
+.mkt[data-page="inner"] .pub-card, .mkt[data-page="inner"] .pub-form { border: 0; background: transparent; box-shadow: none; padding-left: 0; padding-right: 0; position: relative; }
+.mkt[data-page="inner"] .pub-card::before, .mkt[data-page="inner"] .pub-form::before { content: ""; position: absolute; top: 0; left: 0; width: var(--mkt-space-12); height: var(--mkt-thread-h); background: var(--blood); }
+.mkt[data-page="inner"] .pub-card h3, .mkt[data-page="inner"] .pub-form h3, .mkt[data-page="inner"] .pub-form-title { font-style: italic; font-weight: 500; }
+.mkt[data-page="inner"] #free h2, .mkt[data-page="inner"] [data-tier="free"] h2 { color: var(--lamp-hot); }
+.mkt[data-page="inner"] .pub-note { border-left: 0; background: transparent; padding-left: 0; }
+@media (max-width: 899px) {
+  .mkt[data-page="inner"] {
+    --mkt-faq-q: 1.5rem;
+  }
+  .mkt[data-page="inner"] .mkt-faq h2 { font-size: var(--mkt-faq-q); line-height: 1.2; }
+}
+
+/* Wide screens (owner, 28 Nov 2026): How it's made and the FAQ put each heading beside its text instead of one narrow column with the
+   right half of the page empty. Text keeps a readable measure inside its column. */
+@media (min-width: 1100px) {
+  .mkt[data-page="inner"] {
+    --mkt-side: 22rem;
+    --mkt-measure-wide: 72ch;
+  }
+  .mkt[data-page="inner"] .mkt-article > section { display: grid; grid-template-columns: var(--mkt-side) minmax(0, 1fr); column-gap: var(--mkt-space-12); row-gap: var(--mkt-space-2); align-items: start; padding: var(--mkt-space-6) 0; border-top: 1px solid var(--ink-line); }
+  .mkt[data-page="inner"] .mkt-article > section > h2 { grid-column: 1; grid-row: 1; margin: 0; }
+  .mkt[data-page="inner"] .mkt-article > section > :not(h2) { grid-column: 2; max-width: var(--mkt-measure-wide); }
+  .mkt[data-page="inner"] .mkt-article > section > .mkt-table-wrap { max-width: none; }
+  .mkt[data-page="inner"] .mkt-faq h2 { font-size: var(--mkt-lede); line-height: 1.3; }
+}
+
+/* Pricing (owner, 28 Nov 2026): the Night Edition leads in the dark, the free tales and the Course Licence follow quietly. */
+.mkt[data-page="inner"] .pub-tier { padding-top: var(--mkt-space-6); }
+.mkt[data-page="inner"] .pub-tier.is-lead h2 { color: var(--lamp-hot); }
+.mkt[data-page="inner"] .pub-tier-call { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: var(--mkt-lede); color: var(--bone); }
+.mkt[data-page="inner"] .pub-tier:not(.is-lead) .pub-cards { gap: var(--mkt-space-3); }
+
+/* How it's made, one line's journey (owner, 28 Nov 2026). A numbered column with an ember thread down the left; each step shows the thing
+   large and its record small. The lamp step lights the plate with a still circle (no motion, so nothing for Reduced Motion to stop). */
+.mkt[data-page="inner"] {
+  --mkt-journey-rail: 1px;
+  --mkt-journey-dot: 9px;
+  --mkt-journey-indent: 2rem;
+  --mkt-journey-line: 1.25rem;
+  --mkt-journey-scan: 15rem;
+  --mkt-journey-thread: linear-gradient(to bottom, var(--blood), var(--lamp-hot) 50%, var(--blood));
+  --mkt-journey-lamp: radial-gradient(circle 32% at 44% 52%, var(--mkt-mask-ink) 0%, var(--mkt-mask-ink) 45%, transparent 100%);
+}
+.mkt[data-page="inner"] .mkt-article > .mkt-journey { display: flex; flex-direction: column; gap: var(--mkt-space-4); border-top: 0; padding: var(--mkt-space-8) 0; }
+.mkt-journey h2 { color: var(--lamp-hot); }
+.mkt-journey-lede { color: var(--bone-dim); }
+.mkt-journey-steps { list-style: none; margin: 0; padding: 0 0 0 var(--mkt-journey-indent); position: relative; display: flex; flex-direction: column; gap: var(--mkt-space-12); }
+.mkt-journey-steps::before { content: ""; position: absolute; top: var(--mkt-space-2); bottom: var(--mkt-space-2); left: var(--mkt-space-1); width: var(--mkt-journey-rail); background: var(--mkt-journey-thread); }
+.mkt-journey-steps > li { position: relative; display: flex; flex-direction: column; gap: var(--mkt-space-3); max-width: 100%; }
+.mkt-journey-steps > li::before { content: ""; position: absolute; top: var(--mkt-space-2); left: calc(var(--mkt-space-1) - var(--mkt-journey-indent) - var(--mkt-space-1)); width: var(--mkt-journey-dot); height: var(--mkt-journey-dot); border-radius: var(--mkt-night-round); background: var(--mkt-eye-core); box-shadow: var(--mkt-eye-glow); }
+.mkt-journey-n { margin: 0; color: var(--blood-text); font-size: var(--mkt-whisper); letter-spacing: 0.18em; text-transform: uppercase; }
+.mkt-journey-line { margin: 0; font-family: "Gentium Plus", Georgia, serif; font-size: var(--mkt-journey-line); line-height: 1.55; color: var(--bone); max-width: var(--mkt-measure); }
+.mkt-journey-line mark { background: transparent; color: var(--lamp-hot); border-bottom: 1px solid var(--blood-text); }
+.mkt-journey-record { margin: 0; color: var(--ash); font-size: var(--mkt-small); max-width: var(--mkt-measure); }
+.mkt-journey-scans { display: flex; flex-wrap: wrap; gap: var(--mkt-space-4); }
+.mkt-journey-scans figure { margin: 0; display: flex; flex-direction: column; gap: var(--mkt-space-1); width: var(--mkt-journey-scan); max-width: 100%; }
+.mkt-journey-scans img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; background: var(--soot); filter: sepia(0.25) brightness(0.85); }
+.mkt-journey-scans figcaption, .mkt-journey-plate figcaption { color: var(--ash); font-size: var(--mkt-small); }
+.mkt-journey-plate { margin: 0; display: flex; flex-direction: column; gap: var(--mkt-space-1); max-width: var(--mkt-measure); }
+.mkt-journey-plate picture { display: block; aspect-ratio: 1376 / 768; overflow: hidden; background: var(--soot); }
+.mkt-journey-plate img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8); }
+.mkt-journey-plate.is-lamp img { filter: brightness(1.1) contrast(1.1); -webkit-mask-image: var(--mkt-journey-lamp); mask-image: var(--mkt-journey-lamp); }
+@media (min-width: 1100px) {
+  .mkt[data-page="inner"] .mkt-article > .mkt-journey { display: flex; }
+  .mkt[data-page="inner"] .mkt-article > .mkt-journey > :not(h2) { max-width: none; }
+  .mkt-journey-steps > li { display: grid; grid-template-columns: var(--mkt-side) minmax(0, 1fr); column-gap: var(--mkt-space-12); row-gap: var(--mkt-space-2); }
+  .mkt-journey-steps > li > .mkt-journey-n { grid-column: 1; grid-row: 1; }
+  .mkt-journey-steps > li > :not(.mkt-journey-n) { grid-column: 2; }
+}
+
+/* FAQ (owner, 28 Nov 2026): three groups; each question opens in place under a thin ember rule. One pair of eyes by the scary question:
+   they blink like the header's and are still in Gentle and Reduced Motion (the rules above). */
+.mkt[data-page="inner"] .mkt-faq-list { display: flex; flex-direction: column; }
+.mkt[data-page="inner"] .mkt-faq details.mkt-faq-item { border: 0; border-bottom: 1px solid var(--ink-line); border-radius: 0; padding: 0; background: transparent; }
+.mkt[data-page="inner"] .mkt-faq details.mkt-faq-item summary { display: flex; align-items: center; gap: var(--mkt-space-3); min-height: var(--mkt-target); padding: var(--mkt-space-2) 0; cursor: pointer; list-style: none; }
+.mkt[data-page="inner"] .mkt-faq details.mkt-faq-item summary::-webkit-details-marker { display: none; }
+.mkt[data-page="inner"] .mkt-faq details.mkt-faq-item summary::after { content: "+"; margin-left: auto; color: var(--blood-text); font-size: var(--mkt-lede); }
+.mkt[data-page="inner"] .mkt-faq details.mkt-faq-item[open] summary::after { content: "\2212"; }
+.mkt[data-page="inner"] .mkt-faq details.mkt-faq-item summary:hover h3 { color: var(--lamp-hot); }
+.mkt[data-page="inner"] .mkt-faq h3 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: var(--mkt-lede); color: var(--bone); }
+.mkt[data-page="inner"] .mkt-faq details.mkt-faq-item p { padding: 0 0 var(--mkt-space-4); color: var(--bone); }
+.mkt[data-page="inner"] .mkt-faq h2 { color: var(--blood-text); font-size: var(--mkt-lede); letter-spacing: 0.04em; }
+.mkt-faq-eyes { position: relative; display: inline-block; flex: none; width: var(--mkt-night-eyes-w); height: var(--mkt-night-eyes-h); }
+
+/* Sources (owner, 28 Nov 2026): each launch card leads with its own first printed page, so the proof is in view; the Coming tales are one
+   compact line each. */
+.mkt[data-page="inner"] .pub-card-scan { margin: 0 0 var(--mkt-space-2); display: flex; flex-direction: column; gap: var(--mkt-space-1); width: var(--mkt-journey-scan); max-width: 100%; }
+/* The whole page, never a crop: where on the page the tale starts is not measured (its source box is a placeholder, UI-11). */
+.mkt[data-page="inner"] .pub-card-scan img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; background: var(--soot); filter: sepia(0.3) brightness(0.7); }
+.mkt[data-page="inner"] .pub-card-scan figcaption { color: var(--ash); font-size: var(--mkt-small); }
+.mkt[data-page="inner"] .pub-coming-line { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--mkt-space-2); }
+.mkt[data-page="inner"] .pub-coming-line li { color: var(--bone-dim); font-size: var(--mkt-small); line-height: 1.6; }
+.mkt[data-page="inner"] .pub-coming-line a { min-height: var(--mkt-target); display: inline-flex; align-items: center; }
+.mkt[data-page="inner"] .pub-coming-title { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: var(--mkt-lede); color: var(--bone); }
+
+/* Trailer shot 6 (owner check, 28 Nov 2026): the white page scan cut in at full brightness between dark shots and read as a glare. On the
+   home page it is warmed and dimmed like the How it's made scans; the page stays fully legible. */
+.mkt[data-head="own"] .mkt-trailer-capture img { filter: sepia(0.3) brightness(0.72); }
+/* Visual review r1 S-18: in shot 6 the caption sat across the page scan. The scan now stops above the caption band, so the caption sits
+   under the page and the page is never covered. */
+.mkt[data-head="own"] .mkt-trailer-capture { bottom: calc(var(--mkt-space-8) + var(--mkt-space-8)); }
+
+/* Review S-3 (28 Nov 2026): Pricing and Sources get the ember thread and italic headings like the other inner pages. They sit in .pub-main
+   (public-pages.css draws their capitals), so the override is scoped to those two pages; /judges keeps its own layout. */
+.pub[data-page="pricing"] .pub-main, .pub[data-page="sources"] .pub-main { position: relative; }
+.pub[data-page="pricing"] .pub-main::before, .pub[data-page="sources"] .pub-main::before { content: ""; position: absolute; top: 0; left: 0; width: var(--mkt-thread-w); height: var(--mkt-thread-h); background: var(--mkt-thread); opacity: 0.8; }
+.pub[data-page="pricing"] .pub-main h1, .pub[data-page="sources"] .pub-main h1,
+.pub[data-page="pricing"] .pub-main h2, .pub[data-page="sources"] .pub-main h2 { font-style: italic; font-weight: 500; text-transform: none; letter-spacing: 0.01em; }
+
+/* The shelf wears the night head (review O-1): the head draws itself over the top of the page, so this wrapper takes no room, and the
+   Settings and 90s Tour row sits under the call. */
+.shelf-night { min-height: 0; height: 0; display: block; background: transparent; z-index: 60; } /* above .shelf-head (z 50), whose soot bar would paint over the call and the eyes */

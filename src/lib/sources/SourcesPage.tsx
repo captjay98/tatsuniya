@@ -1,10 +1,18 @@
 import { PublicShell } from "../public/PublicShell";
 import { CREDIT_LINES, NO_TALE_HAS_AUDIO, PRIVACY, SOURCE_ROWS, type SourceRow } from "./sources-data";
 import { FolioStamp } from "../marketing/FolioStamp";
+import { JOURNEYS } from "../marketing/journeys";
 
 function Row({ r }: { r: SourceRow }) {
+  const scan = JOURNEYS[r.slug]?.scans[0];
   return (
     <li className="pub-card" data-tale={r.slug}>
+      {scan && (
+        <figure className="pub-card-scan" data-mkt-media="scan" data-mkt-label="Public domain scan">
+          <img src={`/${scan.img}`} alt={`The first printed page of ${r.title}: ${scan.caption}.`} loading="lazy" decoding="async" />
+          <figcaption><span className="mkt-label">Public domain scan</span></figcaption>
+        </figure>
+      )}
       <FolioStamp story={r.story} page={r.pages} collection={r.collection} />
       <h3>{r.title}</h3>
       <dl className="pub-dl">
@@ -55,12 +63,20 @@ export function SourcesPage() {
         <p className="pub-muted">Seven tales, with more to come. The tales marked Coming are not ready to read yet.</p>
         <ol className="pub-cards" aria-label="Launch tales">{launch.map((r) => <Row key={r.slug} r={r} />)}</ol>
         <h3 className="pub-sub">Coming</h3>
-        <ol className="pub-cards" aria-label="Coming tales">{stretch.map((r) => <Row key={r.slug} r={r} />)}</ol>
+        <ul className="pub-coming-line" data-coming-line aria-label="Coming tales">
+          {stretch.map((r) => (
+            <li key={r.slug} data-tale={r.slug}>
+              <FolioStamp story={r.story} page={r.pages} collection={r.collection} />
+              <span className="pub-coming-title">{r.title}</span> <span className="pub-pill">Coming</span> · {r.book}, story {r.story} · {r.scans.map((s, i) => <span key={s.href}>{i > 0 ? ", " : ""}<a href={s.href} rel="noopener">{s.label}</a></span>)}
+            </li>
+          ))}
+        </ul>
+        <p className="pub-muted">Pages are recorded when the tale is compiled from its checked transcript.</p>
       </section>
 
       <section aria-labelledby="voice">
         <h2 id="voice">Narration</h2>
-        <p>A voice is human narration, a synthetic voice named by its provider, or absent. Each tale above shows the kind its own data carries.{" "}
+        <p>A voice is human narration, synthetic voice (AI), or absent. Each tale above shows the kind its own data carries.{" "}
           {NO_TALE_HAS_AUDIO ? "Today no tale has a recording, so each one is text only." : "A tale with no recording is text only."} A tale never borrows another tale's audio.</p>
       </section>
 

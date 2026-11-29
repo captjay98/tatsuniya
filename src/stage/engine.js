@@ -15,7 +15,6 @@ import { densityFor, revealedCount, DENSITIES } from "./density.js";
 import { createIdleTimer, firstBeatPath, idleSweep } from "./lamp-motion.js";
 import { startLevel, goDarker, LEVELS, normLevel, levelCeiling, levelCap, levelRank } from "./first-run.js";
 import { frightLimitsFrom, levelUnavailable } from "./fright-config.js";
-import { familyCap } from "../lib/family-mode.js";
 import { createContentNotice } from "./content-notice.js";
 import { placeMenu } from "./place-menu.js";
 import { planeDepths, layersFrozen, parallaxOffset, mountLayerImages, hasThreatCutout } from "./layers.js";
@@ -472,9 +471,8 @@ function chooseDensity(d) {
 /* The fright level (READ-R13, FRIGHT-R9): one place sets it, clamps it and refreshes the chip, the segmented
    control, the reason line and "Go darker". Reduced Motion forces Gentle (D16). */
 let topLevelEnabled = frightLimits.topLevelEnabled && settings.topLevelEnabled !== false; // the reader can only lower (FRIGHT-R9.4)
-let readerCap = settings.intensityCap; // the reader's own cap; Family Mode lowers the cap in use to 0 and gives it back when off
-let familyMode = Boolean(settings.familyMode); // FRIGHT-R5.5: Gentle only
-let intensityCap = familyCap(familyMode, readerCap);
+let readerCap = settings.intensityCap; // the reader's own cap
+let intensityCap = readerCap;
 let started = false;
 const limits = () => ({ ...frightLimits, topLevelEnabled, intensityCap });
 const taleLevelId = () => normLevel(state.tale?.fright?.level);
@@ -491,7 +489,6 @@ function nightmareWhy() {
 
 function frightReasonText() {
   if (state.reducedMotion) return "Reduced Motion keeps Gentle. Turn Reduced Motion off to choose a darker level.";
-  if (familyMode) return "Family Mode keeps Gentle. Turn Family Mode off to choose a darker level.";
   const global = levelCeiling(limits());
   if (levelRank(global) < LEVELS.length - 1) {
     if (topLevelEnabled === false && levelRank(global) === LEVELS.length - 2) return "Nightmare is switched off on this device.";
@@ -1963,10 +1960,9 @@ let disposed = false;
 function applySettings(patch = {}, fromOS = false) {
   if (patch.topLevelEnabled != null) topLevelEnabled = frightLimits.topLevelEnabled && Boolean(patch.topLevelEnabled);
   if (patch.intensityCap != null) readerCap = Number(patch.intensityCap);
-  if (patch.familyMode != null) familyMode = Boolean(patch.familyMode);
-  intensityCap = familyCap(familyMode, readerCap);
+  intensityCap = readerCap;
   if (patch.frightMode) setFrightLevel(patch.frightMode);
-  else if (patch.topLevelEnabled != null || patch.intensityCap != null || patch.familyMode != null) setFrightLevel(state.fright);
+  else if (patch.topLevelEnabled != null || patch.intensityCap != null) setFrightLevel(state.fright);
   if (patch.reducedMotion != null) {
     if (!fromOS) inAppReduced = Boolean(patch.reducedMotion);
     state.reducedMotion = Boolean(patch.reducedMotion) || prefersReducedOS.matches;

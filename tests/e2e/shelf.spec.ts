@@ -4,8 +4,8 @@ import { test, expect, type Page } from "@playwright/test";
 const LAUNCH = ["auta-dodo", "gizo-greedy-birds", "lion-leopard", "dodo-magic-door", "water-of-ladi", "cheated-death", "baby-witch-town"];
 const STRETCH = ["goat-hyena", "gizo-hyena-cubs", "gizo-lion"];
 const FULL_DARK = ["auta-dodo", "dodo-magic-door", "cheated-death", "baby-witch-town"];
-// Grouped by night (Dusk, Evening, Late Night), build order inside each group, then the Coming cards.
-const BY_TIER = ["gizo-greedy-birds", "lion-leopard", "auta-dodo", "dodo-magic-door", "water-of-ladi", "cheated-death", "baby-witch-town", ...STRETCH];
+// Grouped by night (Late Night folk-horror first, then Evening, then lighter Dusk fables), build order inside each group, then Coming.
+const BY_TIER = ["auta-dodo", "dodo-magic-door", "water-of-ladi", "cheated-death", "baby-witch-town", "gizo-greedy-birds", "lion-leopard", ...STRETCH];
 const SIZES = [{ width: 360, height: 800 }, { width: 1440, height: 900 }];
 
 /** Go to the shelf and wait until React has hydrated, so a click is not lost before the handlers exist. */
@@ -78,19 +78,17 @@ for (const vp of SIZES) {
       await expect(page.locator("[data-tale]")).toHaveCount(10);
     });
 
-    test("Family Mode hides the four full-dark tales and keeps the gentle and night ones", async ({ page }) => {
+    test("there is no Family Mode switch, and the four full-dark tales are on the shelf (removed 28 Nov 2026)", async ({ page }) => {
       await openShelf(page);
-      await page.getByRole("switch", { name: /family mode/i }).click();
-      for (const s of FULL_DARK) await expect(page.locator(`[data-tale="${s}"]`)).toHaveCount(0);
+      await expect(page.getByRole("switch")).toHaveCount(0);
+      await expect(page.getByText(/family mode/i)).toHaveCount(0);
+      for (const s of FULL_DARK) await expect(page.locator(`[data-tale="${s}"]`)).toHaveCount(1);
       await expect(page.locator("[data-tale='gizo-greedy-birds']")).toHaveCount(1);
-      await page.locator("[data-filter='Late Night']").click();
-      await expect(page.locator("[data-tale='water-of-ladi']")).toHaveCount(1);
     });
 
-    test("the filter and Family Mode survive a reload (LIB-P4)", async ({ page }) => {
+    test("the filter survives a reload (LIB-P4)", async ({ page }) => {
       await openShelf(page);
       await page.locator("[data-filter='Evening']").click();
-      await page.getByRole("switch", { name: /family mode/i }).click();
       // The write is asynchronous; a reader takes longer than a test to press reload. Wait for the stored record.
       await expect.poll(() => page.evaluate(async () => {
         const raw = await new Promise<string | undefined>((resolve) => {
@@ -105,11 +103,10 @@ for (const vp of SIZES) {
           };
         });
         const s = raw ? JSON.parse(raw) : {};
-        return `${s.filter}/${s.familyMode}`;
-      })).toBe("Evening/true");
+        return `${s.filter}`;
+      })).toBe("Evening");
       await page.reload();
       await expect(page.locator("[data-filter='Evening']")).toHaveAttribute("aria-pressed", "true");
-      await expect(page.getByRole("switch", { name: /family mode/i })).toHaveAttribute("aria-checked", "true");
     });
   });
 }
@@ -119,4 +116,27 @@ test("reduced motion: the page has no card animation", async ({ page }) => {
   await openShelf(page);
   const anim = await page.evaluate(() => [...document.querySelectorAll("[data-tale]")].some((el) => getComputedStyle(el).animationName !== "none"));
   expect(anim).toBe(false);
+});
+
+// Reviewer 27 Nov: on a phone the Roman-numeral watermark sat on top of the folio line. Measure text rects, not the box.
+test("the numeral watermark never covers the folio line, on a phone or a desktop", async ({ page }) => {
+  for (const size of SIZES) {
+    await page.setViewportSize(size);
+    await openShelf(page);
+    const hits = await page.evaluate(() => {
+      const out: string[] = [];
+      for (const card of Array.from(document.querySelectorAll(".shelf-card"))) {
+        const n = card.querySelector(".shelf-roman")?.getBoundingClientRect();
+        const k = card.querySelector(".shelf-folio-kicker");
+        if (!n || !k) continue;
+        const r = document.createRange();
+        r.selectNodeContents(k);
+        for (const t of Array.from(r.getClientRects())) {
+          if (t.width > 0 && t.left < n.right && t.right > n.left && t.top < n.bottom && t.bottom > n.top) out.push((card.getAttribute("data-slug") ?? card.id) + " " + k.textContent);
+        }
+      }
+      return out;
+    });
+    expect(hits, `${size.width}px`).toEqual([]);
+  }
 });

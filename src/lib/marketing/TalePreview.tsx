@@ -8,7 +8,11 @@ import { FolioStamp } from "./FolioStamp";
 // Plain server markup: no audio, no video, no script of its own. The preview data is generated from the compiled tales
 // (scripts/make-tale-previews.mjs) and checked against them by tests/unit/TalePreviewPageTest.ts.
 
-export type Preview = { plate: { avif: string; webp: string; alt: string; scene: string; brief: string | null } | null; firstBeat: { ha: string; en: string; page: string }; review: { status: string; by: string | null } };
+export type Preview = {
+  plate: { avif: string; webp: string; alt: string; scene: string; brief: string | null } | null;
+  firstBeat: { ha: string; en: string; page: string };
+  review: { status: string; by: string | null };
+};
 export const PREVIEWS = PREVIEW_DATA as Record<string, Preview>;
 
 /** The sentence for a dark tale (MKT-R5.3). Only `baby-witch-town` may say the worst is never drawn: it is that tale's staging rule. */
@@ -41,7 +45,7 @@ export function TalePreview({ slug, withNotes = true }: { slug: string; withNote
                 <source srcSet={`/${p.plate.avif}`} type="image/avif" />
                 <img src={`/${p.plate.webp}`} alt={p.plate.alt} loading={withNotes ? "lazy" : "eager"} fetchPriority={withNotes ? undefined : "high"} decoding="async" draggable={false} />
               </picture>
-              <figcaption>The first scene. <span className="mkt-label">AI-assisted art</span></figcaption>
+              <figcaption>The first scene.</figcaption>
             </figure>
           )}
           <div className="mkt-preview-beat" data-mkt-media="modern-boko" data-mkt-label="Modern Boko draft">

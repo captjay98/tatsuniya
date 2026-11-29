@@ -57,6 +57,22 @@ describe("tiers come from the catalogue (JUDGE-P8)", () => {
   });
 });
 
+describe("one page, said once (owner, 28 Nov 2026)", () => {
+  const count = (s: string) => text.split(s).length - 1;
+  it("says nothing is charged exactly once, and the no-JavaScript sentence exactly once", () => {
+    expect(count("Nothing is charged")).toBe(1);
+    expect(count("Sending a form needs JavaScript and a connection.")).toBe(1);
+    expect(text).not.toMatch(/no checkout, no payment and no price on this page/);
+    expect(text).not.toMatch(/Tell us you are interested and we will write/);
+  });
+  it("leads with the Night Edition, then the free tales, then the Course Licence", () => {
+    const at = (id: string) => html.indexOf(`id="${id}"`);
+    expect(at("night")).toBeGreaterThan(-1);
+    expect(at("night")).toBeLessThan(at("free"));
+    expect(at("free")).toBeLessThan(at("course"));
+  });
+});
+
 describe("no commitment, no third party (JUDGE-P10)", () => {
   it("says nothing is charged and shows no price", () => {
     expect(text).toMatch(/Nothing is charged/);

@@ -51,10 +51,9 @@ describe("SHELF_ENTRIES", () => {
     expect(freeCount(SHELF_ENTRIES)).toBe(3);
   });
 
-  it("Family Mode hides exactly the four full-dark launch tales", () => {
-    const shown = groupByTier(SHELF_ENTRIES, true).flatMap((g) => g.entries.map((e) => e.slug));
-    const hidden = LAUNCH_ORDER.filter((s: string) => !shown.includes(s)).sort();
-    expect(hidden).toEqual(["auta-dodo", "baby-witch-town", "cheated-death", "dodo-magic-door"]);
+  it("the shelf shows all seven launch tales, the dark ones included", () => {
+    const shown = groupByTier(SHELF_ENTRIES).flatMap((g) => g.entries.map((e) => e.slug));
+    expect([...shown].sort()).toEqual([...LAUNCH_ORDER].sort());
   });
 
   it("claims no more than the build has: only the HAS_READER tales have a reader, and no entry is Complete or reviewed", () => {

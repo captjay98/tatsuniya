@@ -36,7 +36,7 @@ test("on load nothing plays: poster, both buttons, notes, transcript, and no med
   await sec.scrollIntoViewIfNeeded();
   await expect(frame(page)).toHaveAttribute("data-state", "poster");
   await expect(sec.locator("img").first()).toBeVisible();
-  await expect(sec.locator(".mkt-trailer-label")).toHaveText("AI-assisted art");
+  await expect(frame(page)).toHaveAttribute("data-mkt-label", "AI-assisted art");
   for (const name of ["Play trailer (sound)", "Play without sound"]) {
     const b = page.getByRole("button", { name });
     await expect(b).toBeVisible();

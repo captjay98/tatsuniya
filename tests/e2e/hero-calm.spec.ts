@@ -23,7 +23,7 @@ async function expectSameContent(page: Page) {
   await expect(page.locator("h1")).toHaveText("Tatsuniya");
   await expect(page.locator(".mkt-hero-sentence")).toBeVisible();
   await expect(page.getByRole("link", { name: "Read a tale free" })).toBeVisible();
-  await expect(page.locator(".mkt-hero-label")).toHaveText("AI-assisted art");
+  await expect(page.locator(".mkt-hero-plate")).toHaveAttribute("data-mkt-label", "AI-assisted art");
   await expect(page.locator(".mkt-hero-lit img").first()).toBeVisible();
 }
 

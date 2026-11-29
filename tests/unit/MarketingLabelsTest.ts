@@ -57,8 +57,10 @@ describe("media labels (MKT-P2)", () => {
     expect(rules(plate("AI-generated art"))).toContain("wrong-label");
   });
 
-  it("refuses a label that is in an attribute but not visible", () => {
-    expect(rules(plate("AI-assisted art", "A lamp in a dark room"))).toContain("label-not-visible");
+  it("refuses a label that is in an attribute but not visible (scan/voice/modern-boko); plates allow page-level footer disclosure", () => {
+    expect(checkHtml(plate("AI-assisted art", "A lamp in a dark room"))).toEqual([]);
+    expect(rules(`<figure data-mkt-media="scan" data-mkt-label="Public domain scan"><img src="/scans/x.webp" alt="a page"><figcaption>A printed page</figcaption></figure>`)).toContain("label-not-visible");
+    expect(rules(`<div data-mkt-media="voice" data-mkt-label="Human narration"><button>Play</button></div>`)).toContain("label-not-visible");
   });
 
   it("refuses a plate, picture, audio or video outside any wrapper", () => {
@@ -126,9 +128,9 @@ describe("review round fixes (B-1, S-2, S-8)", () => {
   });
 
   it("S-8: a label inside a hidden element is not visible", () => {
-    expect(rules(`<figure data-mkt-media="plate" data-mkt-label="AI-assisted art"><img src="/a.webp" alt=""><span hidden>AI-assisted art</span></figure>`)).toContain("label-not-visible");
-    expect(rules(`<figure data-mkt-media="plate" data-mkt-label="AI-assisted art"><img src="/a.webp" alt=""><span style="display:none">AI-assisted art</span></figure>`)).toContain("label-not-visible");
-    expect(rules(`<figure data-mkt-media="plate" data-mkt-label="AI-assisted art"><img src="/a.webp" alt=""><span aria-hidden="true" class="x">AI-assisted art</span></figure>`)).toContain("label-not-visible");
+    expect(rules(`<figure data-mkt-media="scan" data-mkt-label="Public domain scan"><img src="/a.webp" alt=""><span hidden>Public domain scan</span></figure>`)).toContain("label-not-visible");
+    expect(rules(`<figure data-mkt-media="scan" data-mkt-label="Public domain scan"><img src="/a.webp" alt=""><span style="display:none">Public domain scan</span></figure>`)).toContain("label-not-visible");
+    expect(rules(`<figure data-mkt-media="scan" data-mkt-label="Public domain scan"><img src="/a.webp" alt=""><span aria-hidden="true" class="x">Public domain scan</span></figure>`)).toContain("label-not-visible");
   });
 });
 
