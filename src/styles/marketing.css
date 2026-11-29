@@ -13,6 +13,7 @@
   --mkt-h2: 2.125rem;
   --mkt-label-col: 12rem;
   --mkt-step-img: 15.5rem;
+  --mkt-shelf-col: 1120px;
   --mkt-target: 44px;
   --mkt-rail-cue:
     linear-gradient(to right, var(--soot) 30%, transparent) left center / 36px 100% no-repeat local,
@@ -769,7 +770,7 @@ html[data-fright="gentle"] .mkt[data-page="inner"] .mkt-eye { animation: none; }
   --mkt-journey-line: 1.25rem;
   --mkt-journey-scan: 15rem;
   --mkt-journey-thread: linear-gradient(to bottom, var(--blood), var(--lamp-hot) 50%, var(--blood));
-  --mkt-journey-lamp: radial-gradient(circle 32% at 44% 52%, var(--mkt-mask-ink) 0%, var(--mkt-mask-ink) 45%, transparent 100%);
+  --mkt-journey-lamp: radial-gradient(ellipse 30% 52% at 44% 52%, var(--mkt-mask-ink) 0%, var(--mkt-mask-ink) 45%, transparent 100%);
 }
 .mkt[data-page="inner"] .mkt-article > .mkt-journey { display: flex; flex-direction: column; gap: var(--mkt-space-4); border-top: 0; padding: var(--mkt-space-8) 0; }
 .mkt-journey h2 { color: var(--lamp-hot); }
@@ -789,7 +790,11 @@ html[data-fright="gentle"] .mkt[data-page="inner"] .mkt-eye { animation: none; }
 .mkt-journey-plate { margin: 0; display: flex; flex-direction: column; gap: var(--mkt-space-1); max-width: var(--mkt-measure); }
 .mkt-journey-plate picture { display: block; aspect-ratio: 1376 / 768; overflow: hidden; background: var(--soot); }
 .mkt-journey-plate img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8); }
-.mkt-journey-plate.is-lamp img { filter: brightness(1.1) contrast(1.1); -webkit-mask-image: var(--mkt-journey-lamp); mask-image: var(--mkt-journey-lamp); }
+/* Step VI (review S-6): the plate lies dark, and a second copy of it shows through one lamp circle, so the step shows a lamp and not a repeat of V. */
+.mkt-journey-plate.is-lamp { position: relative; }
+.mkt-journey-plate.is-lamp picture:not(.is-lit) img { filter: brightness(0.22); }
+.mkt-journey-plate.is-lamp picture.is-lit { position: absolute; top: 0; left: 0; right: 0; }
+.mkt-journey-plate.is-lamp picture.is-lit img { filter: brightness(1.1) contrast(1.1); -webkit-mask-image: var(--mkt-journey-lamp); mask-image: var(--mkt-journey-lamp); }
 @media (min-width: 1100px) {
   .mkt[data-page="inner"] .mkt-article > .mkt-journey { display: flex; }
   .mkt[data-page="inner"] .mkt-article > .mkt-journey > :not(h2) { max-width: none; }
@@ -840,3 +845,36 @@ html[data-fright="gentle"] .mkt[data-page="inner"] .mkt-eye { animation: none; }
 /* The shelf wears the night head (review O-1): the head draws itself over the top of the page, so this wrapper takes no room, and the
    Settings and 90s Tour row sits under the call. */
 .shelf-night { min-height: 0; height: 0; display: block; background: transparent; z-index: 60; } /* above .shelf-head (z 50), whose soot bar would paint over the call and the eyes */
+
+/* Review round 2 (visual-reviewer r1 S-2, S-5, S-8, S-10, S-11, S-12, S-13, S-14; tests/e2e/marketing-polish.spec.ts). */
+/* S-14: the vignette sits under the text, so it can no longer dim a line of it. .mkt is its own stacking context so the layer stays above
+   the page background and below everything drawn in the page. */
+.mkt { isolation: isolate; }
+.mkt::after { z-index: -1; }
+/* S-2: a list row is a line of text with its link, not a row of flex items, so inline code stays inside its sentence. */
+.mkt-list li { display: block; }
+.mkt-list li > a { margin-right: var(--mkt-space-2); }
+/* S-5: a rule between the sections on a phone too, and a tight two-line heading. */
+.mkt[data-page="inner"] .mkt-article > section:not(.mkt-journey) { border-top: 1px solid var(--ink-line); padding: var(--mkt-space-6) 0; }
+.mkt[data-page="inner"] .mkt-article > section > h2 { line-height: 1.2; }
+/* S-8: the four steps stand level: the cards take the height of the tallest (the scan step has a caption) and the picture takes the spare,
+   so every heading starts on one line. */
+.mkt[data-head="own"] .mkt-step { display: flex; flex-direction: column; }
+.mkt[data-head="own"] .mkt-step-media { flex: 1 1 auto; }
+/* S-10: no separators between the badges, only space; an empty badge takes no room. */
+.mkt-door-card .mkt-badges { gap: var(--mkt-space-1) var(--mkt-space-3); }
+.mkt-door-card .mkt-badge { border: 0; padding: 0; }
+.mkt-door-card .mkt-badge:empty { display: none; }
+/* S-11: the footer waitlist and the Press quote lose their boxes and take the short ember rule the other inner pages use. */
+.mkt-foot form.pub-form { background: transparent; border: 0; box-shadow: none; padding: var(--mkt-space-3) 0 0; position: relative; }
+.mkt-foot form.pub-form::before { content: ""; position: absolute; top: 0; left: 0; width: var(--mkt-space-12); height: var(--mkt-thread-h); background: var(--blood); }
+.mkt[data-page="inner"] .mkt-quote { border: 0; padding: var(--mkt-space-3) 0 0; position: relative; }
+.mkt[data-page="inner"] .mkt-quote::before { content: ""; position: absolute; top: 0; left: 0; width: var(--mkt-space-12); height: var(--mkt-thread-h); background: var(--blood); }
+/* S-12: the footer reads top to bottom in one column: the form, the links, the licence line, the art line. */
+.mkt-foot { grid-template-columns: 100%; }
+.mkt-foot .pub-form { grid-row: auto; }
+/* S-13: the FAQ group headings are small red labels. They are not questions and do not open. */
+.mkt[data-page="inner"] .mkt-faq section > h2 { font-style: normal; text-transform: uppercase; letter-spacing: 0.18em; font-size: var(--mkt-whisper); color: var(--blood-text); }
+/* The shelf's head sits on the shelf's own column (shelf review r2 #2). */
+.shelf-night .mkt-night-inner { max-width: var(--mkt-shelf-col); padding-left: var(--mkt-space-4); padding-right: var(--mkt-space-4); }
+.shelf-night .mkt-eyes { right: var(--mkt-space-4); }

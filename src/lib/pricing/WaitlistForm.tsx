@@ -58,8 +58,8 @@ export function WaitlistForm({ tier: tierProp, send, initial, compact = false }:
   return (
     <form id={id} className="pub-form" method="post" noValidate onSubmit={(e) => void onSubmit(e)} data-state={state.kind}>
       {compact ? <h2 className="pub-form-title">{COPY[tier].title}</h2> : <h3>{COPY[tier].title}</h3>}
-      <p className="pub-muted">{COPY[tier].lead}</p>
-      {compact && <p className="pub-muted">We keep your email, the edition you asked about and the date you sent it, and nothing else. Nothing is charged. No price is set yet.</p>}
+      {!compact && <p className="pub-muted">{COPY[tier].lead}</p>}
+      {compact && <p className="pub-muted">We keep your email and the date. Nothing is charged, and no price is set yet.</p>}
       <div className="pub-field">
         <label htmlFor={`${id}-email`}>Email</label>
         <input

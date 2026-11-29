@@ -10,7 +10,7 @@ import "../../../styles/marketing.css";
 import { MarketingFooter } from "../../../lib/marketing/MarketingLayout";
 import { waitlistSend } from "../../../lib/marketing/waitlist-send";
 import { landingFor, SHELF_ENTRIES } from "../../../lib/shelf-data";
-import { scansFor, SOURCE_ROWS } from "../../../lib/sources/sources-data";
+import { scansFor } from "../../../lib/sources/sources-data";
 import { SettingsSheet } from "../../../lib/ui/SettingsSheet";
 import { PackControls } from "../../../lib/ui/PackControls";
 import { TalePreview } from "../../../lib/marketing/TalePreview";
@@ -52,7 +52,6 @@ function Landing() {
   const entry = SHELF_ENTRIES.find((x) => x.slug === slug);
   if (!t || !entry) return <NotFound />;
   const scans = scansFor(entry);
-  const pages = SOURCE_ROWS.find((r) => r.slug === slug)?.pages ?? null;
   const ld = creativeWorkLd(slug); // MKT 7.2: rendered in the page, so the head (in the entry chunk) stays small
   const roman = toRoman(entry.source.story);
   return (
@@ -71,31 +70,22 @@ function Landing() {
         {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldString(ld) }} />}
         <div className="shelf-masthead shelf-landing-head">
           <span className="shelf-roman" aria-hidden="true">{roman}</span>
-          <p className="shelf-kicker" aria-hidden="true">
-            Story {roman} · {entry.source.collection === "rattray-1913" ? "Rattray 1913" : "Tremearne 1913–14"}
+          <p className="shelf-kicker">
+            Story {roman} · {entry.source.collection === "rattray-1913" ? "Malam Shaihu · Rattray 1913" : "Tremearne 1913–14"}
           </p>
           <h1>{t.title}</h1>
-          {t.readHref && <p className="shelf-source" data-draft-label><strong>{t.status}</strong></p>}
-          <p className="shelf-source">{t.credit} · {t.minutes} min</p>
-          {pages && <p className="shelf-source" data-source-pages>Source pages: {pages}</p>}
           <ul className="shelf-badges">
             <li className="shelf-badge is-fright" data-fright-badge>{t.frightLabel}</li>
             {!t.readHref && <li className="shelf-badge is-coming" data-status-badge>{t.status}</li>}
             <li className="shelf-badge" data-audio-badge>{t.audioBadge}</li>
+            <li className="shelf-badge">{t.minutes} min</li>
+            {t.contentNotes.length > 0 && <li className="shelf-badge is-caution" data-content-notes>Content notes: {t.contentNotes.join(", ")}.</li>}
           </ul>
           <div className="shelf-card-actions">
             {t.readHref && <a className="shelf-read is-primary" href={t.readHref}>Read</a>}
             {t.readHref && <PackControls slug={t.slug} />}
           </div>
-          <p className="shelf-lede" data-fright-meaning style={{ marginTop: 16 }}>{t.frightLabel}: {t.frightMeaning}</p>
         </div>
-        {t.toldInDark && (
-          <section className="shelf-dark-notice" data-dark-notice aria-label="Told in the dark">
-            <h2>This tale is told in the dark</h2>
-            <p data-content-notes>{t.contentNotes.length > 0 ? `Content notes: ${t.contentNotes.join(", ")}.` : "No content notes are recorded for this tale."} Gentle is one tap away in Settings.</p>
-          </section>
-        )}
-        {!t.toldInDark && t.contentNotes.length > 0 && <p data-content-notes>Content notes: {t.contentNotes.join(", ")}.</p>}
         <TalePreview slug={t.slug} withNotes={false} />
         {!t.readHref && <p>This tale is not built yet.</p>}
         <p className="shelf-note">

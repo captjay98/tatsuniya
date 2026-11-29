@@ -37,8 +37,7 @@ export function MarketingFooter({ send }: { send?: WaitlistSend }) {
     <footer className="mkt-foot">
       {send && <WaitlistForm tier="night-edition" send={send} compact />}
       <p className="mkt-foot-links">{FOOTER_LINKS.map((l) => <ShellItem key={l.key} link={l} />)}</p>
-      <p className="mkt-muted">The code is under the MIT licence. The 1913 and 1914 texts and scans are in the public domain.</p>
-      <p className="mkt-muted">Plates are AI-assisted art. Hausa shown as Modern Boko draft until a named Hausa reader signs it.</p>
+      <p className="mkt-muted">MIT licence. The 1913 and 1914 texts and scans are public domain. Plates are AI-assisted art. Hausa is a Modern Boko draft until a named Hausa reader signs it.</p>
     </footer>
   );
 }

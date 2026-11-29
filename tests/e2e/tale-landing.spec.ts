@@ -22,9 +22,8 @@ for (const vp of [{ width: 360, height: 800 }, { width: 1440, height: 900 }]) {
         await page.goto(`/tales/${e.slug}`);
         await expect(page.locator("[data-fright-badge]")).toBeVisible();
         await expect(page.locator("[data-fright-badge]")).not.toHaveText("");
-        await expect(page.locator("[data-fright-meaning]")).toBeVisible();
-        const dark = e.frightLevel === "full-dark" || e.frightLevel === "nightmare";
-        if (dark) await expect(page.locator("[data-dark-notice]")).toBeVisible();
+        await expect(page.locator("[data-fright-meaning]")).toHaveCount(0); // 29 Nov owner cut: the badge row says it once
+        await expect(page.locator("[data-dark-notice]")).toHaveCount(0); // 29 Nov owner cut: notes sit in the badge row
         if (e.contentNotes.length > 0) {
           const line = page.locator("[data-content-notes]");
           await expect(line).toBeVisible();

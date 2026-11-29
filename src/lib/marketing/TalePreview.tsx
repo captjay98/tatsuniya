@@ -33,7 +33,7 @@ export function TalePreview({ slug, withNotes = true }: { slug: string; withNote
   return (
     <section className="mkt-preview" data-tale-preview={slug} aria-label="Preview">
       {withNotes && <p data-content-notes>{t.contentNotes.length > 0 ? `Content notes: ${t.contentNotes.join(", ")}.` : "No content notes are recorded for this tale."}</p>}
-      {dark && <p data-dark-sentence>{dark}</p>}
+      {dark && withNotes && <p data-dark-sentence>{dark}</p>}
       {withNotes && <p className="mkt-muted" data-summary>Summary: not recorded.</p>}
       {/* Review F-8: on the tale page the route already prints the pages (with its one "agent-checked" label), so only the standalone preview repeats them. */}
       {withNotes && pages && <p className="mkt-muted" data-pages>Source pages: {pages}</p>}
@@ -45,7 +45,6 @@ export function TalePreview({ slug, withNotes = true }: { slug: string; withNote
                 <source srcSet={`/${p.plate.avif}`} type="image/avif" />
                 <img src={`/${p.plate.webp}`} alt={p.plate.alt} loading={withNotes ? "lazy" : "eager"} fetchPriority={withNotes ? undefined : "high"} decoding="async" draggable={false} />
               </picture>
-              <figcaption>The first scene.</figcaption>
             </figure>
           )}
           <div className="mkt-preview-beat" data-mkt-media="modern-boko" data-mkt-label="Modern Boko draft">
@@ -54,7 +53,6 @@ export function TalePreview({ slug, withNotes = true }: { slug: string; withNote
             <p className="mkt-label">Modern Boko draft</p>
           </div>
           <p className="mkt-preview-en" lang="en">{p.firstBeat.en}</p>
-          <p className="mkt-muted">First line, source page {p.firstBeat.page}. The rest is in the tale.</p>
         </>
       ) : (
         <p className="mkt-coming" data-coming>

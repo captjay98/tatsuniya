@@ -168,9 +168,11 @@ describe("one beat's journey", () => {
   it("marks every print-to-modern change in both lines, and names the proofread record with its date", () => {
     const marks = (step: string) => [...(journey.split(`data-step="${step}"`)[1] ?? "").split("</li>")[0]!.matchAll(/<mark[^>]*>([^<]+)<\/mark>/g)].map((m) => m[1]!);
     const from = marks("print"), to = marks("modern");
-    expect(from.length).toBe(j.changes.length);
-    expect(to.length).toBe(j.changes.length);
-    j.changes.forEach((c, k) => { expect(from[k]).toContain(c.from); expect(to[k]).toContain(c.to); });
+    const letters = (s: string) => s.toLowerCase().replace(/[^\p{L}]/gu, "");
+    // Every occurrence of a changed word is marked (review S-7), so there can be more marks than changes, never fewer.
+    expect(from.length).toBeGreaterThanOrEqual(j.changes.length);
+    expect(to.length).toBeGreaterThanOrEqual(j.changes.length);
+    j.changes.forEach((c) => { expect(from.map(letters).join("")).toContain(letters(c.from)); expect(to.map(letters).join("")).toContain(letters(c.to)); });
     expect(jt).toContain(`${j.changes.length} spellings changed`);
     expect(jt).toContain(j.proofread!.by);
     expect(jt).toContain(j.proofread!.date);

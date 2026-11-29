@@ -137,6 +137,8 @@ html[data-reduced-motion="true"] .shelf-watchers {
 }
 /* The night head draws over the top of the page (marketing.css .shelf-night); Settings and the tour sit in a row beneath its call. */
 .shelf-night + .shelf-head .shelf-head-inner { justify-content: flex-start; padding-top: 56px; }
+/* The pill's own 8 px of side padding is pulled out so the word "Settings" starts on the content column (review r2 #2). */
+.shelf-night + .shelf-head .shelf-head-actions { margin-left: -8px; }
 /* Borderless margin utilities (kills corporate dark-mode boxes) */
 .shelf-pill {
   min-height: 44px;
@@ -702,6 +704,12 @@ html[data-reduced-motion="true"] .shelf-watchers {
 .shelf-landing-head {
   position: relative;
 }
+/* 29 Nov: on a phone the kicker runs under the big numeral; the kicker already names the story, so the numeral goes. */
+@media (max-width: 599px) {
+  .shelf-landing-head .shelf-roman { display: none; }
+}
+/* 29 Nov: the content notes are a small caution at the end of the badge row, in place of the dark notice block. */
+.shelf-badge.is-caution { color: var(--bone-dim); font-style: italic; text-transform: none; letter-spacing: 0; }
 .shelf-dark-notice {
   border: 0;
   border-left: 3px solid var(--danger);
@@ -758,3 +766,9 @@ html[data-reduced-motion="true"] .shelf-door-ember,
 html[data-fright="gentle"] .shelf-door-ember { animation: none; opacity: 0.2; }
 html[data-reduced-motion="true"] .shelf-lamp-wash,
 html[data-fright="gentle"] .shelf-lamp-wash { display: none; }
+
+/* Review r2 #1: on a phone the four filters share one line. */
+@media (max-width: 420px) {
+  .shelf-controls { gap: 4px 4px; }
+  .shelf-filter { padding: 0 4px; letter-spacing: 0.08em; font-size: 0.9375rem; }
+}

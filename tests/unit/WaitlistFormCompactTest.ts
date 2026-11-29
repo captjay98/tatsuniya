@@ -24,10 +24,11 @@ describe("compact mode", () => {
 
   it("states what is collected (the stored row: email, the tier, the date; review N-c), that nothing is charged and that no price is set (MKT-R7.3)", () => {
     const t = text(compact);
-    expect(t).toMatch(/We keep your email, the edition you asked about and the date you sent it, and nothing else/);
+    expect(t).toMatch(/We keep your email and the date\./);
     expect(t).not.toMatch(/We keep your email and nothing else/);
+    expect(t).not.toMatch(/the edition you asked about/); // 29 Nov owner: say it short
     expect(t).toContain("Nothing is charged");
-    expect(t).toContain("No price is set yet");
+    expect(t).toContain("no price is set yet");
   });
 
   it("keeps the label, the disabled-until-hydrated submit and the status region of the full form", () => {

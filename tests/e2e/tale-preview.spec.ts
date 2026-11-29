@@ -34,17 +34,18 @@ test.describe("a tale with text", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
   });
 
-  test("Read is the filled action, and the page says it is told in the dark with Gentle one tap away", async ({ page }) => {
+  test("Read is the filled action, and the content notes sit in the badge row (29 Nov owner cut: no dark sentence on the tale page)", async ({ page }) => {
     await page.goto("/tales/auta-dodo");
     await expect(page.locator("a.shelf-read.is-primary")).toHaveText("Read");
-    await expect(page.locator("[data-dark-sentence]")).toContainText("Gentle");
+    await expect(page.locator("[data-dark-sentence]")).toHaveCount(0);
+    await expect(page.locator(".shelf-badges [data-content-notes]")).toContainText("Content notes:");
   });
 });
 
 // baby-witch-town is compiled (all seven launch tales are): it is a readable tale, not Coming.
-test("baby-witch-town says the worst is told through darkness and sound and never drawn, and is readable", async ({ page }) => {
+test("baby-witch-town is readable and shows its content notes before Read", async ({ page }) => {
   await page.goto("/tales/baby-witch-town");
-  await expect(page.locator("[data-dark-sentence]")).toContainText("told through darkness and sound and is never drawn");
+  await expect(page.locator(".shelf-badges [data-content-notes]")).toContainText("Content notes:");
   await expect(page.locator("[data-coming]")).toHaveCount(0);
   await expect(page.locator("a.shelf-read.is-primary")).toHaveText("Read");
 });

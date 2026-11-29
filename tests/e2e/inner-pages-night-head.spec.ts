@@ -107,7 +107,8 @@ for (const width of [360, 1440]) {
       expect(h.style, path).toBe("italic");
       expect(Number.parseFloat(h.thread), `${path} thread`).toBeGreaterThan(0);
       const h2 = await page.locator("main article h2").first().evaluate((e) => getComputedStyle(e).fontStyle);
-      expect(h2, `${path} h2`).toBe("italic");
+      // The FAQ's group headings are small uppercase labels, not titles (review S-13); every other first h2 is italic.
+      expect(h2, `${path} h2`).toBe(path === "/faq" ? "normal" : "italic");
     }
   });
 }

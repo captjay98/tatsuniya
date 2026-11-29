@@ -33,20 +33,21 @@ const scanName = (l: ScanLink): string => SCAN_NAMES[l.href.split("/").pop() ?? 
 /** A line with the given words marked, each found left to right after the last (the change list follows the line's own order). A mark
  *  covers the whole token, punctuation included, so its edges sit on spaces: the label guard and screen readers read the line unbroken. */
 function Marked({ line, words }: { line: string; words: readonly string[] }) {
-  const parts: (string | { w: string })[] = [];
-  let at = 0;
+  const key = (s: string) => s.normalize("NFC").toLowerCase().replace(/[^\p{L}]/gu, "");
+  // Every occurrence of a changed word is marked (review S-7), so a word that appears twice is marked twice. A change of two or more words
+  // (a word-division fix) is marked only where those words stand together. Compared by letters only, so the print's capitals and its
+  // punctuation do not hide a match. A mark covers the whole token, so its edges sit on spaces.
+  const toks = line.split(/(\s+)/);
+  const at = toks.map((t, i) => (/^\s*$/.test(t) ? -1 : i)).filter((i) => i >= 0);
+  const hit = new Set<number>();
   for (const w of words) {
-    let i = line.indexOf(w, at);
-    if (i < 0 || !w) continue;
-    let end = i + w.length;
-    while (i > at && !/\s/.test(line[i - 1]!)) i--;
-    while (end < line.length && !/\s/.test(line[end]!)) end++;
-    if (i > at) parts.push(line.slice(at, i));
-    parts.push({ w: line.slice(i, end) });
-    at = end;
+    const ws = w.split(/\s+/).map(key).filter(Boolean);
+    if (ws.length === 0) continue;
+    for (let a = 0; a + ws.length <= at.length; a++) {
+      if (ws.every((x, k) => key(toks[at[a + k]!]!) === x)) ws.forEach((_, k) => hit.add(at[a + k]!));
+    }
   }
-  parts.push(line.slice(at));
-  return <>{parts.map((x, i) => (typeof x === "string" ? x : <mark key={i}>{x.w}</mark>))}</>;
+  return <>{toks.map((t, i) => (hit.has(i) ? <mark key={i}>{t}</mark> : t))}</>;
 }
 
 /** One beat's journey from the printed page to the lamp (owner, 28 Nov 2026): beat 1 of the first launch tale in build order. Each step
@@ -93,7 +94,7 @@ function Journey() {
             <p className="mkt-label">Modern Boko draft</p>
           </div>
           <p className="mkt-journey-record">
-            {fb.changes && fb.changes.length > 0 ? `${fb.changes.length} spellings changed, marked in both lines.` : `Change list: ${NOT_RECORDED}.`}{" "}
+            {fb.changes && fb.changes.length > 0 ? `${fb.changes.length} spellings changed, every occurrence marked in both lines.` : `Change list: ${NOT_RECORDED}.`}{" "}
             Spelling and word division only: no word added, dropped or moved. {p.review.by ? `Signed by ${p.review.by}.` : "No named Hausa reviewer yet."}
           </p>
         </li>
@@ -120,6 +121,10 @@ function Journey() {
             <p className="mkt-journey-n">VI · The lamp</p>
             <figure className="mkt-journey-plate is-lamp" data-mkt-media="plate" data-mkt-label="AI-assisted art">
               <picture>
+                <source srcSet={`/${p.plate.avif}`} type="image/avif" />
+                <img src={`/${p.plate.webp}`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+              </picture>
+              <picture className="is-lit" aria-hidden="true">
                 <source srcSet={`/${p.plate.avif}`} type="image/avif" />
                 <img src={`/${p.plate.webp}`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
               </picture>
