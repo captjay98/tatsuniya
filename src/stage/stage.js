@@ -122,7 +122,7 @@ export function mountStage(el, tale, settings = {}) {
   const engine = startEngine({ tale, settings, emit, clock });
   const gate = settings.skipGate
     ? null
-    : mountGate(el, { clock, onDone: (answer) => { engine.markFirstRunDone(); emit({ type: "gate", answer }); } });
+    : mountGate(el, { clock, title: tale?.title?.en ?? "", onDone: (answer) => { engine.markFirstRunDone(); emit({ type: "gate", answer }); } });
   if (settings.skipGate) el.querySelector("#threshold-gate")?.setAttribute("hidden", "");
 
   let current = { ...settings };

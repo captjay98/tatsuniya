@@ -1758,12 +1758,27 @@ dialog[open]:where(:not([data-closing])) {
   inset: auto 0 0 0;
   z-index: 80;
   display: grid;
-  gap: 12px;
-  padding: 20px clamp(16px, 4vw, 32px) calc(20px + env(safe-area-inset-bottom, 0px));
-  background: rgba(12, 9, 7, 0.97);
-  border-top: 1px solid rgba(200, 125, 50, 0.4);
+  gap: 14px;
+  padding: 24px clamp(18px, 4vw, 32px) calc(24px + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(166, 30, 23, 0.22) 0%, transparent 68%),
+    var(--soot);
+  border-top: 1px solid var(--ink-line);
+  box-shadow: 0 -24px 80px rgba(0, 0, 0, 0.95);
   color: var(--ink);
   font-family: var(--serif);
+}
+.threshold-gate::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 5px;
+  background-image:
+    repeating-linear-gradient(45deg, var(--ink-line) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(-45deg, var(--blood) 0 1px, transparent 1px 11px);
+  opacity: 0.9;
 }
 
 .threshold-gate[hidden] {
@@ -1772,8 +1787,31 @@ dialog[open]:where(:not([data-closing])) {
 
 .gate-prompt {
   margin: 0;
-  font-size: 18px;
-  line-height: 1.45;
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.gate-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.gate-title[hidden] {
+  display: none;
+}
+
+.gate-gloss {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text, inherit);
 }
 
 .gate-help {
@@ -1784,26 +1822,59 @@ dialog[open]:where(:not([data-closing])) {
 }
 
 .gate-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
 }
 
-.gate-actions > button {
+.gate-actions > button,
+.gate-quiet > button {
   min-block-size: 44px;
   min-inline-size: 44px;
 }
 
-.gate-actions > button:focus-visible {
+.gate-actions > button:focus-visible,
+.gate-quiet > button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
+/* 29 Nov owner: one call, one reply, two quiet choices on one row; the help line sits last and small. */
+.threshold-gate { text-align: center; justify-items: center; }
+.gate-notice {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.gate-notice[hidden] { display: none; }
+.threshold-gate .gate-prompt { font-size: clamp(28px, 7vw, 38px); line-height: 1.15; }
+.threshold-gate .gate-gloss { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--muted); }
+.gate-actions > .primary-btn { min-inline-size: min(100%, 300px); }
+.gate-quiet { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
+.gate-quiet-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ink-line);
+  border-radius: 0;
+  padding: 0 2px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  cursor: pointer;
+}
+.gate-quiet-btn:hover { color: var(--ink); }
+.gate-quiet-btn[hidden] { display: none; }
+.threshold-gate .gate-help { font-size: 12px; }
+
 @media (max-width: 520px) {
-  .gate-actions {
-    flex-direction: column;
-  }
-  .gate-actions > button {
+  .gate-actions > .primary-btn {
     inline-size: 100%;
   }
 }
@@ -1813,8 +1884,9 @@ dialog[open]:where(:not([data-closing])) {
     inset: 50% auto auto 50%;
     transform: translate(-50%, -50%);
     width: min(560px, calc(100vw - 32px));
-    border: 1px solid rgba(200, 125, 50, 0.4);
-    border-radius: 16px;
+    border: 1px solid var(--ink-line);
+    border-radius: var(--edge);
+    box-shadow: 0 32px 96px rgba(0, 0, 0, 0.96);
   }
 }
 

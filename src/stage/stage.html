@@ -1,13 +1,18 @@
 <!-- Stage markup, ported from mocks/theater/index.html (READ-R1.5). Inserted once by mountStage(); React never renders it.
      Added ids (owner approval D31, TATSU-SI-4): threshold-gate, player-bar. -->
 <div id="threshold-gate" class="threshold-gate" role="region" aria-label="Opening custom" hidden>
+  <p id="gate-title" class="gate-title"></p>
+  <p id="gate-notice" class="gate-notice" hidden></p>
   <p id="gate-prompt" class="gate-prompt" lang="ha"></p>
-  <p id="gate-help" class="gate-help"></p>
+  <p id="gate-gloss" class="gate-gloss"></p>
   <div class="gate-actions">
     <button type="button" id="gate-answer" class="primary-btn">Ga ta nan, Let it come</button>
-    <button type="button" id="gate-mic" class="ghost-btn" aria-pressed="false" hidden>Answer aloud (optional microphone)</button>
-    <button type="button" id="gate-skip" class="ghost-btn">Enter without ritual</button>
+    <div class="gate-quiet">
+      <button type="button" id="gate-mic" class="gate-quiet-btn" aria-pressed="false" aria-label="Answer aloud with the microphone" hidden>Answer aloud</button>
+      <button type="button" id="gate-skip" class="gate-quiet-btn">Enter without ritual</button>
+    </div>
   </div>
+  <p id="gate-help" class="gate-help"></p>
 </div>
   <header class="site-head">
     <div class="brand">

@@ -23,9 +23,11 @@ export function ritualForClock(clock = () => new Date()) {
 
 export const GATE_CALL = "Ga ta nan, ga ta nan ku";
 export const GATE_REPLY = "Ga ta nan, Let it come";
-export const TSINKE_NOTICE =
-  "Traditional custom holds tales sleep by day. Place a blade of grass (tsinke) on your tongue to protect memory, or step straight in.";
-const HELP = "An opening custom added by Tatsuniya. It is not part of the 1913-1914 text.";
+// Our English gloss of the call (owner ruling 3, 27 Nov; SP-6: labelled as ours, not from the 1913-1914 print).
+// 29 Nov owner: each line is one short sentence; the day notice is English, so it sits outside the Hausa call.
+export const GATE_GLOSS = "Our gloss: \u201cHere comes a tale.\u201d";
+export const TSINKE_NOTICE = "By custom, tales sleep by day. Put a blade of grass (tsinke) on your tongue first.";
+const HELP = "An opening custom added by Tatsuniya, not part of the 1913-1914 text.";
 
 /** The browser's speech input, if any. Returns null when there is none (READ-R4.4: tap only, no error). */
 export function browserListen() {
@@ -56,7 +58,7 @@ const saysReply = (heard) => /ga\s*ta\s*nan/i.test(String(heard || ""));
  *           listen?: (() => Promise<string>) | null, onError?: (e: unknown) => void }} opts
  * @returns {{ dispose(): void, answered(): boolean }}
  */
-export function mountGate(host, { clock = () => new Date(), onDone, listen = browserListen(), onError = () => {} }) {
+export function mountGate(host, { clock = () => new Date(), title = "", onDone, listen = browserListen(), onError = () => {} }) {
   const q = (id) => /** @type {HTMLElement} */ (host.querySelector(`#${id}`));
   const gate = q("threshold-gate");
   const shell = q("theater-shell");
@@ -86,7 +88,13 @@ export function mountGate(host, { clock = () => new Date(), onDone, listen = bro
     }
   };
 
-  prompt.textContent = ritual === "tsinke+call" ? `${TSINKE_NOTICE} ${GATE_CALL}` : GATE_CALL;
+  prompt.textContent = GATE_CALL;
+  const noticeEl = q("gate-notice");
+  if (noticeEl) { noticeEl.textContent = TSINKE_NOTICE; noticeEl.hidden = ritual !== "tsinke+call"; }
+  const titleEl = q("gate-title");
+  if (titleEl) { titleEl.textContent = title || ""; titleEl.hidden = !title; }
+  const glossEl = q("gate-gloss");
+  if (glossEl) glossEl.textContent = GATE_GLOSS;
   help.textContent = HELP;
   answerBtn.textContent = GATE_REPLY;
   micBtn.hidden = !listen;
