@@ -3,7 +3,7 @@
    Every new animation has a reduced-motion override. */
 
 :root {
-  --ambient-floor: 0.05; /* fallback; the engine sets it from config/reader.json `ambientFloor` on mount */
+  --ambient-floor: 0.42; /* fallback; the engine sets it from config/reader.json `ambientFloor` on mount */
   --chrome-budget: 50vh;
 }
 
@@ -428,7 +428,14 @@ html[data-density="immersive"] .sub-word[data-revealed="true"] {
   .steps-group {
     flex: none;
   }
-  .utility-group .bar-btn:not(.bar-btn-more) {
+  /* Ruling 2 (27 Nov): Source stays on the phone bar; Settings moves to the More sheet. */
+  .utility-group .bar-btn:not(.bar-btn-more):not(#btn-source) {
+    display: none;
+  }
+  .more-popover li:has(> #act-source) {
+    display: none;
+  }
+  #btn-source .bar-ha {
     display: none;
   }
   .bar-btn-more {

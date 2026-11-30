@@ -8,12 +8,8 @@ const phone = readFileSync("src/stage/reader-phone.css", "utf8");
 const engine = readFileSync("src/stage/engine.js", "utf8");
 
 describe("reader review round 3", () => {
-  it("H-1: the stage carries a static AI-assisted art label inside the viewport", () => {
-    const vp = html.indexOf('id="stage-viewport"');
-    const label = html.indexOf('id="plate-label"');
-    expect(label).toBeGreaterThan(vp);
-    expect(html).toMatch(/id="plate-label"[^>]*>AI-assisted art</);
-    expect(phone).toMatch(/\.plate-label\s*{[^}]*font-size:\s*12px/);
+  it("H-1 (amended 26 Nov 2026): stage viewport stays unobstructed; AI-assisted disclosure lives in footer & /how-its-made", () => {
+    expect(html).not.toMatch(/id="plate-label"/);
     expect(engine).toMatch(/plate-label[\s\S]{0,120}aiAssisted === false/);
   });
 

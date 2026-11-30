@@ -2,7 +2,7 @@
   "plateShare": { "reading": 0.4, "listening": 0.5, "immersive": 0.5 },
   "chromeShare": 0.5,
   "textBlockShare": 0.45,
-  "ambientFloor": 0.05,
+  "ambientFloor": 0.42,
   "idleSweepSeconds": 4,
   "phone": { "maxWidth": 480, "headerHeight": 48, "provenanceHeight": 24, "playerBarHeight": 56, "targetMin": 44 }
 }

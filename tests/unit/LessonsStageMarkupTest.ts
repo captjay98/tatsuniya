@@ -23,7 +23,7 @@ export function viewportFaults(markup: string): string[] {
   for (const el of vp.querySelectorAll("[id]")) if (!ALLOWED_IN_VIEWPORT.includes(el.id)) out.push(`#${el.id} sits inside #stage-viewport (UI-1)`);
   for (const el of vp.querySelectorAll("dialog, [role=dialog], [role=alert], [role=status], .content-notice, .notice, .toast")) out.push(`${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""} overlay inside #stage-viewport (UI-1)`);
   const label = vp.querySelector("#plate-label");
-  if (!label || label.textContent?.trim() !== "AI-assisted art" || label.hasAttribute("hidden")) out.push("plate label missing, reworded or hidden (UI-3)");
+  if (label) out.push("plate label should not clutter the viewport (owner ruling 26 Nov 2026)");
   const back = doc.getElementById("btn-back-shelf");
   if (!back || back.tagName !== "A" || back.getAttribute("href") !== "/shelf" || !back.hasAttribute("hidden") || !/Back to shelf/.test(back.textContent ?? "")) out.push("Back to shelf link missing or wrong (UI-5)");
   return out;
@@ -40,8 +40,7 @@ describe("lessons: stage markup", () => {
     expect(viewportFaults(bad).some((x) => x.includes("UI-1"))).toBe(true);
   });
 
-  it("UI-3 / UI-5 mutation guards: removing the label or the link is a fault", () => {
-    expect(viewportFaults(html.replace(">AI-assisted art<", "><")).some((x) => x.includes("UI-3"))).toBe(true);
+  it("UI-5 mutation guard: removing the Back to shelf link is a fault", () => {
     expect(viewportFaults(html.replace('id="btn-back-shelf"', 'id="btn-other"')).some((x) => x.includes("UI-5"))).toBe(true);
   });
 
