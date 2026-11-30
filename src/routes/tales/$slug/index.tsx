@@ -7,14 +7,13 @@ import "../../../styles/tokens.css";
 import "../../../styles/shelf.css";
 import "../../../styles/public-pages.css";
 import "../../../styles/marketing.css";
-import { MarketingFooter } from "../../../lib/marketing/MarketingLayout";
+import { MarketingFooter, PageHead } from "../../../lib/marketing/MarketingLayout";
 import { waitlistSend } from "../../../lib/marketing/waitlist-send";
 import { landingFor, SHELF_ENTRIES } from "../../../lib/shelf-data";
 import { scansFor } from "../../../lib/sources/sources-data";
 import { SettingsSheet } from "../../../lib/ui/SettingsSheet";
 import { PackControls } from "../../../lib/ui/PackControls";
 import { TalePreview } from "../../../lib/marketing/TalePreview";
-import { ArewaSigil } from "../../../lib/marketing/ArewaSigil";
 import { toRoman } from "../../../lib/marketing/FolioStamp";
 
 // Tale landing page (docs/interfaces.md 6.1: title, source, content notes, fright level). Prerendered per slug.
@@ -57,9 +56,10 @@ function Landing() {
   return (
     <div className="shelf shelf-landing" data-landing={t.slug}>
       <a className="shelf-skip" href="#main">Skip to content</a>
+      {/* Owner, 29 Nov 2026: the tale pages wear the night head; Shelf and Settings stay, in a quiet row under the call (as on /shelf). */}
+      <div className="mkt shelf-night" data-head="own" data-page="inner"><PageHead current="tales" /></div>
       <header className="shelf-head">
         <div className="shelf-head-inner">
-          <a className="shelf-brand" href="/"><ArewaSigil />Tatsuniya</a>
           <div className="shelf-head-actions">
             <a className="shelf-pill" href={t.shelfHref}>Shelf</a>
             <SettingsSheet taleLevel={t.frightLevel} />

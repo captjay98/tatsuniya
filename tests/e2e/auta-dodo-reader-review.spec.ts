@@ -100,7 +100,7 @@ test.describe("V-6: the tale landing (screens.md S2)", () => {
     test(`header, padding, told-in-the-dark notice, level meaning, audio badge, archive link at ${vp.width}`, async ({ page }) => {
       await page.setViewportSize(vp);
       await page.goto("/tales/auta-dodo");
-      await expect(page.locator(".shelf-head .shelf-brand")).toBeVisible();
+      await expect(page.locator(".shelf-night .mkt-eyes")).toBeVisible(); // 29 Nov: the night head replaced the brand bar
       const h1 = await box(page, "h1");
       expect(h1.x).toBeGreaterThanOrEqual(16);
       await expect(page.locator("[data-dark-notice]")).toHaveCount(0); // 29 Nov owner cut
