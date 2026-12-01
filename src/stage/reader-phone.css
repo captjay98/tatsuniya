@@ -614,6 +614,10 @@ html[data-no-popover="true"] .more-popover.\:popover-open {
   /* F7 (d41-reader-r2): the prompt moves up to the lamp-hint row (64 px, under the header) instead of 112 px down the plate;
      "Drag the lamp" drops below it while it is open, and "Light the lamp" stays above it. */
   .headphones-prompt { top: 64px; padding: 2px 8px; border-radius: 4px; }
+  /* READ-R19.1: the title on one line, both buttons side by side under it, so the prompt is two rows, not three. */
+  .headphones-prompt:not([hidden]) { row-gap: 0; }
+  .headphones-actions { flex-wrap: nowrap; gap: 6px; }
+  .headphones-actions button { padding-inline: 12px; white-space: nowrap; }
   .drag-hint.is-below-prompt { top: 116px; }
   html[data-lamp="out"] .headphones-prompt { top: 116px; } /* the lamp is out: "Light the lamp" keeps the 64 px row */
   .light-lamp-btn { z-index: 45; }
@@ -767,3 +771,40 @@ a.tool-btn[hidden] { display: none; }
 /* D41 edges: sharp chrome instead of pills (docs/decisions.md D41). */
 html .drag-hint, html .light-lamp-btn, html .headphones-prompt, html .content-notice, html .draft-badge,
 html .mode-chip, html .density-btn, html .tool-btn, html .plate-label { border-radius: var(--edge); }
+
+/* Owner, 29 Nov 2026: quiet reader chrome. The badges, toggles, bottom bar and More menu lose their boxes and pills.
+   Chips keep a dark strip behind the text (R-5: contrast over the brightest plate); only the boxes go. */
+html .hud-meta { background: rgba(8, 6, 5, 0.78); }
+html .draft-badge, html .mode-chip, html .density-btn, html .audio-badge {
+  border: 0; border-radius: 0; background: none; padding-inline: 8px;
+  font-size: 12px; color: var(--ink);
+}
+html .draft-badge { color: var(--accent); }
+html .draft-badge ~ .mode-chip, html .mode-chip ~ .density-btn, html .density-btn ~ .audio-badge { border-inline-start: 1px solid var(--ink-line); }
+html .tool-btn {
+  border: 0; border-radius: 0; background: none; padding-inline: 10px;
+  font-size: 13px; text-decoration: underline; text-decoration-color: var(--ink-line); text-underline-offset: 5px;
+}
+html .tool-btn:hover { text-decoration-color: var(--accent); }
+html .tool-btn-accent { text-decoration-color: var(--accent); color: var(--accent); }
+html .bottom-bar .bar-btn { border: 0; border-radius: 0; background: none; padding-inline: 10px; }
+html .bottom-bar .bar-btn:hover { color: var(--accent); }
+html .bottom-bar .circle-nav { border: 0; border-radius: 0; background: none; font-size: 30px; color: var(--ink); }
+html .bottom-bar .circle-nav:hover { color: var(--accent); }
+
+html .more-popover { border: 1px solid var(--ink-line); border-radius: 2px; background: var(--soot); padding: 0; }
+html .more-popover li { display: block; }
+html .more-item { border: 0; border-bottom: 1px solid var(--ink-line); border-radius: 0; background: none; padding: 8px 16px; font-size: 14px; }
+html .more-popover li:last-child .more-item { border-bottom: 0; }
+html .more-item:hover { background: none; color: var(--accent); }
+html .more-item .pill-ha { font-size: 12px; font-style: italic; color: var(--bone-dim); }
+/* On phones the More sheet stays a two-column grid: READ-R19.1 pins the plate share with it open (phone-not-too-full), and F2 pins
+   its height. Only the boxes go there; the single plain column is for wider screens (conflict logged in docs/spec-issues.md). */
+@media (min-width: 481px) {
+  html .more-popover { width: min(280px, calc(100vw - 24px)); }
+}
+@media (max-width: 480px) {
+  html .more-popover { width: calc(100vw - 16px); }
+  html .more-popover:is(:popover-open, .\:popover-open) { gap: 0; }
+  html .more-popover .more-item { border-bottom: 1px solid var(--ink-line); }
+}
