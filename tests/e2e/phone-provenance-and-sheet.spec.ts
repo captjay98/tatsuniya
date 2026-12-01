@@ -5,24 +5,20 @@ import { openReader, watch } from "./reader-helpers";
 
 test.use({ viewport: { width: 360, height: 640 } });
 
-test("the Modern Boko draft badge is fully visible and the provenance line opens on a 44 px tap", async ({ page, baseURL }) => {
+// Owner, 1 Dec 2026: the draft label and the provenance line moved to the Source sheet, one 44 px tap on the bar.
+test("the Modern Boko draft label is fully visible in Source, which opens on a 44 px tap", async ({ page, baseURL }) => {
   const problems = watch(page, baseURL);
   await openReader(page);
-  const badge = page.locator("#draft-badge");
-  await expect(badge).toBeVisible();
-  await expect(badge).toHaveText(/Modern Boko draft/);
-  const clipped = await badge.evaluate((e) => e.scrollWidth > e.clientWidth + 1);
-  expect(clipped).toBe(false);
-  const kicker = page.locator("#story-kicker");
-  const kbox = await kicker.boundingBox();
-  expect(kbox && kbox.height <= 24, JSON.stringify(kbox)).toBe(true);
-  const toggle = page.locator("#prov-toggle");
-  const box = await toggle.boundingBox();
+  const btn = page.locator("#btn-source");
+  const box = await btn.boundingBox();
   expect(box && box.width >= 44 && box.height >= 44, JSON.stringify(box)).toBe(true);
-  await toggle.click();
-  await expect(page.locator("html")).toHaveAttribute("data-prov-open", "true");
-  await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await expect(kicker).toBeVisible();
+  await btn.click();
+  const labels = page.locator("#src-labels");
+  await expect(labels).toBeVisible();
+  await expect(labels).toContainText(/Modern Boko draft/);
+  const clipped = await labels.evaluate((e) => e.scrollWidth > e.clientWidth + 1);
+  expect(clipped).toBe(false);
+  await expect(page.locator(".src-beat-page")).toContainText(/p\. \d+/);
   expect(problems).toEqual([]);
 });
 

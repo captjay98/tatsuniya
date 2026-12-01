@@ -798,13 +798,35 @@ html .more-item { border: 0; border-bottom: 1px solid var(--ink-line); border-ra
 html .more-popover li:last-child .more-item { border-bottom: 0; }
 html .more-item:hover { background: none; color: var(--accent); }
 html .more-item .pill-ha { font-size: 12px; font-style: italic; color: var(--bone-dim); }
-/* On phones the More sheet stays a two-column grid: READ-R19.1 pins the plate share with it open (phone-not-too-full), and F2 pins
-   its height. Only the boxes go there; the single plain column is for wider screens (conflict logged in docs/spec-issues.md). */
+/* On phones the More sheet is one plain column too (owner, 1 Dec 2026): seven 44 px rows, as tall as they need, no scroll (F2). */
 @media (min-width: 481px) {
-  html .more-popover { width: min(280px, calc(100vw - 24px)); }
+  html .more-popover { width: min(248px, calc(100vw - 24px)); } /* clear of the Hausa line's right end at 1440 (PACK-R6.4) */
+  html .more-popover li.more-phone-only { display: none; } /* the bar and header carry Source, Settings and the tour */
 }
 @media (max-width: 480px) {
-  html .more-popover { width: calc(100vw - 16px); }
-  html .more-popover:is(:popover-open, .\:popover-open) { gap: 0; }
-  html .more-popover .more-item { border-bottom: 1px solid var(--ink-line); }
+  html .more-popover { width: calc(100vw - 16px); max-height: none; }
+  html .more-popover:is(:popover-open, .\:popover-open) { display: block; gap: 0; }
+  html .more-popover .more-item { border-bottom: 1px solid var(--ink-line); min-block-size: 44px; box-sizing: border-box; font-size: 14px; padding-block: 0; }
 }
+
+/* Owner, 1 Dec 2026: the headphones prompt loses its boxes. A dark strip with the title and two text choices;
+   "Sound on" is the accent link, as "Go darker" is. */
+html .headphones-prompt { border: 0; border-radius: 0; background: rgba(8, 6, 5, 0.82); }
+html .headphones-actions .primary-btn, html .headphones-actions .ghost-btn {
+  border: 0; border-radius: 0; background: none; background-image: none;
+  font-family: var(--sans); font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none;
+  text-decoration: underline; text-decoration-color: var(--ink-line); text-underline-offset: 5px;
+  color: var(--ink); padding-inline: 12px;
+}
+html .headphones-actions .primary-btn { color: var(--accent); text-decoration-color: var(--accent); }
+html .headphones-actions button:hover { text-decoration-color: var(--accent); filter: none; }
+
+/* Owner, 1 Dec 2026: the reading screen is the plate, the text and the player bar. The provenance line and the draft,
+   level and voice labels move to Source; Show text, Show English and Go darker move to More ("Back to shelf" stays, UI-5). */
+html .stage-hud .hud-meta { display: none; }
+html #btn-show-english, html #btn-show-text, html #btn-go-darker { display: none; }
+/* Owner, 1 Dec 2026: in Immersive the line is hidden until it is spoken, so "Show text" stays on screen there (READ-R11.5). */
+html[data-density="immersive"] #btn-show-text:not([hidden]) { display: inline-flex; }
+/* Owner, 1 Dec 2026: no credit line in the header; Text density is in More at every width (its chip left the screen). */
+html #brand-sub { display: none; }
+html .more-popover li:has(> #act-density) { display: block; }

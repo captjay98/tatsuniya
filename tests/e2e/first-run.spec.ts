@@ -10,7 +10,9 @@ test("first open at Night, Go darker steps up, the next open uses the tale's lev
   await page.setViewportSize({ width: 360, height: 800 });
   await openReader(page);
   expect(await level(page)).toBe("night");
-  const go = page.locator("#btn-go-darker");
+  // Owner, 1 Dec 2026: "Go darker" is a 44 px item in More.
+  await page.locator("#btn-more").click();
+  const go = page.locator("#act-darker");
   await expect(go).toBeVisible();
   const box = await go.boundingBox();
   expect(box!.height).toBeGreaterThanOrEqual(44);

@@ -15,7 +15,11 @@ for (const vp of VIEWS) {
     const problems = watch(page, baseURL);
     await page.setViewportSize(vp);
     await openReader(page);
-    await page.locator("#btn-show-english").click();
+    // Owner, 1 Dec 2026: English opens from More; on phones the one-column menu may cover the lines while it is open.
+    if ((await page.locator("#btn-show-english").getAttribute("aria-expanded")) !== "true") {
+      await page.locator("#btn-more").click();
+      await page.locator("#act-english").click();
+    }
     await expect(page.locator("#sub-en")).toBeVisible();
     await expect(page.locator("#sub-boko")).toBeVisible();
     await page.locator("#btn-more").click();
@@ -24,7 +28,11 @@ for (const vp of VIEWS) {
     const m = (await visibleRects(page, "#more-popover"))[0]!;
     expect(m, "menu has a box").toBeTruthy();
     expect(m.x >= 0 && m.x + m.w <= vp.width, `menu inside the viewport ${JSON.stringify(m)}`).toBe(true);
-    for (const sel of ["#sub-boko", "#sub-en"]) for (const r of await visibleRects(page, sel)) expect(intersects(m, r), `${sel} vs menu`).toBe(false);
+    if (vp.width > 480) for (const sel of ["#sub-boko", "#sub-en"]) for (const r of await visibleRects(page, sel)) expect(intersects(m, r), `${sel} vs menu`).toBe(false);
+    else {
+      const bar = (await page.locator("#player-bar").boundingBox())!;
+      expect(m.y + m.h, "the open menu covers the player bar").toBeLessThanOrEqual(bar.y + 0.5);
+    }
     expect(problems).toEqual([]);
   });
 

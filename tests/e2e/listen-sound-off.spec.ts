@@ -83,7 +83,8 @@ test("revealed words pass axe colour contrast in listening density (READ-R11.6)"
   await openReader(page);
   await setDensity(page, "reading"); // the line fully shown, so contrast is computed on every word
   await setDensity(page, "listening");
-  await page.locator("#btn-show-text").click(); // listening, line restored: every word revealed
+  await page.locator("#btn-more").click(); // owner, 1 Dec 2026: outside Immersive, Show text is in More
+  await page.locator("#act-show-text").click(); // listening, line restored: every word revealed
   expect(await revealedCount(page)).toBe(await page.locator("#sub-boko .word-token").count());
   const results = await new AxeBuilder({ page }).withRules(["color-contrast"]).include("#sub-boko").analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html.slice(0, 60)).join(" | ")}`)).toEqual([]);

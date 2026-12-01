@@ -16,16 +16,14 @@ for (const width of [320, 360, 390]) {
   });
 }
 
-test("--prov-h follows a resize while the provenance line is open", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 800 });
-  await openReader(page);
-  await page.locator("#prov-toggle").click();
+// Owner, 1 Dec 2026: the provenance line left the reading screen for the Source sheet; there it is never cut off.
+test("320px: the Source labels and page line show all their text", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.waitForTimeout(300);
-  const m = await page.evaluate(() => {
-    const kicker = document.querySelector<HTMLElement>(".story-kicker")!;
-    const root = document.querySelector<HTMLElement>("[data-prov-open]")!;
-    return { h: kicker.offsetHeight, v: parseFloat(root.style.getPropertyValue("--prov-h") || "0") };
-  });
-  expect(m.v).toBeGreaterThanOrEqual(m.h - 0.5);
+  await openReader(page);
+  await expect(page.locator("#story-kicker")).toBeHidden();
+  await page.locator("#btn-source").click();
+  for (const sel of ["#src-labels", ".src-beat-meta:has(.src-beat-page)"]) {
+    const m = await page.locator(sel).first().evaluate((el) => ({ sw: el.scrollWidth, cw: el.clientWidth, t: el.textContent }));
+    expect(m.sw, `${sel} "${m.t}" is cut off`).toBeLessThanOrEqual(m.cw);
+  }
 });

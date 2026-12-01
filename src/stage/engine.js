@@ -1347,6 +1347,12 @@ async function drawShareCard() {
 function syncSourceDialog() {
   // port: the sheet is filled by source-sheet.js (READ-R7)
   renderSourceSheet(document, state.tale, getBeat());
+  // Owner, 1 Dec 2026: the draft and voice labels left the reading screen; Source carries them (honesty rules).
+  const labels = document.getElementById("src-labels");
+  if (labels) {
+    const draft = document.getElementById("draft-badge");
+    labels.textContent = [draft && !draft.hidden ? draft.textContent : "", els.audioBadge?.textContent ?? ""].filter((s) => s.trim()).join(" · ");
+  }
 }
 
 function syncPacketDialog() {
@@ -1566,7 +1572,22 @@ function wireEvents() {
     if (remember) store.set(KEY.en, open ? "1" : "0");
     showEnBtn.setAttribute("aria-expanded", String(open));
     showEnBtn.textContent = open ? "Hide English" : "Show English";
+    const actEn = document.getElementById("act-english");
+    if (actEn) { actEn.textContent = showEnBtn.textContent; actEn.setAttribute("aria-expanded", String(open)); }
   }
+  // Owner, 1 Dec 2026: the caption toggles live in More; each More item presses the hidden original, so state stays in one place.
+  for (const [act, orig] of [["act-english", "btn-show-english"], ["act-show-text", "btn-show-text"], ["act-darker", "btn-go-darker"]]) {
+    document.getElementById(act)?.addEventListener("click", () => {
+      try { els.morePopover.hidePopover(); } catch (_) {}
+      document.getElementById(orig)?.click();
+    });
+  }
+  els.morePopover?.addEventListener("toggle", () => {
+    for (const [li, orig] of [["act-show-text-li", "btn-show-text"], ["act-darker-li", "btn-go-darker"]]) {
+      const o = document.getElementById(orig), l = document.getElementById(li);
+      if (o && l) l.hidden = o.hasAttribute("hidden");
+    }
+  });
   // English is shown by default on a wide screen and collapsed by default on a phone; the reader's own choice wins (F6).
   const storedEn = store.get(KEY.en);
   const wide = typeof window.matchMedia === "function" && window.matchMedia("(min-width: 481px)").matches;

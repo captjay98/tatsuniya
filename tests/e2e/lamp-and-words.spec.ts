@@ -68,7 +68,9 @@ test("words recede on a dark beat but stay in the DOM, and Show text restores th
   await expect.poll(() => dropped.count()).toBeGreaterThan(0);
   expect(await dropped.count()).toBeLessThanOrEqual(3);
   expect(await dropped.first().textContent()).not.toBe("");
-  const show = page.locator("#btn-show-text");
+  // Owner, 1 Dec 2026: outside Immersive, "Show text" is a 44 px item in More.
+  await page.locator("#btn-more").click();
+  const show = page.locator("#act-show-text");
   await expect(show).toBeVisible();
   const box = await show.boundingBox();
   expect(box!.height).toBeGreaterThanOrEqual(44);

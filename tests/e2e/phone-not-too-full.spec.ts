@@ -34,11 +34,14 @@ for (const vp of PHONES) {
           const sum = rects.reduce((s, r) => s + r.h, 0);
           expect(sum / vp.height, `${density} beat ${i + 1}: chrome sum`).toBeLessThanOrEqual(cfg.chromeShare + 0.005);
         }
-        // with the More sheet open on the last beat
+        // Owner, 1 Dec 2026: More is one column on phones and may cover the plate while it is open (it closes on a tap or
+        // Escape); the plate-share rule holds at rest. Open, it never covers the player bar and makes no side scroll.
         await page.locator("#btn-more").click();
         await expect(page.locator("#more-popover")).toBeVisible();
-        const open = await chromeRects(page, ["#more-popover"]);
-        expect(1 - unionHeight(open, vp.height) / vp.height, `${density}: plate share with the sheet open`).toBeGreaterThanOrEqual(cfg.plateShare[density] - 0.005);
+        const pop = (await page.locator("#more-popover").boundingBox())!;
+        const bar = (await page.locator("#player-bar").boundingBox())!;
+        expect(pop.y + pop.height, `${density}: the open menu covers the player bar`).toBeLessThanOrEqual(bar.y + 0.5);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await page.keyboard.press("Escape");
         await expect(page.locator("#more-popover")).toBeHidden();
         await page.evaluate(() => document.querySelector<HTMLElement>("#btn-prev") && 0);
@@ -47,32 +50,34 @@ for (const vp of PHONES) {
       expect(problems).toEqual([]);
     });
 
-    test("English starts collapsed behind a 44 px 'Show English', remembers the choice, and stays in the DOM", async ({ page, baseURL }) => {
+    // Owner, 1 Dec 2026: "Show English" is a 44 px item in More; the hidden original keeps the state.
+    test("English starts collapsed behind a 44 px 'Show English' in More, remembers the choice, and stays in the DOM", async ({ page, baseURL }) => {
       const problems = watch(page, baseURL);
       await openReader(page);
-      const btn = page.locator("#btn-show-english");
+      await page.locator("#btn-more").click();
+      const btn = page.locator("#act-english");
       const box = await btn.boundingBox();
       expect(box && box.width >= 44 && box.height >= 44, JSON.stringify(box)).toBe(true);
-      await expect(btn).toHaveAttribute("aria-expanded", "false");
+      await expect(btn).toHaveText("Show English");
       expect((await visibleRects(page, "#sub-en")).length).toBe(0);
       expect((await page.locator("#sub-en").innerText()).length).toBeGreaterThan(0);
       await btn.click();
-      await expect(btn).toHaveAttribute("aria-expanded", "true");
-      expect((await visibleRects(page, "#sub-en")).length).toBe(1);
+      await expect(page.locator("#btn-show-english")).toHaveAttribute("aria-expanded", "true");
+      await expect.poll(async () => (await visibleRects(page, "#sub-en")).length).toBe(1);
       await page.reload();
       await expect(page.locator("#reader-root[data-status=ready]")).toBeAttached();
       await page.locator("#gate-skip").click();
       await expect(page.locator("#btn-show-english")).toHaveAttribute("aria-expanded", "true");
+      await expect(page.locator("#act-english")).toHaveText("Hide English");
       expect(problems).toEqual([]);
     });
 
-    test("one-line header and provenance; one player-bar row with More; the rest lives in the sheet", async ({ page, baseURL }) => {
+    test("one-line header; one player-bar row with More; the rest lives in the sheet", async ({ page, baseURL }) => {
       const problems = watch(page, baseURL);
       await openReader(page);
       const head = (await visibleRects(page, ".site-head"))[0]!;
       expect(head.h, "header height").toBeLessThanOrEqual(56);
-      const kicker = (await visibleRects(page, "#story-kicker"))[0]!;
-      expect(kicker.h, "provenance is one line").toBeLessThanOrEqual(24);
+      expect((await visibleRects(page, "#story-kicker")).filter((r) => r.shown).length, "no provenance line on screen (owner, 1 Dec)").toBe(0);
       const tops = [];
       // Ruling 2 (27 Nov): Source sits on the phone bottom bar; only Settings stays in the overflow sheet.
       for (const id of ["btn-prev", "btn-play", "btn-next", "btn-source", "btn-more"]) {

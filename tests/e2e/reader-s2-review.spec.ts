@@ -76,7 +76,8 @@ for (const vp of PHONES) {
           }),
         };
       });
-      expect(res.items.length).toBeGreaterThanOrEqual(8);
+      // 7 since the 27 Nov owner ruling put Source on the phone bar (owner, 1 Dec 2026)
+      expect(res.items.length).toBeGreaterThanOrEqual(7);
       expect(res.items.filter((i) => !i.ok)).toEqual([]);
       expect(res.scrolls).toBe(false);
     });

@@ -28,13 +28,21 @@ for (const vp of VIEWS) {
     expect(wrap.h, "text block is at most 45% of the viewport").toBeLessThanOrEqual(vp.height * 0.45 + 1);
     expect(await page.locator("#sub-boko-wrap").evaluate((e) => e.scrollHeight >= e.clientHeight)).toBe(true);
 
-    await page.locator("#btn-show-english").click().catch(() => {});
+    // Owner, 1 Dec 2026: English opens from More; on phones the one-column menu may cover the lines while it is open.
+    if ((await page.locator("#btn-show-english").getAttribute("aria-expanded")) !== "true") {
+      await page.locator("#btn-more").click();
+      await page.locator("#act-english").click();
+    }
     await page.locator("#btn-more").click();
     const menu = page.locator("#more-popover");
     await expect(menu).toBeVisible();
     await page.waitForTimeout(300);
     const m = (await visibleRects(page, "#more-popover"))[0]!;
-    for (const sel of ["#sub-boko", "#sub-en"]) for (const r of await visibleRects(page, sel)) expect(intersects(m, r), `${sel} vs menu`).toBe(false);
+    if (vp.width > 480) for (const sel of ["#sub-boko", "#sub-en"]) for (const r of await visibleRects(page, sel)) expect(intersects(m, r), `${sel} vs menu`).toBe(false);
+    else {
+      const bar = (await page.locator("#player-bar").boundingBox())!;
+      expect(m.y + m.h, "the open menu covers the player bar").toBeLessThanOrEqual(bar.y + 0.5);
+    }
 
     for (const id of ["act-share", "act-packet", "act-bookmark", "act-report"]) {
       const b = await page.locator(`#${id}`).boundingBox();

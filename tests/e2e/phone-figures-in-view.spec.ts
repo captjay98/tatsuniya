@@ -84,7 +84,9 @@ for (const vp of [{ width: 360, height: 800 }, { width: 390, height: 844 }]) {
         probe.remove();
         return { lift, inRig, lampScreen, rigTop: rigRect.top, vpTop: vp.top };
       });
-      expect(r.lift, "the lair beat is lifted on a phone").toBeGreaterThan(0);
+      // Owner, 1 Dec 2026: with the label row gone the phone chrome is shorter and the lair beat may need no lift;
+      // the aim must hold either way (the figures-in-view test above checks the figures stay in frame).
+      expect(r.lift, "the lift is never negative").toBeGreaterThanOrEqual(0);
       expect(Math.abs(r.inRig - r.lampScreen), JSON.stringify(r)).toBeLessThan(2);
       expect(problems).toEqual([]);
     });

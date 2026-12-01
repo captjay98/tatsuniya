@@ -24,13 +24,12 @@ const boxed = (page: Page, sel: string) =>
 for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
   test(`reader chrome has no boxed chips, toggles or bar buttons at ${vp.width}`, async ({ page, baseURL }) => {
     const problems = await open(page, baseURL, vp);
-    for (const sel of ["#mode-chip", "#btn-density", "#btn-show-english", "#btn-prev", "#btn-next", "#btn-source", "#btn-more"]) {
+    // owner, 1 Dec 2026: the mode chip, density button and Show English left the screen (reader-declutter.spec.ts)
+    for (const sel of ["#btn-prev", "#btn-next", "#btn-source", "#btn-more"]) {
       const b = await boxed(page, sel);
       expect(b.sides.every(Boolean), `${sel} is still a four-sided box`).toBe(false);
       expect(b.radius, `${sel} is still a pill`).toBeLessThan(8);
-      // the density button is hidden on phones (More carries it); the mode chip is a 44 px target through its ::after hit area (BL-B)
-      if (sel === "#btn-density" && vp.width <= 480) continue;
-      if (sel !== "#mode-chip") expect(b.h, `${sel} under 44 px`).toBeGreaterThanOrEqual(43.5);
+      expect(b.h, `${sel} under 44 px`).toBeGreaterThanOrEqual(43.5);
     }
     // the play button stays the one filled control
     const bg = await page.locator("#btn-play").evaluate((el) => getComputedStyle(el).backgroundColor);
@@ -59,6 +58,32 @@ for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
       expect(r.h).toBeGreaterThanOrEqual(43.5);
       if (i < n - 1) expect(r.rule, `item ${i} has no hairline`).toBeGreaterThan(0);
     }
-    expect([...xs], "items are not in one column").toHaveLength(vp.width <= 480 ? 2 : 1); // phones keep the two-column grid (READ-R19.1)
+    expect([...xs], "items are not in one column").toHaveLength(1); // owner, 1 Dec 2026: one column on phones too
+  });
+
+  test(`the headphones prompt buttons are not boxed at ${vp.width}`, async ({ page, baseURL }) => {
+    const problems = watch(page, baseURL);
+    await page.setViewportSize(vp);
+    await page.clock.setFixedTime(new Date(2026, 10, 22, 22, 0, 0));
+    await page.goto("/tales/auta-dodo/read");
+    await expect(page.locator("#reader-root[data-status=ready]")).toBeAttached({ timeout: 30_000 });
+    await page.locator("#gate-skip").click();
+    if (await page.locator("#content-notice").isVisible()) await page.locator("#btn-content-notice-ok").click();
+    await expect(page.locator("#headphones-prompt")).toBeVisible();
+    for (const sel of ["#btn-headphones-skip", "#headphones-prompt"]) {
+      const b = await boxed(page, sel);
+      expect(b.sides.every(Boolean), `${sel} is still a four-sided box`).toBe(false);
+    }
+    const on = await page.locator("#btn-headphones-on").evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { tt: s.textTransform, cut: s.backgroundImage, h: el.getBoundingClientRect().height };
+    });
+    expect(on.tt, "Sound on is in capitals").toBe("none");
+    expect(on.cut, "Sound on keeps its cut-corner fill").toBe("none");
+    expect(on.h).toBeGreaterThanOrEqual(43.5);
+    const skip = await page.locator("#btn-headphones-skip").evaluate((el) => ({ tt: getComputedStyle(el).textTransform, h: el.getBoundingClientRect().height }));
+    expect(skip.tt).toBe("none");
+    expect(skip.h).toBeGreaterThanOrEqual(43.5);
+    expect(problems).toEqual([]);
   });
 }

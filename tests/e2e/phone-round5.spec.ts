@@ -6,41 +6,32 @@ for (const vp of [{ width: 360, height: 640 }, { width: 390, height: 844 }]) {
   test.describe(`${vp.width}x${vp.height}`, () => {
     test.use({ viewport: vp });
 
-    test("BL-A: with the provenance open, its own text is the top element and the credit line is not on top of it", async ({ page, baseURL }) => {
+    // Owner, 1 Dec 2026: the provenance line and the header credit left the reading screen; nothing sits on the Hausa line.
+    test("BL-A: no provenance or credit line on screen, and the Hausa line is the top element where it sits", async ({ page, baseURL }) => {
       const problems = watch(page, baseURL);
       await openReader(page);
-      await page.locator("#prov-toggle").click();
-      const kicker = await page.locator("#story-kicker").boundingBox();
-      const sub = await page.locator("#brand-sub").boundingBox();
-      expect(kicker && sub, "both lines shown").toBeTruthy();
-      expect(sub!.y, `credit line ${JSON.stringify(sub)} sits under provenance ${JSON.stringify(kicker)}`).toBeGreaterThanOrEqual(kicker!.y + kicker!.height - 0.5);
+      await expect(page.locator("#story-kicker")).toBeHidden();
+      await expect(page.locator("#brand-sub")).toBeHidden();
       const top = await page.evaluate(() => {
-        const k = document.getElementById("story-kicker")!.getBoundingClientRect();
-        const e = document.elementFromPoint(k.x + 20, k.y + k.height / 2);
-        return e?.id || e?.className || e?.tagName;
+        const k = document.getElementById("sub-boko")!.getBoundingClientRect();
+        const e = document.elementFromPoint(k.x + 20, k.y + Math.min(12, k.height / 2));
+        return !!e?.closest("#sub-boko");
       });
-      expect(top).toBe("story-kicker");
-      await expect(page.locator("#story-kicker")).toContainText(/HA p\./);
+      expect(top).toBe(true);
       expect(problems).toEqual([]);
     });
 
-    test("BL-B: the mode chip has a 44 px hit area and opens Settings", async ({ page, baseURL }) => {
+    // Owner, 1 Dec 2026: the mode chip left the screen; the level is set in Settings, one 44 px item in More.
+    test("BL-B: Settings is a 44 px item in More and opens the settings sheet", async ({ page, baseURL }) => {
       const problems = watch(page, baseURL);
       await openReader(page);
-      const hits = await page.evaluate(() => {
-        const chip = document.getElementById("mode-chip")!;
-        const r = chip.getBoundingClientRect();
-        const cx = r.x + r.width / 2;
-        const cy = r.y + r.height / 2;
-        const at = (dy: number) => !!document.elementFromPoint(cx, cy + dy)?.closest("#mode-chip");
-        let n = 0;
-        for (let dy = -40; dy <= 40; dy++) if (document.elementFromPoint(cx, cy + dy)?.closest("#mode-chip")) n++;
-        return { w: r.width, hitHeight: n, mid: at(0) };
-      });
-      expect(hits.mid).toBe(true);
-      expect(hits.hitHeight, "px of hit area down the chip's centre line").toBeGreaterThanOrEqual(44);
-      expect(hits.w).toBeGreaterThanOrEqual(44);
-      await page.locator("#mode-chip").click();
+      await expect(page.locator("#mode-chip")).toBeHidden();
+      await page.locator("#btn-more").click();
+      const item = page.locator("#act-settings");
+      const box = (await item.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(43.5);
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      await item.click();
       await expect(page.locator("#settings-dialog")).toBeVisible();
       expect(problems).toEqual([]);
     });
