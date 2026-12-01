@@ -18,7 +18,7 @@ The plates are painted with AI tools and labelled "AI-assisted art" on the stage
 
 ## Fear without gore
 
-Four levels (Gentle, Night, Full Dark, Nightmare) change how far the dark closes in. Each tale has a dread budget: how many peaks, how much total fright, a quiet start and a quiet close, and silence after a peak. In *The Baby-Witch Town* the violence is told by darkness and sound and is never drawn. Reduced Motion forces Gentle.
+Four levels (Gentle, Night, Full Dark, Nightmare) change how far the dark closes in. Each tale has a dread budget: how many peaks, how much total fright, a quiet start and a quiet close, and silence after a peak. In *The Baby Who Outwitted the Witch and Built the First Walled Town* the violence is told by darkness and sound and is never drawn. Reduced Motion forces Gentle.
 
 ## How Kiro shaped the build
 
