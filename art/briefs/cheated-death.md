@@ -252,3 +252,8 @@ Method (PL-4): s1, s4, s6 cutouts were NOT re-rendered; they were trimmed, resca
 | s7 | 1 | new plate: open dusty square before a carved council door, dawn band, ground smooth, bare, no marks, no prints, no tracks; the hoof-mark line the brief asks for was dropped on purpose because the first render drew footprints | - | 161268 | 37287 | c548211d2260 |
 
 Green fringe (opaque g>0.4 and g>1.3r,b): 0 in all eight cutouts (PL-5). Flags: s3 Death is a bust (waist up) from behind with a bowed head-wrap, not full length; the compiler or reviewer should confirm it reads at the doorway. s7-creature-one is an extra file for beat 48; the compiler wires it. Hotspots must be re-derived from the shipped plates and these new boxes (PL-6). Not run: reader check at 360/390/1440, Hausa-reader review, commercial-use terms.
+
+## Update 27 Nov 2026: `death-horror` rejected
+- `death-horror` (untracked shelf plate) is moved, not deleted, to `build/art-scratch/cheated-death/rejected/`. Reason: it drew Death as a European Grim Reaper (reviewer 27 Nov, owner ruling 5). The 1914 Hausa text and the 1913 English give Death no appearance: Death "came out" and speaks. Do not draw one until a Hausa reader says how.
+- The shelf and home card now use the existing `s4` plate (the great tree on the road).
+- Owner ruling 4 stands: the `s4` cutout head is acceptable as it is for launch.

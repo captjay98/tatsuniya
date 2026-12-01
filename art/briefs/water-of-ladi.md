@@ -201,3 +201,11 @@ All under `plateTargetBytes` 250000 (`config/pack.json`); 1376x768, alpha `Blend
 ### s2 hyena cutout removed from ship (2026-11-25)
 
 Rejected twice (PL-1). Moved, not deleted, to `build/art-scratch/water-of-ladi/s2/rejected/`: `s2-creature.webp` 33194 B sha256 4614b6e172f94013, `s2-creature.avif` 35184 B sha256 ccd4f1acf4bcf154. s2 ships its plate only; the s6 hyena is still not rendered. NOT rendered: boy, bush-cow, s6 hyena, s6 young pair.
+
+## Update 27 Nov 2026: `s3` plate replaced (owner ruling 6)
+- Tool: MAI-Image-2.7 (Azure AI Foundry). Prompt: NOT recorded (not logged in the repo or scratch). Source `build/art-scratch/mai-marketing/mkt-water-of-ladi-s3-cinema.png` (27 Nov 2026 about 02:45 WAT, from file times).
+- Output: `public/art/water-of-ladi/s3.avif` 128236 B (sha256 9c5c12e37d5f...) and `.webp` 123556 B (23667cafe633...), 1376x768. This fixes the old `s3.webp` of 156714 B, which was over the 150,000 B limit.
+- Alt text carried into `public/data/tales/water-of-ladi.json` (PL-9): "A round thatched mud hut at night under a pale moon, thorn branches heaped against both its sides and a small lamp burning on the step of its doorway. A young man, seen from behind with his head bowed, stands in the doorway." The old alt (grey sky before dawn, thorn heap pulled aside, empty arch) no longer described the plate.
+- Cutout check (PL-3): the `s3-creature` figure composites in the doorway, back to the viewer, inside the aperture. Not re-derived: hotspots (none in the tale file for s3).
+- Style flag for the owner: this plate is photographic, not etched. It is a fourth look beside the etched plates (reviewer 27 Nov: three styles that do not sit together).
+- Terms: AI-assisted art (MAI-Image-2.7); commercial-use terms NOT confirmed by the owner; no image is cleared for the paid edition (PL-10). Needs the Hausa reader's check of the hut (PL-7).

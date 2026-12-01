@@ -69,3 +69,11 @@ Probe HTTP 200; Orca ready but no owner terminals existed, rendered one image at
 - Commercial-use terms: NOT confirmed by the owner (unverified); no image is cleared for the paid edition (PL-10). Plates are labelled "AI-assisted art".
 
 Not reviewed by a Hausa reader.
+
+## Update 27 Nov 2026: shelf and home plate `door-horror` replaced (owner ruling 6)
+- Tool: MAI-Image-2.7 (Azure AI Foundry). Source file `build/art-scratch/mai-variants/var1-strict-etched-scratchboard.png` (made 27 Nov 2026 about 02:24 WAT, from file times). Prompt: NOT recorded (the generation was not logged in the repo or the scratch folders), so it is not reproduced here.
+- Why: the first `door-horror` was glossy dark fantasy and clashed with the etched plates (reviewer, 27 Nov). This one is etched scratchboard. Rejected plate kept out of the repo.
+- Output: `public/art/dodo-magic-door/door-horror.avif` 134562 B (sha256 5b2ea0d6c698...) and `.webp` 149190 B (072cbad5b322...), 1376x768, each under 150,000 B. It is a shelf and home card plate, not a scene plate (the tale file has scene `s1` only).
+- Alt text: "A cracked mud passage at night. A carved arch holds a small lit lamp on the floor and a woven hanging on the wall. At the right a heavy plank door stands ajar, and a tall horned shape stands behind it in the dark with long fingers on the door edge; its face is unseen."
+- Terms: AI-assisted art (MAI-Image-2.7); commercial-use terms NOT confirmed by the owner; no image is cleared for the paid edition (PL-10). Not reviewed by a Hausa reader (PL-7: check the architecture).
+- Checks run: viewed on a contact sheet at 688 px wide. Not run: a 360 px card crop, the visual-reviewer pass.

@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "packs": {
     "auta-dodo": {
-      "bytes": 1741822,
+      "bytes": 1796666,
       "files": [
         {
           "url": "/art/auta-dodo/compound.avif",
-          "bytes": 58055,
+          "bytes": 112899,
           "kind": "plate",
           "lazy": false
         },
@@ -1454,7 +1454,7 @@
       ]
     },
     "water-of-ladi": {
-      "bytes": 2565948,
+      "bytes": 2562606,
       "files": [
         {
           "url": "/art/water-of-ladi/s1.avif",
@@ -1470,7 +1470,7 @@
         },
         {
           "url": "/art/water-of-ladi/s3.avif",
-          "bytes": 131584,
+          "bytes": 128236,
           "kind": "plate",
           "lazy": false
         },
@@ -1620,7 +1620,7 @@
         },
         {
           "url": "/data/tales/water-of-ladi.json",
-          "bytes": 95634,
+          "bytes": 95640,
           "kind": "json",
           "lazy": false
         },
