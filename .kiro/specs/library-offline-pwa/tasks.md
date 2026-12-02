@@ -93,7 +93,7 @@ Implements `requirements.md` (LIB-R1 to LIB-R7) per `design.md` (properties LIB-
   - _Requirements: LIB-R9.2, LIB-R9.3_
   - _Properties: LIB-P23_
   - _Test: `tests/e2e/shelf-visual.spec.ts`, result file `docs/evidence/ui/library/review-library.md` (qa review and owner signature)_
-- [ ] 5.3 Add the visual-parity run that screenshots the app shelf and settings beside the mock and records the accepted differences.
+- [x] 5.3 Add the visual-parity run that screenshots the app shelf and settings beside the mock and records the accepted differences.
   - _Requirements: LIB-R9.4_
   - _Properties: LIB-P24_
   - _Test: `tests/e2e/visual-parity-library.spec.ts`, result file `docs/evidence/ui/library/parity-library.md`_

@@ -1,6 +1,41 @@
 # Kiro usage tracker
 
-One page for judges: which Kiro features Tatsuniya uses, where they live, what each one enforces, and the evidence. **The block below was measured on 26 Nov 2026 and replaces the 17 Nov counts; the feature table further down still carries its 17 to 20 Nov wording in places (marked "17 Nov" or older) and the 26 Nov block wins where they differ.** The day-by-day story is `devlog.md`.
+One page for judges: which Kiro features Tatsuniya uses, where they live, what each one enforces, and the evidence. **The 2 Dec block below wins over the 26 Nov block, which replaces the 17 Nov counts; the feature table further down still carries its 17 to 20 Nov wording in places (marked "17 Nov" or older) and the 26 Nov block wins where they differ.** The day-by-day story is `devlog.md`.
+
+## Re-read on 2 Dec 2026 (`date`: Wed Dec  2 15:55:53 WAT 2026)
+
+This block wins over the 26 Nov block below where they differ. Only the figures below were re-read; every other 26 Nov figure stands as dated.
+
+| Item | Value on 2 Dec | Command or file |
+|---|---|---|
+| Spec tasks | 232 ticked, 49 open (26 Nov: 226 and 55) | `cat .kiro/specs/*/tasks.md \| grep -cE '^\s*- \[[xX]\]'` and `'^\s*- \[ \]'` |
+| `blocks.jsonl` | 162 lines: `protect-kiro` 135, `no-secret-read` 7, `tick-gate` 7, `a11y-min-target` 4, `reduced-motion-fallback` 3, `stop-gate` 3, `audio-label` 1, `fright-budget` 1, `guard-secrets` 1; 142 are shell commands (`execute_bash`), 20 are file edits or `Stop` | `wc -l`; a Python count of the `hook` and `tool` fields |
+| `sessions.jsonl` | 1068 lines, 799 distinct session ids; last row 2026-11-28T08:48:06Z | `wc -l`; `grep -o '"session":"[^"]*"' \| sort -u \| wc -l` |
+| Hook runner | `1450/1450 checks passed.` | `node .kiro/hooks/tests/run.mjs` |
+| Tale check | `8 tale file(s) checked, 0 fault(s), 1 warning(s)` | `node scripts/verify-tales.mjs` |
+| Commits | 111 on `autopilot/run-1`, HEAD `eea2268` | `git log --oneline \| wc -l` |
+| Audio | 166 manifest entries (16, 45, 50, 16, 10, 10, 19), all model `gemini-3.8-flash-tts` | `public/audio/*/manifest.json` |
+| Cloudflare | `Read 545 files`, 1675.10 KiB (403.13 KiB gzip), bindings `env.DB` and `env.WRITE_LIMITER`; **not deployed** | `npx wrangler deploy --dry-run` |
+| Ledger | 60 distinct `wf_` ids, 53 `VERDICT` strings (26 Nov: 66 and 23; the 26 Nov count used another pattern, so the two are not comparable); status `RUNNING`, last update 2026-11-27T02:13:49Z | `grep -o 'wf_[a-f0-9]\{8,\}' docs/RUN-LEDGER.json \| sort -u \| wc -l`; `grep -c VERDICT` |
+| Gate | `20 passed, 0 failed, 0 skipped` (1890 unit, 909 e2e, 5 preview; 1086 script tests run separately) on the 2 Dec tree with the parity specs, run in this session (`npm run build && npm run verify`) | `git show -s 7394255` |
+| Morning report | regenerated 2026-12-02T14:56Z; its ledger sections still stop at 27 Nov because the ledger does. Its hooks self-check line (1060 and 160) is a ledger note from 26 Nov, not a 2 Dec reading | `node scripts/morning-report.mjs` (output git-ignored) |
+
+### The eight workflows: ran or not run (TATSU 5.9)
+
+"Ran" needs a run id or a log line below. The proof is the conductor's own ledger text and the devlog, written during the run; it is not a Kiro-written log, and this pass did not re-read the run outputs. Hooks inside a workflow step stay unproven.
+
+| Workflow | Ran? | Proof |
+|---|---|---|
+| `deliver-spec-tasks` | ran | `docs/devlog.md` line 19 (workflow `wf_9263773e7dfe9a1f`, "final step", tick step left 1.2 and 1.5 open) and line 100 (`wf_8833a73d4739af8a`, tick step); ledger note 2026-11-23T18:15Z "Started wf deliver-deploy-5.1-5.2". Caveat: these entries name the run id and the recipe's `tick` step, not the file name `deliver-spec-tasks`; `docs/AUTOPILOT.md` assigns this recipe to those stages |
+| `compile-and-audit-a-tale` | ran (`auta-dodo`, four attempts) | Ledger notes: 2026-11-24T00:24Z aborted `wf_a5162e78b06794d5`; 01:04Z `wf_029bb9fb86c387bb` NEEDS_CHANGES; 01:18Z aborted `wf_17f25cc6d5ed93ea`; 05:09Z `wf_5067afdedef14371` VERDICT PASS; commit `6fa6ad9` (auta-dodo tale) |
+| `render-plates` | ran (`auta-dodo`, `gizo-greedy-birds`) | Ledger notes: 2026-11-24T05:50Z `wf_f8794e567a9de5c7` "VERDICT: REJECTED" (lair, dawn, court); 11:19Z `wf_63263bb80f524c31` (four plates accepted, lair re-placed); 23:59Z `wf_7dbce7d04e4b7ad4` (gizo, first review rejected s1 to s5) |
+| `narrate-a-tale` | ran, live (`gizo-greedy-birds`, `dodo-magic-door`, `cheated-death`, `baby-witch-town`) | Ledger notes: 2026-11-25T00:56Z `wf_8c215beda154a7e4` PASS 10 of 10; 10:55Z `wf_c738b9cbce91a01b` 16 of 16; 13:44Z `wf_8600073c7ecda779` 50 of 50; commits `bf9fc04` (429 then 402) and `f091f17` (45 of 45); `public/audio/*/manifest.json` |
+| `visual-gate` | ran (`auta-dodo` rounds 1 to 5, other tales) | Ledger notes: 2026-11-24T05:59Z `wf_8f81a402aacb30c3`; 11:55Z `wf_3013fc5337cba2b6` r4 CHANGES REQUESTED; 22:20Z `wf_1980b1aa24be92af` r5; 23:45Z r5 pass 3 APPROVED (agent-checked); verdict file `docs/evidence/visual/ui-auta-dodo-r5-verdict.md` |
+| `demo-rehearsal` | **not run** | No hit for the name in `docs/RUN-LEDGER.json`; the devlog and decisions mention it only as a definition (`docs/devlog.md` lines 150, 152, 244) |
+| `deploy-and-verify` | **not run** | No hit in the ledger, the devlog entries or the evidence folder; nothing is deployed |
+| `submission-readiness` | **not run** | No hit in the ledger; the devlog mentions it only as a definition (line 39) |
+
+Check: `for w in <the eight names>; do grep -c "$w" docs/RUN-LEDGER.json; done` printed 0 for `deliver-spec-tasks`, `demo-rehearsal`, `deploy-and-verify` and `submission-readiness` (so the `deliver-spec-tasks` proof is the devlog, not the ledger), and 3, 18, 2 and 20 for `compile-and-audit-a-tale`, `render-plates`, `narrate-a-tale` and `visual-gate`.
 
 ## Measured on 26 Nov 2026 (`date`: Thu Nov 26 17:00:24 WAT 2026; re-measured after the seven tale audits)
 
@@ -48,7 +83,7 @@ Generated evidence (written by hooks, not by hand):
 | Custom agents | `.kiro/agents/*.json` (13; the four plays' agents `narration-pipeline`, `tatsuniya-qa`, `device-dogfood`, `provenance-checker` are rows below; the first nine): `tale-compiler`, `tale-auditor`, `fright-director`, `plate-brief-writer`, `transcript-proofreader`, `a11y-perf-auditor`, `tatsuniya-engineer`, plus the independent `task-auditor` and `tatsuniya-reviewer` | Lane agents with `fs_read` and `fs_write` limits; auditor and reviewer are read-only lanes that never self-audit | Load and validate; **never run**, so the permission rules are untested | `docs/evidence/agent-list.txt` (`kiro-cli agent list`, kiro-cli 3.4.0) |
 | Skills | `.kiro/skills/` (21 on 18 Nov 2026, adding `orca-lanes`, `sound-design`, `fright-and-safety-rules`, `design-quality`; the earlier count was 15: the 11 below plus `narrate-tale`, `browser-qa-matrix`, `device-dogfood`, `provenance-checker`) | `compile-tale`, `deploy`, `hausa-review`, `kiro-writeup`, `narration-handoff`, `new-tale`, `plate-brief-art-direction`, `proofread-transcript`, `spitch-narration`, `submission-checklist`, `tale-eval` | Defined; not seen live | `SKILL.md` files |
 | Orca lanes (skill) | `.kiro/skills/orca-lanes/SKILL.md`; bound to conductor, plate-renderer, tatsuniya-qa, visual-reviewer | Uses Orca only when `orca status` is ready; read and browse commands only (terminal/worktree create denied, owner-run); sequential fallback | Tested once on 18 Nov 2026 (360x800 screenshot) | `docs/evidence/orca/README.md`, `docs/evidence/agents/smoke-run-orca.txt`, D23 |
-| Workflows | `.kiro/workflows/*.workflow.json` (8, D24) | `render-plates`, `visual-gate`, `demo-rehearsal`, `narrate-a-tale`, `compile-and-audit-a-tale`, `submission-readiness`, `deliver-spec-tasks`, `deploy-and-verify` (never deploys: the owner releases) | JSON parses; every agent named exists; **none has run**; no run record | `.kiro/workflows/` |
+| Workflows | `.kiro/workflows/*.workflow.json` (8, D24) | `render-plates`, `visual-gate`, `demo-rehearsal`, `narrate-a-tale`, `compile-and-audit-a-tale`, `submission-readiness`, `deliver-spec-tasks`, `deploy-and-verify` (never deploys: the owner releases) | JSON parses; every agent named exists; **five of the eight have run, three have not** (2 Dec block above; 17 Nov wording was "none has run") | `.kiro/workflows/` |
 | Power | `powers/tatsuniya/` (`plugin.json`, `mcp.json`, README, 14 skills) | Portable skills (tale text rules, fright and safety, Hausa review, narration, Spitch, new tale, plate brief, eval, proofread, compile) with Context7 and the Cloudflare docs server | Installed locally with `kiro-cli powers install`; the `kiro_powers` tool lists it and read one skill; **not published** | `docs/evidence/power-install.txt`, `docs/HANDOVER.md` |
 | Narration pipeline (Spitch) | `scripts/narrate.mjs`, `scripts/tests/narrate.test.mjs`, agent `narration-pipeline`, skills `narrate-tale` and `synthetic-narration`, steering `narration-pipeline`, workflow `narrate-a-tale` | Hash-keyed, rate-limited, synthetic narration for one tale, with a dry run and a fake provider; the agent may plan and check but cannot make a live call or write human audio | Script and tests built red first: 22 of 22 passed when recorded (`docs/evidence/narrate-run.txt`); a mid-pass re-run showed 20 tests (two licence-warning tests gone with the owner's change; inferred, git has no history). After the review fix (a non-CONFIRMED licence sends real-provider output to `build/narration-review/<slug>/`; one test replaced by three) the file holds 22 tests, 22 pass. **Live run BLOCKED** (needs `SPITCH_API_KEY`); agent and workflow not run; proposed hook `audio-label` not applied | `docs/evidence/narrate-red.txt`, `docs/evidence/narrate-run.txt`, `docs/devlog.md` (section Kiro usage log) row 18 Nov, `docs/hook-patches.md` patch 5 |
 | MCP: build time | `.kiro/settings/mcp.json` | Enabled: `playwright` 0.0.85, `context7` 4.7.3, `cloudflare-docs` (hosted). Two disabled entries (an AWS docs server and a local scanner) were removed on 20 Nov 2026 | Configured; Context7 answered `initialize` and the Cloudflare server answered `tools/list` when probed outside Kiro; none used from a Kiro session | `.kiro/steering/mcp-and-tools.md` |

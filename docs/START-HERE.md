@@ -101,7 +101,7 @@ Suggested first prompt: "Read docs/START-HERE.md and .kiro/README.md, run `node 
 
 - Any hook firing inside a live Kiro session; `stop-gate` blocking; `PostTaskExec` triggering.
 - The owner-apply command was run by the owner on the real repo on 18 Nov (patches 5 to 7, 1382/1382, RESULT: PASS); I did not re-run the apply itself.
-- That the eight workflows run (none has; `demo-rehearsal` and `render-plates` are new on 18 Nov and exist only as JSON checked by `scripts/tests/workflows.test.mjs`).
+- That all eight workflows run: five have a run record, `demo-rehearsal`, `deploy-and-verify` and `submission-readiness` are not run (`docs/kiro-usage-tracker.md`, 2 Dec block; this line said "none has" on 18 Nov).
 - Touch drag on the mock lamp (not tested).
 - Audio, the Seven Stones game and the Tsinke gate in the mock (not tested).
 - That `agy` can produce plates in the batch volume needed (one plate tested).

@@ -1,28 +1,272 @@
 {
-  "_note": "Page citations stated by the owner for the checker. Printed page numbers, not scan leaves. A tale with no entry is reported UNCITED with the page where its text was found. Source: docs/interfaces.md ('EN pp. 408-410 / HA p. 151'). mainTellingEndsWith (D20, SI-51): the text the main telling ends with; the variant after it is stripped by the compiler, so the end-of-tale check stops there. Six S5 entries added 24 Nov 2026 on owner approval, from the provenance-checker's best-match pages (docs/evidence/provenance/<id>.json); the end pages of dodo-magic-door (HA), water-of-ladi, cheated-death (HA) and baby-witch-town are unconfirmed, see docs/spec-issues.md.",
+  "_note": "Page citations stated by the owner for the checker. Printed page numbers, not scan leaves. A tale with no entry is reported UNCITED with the page where its text was found. Source: docs/interfaces.md ('EN pp. 408-410 / HA p. 151'). mainTellingEndsWith (D20, SI-51): the text the main telling ends with; the variant after it is stripped by the compiler, so the end-of-tale check stops there. Six S5 entries added 24 Nov 2026 on owner approval, from the provenance-checker's best-match pages (docs/evidence/provenance/<id>.json); the end pages of dodo-magic-door (HA), water-of-ladi, cheated-death (HA) and baby-witch-town are unconfirmed, see docs/spec-issues.md. CORP 4.10 (2 Dec 2026): the 23 candidates that had no entry now have english.pages (and hausa.pages, first page only, where the candidate has a Hausa scan), each the printed page where the checker found the candidate's first and last sentence at score 1.00 on the public scan; no page was typed by hand. Rattray scans have no scandata, so their page numbers are OCR folios inferred from neighbours (checker note \"number inferred\"); a human should spot-check a few. mainTellingEndsWith stops the end check before a variant, parallel, footnote or running head that the candidate carries after the telling (SI-52, SI-53); mainTellingStartsWith (gizo-hippo-elephant) skips a stray Hausa line above the English. baby-witch-town was 162-166; its closing sentence is on p. 184 (leaf 213), so it is 162-184. Hausa end pages are not checked.",
   "auta-dodo": {
-    "english": { "archive": "cu31924026472278", "pages": "408-410", "mainTellingEndsWith": "That is all." },
-    "hausa": { "archive": "cu31924026919518", "pages": "151" }
+    "english": {
+      "archive": "cu31924026472278",
+      "pages": "408-410",
+      "mainTellingEndsWith": "That is all."
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "151"
+    }
   },
   "gizo-greedy-birds": {
-    "english": { "archive": "cu31924026472278", "pages": "265-266" },
-    "hausa": { "archive": "cu31924026919518", "pages": "88-89" }
+    "english": {
+      "archive": "cu31924026472278",
+      "pages": "265-266"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "88-89"
+    }
   },
   "lion-leopard": {
-    "english": { "archive": "hausafolklorecus02rattuoft", "pages": "10-12" }
+    "english": {
+      "archive": "hausafolklorecus02rattuoft",
+      "pages": "10-12"
+    }
   },
   "dodo-magic-door": {
-    "english": { "archive": "cu31924026472278", "pages": "209-212" },
-    "hausa": { "archive": "cu31924026919518", "pages": "63" }
+    "english": {
+      "archive": "cu31924026472278",
+      "pages": "209-212"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "63"
+    }
   },
   "water-of-ladi": {
-    "english": { "archive": "hausafolklorecus02rattuoft", "pages": "14-24" }
+    "english": {
+      "archive": "hausafolklorecus02rattuoft",
+      "pages": "14-24"
+    }
   },
   "cheated-death": {
-    "english": { "archive": "cu31924026472278", "pages": "441-446" },
-    "hausa": { "archive": "cu31924026919518", "pages": "164" }
+    "english": {
+      "archive": "cu31924026472278",
+      "pages": "441-446",
+      "mainTellingEndsWith": "So the King mourned the loss of his Son."
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "164"
+    }
   },
   "baby-witch-town": {
-    "english": { "archive": "hausafolklorecus01rattuoft", "pages": "162-166" }
+    "english": {
+      "archive": "hausafolklorecus01rattuoft",
+      "pages": "162-184",
+      "mainTellingEndsWith": "Off with the rat's head."
+    }
+  },
+  "beasts-birds": {
+    "english": {
+      "archive": "cu31924026472278",
+      "mainTellingEndsWith": "That is my obligation (4) to you.",
+      "pages": "225-227"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "70"
+    }
+  },
+  "beetle-thatch": {
+    "english": {
+      "archive": "hausafolklorecus02rattuoft",
+      "mainTellingEndsWith": "son of a worthless fellow.",
+      "pages": "58-72"
+    }
+  },
+  "camel-monkey": {
+    "english": {
+      "archive": "cu31924026472278",
+      "mainTellingEndsWith": "That was all, the trial was finished, so the Camel went off.",
+      "pages": "235-237"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "75"
+    }
+  },
+  "cock-wit": {
+    "english": {
+      "archive": "cu31924026472278",
+      "mainTellingEndsWith": "So he de- parted, and the Cock went on.",
+      "pages": "224"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "69"
+    }
+  },
+  "friendship-test": {
+    "english": {
+      "archive": "hausafolklorecus01rattuoft",
+      "pages": "254-258"
+    }
+  },
+  "gizo-crows": {
+    "english": {
+      "archive": "hausafolklorecus02rattuoft",
+      "pages": "88-104"
+    }
+  },
+  "gizo-dog-slave": {
+    "english": {
+      "archive": "cu31924026472278",
+      "pages": "271-273"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "91"
+    }
+  },
+  "gizo-guinea-fowl": {
+    "english": {
+      "archive": "cu31924026472278",
+      "mainTellingEndsWith": "seized all the Spider's possessions, and went away (6).",
+      "pages": "229-232"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "72"
+    }
+  },
+  "gizo-hippo-elephant": {
+    "english": {
+      "archive": "hausafolklorecus02rattuoft",
+      "mainTellingEndsWith": "That is it. Off with the",
+      "mainTellingStartsWith": "This story is about the spider.",
+      "pages": "124-146"
+    }
+  },
+  "gizo-hyena-cubs": {
+    "english": {
+      "archive": "cu31924026472278",
+      "mainTellingEndsWith": "so both escaped from the Hyaena.",
+      "pages": "219-220"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "67"
+    }
+  },
+  "gizo-lion": {
+    "english": {
+      "archive": "hausafolklorecus02rattuoft",
+      "pages": "74-86"
+    }
+  },
+  "gizo-rubber-girl": {
+    "english": {
+      "archive": "cu31924026472278",
+      "mainTellingEndsWith": "I, the Half-Man, will kill you.",
+      "pages": "212-214"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "64"
+    }
+  },
+  "goat-hyena": {
+    "english": {
+      "archive": "cu31924026472278",
+      "mainTellingEndsWith": "and she and her Kid carried them off.",
+      "pages": "227-229"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "71"
+    }
+  },
+  "hare-hyena": {
+    "english": {
+      "archive": "cu31924026472278",
+      "mainTellingEndsWith": "washed the whole of his body and took the meat.",
+      "pages": "266-267"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "89"
+    }
+  },
+  "he-goat": {
+    "english": {
+      "archive": "hausafolklorecus02rattuoft",
+      "pages": "34-56"
+    }
+  },
+  "jerboa-lion": {
+    "english": {
+      "archive": "cu31924026472278",
+      "mainTellingEndsWith": "the Jerboa has killed the Lion.",
+      "pages": "233-235"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "74"
+    }
+  },
+  "king-leper": {
+    "english": {
+      "archive": "cu31924026472278",
+      "pages": "196-198"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "57"
+    }
+  },
+  "lazy-frog": {
+    "english": {
+      "archive": "cu31924026472278",
+      "mainTellingEndsWith": "had the house to herself.",
+      "pages": "269"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "90"
+    }
+  },
+  "salt-pepper": {
+    "english": {
+      "archive": "hausafolklorecus01rattuoft",
+      "pages": "260-282"
+    }
+  },
+  "slave-wiser-king": {
+    "english": {
+      "archive": "cu31924026472278",
+      "pages": "220-224"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "68"
+    }
+  },
+  "three-youths": {
+    "english": {
+      "archive": "hausafolklorecus01rattuoft",
+      "pages": "204-208"
+    }
+  },
+  "wasp-waist": {
+    "english": {
+      "archive": "hausafolklorecus01rattuoft",
+      "pages": "68-72"
+    }
+  },
+  "youngest-son-ewe": {
+    "english": {
+      "archive": "cu31924026472278",
+      "mainTellingEndsWith": "One Wife is enough for me.",
+      "pages": "374-380"
+    },
+    "hausa": {
+      "archive": "cu31924026919518",
+      "pages": "135"
+    }
   }
 }

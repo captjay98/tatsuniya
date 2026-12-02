@@ -136,10 +136,24 @@ function firstWords(text, n) {
   return text.replace(/\s+/g, " ").trim().split(" ").slice(0, n).join(" ");
 }
 
+// Leaves startLeaf .. startLeaf+span, clamped to the book. The uncited end-of-tale search runs here.
+// shortcut: Rattray tales run up to 22 leaves (blank verso leaves), so callers pass 30; widen if a longer one turns up.
+export function leafWindow(startLeaf, leafCount, span) {
+  const out = new Set();
+  for (let l = startLeaf; l <= startLeaf + span && l < leafCount; l++) out.add(l);
+  return out;
+}
+
 // A candidate .md -> what to look for on the scanned page.
 // printedTitle: the English section's first paragraph when it is a short heading (Tremearne prints one).
-export function extractNeedles(md, words = 18) {
-  const en = section(md, /^## English/);
+// startProbe (a tale's mainTellingStartsWith, SI-53): drop stray OCR text before it, e.g. a Hausa line above the English.
+export function extractNeedles(md, words = 18, startProbe = null) {
+  let en = section(md, /^## English/);
+  if (en && startProbe) {
+    const at = en.toLowerCase().indexOf(String(startProbe).toLowerCase());
+    if (at < 0) throw new Error(`mainTellingStartsWith "${startProbe}" not found in the English text`);
+    en = en.slice(at);
+  }
   const ha = section(md, /^## Hausa/);
   let printedTitle = null;
   let english = null;

@@ -20,6 +20,7 @@ import {
   parseScandata,
   inferIndexFromOcr,
   lastWords,
+  leafWindow,
   mainTellingEnd,
   printedToLeaf,
   scoreCitation,
@@ -133,9 +134,10 @@ const citations = JSON.parse(fs.readFileSync(path.join(root, "scripts/provenance
 async function checkTale(id) {
   const md = fs.readFileSync(path.join(root, "corpus/candidates", `${id}.md`), "utf8");
   const head = parseHeader(md);
-  const needles = extractNeedles(md);
-  const enBody = (md.split(/^## English\s*$/m)[1] || "").split(/^## /m)[0];
   const cite = citations[id] || {};
+  // mainTellingStartsWith: text the English really starts with; stray OCR above it is dropped (SI-53).
+  const needles = extractNeedles(md, 18, cite.english?.mainTellingStartsWith || null);
+  const enBody = (md.split(/^## English\s*$/m)[1] || "").split(/^## /m)[0];
   // mainTellingEndsWith: text the main telling ends with; the variant after it is excluded (SI-51, D20).
   const probe = cite.english?.mainTellingEndsWith || null;
   needles.englishEnd = enBody.trim() ? mainTellingEnd(enBody, probe, 14) : null;
@@ -179,17 +181,18 @@ async function checkTale(id) {
   const firstFound = await checkText({ label: "EN first sentence", archive: head.scanId, needle: needles.english, citedSpec: cite.english?.firstSentence ?? cite.english?.pages ?? "" });
   if (needles.englishEnd) {
     // Cited: searched across the whole book, so a tale that runs past its cited range shows up.
-    // Uncited: only the 8 leaves after the first sentence (Rattray's endings are formulaic and repeat).
+    // Uncited: only the 30 leaves after the first sentence (Rattray's endings are formulaic and repeat; his tales
+    // run up to 22 leaves because of blank verso leaves, so the old 8 reported long tales LOW).
     const book = await loadBook(head.scanId);
     const cited = parsePageSpec(cite.english?.pages ?? "");
     const startLeaf = firstFound ? firstFound.page.leaf : null;
-    const window = !cited.length && startLeaf !== null ? new Set(Array.from({ length: 9 }, (_, i) => startLeaf + i)) : null;
+    const window = !cited.length && startLeaf !== null ? leafWindow(startLeaf, book.pages.length, 30) : null;
     const found = locate(book, needles.englishEnd, window);
     const verdict = scoreCitation({ cited, foundPrinted: found.page.printed, score: found.score, threshold: THRESHOLD });
     rows.push({
       check: `EN ${probe ? "main-telling" : "last"} sentence: "...${needles.englishEnd.slice(-40)}" on ${head.scanId}`,
       status: verdict.status,
-      note: `${verdict.note}; score ${found.score.toFixed(2)}; leaf ${found.page.leaf}${window ? "; searched 8 leaves after the start" : ""}`,
+      note: `${verdict.note}; score ${found.score.toFixed(2)}; leaf ${found.page.leaf}${window ? "; searched 30 leaves after the start" : ""}`,
     });
   }
   if (head.hausaId && needles.hausa) {

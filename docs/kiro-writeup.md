@@ -1,6 +1,6 @@
 # How Tatsuniya was built with Kiro
 
-Kiroween 2026, Costume Contest entry. State: **26 Nov 2026** (`date` printed `Thu Nov 26 17:00:24 WAT 2026` for the re-measure after the seven tale audits; the first pass of the day printed `15:02:46`). Every number below was measured that day by the command written beside it. Where evidence is missing the text says so. The per-feature table is `docs/kiro-usage-tracker.md`; the record, failures included, is `docs/devlog.md`. This is a draft for the Devpost and README write-up, not the submission text.
+Kiroween 2026, Costume Contest entry. State: **26 Nov 2026, with the rows marked 2 Dec re-read on 2 Dec 2026** (`date` printed `Thu Nov 26 17:00:24 WAT 2026` for the re-measure after the seven tale audits; the first pass of the day printed `15:02:46`). Every number below was measured that day by the command written beside it. Where evidence is missing the text says so. The per-feature table is `docs/kiro-usage-tracker.md`; the record, failures included, is `docs/devlog.md`. This is a draft for the Devpost and README write-up, not the submission text.
 
 ## The project
 
@@ -10,20 +10,20 @@ An offline-first, bilingual Hausa/English reader of Hausa folk-tales from Rattra
 
 | What | Number | Command |
 |---|---|---|
-| Gate | 20 passed, 0 failed, 0 skipped | `npm run verify` (last line `verify: 20 passed, 0 failed, 0 skipped`) |
-| Unit tests | 200 files, 1825 passed | `vitest run` step of `npm run verify` |
-| End-to-end | 794 passed | `playwright test` step |
+| Gate | 20 passed, 0 failed, 0 skipped (2 Dec, at `7394255`) | `npm run verify`; figure taken from the commit note of `7394255` ("npm run verify 20/20 passed"), not re-run in this pass |
+| Unit tests | 1890 passed (2 Dec; the 26 Nov count was 200 files, 1825; the file count was not re-read) | `vitest run` step of `npm run verify` |
+| End-to-end | 909 passed (2 Dec, full verify run; 794 on 26 Nov) | `playwright test` step |
 | End-to-end, built preview | 5 passed | `playwright test -c playwright.preview.config.ts` step |
-| Script tests | 1076 pass, 0 fail, 0 skipped | `node --test scripts/tests/*.test.mjs` step |
+| Script tests | 1077 (2 Dec, `d5fe31a` commit message; 1076 pass on 26 Nov; not re-run in this pass) | `node --test scripts/tests/*.test.mjs` step |
 | Tale check | 8 files, 0 faults, 1 warning | `node scripts/verify-tales.mjs` (warning: `dodo-magic-door` has 1 scene) |
-| Hook runner | 1450/1450 checks passed | `node .kiro/hooks/tests/run.mjs` |
+| Hook runner | 1450/1450 checks passed (re-run 2 Dec) | `node .kiro/hooks/tests/run.mjs` |
 | Spec tasks | 232 ticked, 49 open | `grep -cE` per spec file, 2 Dec, after the task-auditor pass ticked TATSU 1.5, 1.7, 1.8, FRIGHT 4.1, CORP 4.11 and MKT 7.9 |
-| Hook blocks logged | 160 lines in `blocks.jsonl` (158 at the start of this pass; two more `protect-kiro` blocks came from this pass's own shell commands) | `wc -l .kiro/hooks/logs/blocks.jsonl` |
-| Hook session rows | 1061 lines, 798 distinct session ids | `wc -l` and `grep -o '"session":"[^"]*"' ... \| sort -u \| wc -l` on `sessions.jsonl` |
-| Commits | 93 on `autopilot/run-1` before this pass's two commits; 43 since 24 Nov (`git log --since=2026-11-24`) | `git log --oneline \| wc -l`; `git log --since=2026-11-24 --oneline \| wc -l` |
-| Cloudflare | dry run reads 497 files, 1634.37 KiB (393.97 KiB gzip), lists `DB` and `WRITE_LIMITER`; **not deployed** | `npx wrangler deploy --dry-run` |
+| Hook blocks logged | 162 lines in `blocks.jsonl` on 2 Dec (160 on 26 Nov): `protect-kiro` 135, `no-secret-read` 7, `tick-gate` 7, `a11y-min-target` 4, `reduced-motion-fallback` 3, `stop-gate` 3, `audio-label` 1, `fright-budget` 1, `guard-secrets` 1; 142 of the 162 are shell commands (tool `execute_bash`) | `wc -l .kiro/hooks/logs/blocks.jsonl` |
+| Hook session rows | 1068 lines, 799 distinct session ids (2 Dec; last row 2026-11-28T08:48:06Z) | `wc -l` and `grep -o '"session":"[^"]*"' ... \| sort -u \| wc -l` on `sessions.jsonl` |
+| Commits | 111 on `autopilot/run-1` (2 Dec, HEAD `eea2268`) | `git log --oneline \| wc -l`; `git log --since=2026-11-24 --oneline \| wc -l` |
+| Cloudflare | dry run reads 545 files, 1675.10 KiB (403.13 KiB gzip), lists `DB` and `WRITE_LIMITER` (re-run 2 Dec); **not deployed** | `npx wrangler deploy --dry-run` |
 
-Open tasks by spec (grep over each spec's task list): class-packet-and-exam-mode 12 ticked, 2 open; corpus-and-tale-pipeline 31, 24; deploy 16, 3; fright-engine 22, 2; interfaces 24, 0; judges-tour-and-pricing 10, 2; library-offline-pwa 18, 2; marketing-site 34, 6; reader-engine 36, 3; tatsuniya (umbrella) 23, 11.
+Open tasks by spec (grep over each spec's task list): class-packet-and-exam-mode 12 ticked, 2 open; corpus-and-tale-pipeline 32, 23; deploy 16, 3; fright-engine 23, 1; interfaces 24, 0; judges-tour-and-pricing 10, 2; library-offline-pwa 18, 2; marketing-site 35, 5; reader-engine 36, 3; tatsuniya (umbrella) 26, 8 (the same counts as `docs/MORNING-REPORT.md`, regenerated 2 Dec).
 
 ## The seven tales (from `public/data/tales/*.json` and `public/audio/*/manifest.json`)
 
@@ -88,5 +88,5 @@ Open tasks by spec (grep over each spec's task list): class-packet-and-exam-mode
 
 - **Which Kiro surface.** Kiro CLI; the sessions are in `sessions.jsonl`. No IDE, Web or Crew evidence exists in this repo, so nothing is claimed about them.
 - **Spec-driven versus ad hoc.** 232 of 281 tasks ticked across 10 specs, ticked only through the audit lane and the `tick-gate` hook.
-- **Property tests.** Property files exist under `tests/property/` and are part of the 1825 unit tests; what each caught is in the devlog, not summarised here.
+- **Property tests.** Property files exist under `tests/property/` and are part of the unit tests (1890 on 2 Dec); what each caught is in the devlog, not summarised here.
 - **Third-party tooling.** Gemini TTS (`gemini-3.8-flash-tts`) for narration, Gemini image models for plates (`scripts/render-plate.mjs`, and the `agy` CLI for some; tool and model per plate are in `art/briefs/`; commercial-use terms are not confirmed there), Playwright, archive.org scans over plain HTTP, Cloudflare Workers and D1 (dry run only).

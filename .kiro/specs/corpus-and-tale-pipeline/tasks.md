@@ -104,7 +104,7 @@ Implements `requirements.md` (CORP-R1 to CORP-R13) per `design.md` (properties C
 - [x] 4.12 Add the narration cost cap and key probe to `scripts/narrate.mjs` (D24): `--max-usd` (default 2.50 dollars per tale per run, live provider only, nothing sent above it), `--probe` (one GET `/v1/voices`, status only) and exit 3 with BLOCKED on a 402. Red first: the five new tests in `scripts/tests/narrate.test.mjs` failed before the flags existed.
   - _Requirements: CORP-R5.1, CORP-R5.5_
   - _Test: `scripts/tests/narrate.test.mjs` (cap, default cap, fake not capped, 402 blocked without the key, probe)_
-- [ ] 4.10 Run `scripts/check-provenance.mjs --all`, fill `sourcePage` for the UNCITED and LOW rows in `scripts/provenance-citations.json`, and record each FAIL as a `docs/spec-issues.md` entry.
+- [x] 4.10 Run `scripts/check-provenance.mjs --all`, fill `sourcePage` for the UNCITED and LOW rows in `scripts/provenance-citations.json`, and record each FAIL as a `docs/spec-issues.md` entry.
   - _Requirements: CORP-R3.1_
   - _Test: result file `docs/evidence/provenance/all.txt` and `scripts/tests/provenance.test.mjs`_
 

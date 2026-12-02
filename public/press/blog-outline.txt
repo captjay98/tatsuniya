@@ -1,5 +1,6 @@
 Tatsuniya: how it was built (outline from docs/devlog.md)
 
+- 2 Dec 2026, TATSU 5.7, 5.9 and 4.5 (docs pass, nothing committed)
 - 23 Nov 2026, corpus-and-tale-pipeline 4.4 and 4.7 closing check (wf_217d6ad21d2c5c2c, engineer step)
 - 22 Nov 2026, READ 2.2 to 4.2: the mock ported into `src/stage/` and the reader route
 - 22 Nov 2026, Dodo prompt revised (no antlers)

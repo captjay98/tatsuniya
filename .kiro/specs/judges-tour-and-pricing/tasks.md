@@ -54,7 +54,7 @@ Implements `requirements.md` (JUDGE-R1 to JUDGE-R3) per `design.md` (properties 
   - _Requirements: JUDGE-R4.3, JUDGE-R4.4_
   - _Properties: JUDGE-P12_
   - _Test: `tests/e2e/public-pages-visual.spec.ts`, result file `docs/evidence/ui/judges/review-public-pages.md` (qa review and owner signature)_
-- [ ] 3.4 Add the visual-parity task for `#judge-drawer` and the tour steps against the mock, and a check that the polished pages still show only supported counts and the closed label list.
+- [x] 3.4 Add the visual-parity task for `#judge-drawer` and the tour steps against the mock, and a check that the polished pages still show only supported counts and the closed label list.
   - _Requirements: JUDGE-R4.5, JUDGE-R4.6_
   - _Properties: JUDGE-P14_
   - _Test: `tests/e2e/visual-parity-judges.spec.ts`, result file `docs/evidence/ui/judges/parity-judges.md`_

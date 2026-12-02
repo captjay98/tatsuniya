@@ -177,7 +177,7 @@ Implements `requirements.md` (MKT-R1 to MKT-R17) per `design.md` (properties MKT
   - _Requirements: MKT-R15.4, MKT-R15.5, MKT-R11.4_
   - _Properties: MKT-P35, MKT-P23_
   - _Test: `tests/e2e/marketing-visual.spec.ts`, result file `docs/evidence/qa/marketing-review.md` (qa review and owner signature)_
-- [ ] 8.3 Add the visual-parity task: screenshot the hero, the header and the buttons in the app and in the mock at the three viewports and record every difference as fixed or accepted by the owner.
+- [x] 8.3 Add the visual-parity task: screenshot the hero, the header and the buttons in the app and in the mock at the three viewports and record every difference as fixed or accepted by the owner.
   - _Requirements: MKT-R15.6, MKT-R15.1_
   - _Properties: MKT-P36, MKT-P33_
   - _Test: `tests/e2e/visual-parity-marketing.spec.ts`, result file `docs/evidence/ui/marketing/parity-marketing.md`_

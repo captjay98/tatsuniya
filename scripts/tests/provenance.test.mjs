@@ -169,3 +169,49 @@ test("with the probe, the main telling's end is on the cited p. 410 and passes; 
 test("a genuinely wrong citation still FAILs with the probe", () => {
   assert.equal(endVerdict(mainTellingEnd(BODY, "That is all."), ["408", "409"]).status, "FAIL");
 });
+
+// CORP 4.10 (2 Dec 2026): Rattray tales run up to 22 leaves (blank verso leaves between pages), so the
+// uncited end-of-tale search needs a wider window than 8 leaves; a stray Hausa line before the English
+// (gizo-hippo-elephant, SI-53) needs a start probe like the end probe.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { leafWindow } from "../lib/provenance.mjs";
+
+test("leafWindow lists the start leaf and the leaves after it, clamped to the book", () => {
+  assert.deepEqual([...leafWindow(5, 100, 3)], [5, 6, 7, 8]);
+  assert.deepEqual([...leafWindow(28, 30, 10)], [28, 29]);
+  assert.ok(leafWindow(39, 400, 30).has(61), "he-goat ends 22 leaves after it starts");
+});
+
+test("extractNeedles drops stray text before the start probe, and refuses a probe that is not there", () => {
+  const md = "# T\n\n## English\n\nkwando hatsi dari, in kawo mata\nThis story is about the spider. Once upon a time there was a famine, on land and in the water.\n";
+  assert.match(extractNeedles(md).english, /^kwando/);
+  assert.match(extractNeedles(md, 18, "This story is about").english, /^This story is about the spider/);
+  assert.throws(() => extractNeedles(md, 18, "Absent words"), /mainTellingStartsWith/);
+});
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const citations = JSON.parse(fs.readFileSync(path.join(root, "scripts/provenance-citations.json"), "utf8"));
+const candidateIds = fs.readdirSync(path.join(root, "corpus/candidates")).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3));
+const englishOf = (id) => (fs.readFileSync(path.join(root, "corpus/candidates", `${id}.md`), "utf8").split(/^## English\s*$/m)[1] || "").split(/^## /m)[0];
+
+test("every candidate has an English page citation in provenance-citations.json (SI-52, D31)", () => {
+  const missing = candidateIds.filter((id) => !citations[id]?.english?.pages);
+  assert.deepEqual(missing, []);
+});
+
+test("every mainTellingEndsWith probe is found verbatim in its candidate's English text", () => {
+  for (const [id, c] of Object.entries(citations)) {
+    if (id.startsWith("_") || !c.english?.mainTellingEndsWith) continue;
+    assert.doesNotThrow(() => mainTellingEnd(englishOf(id), c.english.mainTellingEndsWith, 14), id);
+  }
+});
+
+test("every mainTellingStartsWith probe is found in its candidate's English text", () => {
+  for (const [id, c] of Object.entries(citations)) {
+    if (id.startsWith("_") || !c.english?.mainTellingStartsWith) continue;
+    const md = fs.readFileSync(path.join(root, "corpus/candidates", `${id}.md`), "utf8");
+    assert.doesNotThrow(() => extractNeedles(md, 18, c.english.mainTellingStartsWith), id);
+  }
+});

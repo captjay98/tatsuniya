@@ -1,6 +1,6 @@
-# Devpost listing (draft, 26 Nov 2026)
+# Devpost listing (draft, updated 2 Dec 2026)
 
-Draft only. Placeholders to fill by the owner: [live URL], [repo URL], [video URL]. Every figure was measured on 26 Nov 2026 (see `docs/kiro-writeup.md`). Re-measure before pasting. Category: Costume Contest.
+Draft only. Placeholders to fill by the owner: [live URL], [repo URL], [video URL]. Figures were re-read on 2 Dec 2026 (task counts, hook runner, `blocks.jsonl`, audio manifests, dry run; see `docs/kiro-writeup.md`). Re-measure before pasting. Category: Costume Contest.
 
 ## Project name
 Tatsuniya
@@ -22,22 +22,22 @@ R. S. Rattray printed Hausa tales told by Malam Shaihu in 1913. A. J. N. Tremear
 
 ## How we built it with Kiro
 - Specs: 10 specs; 232 of 281 tasks ticked. Tasks are ticked only by a separate audit lane, and a hook refuses a tick that has not passed.
-- Hooks: 22 hook files; the runner reports 1450 of 1450 checks passed. `blocks.jsonl` holds 162 refused actions, most of them on the assistant's own shell commands, which shows the guard is strict. The shell guard can be bypassed; a hash manifest makes an edit visible after the fact.
+- Hooks: 22 hook files; the runner reports 1450 of 1450 checks passed. `blocks.jsonl` holds 162 refused actions, 142 of them on shell commands (tool `execute_bash`) and the rest on file edits. The shell guard can be bypassed; a hash manifest makes an edit visible after the fact.
 - Steering: 21 files, including an always-on honesty file (what we never claim) and a lessons checklist built from faults we hit.
-- Agents: 16 lanes. Builders and checkers are separate; the audit and review lanes are configured on a stronger model and never check their own work.
-- Gate: `npm run verify` on 2 Dec ends `20 passed, 0 failed, 0 skipped` (1890 unit tests, 876 end-to-end, 5 on the built preview, 1077 script tests).
+- Agents: 16 lanes. Builders and checkers are separate. Three checkers (`tale-auditor`, `tatsuniya-reviewer`, `visual-reviewer`) are configured on `claude-opus-5.5`; `task-auditor`, which ticks tasks, is on `auto`. No checker audits its own work.
+- Gate: `npm run verify` on 2 Dec ends `20 passed, 0 failed, 0 skipped` (1890 unit tests, 909 end-to-end, 5 on the built preview, 1086 script tests).
 - Full account, failures included: `docs/kiro-writeup.md`, `docs/kiro-usage-tracker.md`, `docs/devlog.md`.
 
 ## Challenges
-- Lane reports that were false until we checked the disk; we now verify every claimed write.
+- Two lane reports claimed writes that did not exist (`docs/lessons.md` PR-4 and PR-10); we now verify every claimed write on disk.
 - Two lanes building at once, and stale builds, cost review rounds.
 - Narration hit a quota error (HTTP 429) and then a credit error (402) before the last tale finished.
-- A visual review found the FAQ saying no tale had a voice while five did; fixed and re-checked.
+- A visual review (B-1) found the FAQ's voice claim did not match the tales; the FAQ now reads "5 of 7 launch tales have a voice" (`docs/evidence/visual/ui-d41-marketing-r1-verdict.md`).
 
 ## What is not done
 - No native Hausa review. Every tale is a draft.
 - No human narration.
-- The visual reviews are not approved. The reader's failed two rounds, and its reading screen was redesigned on 1 Dec and not reviewed since. The marketing pages' latest round (28 Nov) found 2 blockers; they are fixed but not re-reviewed. All reviews are agent-checked, not human reviews.
+- The visual reviews are not approved. The reader's failed two rounds, and its reading screen was redesigned on 1 Dec and not reviewed since. The marketing pages' latest round (28 Nov) found 2 blockers; the wording they quoted is gone from `src/`, but no reviewer has looked again. All reviews are agent-checked, not human reviews.
 - Not deployed: the Cloudflare dry run reads 545 files and lists its bindings. No live checkout.
 - All seven tales have a `tale-auditor` PASS (an agent check, not a human review; one tale needed a second round after the auditor found a changed word, which was restored). Every tale is still a "Modern Boko draft" until Jamal Ibrahim Umar signs it. Findings are in `docs/tale-audits.md`.
 
