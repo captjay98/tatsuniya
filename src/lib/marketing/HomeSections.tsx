@@ -47,7 +47,7 @@ export function TaleCardItem({ c }: { c: TaleCard }) {
   const plate = DOORWAY_PLATES[c.slug];
   const art = `/art/${c.slug}/${plate}`;
   return (
-    <li className={plate ? "mkt-card mkt-door-card" : "mkt-card mkt-door-card is-coming"} data-tale-card={c.slug} data-level={c.frightLabel} data-launch={c.launch} data-status={c.status}>
+    <li className={plate ? "mkt-card mkt-door-card" : "mkt-card mkt-door-card is-coming"} data-card data-tale-card={c.slug} data-level={c.frightLabel} data-launch={c.launch} data-status={c.status}>
       {plate && (
         <figure className="mkt-door-art" data-mkt-media="plate" data-mkt-label="AI-assisted art">
           <picture>
@@ -103,7 +103,7 @@ export function HomeTiers() {
       </div>
       <ul className="mkt-cards mkt-rail" aria-label="The three tiers" tabIndex={0}>
         {[...TIERS].sort((a, b) => TIER_ORDER.indexOf(a.id) - TIER_ORDER.indexOf(b.id)).map((t) => (
-          <li key={t.id} className="mkt-card" data-tier={t.id}>
+          <li key={t.id} className="mkt-card" data-card data-tier={t.id}>
             <h3>{t.name}</h3>
             <p>{t.includes}</p>
             <a className="mkt-ghost" href={t.href}>{t.action}</a>

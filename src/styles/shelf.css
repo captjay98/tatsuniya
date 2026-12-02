@@ -709,7 +709,7 @@ html[data-reduced-motion="true"] .shelf-watchers {
   .shelf-landing-head .shelf-roman { display: none; }
 }
 /* 29 Nov: the content notes are a small caution at the end of the badge row, in place of the dark notice block. */
-.shelf-badge.is-caution { color: var(--bone-dim); font-style: italic; text-transform: none; letter-spacing: 0; }
+.shelf-badge.is-caution { color: var(--bone-dim); font-style: italic; text-transform: none; letter-spacing: 0; max-width: 64ch; }
 .shelf-dark-notice {
   border: 0;
   border-left: 3px solid var(--danger);

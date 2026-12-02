@@ -28,6 +28,13 @@ for (const vp of SIZES) {
         await page.waitForLoadState("networkidle");
         // /tales moves on to /shelf in script; judge what the visitor ends on.
         await expect(page.locator("h1").first()).toBeVisible();
+        // Judge the settled page: axe reads a text's opacity at the moment it runs, so a line still fading in (the night head's call,
+        // 1.1 s delay) reads as low contrast. Finite running animations are awaited, capped at 4 s (a paused one, such as the home
+        // trailer's, never finishes); looping ones (the eyes) are left running.
+        await page.evaluate(() => Promise.race([
+          Promise.all(document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => null))),
+          new Promise((r) => setTimeout(r, 4000)),
+        ]));
         const res = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
         const bad = res.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
         expect(bad.map((v) => `${v.id}: ${v.nodes.slice(0, 2).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);

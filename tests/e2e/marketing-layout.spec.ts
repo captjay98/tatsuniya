@@ -48,7 +48,8 @@ for (const vp of SIZES) {
           const inStrip = (el: Element) => { for (let a = el.parentElement; a && a !== main; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o === "auto" || o === "scroll") return true; } return false; };
           const cv = document.createElement("canvas").getContext("2d")!;
           for (const p of main.querySelectorAll("p, li")) {
-            if (!visible(p) || !(p.textContent ?? "").trim() || inStrip(p)) continue;
+            // A composite card (title, credit and text laid side by side) is a layout, not a paragraph (owner ruling 1 Dec, docs/spec-issues.md). Only an element marked data-card is skipped; its own <p> children are still measured.
+            if (!visible(p) || !(p.textContent ?? "").trim() || inStrip(p) || (p.tagName === "LI" && p.hasAttribute("data-card"))) continue;
             const cs = getComputedStyle(p);
             cv.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
             const ch = cv.measureText("0").width;

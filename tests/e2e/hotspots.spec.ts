@@ -42,7 +42,7 @@ for (const vp of VIEWPORTS) {
     }
     if (phone) {
       await page.locator("#btn-more").click();
-      for (const id of ["act-source", "act-settings"]) {
+      for (const id of ["act-settings"]) { // Source is on the phone bar since the 27 Nov owner ruling
         const b = await page.locator(`#${id}`).boundingBox();
         expect(b && b.width >= 44 && b.height >= 44, `${id} ${JSON.stringify(b)}`).toBe(true);
       }

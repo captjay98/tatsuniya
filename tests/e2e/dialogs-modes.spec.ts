@@ -13,8 +13,8 @@ const viaMore = (act: string) => async (p: Page) => {
 };
 const SPECS: Spec[] = [
   { name: "ritual", dialog: "ritual-dialog", open: (p) => p.locator("#btn-ritual").click(), opener: "btn-ritual", status: null },
-  // At 360 the bottom-bar Source and Settings buttons are not shown; the phone opens them from More.
-  { name: "source", dialog: "source-dialog", open: viaMore("act-source"), opener: null, status: null },
+  // At 360 Settings opens from More; Source is on the phone bar since the 27 Nov owner ruling.
+  { name: "source", dialog: "source-dialog", open: (p) => p.locator("#btn-source").click(), opener: "btn-source", status: null },
   { name: "settings", dialog: "settings-dialog", open: viaMore("act-settings"), opener: null, status: null },
   { name: "share", dialog: "share-dialog", open: viaMore("act-share"), opener: null, status: "share-status" },
   { name: "packet", dialog: "packet-dialog", open: viaMore("act-packet"), opener: null, status: "packet-status" },

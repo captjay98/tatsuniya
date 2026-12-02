@@ -6,8 +6,12 @@ import { openReader } from "./reader-helpers";
 import { ANSWERS } from "./waitlist-mock";
 
 async function openFromMore(page: Page, act: string, dlg: string) {
-  await page.locator("#btn-more").click();
-  await page.locator(`#${act}`).click();
+  // Source is on the phone bar since the 27 Nov owner ruling; the rest open from More.
+  if (act === "act-source") await page.locator("#btn-source").click();
+  else {
+    await page.locator("#btn-more").click();
+    await page.locator(`#${act}`).click();
+  }
   await expect(page.locator(`#${dlg}`)).toBeVisible();
 }
 

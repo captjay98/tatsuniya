@@ -30,6 +30,7 @@
   --mkt-soot-fade: linear-gradient(to bottom, transparent 42%, var(--soot-2) 100%);
   --mkt-mask-ink: #000; /* mask alpha only: the opaque stop of the preview plate's lamp-reveal (MKT-R5.2) */
   --mkt-measure: 58ch;
+  --mkt-measure-wide: 64ch;
   --mkt-page: 1180px;
   --mkt-radius: 2px; /* D41: sharp edges, no pill chrome */
   --mkt-chip: 8px; /* D41 A: the chipped corner of a call to action */
@@ -611,7 +612,7 @@ html[data-fright="gentle"] .mkt-door-ember { animation: none; opacity: 0.2; }
   --mkt-thread: linear-gradient(to right, transparent, var(--blood) 30%, var(--lamp-hot) 50%, var(--blood) 70%, transparent);
   --mkt-thread-h: 1px;
   --mkt-thread-w: 14rem;
-  --mkt-section-pad: 4.5rem;
+  --mkt-section-pad: var(--mkt-space-12);
   --mkt-whisper: 0.8125rem;
   --mkt-fade-art: linear-gradient(to bottom, var(--soot) 0%, transparent 22%, transparent 55%, var(--soot) 100%);
   --mkt-fade-edge: radial-gradient(ellipse at center, transparent 48%, var(--soot) 100%);
@@ -625,7 +626,7 @@ html[data-fright="gentle"] .mkt-door-ember { animation: none; opacity: 0.2; }
 .mkt[data-head="own"] .mkt-section > .mkt-rail { align-self: stretch; min-width: 0; max-width: 100%; }
 .mkt[data-head="own"] .mkt-section::before { content: ""; position: absolute; top: 0; left: 0; width: var(--mkt-thread-w); height: var(--mkt-thread-h); background: var(--mkt-thread); opacity: 0.8; }
 .mkt[data-head="own"] .mkt-section h2 { font-style: italic; font-weight: 500; color: var(--bone); }
-.mkt[data-head="own"] .mkt-section-head { flex-direction: column; align-items: flex-start; gap: var(--mkt-space-1); }
+.mkt[data-head="own"] .mkt-section-head { flex-direction: column; align-items: flex-start; align-self: stretch; gap: var(--mkt-space-1); }
 .mkt[data-head="own"] .mkt-section-head .mkt-muted { color: var(--ash); font-size: var(--mkt-whisper); letter-spacing: 0.14em; text-transform: uppercase; }
 
 /* Eyes: two ember points, no face. Only on the trailer's poster and above the closing call, and never over text a visitor must read. */
@@ -688,13 +689,13 @@ html[data-fright="gentle"] .mkt-door-ember { animation: none; opacity: 0.2; }
 .mkt[data-head="own"] .mkt-card[data-tier] .mkt-ghost { padding: 0 var(--mkt-space-2) 0 0; border: 0; border-bottom: 1px solid var(--blood); border-radius: 0; background: transparent; color: var(--bone); }
 
 /* The closing call: alone in the dark under a pair of eyes. */
-.mkt[data-head="own"] #closing { align-items: center; text-align: center; padding-top: calc(var(--mkt-section-pad) + var(--mkt-space-6)); padding-bottom: var(--mkt-section-pad); }
+.mkt[data-head="own"] #closing { align-items: center; text-align: center; padding-top: var(--mkt-space-12); padding-bottom: var(--mkt-section-pad); }
 .mkt[data-head="own"] #closing h2 { font-size: var(--mkt-h1); }
 .mkt[data-head="own"] #closing p { color: var(--bone-dim); }
 .mkt[data-head="own"] #closing .mkt-button { align-self: center; }
 
 @media (min-width: 900px) {
-  .mkt[data-head="own"] { --mkt-section-pad: 6.5rem; --mkt-eye-gap: 2rem; }
+  .mkt[data-head="own"] { --mkt-eye-gap: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mkt[data-head="own"] .mkt-step-media picture { filter: var(--mkt-still); }
@@ -713,6 +714,10 @@ html[data-fright="gentle"] .mkt[data-head="own"] .mkt-step-media picture { filte
 .mkt[data-page="inner"] .mkt-eye { animation: mkt-night-blink 7300ms infinite; }
 html[data-reduced-motion="true"] .mkt[data-page="inner"] .mkt-eye,
 html[data-fright="gentle"] .mkt[data-page="inner"] .mkt-eye { animation: none; }
+/* MKT-R11.3: the 404 lamp-out page is Calm; nothing moves there, the night head included. */
+.mkt:has([data-page="not-found"]) *, .mkt:has([data-page="not-found"]) *::before, .mkt:has([data-page="not-found"]) *::after { animation: none !important; transition: none !important; }
+/* MKT-P33: a running line on an inner page is never wider than 66ch of its own font (64ch leaves room for the 3% slack). */
+.mkt[data-page="inner"] .mkt-main p, .mkt[data-page="inner"] .mkt-main li:not(:has(> *:not(a, em, strong, code, span, b, i))) { max-width: var(--mkt-measure-wide); }
 @media (min-width: 900px) {
   .mkt[data-page="inner"] { --mkt-page-top: 7.5rem; }
 }
@@ -746,7 +751,7 @@ html[data-fright="gentle"] .mkt[data-page="inner"] .mkt-eye { animation: none; }
 @media (min-width: 1100px) {
   .mkt[data-page="inner"] {
     --mkt-side: 22rem;
-    --mkt-measure-wide: 72ch;
+    --mkt-measure-wide: 64ch; /* MKT-P33: no line over 66ch of its own font */
   }
   .mkt[data-page="inner"] .mkt-article > section { display: grid; grid-template-columns: var(--mkt-side) minmax(0, 1fr); column-gap: var(--mkt-space-12); row-gap: var(--mkt-space-2); align-items: start; padding: var(--mkt-space-6) 0; border-top: 1px solid var(--ink-line); }
   .mkt[data-page="inner"] .mkt-article > section > h2 { grid-column: 1; grid-row: 1; margin: 0; }

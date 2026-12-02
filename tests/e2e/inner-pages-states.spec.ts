@@ -7,8 +7,12 @@ import { ANSWERS } from "./waitlist-mock";
 const DIALOGS = ["source-dialog", "share-dialog", "packet-dialog", "report-dialog"] as const;
 
 async function openFromMore(page: Page, act: string, dlg: string) {
-  await page.locator("#btn-more").click();
-  await page.locator(`#${act}`).click();
+  // Source is on the phone bar since the 27 Nov owner ruling; the rest open from More.
+  if (act === "act-source") await page.locator("#btn-source").click();
+  else {
+    await page.locator("#btn-more").click();
+    await page.locator(`#${act}`).click();
+  }
   await expect(page.locator(`#${dlg}`)).toBeVisible();
 }
 const answer = (page: Page, a: { status: number; body: string }, delayMs = 0) =>

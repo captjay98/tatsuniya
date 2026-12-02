@@ -63,21 +63,21 @@ function Journey() {
   return (
     <section aria-labelledby="hm-journey" className="mkt-journey" data-journey data-journey-tale={lead.slug}>
       <h2 id="hm-journey">One line, from the page to the lamp</h2>
-      <p className="mkt-journey-lede">The first line of {lead.title.en}, followed through every step. What you see here is what is on file.</p>
+      <p className="mkt-journey-lede">The first line of {lead.title.en}, step by step.</p>
       <ol className="mkt-journey-steps">
-        <li data-step="page">
+        <li data-card data-step="page">
           <p className="mkt-journey-n">I · The page</p>
           <div className="mkt-journey-scans">
-            {(fb.scans ?? []).map((s) => (
+            {(fb.scans ?? []).map((s, i) => (
               <figure key={s.img} data-mkt-media="scan" data-mkt-label="Public domain scan">
-                <img src={`/${s.img}`} alt={`A printed page: ${s.caption}.`} loading="lazy" decoding="async" />
+                <img src={`/${s.img}`} srcSet={`/${s.img.replace(/\.webp$/, "-720.webp")} 720w, /${s.img} 900w`} sizes="15rem" alt={`A printed page: ${s.caption}.`} decoding="async" {...(i === 0 ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} />
                 <figcaption>{s.caption}. <span className="mkt-label">Public domain scan</span></figcaption>
               </figure>
             ))}
           </div>
           <p className="mkt-journey-record">Scanned by the Internet Archive. In the public domain.</p>
         </li>
-        <li data-step="print">
+        <li data-card data-step="print">
           <p className="mkt-journey-n">II · The print, as printed</p>
           {fb.print && (
             <div data-mkt-media="modern-boko" data-mkt-label="Agent-checked">
@@ -87,7 +87,7 @@ function Journey() {
           )}
           <p className="mkt-journey-record">{pr ? `Checked against the scan: ${pr.by}, ${pr.date}. Not proofread by a person yet.` : `Proofread record: ${NOT_RECORDED}.`} Source page {fb.page}.</p>
         </li>
-        <li data-step="modern">
+        <li data-card data-step="modern">
           <p className="mkt-journey-n">III · The same words, modern spelling</p>
           <div data-mkt-media="modern-boko" data-mkt-label="Modern Boko draft">
             <blockquote className="mkt-journey-line" lang="ha"><Marked line={fb.ha} words={(fb.changes ?? []).map((c) => c.to)} /></blockquote>
@@ -98,13 +98,13 @@ function Journey() {
             Spelling and word division only: no word added, dropped or moved. {p.review.by ? `Signed by ${p.review.by}.` : "No named Hausa reviewer yet."}
           </p>
         </li>
-        <li data-step="english">
+        <li data-card data-step="english">
           <p className="mkt-journey-n">IV · The printed English</p>
           <blockquote className="mkt-journey-line" lang="en">{fb.en}</blockquote>
           <p className="mkt-journey-record">The 1913 translation, as printed{en ? `, p. ${en}` : ""}. Not rewritten.</p>
         </li>
         {p.plate && (
-          <li data-step="plate">
+          <li data-card data-step="plate">
             <p className="mkt-journey-n">V · The plate</p>
             <figure className="mkt-journey-plate" data-mkt-media="plate" data-mkt-label="AI-assisted art">
               <picture>
@@ -117,7 +117,7 @@ function Journey() {
           </li>
         )}
         {p.plate && (
-          <li data-step="lamp">
+          <li data-card data-step="lamp">
             <p className="mkt-journey-n">VI · The lamp</p>
             <figure className="mkt-journey-plate is-lamp" data-mkt-media="plate" data-mkt-label="AI-assisted art">
               <picture>

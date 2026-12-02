@@ -120,7 +120,8 @@ test.describe("V-10: the shelf", () => {
     await page.goto("/shelf");
     await expect(page.locator(".shelf[data-ready=true]")).toBeAttached();
     const txt = await page.locator(".shelf-head #btn-settings").evaluate((el) => (el as HTMLElement).innerText);
-    expect(txt.replace(/\s+/g, " ").trim()).toBe("Settings (saiti)");
+    // The head sets this label in capitals with CSS, and innerText returns the rendered case; the words and the space are what this checks.
+    expect(txt.replace(/\s+/g, " ").trim().toLowerCase()).toBe("settings (saiti)");
     const gap = await page.locator(".shelf-head #btn-settings").evaluate((el) => {
       const span = el.querySelector("span")!.getBoundingClientRect();
       const r = document.createRange();

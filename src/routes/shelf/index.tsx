@@ -70,24 +70,24 @@ const SHELF_DOORWAYS: Record<string, DoorwayArt> = {
   },
 };
 
-function Card({ e }: { e: ShelfCard }) {
+function Card({ e, first = false }: { e: ShelfCard; first?: boolean }) {
   const badge = badgeFor(e);
   const canRead = badge.readable && e.provenanceLabel !== "Coming";
   const door = SHELF_DOORWAYS[e.slug];
   const roman = toRoman(e.source.story);
   const dark = e.frightLevel === "full-dark";
   return (
-    <li className={`shelf-card${badge.readable ? "" : " is-coming"}${dark ? " is-dark" : ""}`} data-tale={e.slug}>
+    <li className={`shelf-card${badge.readable ? "" : " is-coming"}${dark ? " is-dark" : ""}`} data-card data-tale={e.slug}>
       {door && (
         <div className="shelf-door" aria-hidden="true" data-mkt-media="plate" data-mkt-label="AI-assisted art">
           <picture className="shelf-door-bg">
             <source srcSet={door.avif} type="image/avif" />
-            <img src={door.webp} alt="" decoding="async" draggable={false} />
+            <img src={door.webp} alt="" decoding="async" draggable={false} {...(first ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} />
           </picture>
           {door.creatureWebp && (
             <picture className="shelf-door-creature">
               {door.creatureAvif && <source srcSet={door.creatureAvif} type="image/avif" />}
-              <img src={door.creatureWebp} alt="" decoding="async" draggable={false} />
+              <img src={door.creatureWebp} alt="" decoding="async" draggable={false} {...(first ? {} : { loading: "lazy" as const })} />
             </picture>
           )}
           <span className="shelf-door-ember" />
@@ -255,10 +255,10 @@ function Shelf() {
           ))}
         </div>
 
-        {groups.map((g) => (
+        {groups.map((g, gi) => (
           <section className="shelf-tier" key={g.night} aria-label={g.label}>
             <h2>{g.label}</h2>
-            <ul className="shelf-list">{g.entries.map((e) => <Card key={e.slug} e={e} />)}</ul>
+            <ul className="shelf-list">{g.entries.map((e, ei) => <Card key={e.slug} e={e} first={gi === 0 && ei === 0} />)}</ul>
           </section>
         ))}
 
