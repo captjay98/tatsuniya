@@ -8,16 +8,16 @@ This block wins over the 26 Nov block below where they differ. Only the figures 
 
 | Item | Value on 2 Dec | Command or file |
 |---|---|---|
-| Spec tasks | 232 ticked, 49 open (26 Nov: 226 and 55) | `cat .kiro/specs/*/tasks.md \| grep -cE '^\s*- \[[xX]\]'` and `'^\s*- \[ \]'` |
+| Spec tasks | 237 ticked, 44 open (26 Nov: 226 and 55) | `cat .kiro/specs/*/tasks.md \| grep -cE '^\s*- \[[xX]\]'` and `'^\s*- \[ \]'` |
 | `blocks.jsonl` | 162 lines: `protect-kiro` 135, `no-secret-read` 7, `tick-gate` 7, `a11y-min-target` 4, `reduced-motion-fallback` 3, `stop-gate` 3, `audio-label` 1, `fright-budget` 1, `guard-secrets` 1; 142 are shell commands (`execute_bash`), 20 are file edits or `Stop` | `wc -l`; a Python count of the `hook` and `tool` fields |
 | `sessions.jsonl` | 1068 lines, 799 distinct session ids; last row 2026-11-28T08:48:06Z | `wc -l`; `grep -o '"session":"[^"]*"' \| sort -u \| wc -l` |
 | Hook runner | `1450/1450 checks passed.` | `node .kiro/hooks/tests/run.mjs` |
 | Tale check | `8 tale file(s) checked, 0 fault(s), 1 warning(s)` | `node scripts/verify-tales.mjs` |
-| Commits | 111 on `autopilot/run-1`, HEAD `eea2268` | `git log --oneline \| wc -l` |
+| Commits | 112 on `autopilot/run-1`, HEAD `f63efea` | `git log --oneline \| wc -l` |
 | Audio | 166 manifest entries (16, 45, 50, 16, 10, 10, 19), all model `gemini-3.8-flash-tts` | `public/audio/*/manifest.json` |
 | Cloudflare | `Read 545 files`, 1675.10 KiB (403.13 KiB gzip), bindings `env.DB` and `env.WRITE_LIMITER`; **not deployed** | `npx wrangler deploy --dry-run` |
 | Ledger | 60 distinct `wf_` ids, 53 `VERDICT` strings (26 Nov: 66 and 23; the 26 Nov count used another pattern, so the two are not comparable); status `RUNNING`, last update 2026-11-27T02:13:49Z | `grep -o 'wf_[a-f0-9]\{8,\}' docs/RUN-LEDGER.json \| sort -u \| wc -l`; `grep -c VERDICT` |
-| Gate | `20 passed, 0 failed, 0 skipped` (1890 unit, 909 e2e, 5 preview; 1086 script tests run separately) on the 2 Dec tree with the parity specs, run in this session (`npm run build && npm run verify`) | `git show -s 7394255` |
+| Gate | `20 passed, 0 failed, 0 skipped` (1890 unit, 912 e2e, 5 preview; 1086 script tests run separately) on the 2 Dec tree with the parity specs, run in this session (`npm run build && npm run verify`) | `npm run build && npm run verify`, 2 Dec |
 | Morning report | regenerated 2026-12-02T14:56Z; its ledger sections still stop at 27 Nov because the ledger does. Its hooks self-check line (1060 and 160) is a ledger note from 26 Nov, not a 2 Dec reading | `node scripts/morning-report.mjs` (output git-ignored) |
 
 ### The eight workflows: ran or not run (TATSU 5.9)

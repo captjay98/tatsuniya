@@ -2,7 +2,7 @@
 // source sheet) with the same dialogs in mocks/theater, at 360x800, 390x844 and 1440x900. The mock has no mock of /sources, the waitlist
 // forms, 404 or offline, so those are listed as "no mock" in the report and are not compared here.
 // Written red first: with EXCEPTIONS empty every measured difference fails.
-import { test, type Page } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { VPS, openMock, runParity, writeReport, assertNone, d41, type Exception, type Probe } from "./parity-helpers";
 import { openReader, useDemoFixture } from "./reader-helpers";
 
@@ -72,6 +72,56 @@ for (const vp of VPS) {
       assertNone(res.unexplained);
     });
   }
+}
+
+// ---- the overflow menu (the bar's "⋯" button and its popover): PACK-P13 lists it as an inner page ----
+const OVERFLOW_PROBES: Probe[] = [
+  { key: "more.button", mock: "#btn-more", app: "#btn-more" },
+  { key: "more.menu", mock: "#more-popover", app: "#more-popover" },
+  { key: "more.share", mock: "#act-share", app: "#act-share" },
+  { key: "more.packet", mock: "#act-packet", app: "#act-packet" },
+  { key: "more.bookmark", mock: "#act-bookmark", app: "#act-bookmark" },
+  { key: "more.report", mock: "#act-report", app: "#act-report" },
+];
+const openOverflow = async (p: Page) => {
+  await p.locator("#btn-more").click();
+  await p.locator("#more-popover:popover-open").waitFor({ state: "visible", timeout: 10_000 });
+  await p.evaluate(() => document.fonts.ready);
+};
+for (const vp of VPS) {
+  test(`inner page overflow menu matches the mock or records why at ${vp.name}`, async ({ page, browser }) => {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await useDemoFixture(page);
+    await openReader(page);
+    await openOverflow(page);
+    // structure and accessibility, the scoped invariants (owner ruling 2 Dec 2026, docs/spec-issues.md "Parity scope"):
+    // a labelled popover, a labelled opener, the mock's four actions present as buttons of at least 44 px, nothing wider than the viewport
+    const facts = await page.evaluate(() => {
+      const menu = document.querySelector<HTMLElement>("#more-popover")!;
+      const r = (e: Element) => e.getBoundingClientRect();
+      return {
+        popover: menu.hasAttribute("popover"),
+        menuLabel: menu.getAttribute("aria-label"),
+        openerLabel: document.querySelector("#btn-more")?.getAttribute("aria-label"),
+        openerControls: document.querySelector("#btn-more")?.getAttribute("popovertarget"),
+        actions: ["act-share", "act-packet", "act-bookmark", "act-report"].map((id) => { const e = document.getElementById(id); return { id, tag: e?.tagName, h: e ? r(e).height : 0, w: e ? r(e).width : 0 }; }),
+        menuRight: r(menu).right,
+        menuLeft: r(menu).left,
+        vw: window.innerWidth,
+      };
+    });
+    expect(facts.popover).toBe(true);
+    expect(facts.menuLabel).toBeTruthy();
+    expect(facts.openerLabel).toBeTruthy();
+    expect(facts.openerControls).toBe("more-popover");
+    for (const a of facts.actions) { expect(a.tag, a.id).toBe("BUTTON"); expect(a.h, `${a.id} height`).toBeGreaterThanOrEqual(43.9); }
+    expect(facts.menuLeft).toBeGreaterThanOrEqual(0);
+    expect(facts.menuRight).toBeLessThanOrEqual(facts.vw);
+    const mock = await openMock(browser, vp, openOverflow);
+    const res = await runParity({ spec: SPEC, name: "overflow", vp, mock, app: page, probes: OVERFLOW_PROBES, exceptions: EXCEPTIONS });
+    await mock.close();
+    assertNone(res.unexplained);
+  });
 }
 
 test.afterAll(() => writeReport(SPEC, "PACK 5.4 visual parity: reader inner pages against mocks/theater"));

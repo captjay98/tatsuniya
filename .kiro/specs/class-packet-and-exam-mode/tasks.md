@@ -64,7 +64,7 @@ Implements `requirements.md` (PACK-R1 to PACK-R5) per `design.md` (properties PA
   - _Requirements: PACK-R6.3, PACK-R6.4_
   - _Properties: PACK-P13_
   - _Test: `tests/e2e/inner-pages-visual.spec.ts`, result file `docs/evidence/ui/inner/review-inner-pages.md` (qa review and owner signature)_
-- [ ] 5.4 Add the visual-parity task: screenshot each inner page in the app and in the mock at the three viewports and record every difference as accepted or fixed.
+- [x] 5.4 Add the visual-parity task: screenshot each inner page in the app and in the mock at the three viewports and record every difference as accepted or fixed.
   - _Requirements: PACK-R6.5_
   - _Properties: PACK-P14_
   - _Test: `tests/e2e/visual-parity-inner.spec.ts`, result file `docs/evidence/ui/inner/parity-inner-pages.md`_

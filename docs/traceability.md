@@ -73,7 +73,7 @@ Method: the tables and the counts are rebuilt by `scripts/traceability.mjs`, whi
 | PACK-R3 | 4 | 4 | 1 | 1 |  |
 | PACK-R4 | 5 | 5 | 2 | 2 |  |
 | PACK-R5 | 7 | 7 | 3 | 3 |  |
-| PACK-R6 | 6 | 6 | 5 | 3 | PACK 5.3, PACK 5.4 |
+| PACK-R6 | 6 | 6 | 5 | 4 | PACK 5.3 |
 | JUDGE-R1 | 7 | 7 | 4 | 4 |  |
 | JUDGE-R2 | 6 | 6 | 2 | 2 |  |
 | JUDGE-R3 | 6 | 6 | 2 | 2 |  |
@@ -920,7 +920,7 @@ These tasks have no automated red test; their proof is a saved document or a dat
 
 ## Counts
 
-109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 236 ticked.
+109 requirements, 550 acceptance criteria, 550 covered by at least one task; 220 properties, 220 cited by at least one task; 281 tasks, 237 ticked.
 
 | Spec | Requirements | Criteria | Covered (any spec) | Properties | Cited | Tasks |
 |---|---|---|---|---|---|---|

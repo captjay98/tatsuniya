@@ -14,7 +14,7 @@ The modern Hausa is a draft. It re-spells the print and changes no word. A nativ
 
 The narration is a synthetic voice (AI), one clip per beat. It is not a person and not a reviewed reading. When we tied words to the audio we only had each clip's length, so the highlight is an estimate spread across the clip. It is not word-by-word alignment, and we say so.
 
-The plates are painted with AI tools and labelled "AI-assisted art" on the stage. We did not write or improve any tale text with a model.
+The plates are painted with AI tools and disclosed as "AI-assisted art" in the footer, `/how-its-made` and `/sources`. We did not write or improve any tale text with a model.
 
 ## Fear without gore
 
@@ -22,7 +22,7 @@ Four levels (Gentle, Night, Full Dark, Nightmare) change how far the dark closes
 
 ## How Kiro shaped the build
 
-Specs came first: 10 of them, with 232 of 281 tasks ticked. A builder never ticks its own task; a separate audit lane does, and a hook refuses a tick that has not passed the gate. Hooks are written to guard secrets, provenance rules and the 44 px touch targets; the log shows blocks for the secret hooks (`no-secret-read` 7, `guard-secrets` 1) and `a11y-min-target` (4), and none for `provenance-lock`. The hook log has 162 refused actions; 142 were shell commands, 135 of them `protect-kiro`. The shell guard can be bypassed, so a hash manifest makes an edit visible after the fact. The gate (`npm run verify`) ended at 20 steps passed, 0 failed, 0 skipped on 2 Dec.
+Specs came first: 10 of them, with 237 of 281 tasks ticked. A builder never ticks its own task; a separate audit lane does, and a hook refuses a tick that has not passed the gate. Hooks are written to guard secrets, provenance rules and the 44 px touch targets; the log shows blocks for the secret hooks (`no-secret-read` 7, `guard-secrets` 1) and `a11y-min-target` (4), and none for `provenance-lock`. The hook log has 162 refused actions; 142 were shell commands, 135 of them `protect-kiro`. The shell guard can be bypassed, so a hash manifest makes an edit visible after the fact. The gate (`npm run verify`) ended at 20 steps passed, 0 failed, 0 skipped on 2 Dec.
 
 What went wrong is in the devlog. Two lane reports claimed files that did not exist until we checked the disk (`docs/lessons.md` PR-4, PR-10). Two lanes building at once broke each other's reviews. Narration ran into a quota error and then a credit error before the last tale finished.
 

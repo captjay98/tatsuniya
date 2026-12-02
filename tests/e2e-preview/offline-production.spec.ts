@@ -19,6 +19,11 @@ test("the built worker is stamped, precaches the built assets, and a first visit
     if (!shell) return [];
     return (await (await caches.open(shell)).keys()).map((r) => new URL(r.url).pathname);
   }), { timeout: 30_000 }).toEqual(expect.arrayContaining(["/shelf", "/offline.html", "/tales/auta-dodo/read"]));
+  // The shell pages land first and the built chunks after them, so wait for the chunks too before counting them (a race under load, 2 Dec).
+  await expect.poll(() => page.evaluate(async () => {
+    const shell = (await caches.keys()).find((n) => n.startsWith("tatsuniya-shell-v")) as string;
+    return (await (await caches.open(shell)).keys()).map((r) => new URL(r.url).pathname).filter((p) => p.startsWith("/assets/") && p.endsWith(".js")).length;
+  }), { timeout: 30_000 }).toBeGreaterThan(0);
   const cached = await page.evaluate(async () => {
     const shell = (await caches.keys()).find((n) => n.startsWith("tatsuniya-shell-v")) as string;
     return (await (await caches.open(shell)).keys()).map((r) => new URL(r.url).pathname);

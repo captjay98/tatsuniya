@@ -21,11 +21,11 @@ R. S. Rattray printed Hausa tales told by Malam Shaihu in 1913. A. J. N. Tremear
 - Offline once a tale is cached. No accounts, no analytics, no live checkout (a pricing page and a waitlist only).
 
 ## How we built it with Kiro
-- Specs: 10 specs; 232 of 281 tasks ticked. Tasks are ticked only by a separate audit lane, and a hook refuses a tick that has not passed.
+- Specs: 10 specs; 237 of 281 tasks ticked. Tasks are ticked only by a separate audit lane, and a hook refuses a tick that has not passed.
 - Hooks: 22 hook files; the runner reports 1450 of 1450 checks passed. `blocks.jsonl` holds 162 refused actions, 142 of them on shell commands (tool `execute_bash`) and the rest on file edits. The shell guard can be bypassed; a hash manifest makes an edit visible after the fact.
 - Steering: 21 files, including an always-on honesty file (what we never claim) and a lessons checklist built from faults we hit.
 - Agents: 16 lanes. Builders and checkers are separate. Three checkers (`tale-auditor`, `tatsuniya-reviewer`, `visual-reviewer`) are configured on `claude-opus-5.5`; `task-auditor`, which ticks tasks, is on `auto`. No checker audits its own work.
-- Gate: `npm run verify` on 2 Dec ends `20 passed, 0 failed, 0 skipped` (1890 unit tests, 909 end-to-end, 5 on the built preview, 1086 script tests).
+- Gate: `npm run verify` on 2 Dec ends `20 passed, 0 failed, 0 skipped` (1890 unit tests, 912 end-to-end, 5 on the built preview, 1086 script tests).
 - Full account, failures included: `docs/kiro-writeup.md`, `docs/kiro-usage-tracker.md`, `docs/devlog.md`.
 
 ## Challenges
