@@ -22,7 +22,7 @@ Four levels (Gentle, Night, Full Dark, Nightmare) change how far the dark closes
 
 ## How Kiro shaped the build
 
-Specs came first: 10 of them, with 226 of 281 tasks ticked. A builder never ticks its own task; a separate audit lane does, and a hook refuses a tick that has not passed the gate. Hooks also guard the secrets, the provenance rules and the 44 px touch targets. The hook log has 160 refused actions; most were the assistant's own shell commands that named a protected path. The shell guard can be bypassed, so a hash manifest makes an edit visible after the fact. The gate (`npm run verify`) ended at 20 steps passed, 0 failed, 0 skipped.
+Specs came first: 10 of them, with 226 of 281 tasks ticked. A builder never ticks its own task; a separate audit lane does, and a hook refuses a tick that has not passed the gate. Hooks also guard the secrets, the provenance rules and the 44 px touch targets. The hook log has 162 refused actions; most were the assistant's own shell commands that named a protected path. The shell guard can be bypassed, so a hash manifest makes an edit visible after the fact. The gate (`npm run verify`) ended at 20 steps passed, 0 failed, 0 skipped on 2 Dec.
 
 What went wrong is in the devlog. Lane reports claimed files that did not exist until we checked the disk. Two lanes building at once broke each other's reviews. Narration ran into a quota error and then a credit error before the last tale finished.
 
@@ -30,7 +30,7 @@ What went wrong is in the devlog. Lane reports claimed files that did not exist 
 
 - No native Hausa review of any tale.
 - No human narration.
-- The reader's visual review is not approved after two rounds (no blockers, six should-fix items open). The marketing pages' review is approved. Both are agent-checked.
+- The visual reviews are not approved. The reader's failed two rounds, and its reading screen was redesigned on 1 Dec and not reviewed since. The marketing pages' latest round found 2 blockers, fixed but not re-reviewed. All are agent-checked.
 - All seven tales passed a `tale-auditor` agent check; one needed a second round after the auditor caught a changed word, which we restored. That is an agent check, not a human review, and every tale stays a "Modern Boko draft" until Jamal Ibrahim Umar signs it.
 - Not deployed. A Cloudflare dry run is ready. There is no live checkout, only a pricing page and a waitlist.
 

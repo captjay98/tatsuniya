@@ -22,10 +22,10 @@ R. S. Rattray printed Hausa tales told by Malam Shaihu in 1913. A. J. N. Tremear
 
 ## How we built it with Kiro
 - Specs: 10 specs; 226 of 281 tasks ticked. Tasks are ticked only by a separate audit lane, and a hook refuses a tick that has not passed.
-- Hooks: 22 hook files; the runner reports 1450 of 1450 checks passed. `blocks.jsonl` holds 160 refused actions, most of them on the assistant's own shell commands, which shows the guard is strict. The shell guard can be bypassed; a hash manifest makes an edit visible after the fact.
+- Hooks: 22 hook files; the runner reports 1450 of 1450 checks passed. `blocks.jsonl` holds 162 refused actions, most of them on the assistant's own shell commands, which shows the guard is strict. The shell guard can be bypassed; a hash manifest makes an edit visible after the fact.
 - Steering: 21 files, including an always-on honesty file (what we never claim) and a lessons checklist built from faults we hit.
 - Agents: 16 lanes. Builders and checkers are separate; the audit and review lanes are configured on a stronger model and never check their own work.
-- Gate: `npm run verify` ends `20 passed, 0 failed, 0 skipped` (1825 unit tests, 794 end-to-end, 5 on the built preview, 1076 script tests).
+- Gate: `npm run verify` on 2 Dec ends `20 passed, 0 failed, 0 skipped` (1890 unit tests, 876 end-to-end, 5 on the built preview, 1077 script tests).
 - Full account, failures included: `docs/kiro-writeup.md`, `docs/kiro-usage-tracker.md`, `docs/devlog.md`.
 
 ## Challenges
@@ -37,12 +37,12 @@ R. S. Rattray printed Hausa tales told by Malam Shaihu in 1913. A. J. N. Tremear
 ## What is not done
 - No native Hausa review. Every tale is a draft.
 - No human narration.
-- The reader's visual review is not approved: two rounds, no blockers, six should-fix items open. The marketing pages' review is approved. Both are agent-checked, not human reviews.
-- Not deployed: the Cloudflare dry run reads 497 files and lists its bindings. No live checkout.
+- The visual reviews are not approved. The reader's failed two rounds, and its reading screen was redesigned on 1 Dec and not reviewed since. The marketing pages' latest round (28 Nov) found 2 blockers; they are fixed but not re-reviewed. All reviews are agent-checked, not human reviews.
+- Not deployed: the Cloudflare dry run reads 545 files and lists its bindings. No live checkout.
 - All seven tales have a `tale-auditor` PASS (an agent check, not a human review; one tale needed a second round after the auditor found a changed word, which was restored). Every tale is still a "Modern Boko draft" until Jamal Ibrahim Umar signs it. Findings are in `docs/tale-audits.md`.
 
 ## Built with
-TanStack Start, React, Cloudflare Workers and D1 (dry run only), Vite, Vitest, Playwright, Gemini text-to-speech (`gemini-3.8-flash-tts`) and Gemini image tools for plates, Kiro (specs, steering, hooks, agents, a power, MCP for documentation lookups).
+TanStack Start, React, Cloudflare Workers and D1 (dry run only), Vite, Vitest, Playwright, Gemini text-to-speech (`gemini-3.8-flash-tts`) Gemini image tools and Microsoft MAI-Image-2.7 (Azure AI Foundry) for plates, Kiro (specs, steering, hooks, agents, a power, MCP for documentation lookups).
 
 ## Credits
 Tales told by Malam Shaihu and translated by R. S. Rattray, *Hausa Folk-Lore, Customs, Proverbs, Etc.* (1913). Collected by A. J. N. Tremearne, *Hausa Superstitions and Customs* (1913) and *Hausa Folk-Tales* (1914). Scans from the Internet Archive. Code under the MIT licence.
