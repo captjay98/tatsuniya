@@ -21,7 +21,7 @@ R. S. Rattray printed Hausa tales told by Malam Shaihu in 1913. A. J. N. Tremear
 - Offline once a tale is cached. No accounts, no analytics, no live checkout (a pricing page and a waitlist only).
 
 ## How we built it with Kiro
-- Specs: 10 specs; 226 of 281 tasks ticked. Tasks are ticked only by a separate audit lane, and a hook refuses a tick that has not passed.
+- Specs: 10 specs; 232 of 281 tasks ticked. Tasks are ticked only by a separate audit lane, and a hook refuses a tick that has not passed.
 - Hooks: 22 hook files; the runner reports 1450 of 1450 checks passed. `blocks.jsonl` holds 162 refused actions, most of them on the assistant's own shell commands, which shows the guard is strict. The shell guard can be bypassed; a hash manifest makes an edit visible after the fact.
 - Steering: 21 files, including an always-on honesty file (what we never claim) and a lessons checklist built from faults we hit.
 - Agents: 16 lanes. Builders and checkers are separate; the audit and review lanes are configured on a stronger model and never check their own work.

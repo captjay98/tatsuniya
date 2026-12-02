@@ -98,7 +98,7 @@ Implements `requirements.md` (CORP-R1 to CORP-R13) per `design.md` (properties C
 - [ ] 4.9 After the owner has chosen the two voices (listening test) and `SPITCH_API_KEY` is set in the owner's shell, run `scripts/narrate.mjs` live for one tale and keep the manifest (label `synthetic`), duration and the dated listening score.
   - _Requirements: CORP-R5.1, CORP-R5.5_
   - _Test: result file `docs/narration/spitch-run.md` and `scripts/tests/narrate.test.mjs`_
-- [ ] 4.11 Remove the licence-file read from `scripts/narrate.mjs` so real-provider output is written to `public/audio/<slug>/` (the owner's decision D10 removed the gate; TATSU-SI-54), and update `scripts/tests/narrate.test.mjs` to match (the tests that write `docs/licences/spitch-permission.md` and loop over non-confirmed statuses are replaced by one test that a real-provider run writes to the shipped folder). Red first.
+- [x] 4.11 Remove the licence-file read from `scripts/narrate.mjs` so real-provider output is written to `public/audio/<slug>/` (the owner's decision D10 removed the gate; TATSU-SI-54), and update `scripts/tests/narrate.test.mjs` to match (the tests that write `docs/licences/spitch-permission.md` and loop over non-confirmed statuses are replaced by one test that a real-provider run writes to the shipped folder). Red first.
   - _Requirements: CORP-R5.1, CORP-R5.5_
   - _Test: `scripts/tests/narrate.test.mjs`_
 - [x] 4.12 Add the narration cost cap and key probe to `scripts/narrate.mjs` (D24): `--max-usd` (default 2.50 dollars per tale per run, live provider only, nothing sent above it), `--probe` (one GET `/v1/voices`, status only) and exit 3 with BLOCKED on a 402. Red first: the five new tests in `scripts/tests/narrate.test.mjs` failed before the flags existed.

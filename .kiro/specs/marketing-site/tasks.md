@@ -162,7 +162,7 @@ Implements `requirements.md` (MKT-R1 to MKT-R17) per `design.md` (properties MKT
   - _Requirements: MKT-R14.1, MKT-R14.3_
   - _Properties: MKT-P31_
   - _Test: `tests/e2e/marketing-prerender-nojs.spec.ts`, `scripts/tests/prerender-output.test.mjs`_
-- [ ] 7.9 Check the Cloudflare static-assets config for the marketing output (immutable caching for fingerprinted files, short HTML cache, 404 and `noindex` handling) without running a deploy.
+- [x] 7.9 Check the Cloudflare static-assets config for the marketing output (immutable caching for fingerprinted files, short HTML cache, 404 and `noindex` handling) without running a deploy.
   - _Requirements: MKT-R14.2, MKT-R14.4_
   - _Properties: MKT-P32_
   - _Test: `scripts/tests/wrangler-marketing.test.mjs`_

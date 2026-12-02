@@ -17,7 +17,7 @@ An offline-first, bilingual Hausa/English reader of Hausa folk-tales from Rattra
 | Script tests | 1076 pass, 0 fail, 0 skipped | `node --test scripts/tests/*.test.mjs` step |
 | Tale check | 8 files, 0 faults, 1 warning | `node scripts/verify-tales.mjs` (warning: `dodo-magic-door` has 1 scene) |
 | Hook runner | 1450/1450 checks passed | `node .kiro/hooks/tests/run.mjs` |
-| Spec tasks | 226 ticked, 55 open | `grep -cE` per spec file; the last `sessions.jsonl` row also reads `ticked 226, open 55` |
+| Spec tasks | 232 ticked, 49 open | `grep -cE` per spec file, 2 Dec, after the task-auditor pass ticked TATSU 1.5, 1.7, 1.8, FRIGHT 4.1, CORP 4.11 and MKT 7.9 |
 | Hook blocks logged | 160 lines in `blocks.jsonl` (158 at the start of this pass; two more `protect-kiro` blocks came from this pass's own shell commands) | `wc -l .kiro/hooks/logs/blocks.jsonl` |
 | Hook session rows | 1061 lines, 798 distinct session ids | `wc -l` and `grep -o '"session":"[^"]*"' ... \| sort -u \| wc -l` on `sessions.jsonl` |
 | Commits | 93 on `autopilot/run-1` before this pass's two commits; 43 since 24 Nov (`git log --since=2026-11-24`) | `git log --oneline \| wc -l`; `git log --since=2026-11-24 --oneline \| wc -l` |
@@ -87,6 +87,6 @@ Open tasks by spec (grep over each spec's task list): class-packet-and-exam-mode
 ## Answers to the judges' likely questions (evidence only)
 
 - **Which Kiro surface.** Kiro CLI; the sessions are in `sessions.jsonl`. No IDE, Web or Crew evidence exists in this repo, so nothing is claimed about them.
-- **Spec-driven versus ad hoc.** 226 of 281 tasks ticked across 10 specs, ticked only through the audit lane and the `tick-gate` hook.
+- **Spec-driven versus ad hoc.** 232 of 281 tasks ticked across 10 specs, ticked only through the audit lane and the `tick-gate` hook.
 - **Property tests.** Property files exist under `tests/property/` and are part of the 1825 unit tests; what each caught is in the devlog, not summarised here.
 - **Third-party tooling.** Gemini TTS (`gemini-3.8-flash-tts`) for narration, Gemini image models for plates (`scripts/render-plate.mjs`, and the `agy` CLI for some; tool and model per plate are in `art/briefs/`; commercial-use terms are not confirmed there), Playwright, archive.org scans over plain HTTP, Cloudflare Workers and D1 (dry run only).

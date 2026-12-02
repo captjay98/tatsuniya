@@ -107,7 +107,7 @@ Implements `requirements.md` (FRIGHT-R1 to FRIGHT-R12) per `design.md` (properti
 
 ## 4. Hooks
 
-- [ ] 4.1 After the gate (0.1), run the hook test runner and confirm the fright, silence and reduced-motion rules agree with the budget: violating fixture exits 2, compliant fixture exits 0, a write that fixes an existing violation exits 0. The agent only runs the runner and reports; it edits nothing under the hooks.
+- [x] 4.1 After the gate (0.1), run the hook test runner and confirm the fright, silence and reduced-motion rules agree with the budget: violating fixture exits 2, compliant fixture exits 0, a write that fixes an existing violation exits 0. The agent only runs the runner and reports; it edits nothing under the hooks.
   - _Requirements: FRIGHT-R7.1, FRIGHT-R7.2, FRIGHT-R7.3, FRIGHT-R7.4, FRIGHT-R7.5_
   - _Properties: FRIGHT-P16_
   - _Test: `.kiro/hooks/tests/run.mjs` (read-only run; result in `docs/hook-patches.md`)_

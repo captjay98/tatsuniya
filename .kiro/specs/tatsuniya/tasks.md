@@ -22,7 +22,7 @@ Implements `requirements.md` (TATSU-R1 to TATSU-R6) per `design.md` (properties 
   - _Requirements: TATSU-R2.3_
   - _Properties: TATSU-P3_
   - _Test: `scripts/tests/audio-ownership.test.mjs`_
-- [ ] 1.5 Add the no-outbound-request scanner shared by `verify-tales.mjs`, the `no-external-requests` hook rule and the e2e check.
+- [x] 1.5 Add the no-outbound-request scanner shared by `verify-tales.mjs`, the `no-external-requests` hook rule and the e2e check.
   - _Requirements: TATSU-R1.4, TATSU-R6.6_
   - _Properties: TATSU-P4_
   - _Test: `scripts/tests/no-external-requests.test.mjs`, `.kiro/hooks/tests/run.mjs`_
@@ -30,11 +30,11 @@ Implements `requirements.md` (TATSU-R1 to TATSU-R6) per `design.md` (properties 
   - _Requirements: TATSU-R3.3_
   - _Properties: TATSU-P5_
   - _Test: `tests/unit/StageContractTest.ts`, `scripts/tests/contract.test.mjs`_
-- [ ] 1.7 Verify that every hook rule has a violating and a compliant fixture for every write tool name, and that shell writes to protected paths are blocked.
+- [x] 1.7 Verify that every hook rule has a violating and a compliant fixture for every write tool name, and that shell writes to protected paths are blocked.
   - _Requirements: TATSU-R4.1, TATSU-R4.2, TATSU-R4.3_
   - _Properties: TATSU-P7_
   - _Test: `.kiro/hooks/tests/run.mjs`_
-- [ ] 1.8 Verify the tick gate: a `- [ ]` to `- [x]` change is refused without a green fingerprint, and the stop gate detects a changed protected file by its hash manifest.
+- [x] 1.8 Verify the tick gate: a `- [ ]` to `- [x]` change is refused without a green fingerprint, and the stop gate detects a changed protected file by its hash manifest.
   - _Requirements: TATSU-R4.4, TATSU-R4.5_
   - _Properties: TATSU-P8_
   - _Test: `.kiro/hooks/tests/run.mjs`_
