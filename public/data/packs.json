@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packs": {
     "auta-dodo": {
-      "bytes": 1667778,
+      "bytes": 1667760,
       "files": [
         {
           "url": "/art/auta-dodo/compound.avif",
@@ -144,7 +144,7 @@
         },
         {
           "url": "/data/tales/auta-dodo.json",
-          "bytes": 76035,
+          "bytes": 76017,
           "kind": "json",
           "lazy": false
         },
@@ -181,7 +181,7 @@
       ]
     },
     "baby-witch-town": {
-      "bytes": 4670162,
+      "bytes": 4670206,
       "files": [
         {
           "url": "/art/baby-witch-town/s1.avif",
@@ -497,7 +497,7 @@
         },
         {
           "url": "/data/tales/baby-witch-town.json",
-          "bytes": 213867,
+          "bytes": 213911,
           "kind": "json",
           "lazy": false
         },

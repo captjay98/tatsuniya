@@ -38,7 +38,7 @@
     "status": "retelling-draft",
     "by": null,
     "date": null,
-    "haSha256": "a315135805753dc9e8accba2a09d2350932713ad4841e803346d0322f6e521f6",
+    "haSha256": "6db8147a9fe58e88e02e1ae56c8ed8f5a09cdb54d0334717637325b696ec43a8",
     "needsNativeReview": true,
     "linguistToneReviewed": false,
     "note": "Print transcript records: agent-checked (agent-vision). Agent-checked against the scan, not human-proofread. Modern Boko is a draft awaiting a native Hausa reviewer."
@@ -1102,7 +1102,7 @@
       "monster": false,
       "isChant": false,
       "isHikima": false,
-      "ha": "Sai Dodo ya yi shiru. Sai da safi ya yi ta daura ma kanuwa kaya, sai ta ce ta tafi gida, ta kwana bakwai, ta komo.",
+      "ha": "Sai Dodo ya yi shiru. Sai da safe ya yi ta daura ma kanuwa kaya, sai ta ce ta tafi gida, ta kwana bakwai, ta komo.",
       "colonial1913": "Sai Dodo ya yi shiru. Sai da safi ya yi ta daura ma kanuwa kaya, sai ta che ta taffi gida, ta kwana bakwai, ta komo.",
       "en": "So Dodo was silenced, and at daybreak next morning the Sister packed her Younger Sister's bundle, and told her to go home, but to return in a week.",
       "sourcePage": "HA p. 63 · EN p. 210",
@@ -1168,7 +1168,7 @@
           "t1": 2.599
         },
         {
-          "w": "safi",
+          "w": "safe",
           "t0": 2.599,
           "t1": 3.072
         },

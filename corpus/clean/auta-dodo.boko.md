@@ -10,18 +10,18 @@
 
 1: Wanni -> Wani; chewa -> cewa; boya -> ɓuya; achikkin -> a cikin
 2: wanni -> wani; che -> ce; wota -> wata; tsofuwa -> tsohuwa
-3: che -> ce; boya -> ɓuya; barchi -> barci; daki -> ɗaki
-4: kussa -> kusa; kofan -> ƙofan
+3: che -> ce; ka#1 -> kana; boya -> ɓuya; barchi -> barci; daki -> ɗaki
+4: kussa -> kusa; kofan -> ƙofan; dutsi -> duwatsu
 5: che -> ce
-6: dauke -> ɗauke; daya -> ɗaya; awoje -> a waje
-7: che -> ce; dauke -> ɗauke; wanni -> wani; woje -> waje
-8: woje -> waje; kare -> ƙare
-9: fitta -> fita; zasu -> za su; taffi -> tafi; hanu -> hannu; kururuwa -> ƙururuwa; wuchiyar -> wuciyar; boye -> ɓoye
-10: Sarikin -> Sarkin; masu-ganga -> masu ganga; kiddi -> kiɗi; che -> ce; masu-yakinshi -> masu yaƙinshi; taffi -> tafi; em -> in
+6: dauke -> ɗauke; daya -> ɗaya; kaman -> kama; dutsi -> dutse; awoje -> waje
+7: che -> ce; dauke -> ɗauke; wanni -> wani; woje -> waje; dutsi -> dutse
+8: woje -> waje; dutsi -> duwatsu; zamma -> zauna; kare -> ƙare
+9: safi -> safe; fitta -> fita; zasu -> za su; taffi -> tafi; hanu -> hannu; kururuwa -> ƙururuwa; wuchiyar -> wuciyar; boye -> ɓoye
+10: Sarikin -> Sarkin; safi -> safe; masu-ganga -> masu ganga; kiddi -> kiɗi; che -> ce; masu-yakinshi -> masu yaƙinsa; taffi -> tafi; shina -> yana; kissa -> kashe; em -> in
 11: Kowanni -> Kowane; aguje -> a guje; sarikin -> sarkin; mai-takobi -> mai takobi; taffi -> tafi; che -> ce
 12: Sa’anan -> Sa’an nan; taffi -> tafi
-13: Sa’anan -> Sa’an nan; sariki -> sarki; achikkin -> a cikin; wanni -> wani; che -> ce
+13: Sa’anan -> Sa’an nan; sariki -> sarki; achikkin -> a cikin; maikissa -> maikashe; wanni -> wani; che -> ce; shina -> yana
 14: che -> ce; taffi -> tafi; azo -> a zo
 15: taffi -> tafi; akazo -> aka zo; Sa’anan -> Sa’an nan; wuchiar -> wuciyar; sariki -> sarki
-16: Sariki -> Sarki; kare -> ƙare
+16: Sariki -> Sarki; yarshi -> 'yarsa; kare -> ƙare
 # Owner ruling 26 Nov 2026 notes. Beat 3 daki -> ɗaki; beat 15 wuciar -> wuciyar (the print reads wuchiar; matches beat 9).

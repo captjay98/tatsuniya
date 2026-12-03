@@ -16,7 +16,7 @@
 4: taffi -> tafi; kofan -> ƙofan; dakinta -> ɗakinta; che -> ce
 5: che -> ce; chin -> cin; dauke -> ɗauke
 6: che -> ce; zaka -> za ka; kasshe -> kashe
-7: che -> ce; taffi -> tafi
+7: che -> ce; safi -> safe; taffi -> tafi
 8: taffi -> tafi; zasu -> za su; fitta -> fita; daki -> ɗaki
 9: che -> ce; daki -> ɗaki; taffi -> tafi
 10: (none)

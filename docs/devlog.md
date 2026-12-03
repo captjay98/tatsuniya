@@ -880,3 +880,10 @@ Moved `tests/unit/OwnerRuledHausaEditsTest.ts` to `docs/drafts/owner-ruled-3dec/
 
 ### [live] 2026-12-03: cheated-death s7 replaced, manifests regenerated (agent-checked, uncommitted)
 Ran make-packs, make-tale-previews and sources-facts after the new s7 files landed. packs.json lists only the AVIF: s7.avif 51619 -> 25264 B, pack total 3690925 -> 3664570 B; no webp entry exists. The s7 alt in cheated-death.json was left as is: it still matches the painted scene (empty square, carved double door right, amber band). The lamp on the plinth is not named in it, which is an omission, not an error. Ran npm run build && npm run verify: 20 passed, 0 failed, 0 skipped. No Hausa reader has reviewed the plate; commercial-use terms not confirmed.
+
+**[auto] 03 Dec 17:01 UTC.** 1 commit, tasks ticked 237 of 281.
+- fix: cheated-death s7 re-rendered as a single void scene (was a contact sheet); gidan budurwa added to the staged owner patch (ran: npm run build && npm run verify, 20 passed 0 failed)
+
+
+### [live] 2026-12-03: Option B re-verify after the owner Hausa patch (agent-checked, uncommitted)
+`git restore public/audio/*/manifest.json` is denied by the engineer profile, so the 7 manifests are still the overwritten ones from the failed probe run (note reads "Synthetic voice (AI)", keys changed). Owner command: `git restore public/audio/*/manifest.json`. `npm ci` exit 0 and it cleared the Playwright browser cache, so the first verify failed e2e on "Executable doesn't exist" (897 failures) until `npx playwright install chromium`. Generators (make-packs, make-tale-previews, sources-facts) exit 0 and changed nothing beyond the files already modified. Second verify: 19/1, e2e 5 failed on timeouts (home-night-head, parity-inner, phone-not-too-full) that all pass when run alone, so load flake. Third verify: 20 passed, 0 failed, 0 skipped. verify-tales and narration-rights passed even with changed ha, so no stale-audio ruling was needed; no audio was regenerated and no narrate call was made. wrangler.jsonc and config/marketing.json untouched.

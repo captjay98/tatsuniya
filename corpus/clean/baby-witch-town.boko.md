@@ -10,19 +10,19 @@
 # UNSURE, print form kept in ha (macron removed only), for the Hausa reader: Gatanan, dan/dia (ɗa, ƴaƴa?), yayanta (ƴaƴanta?), budurua, samari, fataloli, dokin, auta, mayā (maya), magaria, Bihilata, Laalatatu, kunce, yankaki, sheka, tulu, rude, mutane, nono, sasare, tsame, shide, cainye, kusu, kyale, kauye (kafuye?), tsoro, mafari.
 # Not changed anywhere: no word was added, dropped, reordered or replaced by a different word.
 
-1: 1 -> ∅; 2 -> ∅; 3 -> ∅; tātsūnīar -> tatsuniyar; mayā -> maya; che -> ce; Gātanan -> Gatanan; gātanan -> gatanan; kōmō -> komo; tsōfūa -> tsohuwa; yāyanta -> yayanta; budūri -> buduri; dōka -> doka; dāji -> daji
-2: yāra -> yara; samāri -> samari; su-ka-tāshi -> suka tashi; mayā -> maya; budūri -> buduri; su-ka-tafi -> suka tafi; Su-ka-je -> Suka je
-3: Budūri -> Buduri; rūa -> rua; kōwa -> kowa; budūransa -> buduransa; budūri -> buduri; kāwō -> kawo; su-ka-ba -> suka ba
-4: kōwa -> kowa; budūransa -> buduransa; tūō -> tuo; Su-ka-chi -> Suka ci; budūri -> buduri; kāwō -> kawo; samāri -> samari; chi -> ci
+1: 1 -> ∅; 2 -> ∅; 3 -> ∅; tātsūnīar -> tatsuniyar; mayā -> mayya; che -> ce; Gātanan -> Gatanan; gātanan -> gatanan; kōmō -> komo; tsōfūa -> tsohuwa; yāyanta -> yayanta; budūri -> budurwa; dōka -> doka; dāji -> daji; zamna -> zauna
+2: yāra -> yara; samāri -> samari; su-ka-tāshi -> suka tashi; mayā -> mayya; budūri -> budurwa; su-ka-tafi -> suka tafi; Su-ka-je -> Suka je
+3: Budūri -> Budurwa; rūa -> ruwa; rua -> ruwa; kōwa -> kowa; budūransa -> budurwansa; budūri -> budurwa; kāwō -> kawo; su-ka-ba -> suka ba
+4: kōwa -> kowa; budūransa -> budurwansa; tūō -> tuwo; Su-ka-chi -> Suka ci; budūri -> budurwa; kāwō -> kawo; samāri -> samari; chi -> ci
 5: che -> ce; Kāka -> Kaka; zō -> zo; kōwa -> kowa; chi -> ci; abinchi -> abinci; daia -> ɗaya; @tidy
-6: 4 -> ∅; samāri -> samari; zō -> zo; budūri -> buduri; su-na-chin -> suna cin; abinchi -> abinci; samārin -> samarin; che -> ce; Gaskīa -> Gaskia; kwāna -> kwana; kōwa -> kowa; su-na-kwāna -> suna kwana; su-ka -> suka; su-ka-kwanta -> suka kwanta
+6: 4 -> ∅; samāri -> samari; zō -> zo; budūri -> budurwa; budrua -> budurwa; su-na-chin -> suna cin; abinchi -> abinci; samārin -> samarin; che -> ce; Gaskīa -> Gaskia; kwāna -> kwana; kōwa -> kowa; su-na-kwāna -> suna kwana; su-ka -> suka; su-ka-kwanta -> suka kwanta
 7: 5 -> ∅; 6 -> ∅; 7 -> ∅; 8 -> ∅; samāri -> samari; tāshi -> tashi; kunche -> kunce; budūri -> buduri; fatalōli -> fataloli; mātan -> matan
 8: ana-kwāna -> ana-kwana; tsōfūa -> tsohuwa; zō -> zo; lālaba -> lalaba; mai-rīga -> mai-riga
 9: dīanta -> dianta; kōma -> koma
 10: kūa -> kuwa; kwāna -> kwana; tāshi -> tashi; shi-na-ganinta -> shina ganinta
 11: 9 -> ∅; rāmē -> rame; dākin -> dakin; kunche -> kunce; tāda -> tada; kwāna -> kwana
 12: 10 -> ∅; 11 -> ∅; chikin -> cikin; rāme -> rame; dīanta -> dianta; kunche -> kunce; wāye -> waye; tsōfūa -> tsohuwa; zō -> zo; chin -> cin; nāma -> nama; Su-ka-shiga -> Suka shiga; su-ka-tafi -> suka tafi; su-ka-bar -> suka bar
-13: 12 -> ∅; 13 -> ∅; chizi -> cizi; dōmin -> domin; che -> ce; rāma -> rama; rāna -> rana; chikin -> cikin; magarīa -> magaria; yāra -> yara; gōma -> goma; bīar -> biar; su-ka-hau -> suka hau; su-na-zamne -> suna zamne
+13: 12 -> ∅; 13 -> ∅; chizi -> cizi; dōmin -> domin; che -> ce; rāma -> rama; rāna -> rana; chikin -> cikin; magarīa -> magaria; yāra -> yara; gōma -> goma; bīar -> biar; su-ka-hau -> suka hau; su-na-zamne -> suna zaune
 14: chire -> cire; yāra -> yara; su-na-kūka -> suna kuka; zō -> zo; che -> ce; kūka -> kuka; kāwō -> kawo; dīanku -> dianku; dāji -> daji; sāniar -> saniar; tsōfūa -> tsohuwa; chikin -> cikin; chikinta -> cikinta
 15: 14 -> ∅; sānia -> sania; kōmō -> komo; mai-chiki -> mai-ciki; tsōfūa -> tsohuwa; che -> ce; sāniar -> saniar; tāwa -> tawa; mache -> mace
 16: 15 -> ∅; tsōfūa -> tsohuwa; tā -> ta; kōrai -> korai; fāda -> fada; achiki -> aciki; kōrainta -> korainta; sānia -> sania; Su-na -> Suna
@@ -33,15 +33,15 @@
 21: nōnō -> nono; gūgūa -> guguwa; zō -> zo; che -> ce; Bihilāta -> Bihilata; idānu -> idanu
 22: karbō -> karbo; tsōfūa -> tsohuwa
 23: 16 -> ∅; 17 -> ∅; 18 -> ∅; dīanta -> dianta; che -> ce; kūa -> kuwa; kūka -> kuka; shi-na-kūka -> shina kuka; Laalātatu -> Laalatatu; samāri -> samari; zō -> zo; Tsōfūa -> Tsohuwa; ta-na-che -> tana ce; rāma -> rama; idānu -> idanu; nā -> na; kāwō -> kawo; nāma -> nama; wāsa -> wasa; tsōfūa -> tsohuwa; shi-na-fadi -> shina fadi
-24: Shi-na-wāsa -> Shina wasa; che -> ce; dūba -> duba; kōmō -> komo; tūlū -> tulu; bāda -> bada; bāya -> baya
-25: tāshi -> tashi; shēka -> sheka; idānun -> idanun; tsōfūa -> tsohuwa; kōmō -> komo; che -> ce; rūa -> rua; @tidy
+24: Shi-na-wāsa -> Shina wasa; che -> ce; Zamna -> Zauna; dūba -> duba; kōmō -> komo; tūlū -> tulu; bāda -> bada; bāya -> baya
+25: tāshi -> tashi; shēka -> sheka; idānun -> idanun; tsōfūa -> tsohuwa; kōmō -> komo; che -> ce; rūa -> ruwa; @tidy
 26: 19 -> ∅; yārinya -> yarinya; zō -> zo; tsōfūa -> tsohuwa; che -> ce; Kāwō -> Kawo; idānu -> idanu; Yārinya -> Yarinya; rūde -> rude; ina-che -> ina-ce; bābu -> babu; kāma -> kama
 27: rāna -> rana; dāji -> daji; tsōfūa -> tsohuwa; kāma -> kama; rāme -> rame; shi-na-farauta -> shina farauta
 28: dīanta -> dianta; che -> ce
 29: (none)
 30: 20 -> ∅; chikin -> cikin; rāme -> rame; che -> ce; chi -> ci; Mīkō -> Miko; mīka -> mika; kāma -> kama; Ta-na-chiki -> Tana ciki; ta-na-kūka -> tana kuka; kua -> kuwa; hannu(n)ki -> hannunki
 31: shi-na-wāsa -> shina wasa; tsōfūa -> tsohuwa; zō -> zo; uw(a)nta -> uwanta; Shi-na -> Shina
-32: 21 -> ∅; che -> ce; zāfi -> zafi; rāme -> rame; yārinya -> yarinya; Shi-na-nan -> Shina nan
+32: 21 -> ∅; che -> ce; ruan -> ruwan; zāfi -> zafi; rāme -> rame; yārinya -> yarinya; Shi-na-nan -> Shina nan
 33: ta-na-kūwa -> tana kuwa; che -> ce; Karīa -> Karia; ta-na-fadi -> tana fadi; shi-na-fadi -> shina fadi
 34: 22 -> ∅; sasāre -> sasare
 35: Yārinya -> Yarinya; shīde -> shide; tsāme -> tsame; nāma -> nama; che -> ce; =che. -> ce; Ta-na -> Tana; tafō -> tafo; chi -> ci; kōshi -> koshi; chinye -> cinye; Gā -> Ga; nāki -> naki; chainye -> cainye; @tidy
