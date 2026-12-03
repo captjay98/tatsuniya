@@ -26,10 +26,15 @@ test("R4.1: a D1 binding DB with the migrations directory", () => {
   assert.ok(db.database_id, "database_id present (a placeholder until the owner runs wrangler d1 create)");
 });
 
-test("R4.2: a custom-domain route; the pattern is a placeholder the owner fills", () => {
+test("R4.2: one custom-domain route on the owner's host, no placeholder left", () => {
   assert.equal(cfg.routes?.length, 1);
-  assert.equal(cfg.routes[0].custom_domain, true);
-  assert.match(cfg.routes[0].pattern, /^tatsuniya\.<[a-z-]+>$/, "placeholder, not an invented domain");
+  assert.deepEqual(cfg.routes[0], { pattern: "tatsuniya.jamalibrahim.dev", custom_domain: true });
+});
+
+test("R4.1: exactly one D1 entry, binding DB, a real database id (no placeholder)", () => {
+  assert.equal(cfg.d1_databases?.length, 1);
+  assert.equal(cfg.d1_databases[0].binding, "DB");
+  assert.match(cfg.d1_databases[0].database_id, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
 });
 
 test("R4.4: the WRITE_LIMITER binding", () => {
@@ -42,7 +47,9 @@ test("R4.4: the WRITE_LIMITER binding", () => {
 test("R4.1: no secret, token or vars block in the committed config", () => {
   assert.equal(cfg.vars, undefined, "no vars");
   assert.doesNotMatch(raw, /(api[_-]?key|token|secret|password|bearer)\s*"?\s*:/i);
-  assert.doesNotMatch(raw, /\b[A-Za-z0-9_-]{32,}\b/, "no long opaque string");
+  // The D1 database_id is a public resource id (a UUID), not a secret: it is the one allowed long string.
+  const noId = raw.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "");
+  assert.doesNotMatch(noId, /\b[A-Za-z0-9_-]{32,}\b/, "no long opaque string");
 });
 
 test("R4.5: generated worker types are committed and name both bindings", () => {

@@ -98,7 +98,10 @@ test("no built marketing page names a tracker, analytics tag or outside script, 
   for (const r of builtRoutes()) {
     const f = path.join(DIST, r === "/" ? "" : r, r.endsWith(".html") ? "" : "index.html");
     const html = fs.readFileSync(f, "utf8");
-    const refs = [...html.matchAll(/<(?:script|link|img|source|iframe)\b[^>]*?\b(?:src|href|srcset)="(https?:)?\/\/([^"]+)"/g)].map((m) => m[2]);
+    const origin = (JSON.parse(fs.readFileSync(path.join(ROOT, "config/marketing.json"), "utf8")) as { origin: string }).origin;
+    // A rel=canonical link to the page's own configured origin is metadata, not a fetched resource. Nothing else is exempt.
+    const own = new RegExp(`<link\\b[^>]*\\brel="canonical"[^>]*\\bhref="${origin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^"]*"`, "g");
+    const refs = [...html.replace(own, "").matchAll(/<(?:script|link|img|source|iframe)\b[^>]*?\b(?:src|href|srcset)="(https?:)?\/\/([^"]+)"/g)].map((m) => m[2]);
     const external = refs.filter((u) => !/^(?:127\.0\.0\.1|localhost)/.test(u!));
     expect(external, `${r}: external script, style, image or font references`).toEqual([]);
     expect(TRACKERS.test(html), `${r} names a tracker`).toBe(false);

@@ -22,8 +22,10 @@ describe("config/marketing.json", () => {
     expect(m.contact).toBeNull();
   });
 
-  it("says the origin is not set until the owner sets it", () => {
-    expect(originIsSet(marketingConfigSchema.parse(cfg))).toBe(false);
+  it("says the origin is set once the owner has set it (3 Dec 2026), and still reports an unset placeholder as unset", () => {
+    expect(originIsSet(marketingConfigSchema.parse(cfg))).toBe(true);
+    expect(cfg.origin).toBe("https://tatsuniya.jamalibrahim.dev");
+    expect(originIsSet({ ...marketingConfigSchema.parse(cfg), origin: "https://<set by the owner>" })).toBe(false);
     expect(originIsSet({ ...marketingConfigSchema.parse(cfg), origin: "https://tatsuniya.example" })).toBe(true);
   });
 
