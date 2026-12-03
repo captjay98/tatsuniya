@@ -1,0 +1,69 @@
+--- a/corpus/clean/auta-dodo.boko.md
++++ b/corpus/clean/auta-dodo.boko.md
+@@ -10,18 +10,18 @@
+ 
+ 1: Wanni -> Wani; chewa -> cewa; boya -> ɓuya; achikkin -> a cikin
+ 2: wanni -> wani; che -> ce; wota -> wata; tsofuwa -> tsohuwa
+-3: che -> ce; boya -> ɓuya; barchi -> barci; daki -> ɗaki
+-4: kussa -> kusa; kofan -> ƙofan
++3: che -> ce; ka#1 -> kana; boya -> ɓuya; barchi -> barci; daki -> ɗaki
++4: kussa -> kusa; kofan -> ƙofan; dutsi -> duwatsu
+ 5: che -> ce
+-6: dauke -> ɗauke; daya -> ɗaya; awoje -> a waje
+-7: che -> ce; dauke -> ɗauke; wanni -> wani; woje -> waje
+-8: woje -> waje; kare -> ƙare
+-9: fitta -> fita; zasu -> za su; taffi -> tafi; hanu -> hannu; kururuwa -> ƙururuwa; wuchiyar -> wuciyar; boye -> ɓoye
+-10: Sarikin -> Sarkin; masu-ganga -> masu ganga; kiddi -> kiɗi; che -> ce; masu-yakinshi -> masu yaƙinshi; taffi -> tafi; em -> in
++6: dauke -> ɗauke; daya -> ɗaya; kaman -> kama; dutsi -> dutse; awoje -> waje
++7: che -> ce; dauke -> ɗauke; wanni -> wani; woje -> waje; dutsi -> dutse
++8: woje -> waje; dutsi -> duwatsu; zamma -> zauna; kare -> ƙare
++9: safi -> safe; fitta -> fita; zasu -> za su; taffi -> tafi; hanu -> hannu; kururuwa -> ƙururuwa; wuchiyar -> wuciyar; boye -> ɓoye
++10: Sarikin -> Sarkin; safi -> safe; masu-ganga -> masu ganga; kiddi -> kiɗi; che -> ce; masu-yakinshi -> masu yaƙinsa; taffi -> tafi; shina -> yana; kissa -> kashe; em -> in
+ 11: Kowanni -> Kowane; aguje -> a guje; sarikin -> sarkin; mai-takobi -> mai takobi; taffi -> tafi; che -> ce
+ 12: Sa’anan -> Sa’an nan; taffi -> tafi
+-13: Sa’anan -> Sa’an nan; sariki -> sarki; achikkin -> a cikin; wanni -> wani; che -> ce
++13: Sa’anan -> Sa’an nan; sariki -> sarki; achikkin -> a cikin; maikissa -> maikashe; wanni -> wani; che -> ce; shina -> yana
+ 14: che -> ce; taffi -> tafi; azo -> a zo
+ 15: taffi -> tafi; akazo -> aka zo; Sa’anan -> Sa’an nan; wuchiar -> wuciyar; sariki -> sarki
+-16: Sariki -> Sarki; kare -> ƙare
++16: Sariki -> Sarki; yarshi -> 'yarsa; kare -> ƙare
+ # Owner ruling 26 Nov 2026 notes. Beat 3 daki -> ɗaki; beat 15 wuciar -> wuciyar (the print reads wuchiar; matches beat 9).
+--- a/corpus/clean/baby-witch-town.boko.md
++++ b/corpus/clean/baby-witch-town.boko.md
+@@ -10,10 +10,10 @@
+ # UNSURE, print form kept in ha (macron removed only), for the Hausa reader: Gatanan, dan/dia (ɗa, ƴaƴa?), yayanta (ƴaƴanta?), budurua, samari, fataloli, dokin, auta, mayā (maya), magaria, Bihilata, Laalatatu, kunce, yankaki, sheka, tulu, rude, mutane, nono, sasare, tsame, shide, cainye, kusu, kyale, kauye (kafuye?), tsoro, mafari.
+ # Not changed anywhere: no word was added, dropped, reordered or replaced by a different word.
+ 
+-1: 1 -> ∅; 2 -> ∅; 3 -> ∅; tātsūnīar -> tatsuniyar; mayā -> maya; che -> ce; Gātanan -> Gatanan; gātanan -> gatanan; kōmō -> komo; tsōfūa -> tsohuwa; yāyanta -> yayanta; budūri -> buduri; dōka -> doka; dāji -> daji
+-2: yāra -> yara; samāri -> samari; su-ka-tāshi -> suka tashi; mayā -> maya; budūri -> buduri; su-ka-tafi -> suka tafi; Su-ka-je -> Suka je
+-3: Budūri -> Buduri; rūa -> rua; kōwa -> kowa; budūransa -> buduransa; budūri -> buduri; kāwō -> kawo; su-ka-ba -> suka ba
+-4: kōwa -> kowa; budūransa -> buduransa; tūō -> tuo; Su-ka-chi -> Suka ci; budūri -> buduri; kāwō -> kawo; samāri -> samari; chi -> ci
++1: 1 -> ∅; 2 -> ∅; 3 -> ∅; tātsūnīar -> tatsuniyar; mayā -> mayya; che -> ce; Gātanan -> Gatanan; gātanan -> gatanan; kōmō -> komo; tsōfūa -> tsohuwa; yāyanta -> yayanta; budūri -> budurwa; dōka -> doka; dāji -> daji; zamna -> zauna
++2: yāra -> yara; samāri -> samari; su-ka-tāshi -> suka tashi; mayā -> maya; budūri -> budurwa; su-ka-tafi -> suka tafi; Su-ka-je -> Suka je
++3: Budūri -> Budurwa; rūa -> ruwa; rua -> ruwa; kōwa -> kowa; budūransa -> budurwansa; budūri -> budurwa; kāwō -> kawo; su-ka-ba -> suka ba
++4: kōwa -> kowa; budūransa -> buduransa; tūō -> tuwo; Su-ka-chi -> Suka ci; budūri -> budurwa; kāwō -> kawo; samāri -> samari; chi -> ci
+ 5: che -> ce; Kāka -> Kaka; zō -> zo; kōwa -> kowa; chi -> ci; abinchi -> abinci; daia -> ɗaya; @tidy
+ 6: 4 -> ∅; samāri -> samari; zō -> zo; budūri -> buduri; su-na-chin -> suna cin; abinchi -> abinci; samārin -> samarin; che -> ce; Gaskīa -> Gaskia; kwāna -> kwana; kōwa -> kowa; su-na-kwāna -> suna kwana; su-ka -> suka; su-ka-kwanta -> suka kwanta
+ 7: 5 -> ∅; 6 -> ∅; 7 -> ∅; 8 -> ∅; samāri -> samari; tāshi -> tashi; kunche -> kunce; budūri -> buduri; fatalōli -> fataloli; mātan -> matan
+@@ -33,8 +33,8 @@
+ 21: nōnō -> nono; gūgūa -> guguwa; zō -> zo; che -> ce; Bihilāta -> Bihilata; idānu -> idanu
+ 22: karbō -> karbo; tsōfūa -> tsohuwa
+ 23: 16 -> ∅; 17 -> ∅; 18 -> ∅; dīanta -> dianta; che -> ce; kūa -> kuwa; kūka -> kuka; shi-na-kūka -> shina kuka; Laalātatu -> Laalatatu; samāri -> samari; zō -> zo; Tsōfūa -> Tsohuwa; ta-na-che -> tana ce; rāma -> rama; idānu -> idanu; nā -> na; kāwō -> kawo; nāma -> nama; wāsa -> wasa; tsōfūa -> tsohuwa; shi-na-fadi -> shina fadi
+-24: Shi-na-wāsa -> Shina wasa; che -> ce; dūba -> duba; kōmō -> komo; tūlū -> tulu; bāda -> bada; bāya -> baya
+-25: tāshi -> tashi; shēka -> sheka; idānun -> idanun; tsōfūa -> tsohuwa; kōmō -> komo; che -> ce; rūa -> rua; @tidy
++24: Shi-na-wāsa -> Shina wasa; che -> ce; Zamna -> Zauna; dūba -> duba; kōmō -> komo; tūlū -> tulu; bāda -> bada; bāya -> baya
++25: tāshi -> tashi; shēka -> sheka; idānun -> idanun; tsōfūa -> tsohuwa; kōmō -> komo; che -> ce; rūa -> ruwa; @tidy
+ 26: 19 -> ∅; yārinya -> yarinya; zō -> zo; tsōfūa -> tsohuwa; che -> ce; Kāwō -> Kawo; idānu -> idanu; Yārinya -> Yarinya; rūde -> rude; ina-che -> ina-ce; bābu -> babu; kāma -> kama
+ 27: rāna -> rana; dāji -> daji; tsōfūa -> tsohuwa; kāma -> kama; rāme -> rame; shi-na-farauta -> shina farauta
+ 28: dīanta -> dianta; che -> ce
+--- a/corpus/clean/dodo-magic-door.boko.md
++++ b/corpus/clean/dodo-magic-door.boko.md
+@@ -16,7 +16,7 @@
+ 4: taffi -> tafi; kofan -> ƙofan; dakinta -> ɗakinta; che -> ce
+ 5: che -> ce; chin -> cin; dauke -> ɗauke
+ 6: che -> ce; zaka -> za ka; kasshe -> kashe
+-7: che -> ce; taffi -> tafi
++7: che -> ce; safi -> safe; taffi -> tafi
+ 8: taffi -> tafi; zasu -> za su; fitta -> fita; daki -> ɗaki
+ 9: che -> ce; daki -> ɗaki; taffi -> tafi
+ 10: (none)

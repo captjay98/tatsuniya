@@ -523,8 +523,8 @@ html[data-fright="gentle"] .mkt-preview-plate picture { animation: none; -webkit
 .mkt-door-card:hover { border-color: var(--blood-text); transform: translateY(-2px); }
 .mkt-door-card.is-coming { padding: var(--mkt-space-4); border-style: dashed; }
 .mkt-door-art { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: var(--soot); }
-.mkt-door-art picture, .mkt-door-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 420ms ease, filter 320ms ease; filter: brightness(0.76) contrast(1.06); }
-.mkt-door-card:hover .mkt-door-art img { transform: scale(1.04); filter: brightness(0.92) contrast(1.08); }
+.mkt-door-art picture, .mkt-door-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 420ms ease, filter 320ms ease; filter: brightness(0.98) contrast(1.06); }
+.mkt-door-card:hover .mkt-door-art img { transform: scale(1.04); filter: brightness(1.14) contrast(1.08); }
 .mkt-door-art::after {
   content: "";
   position: absolute;
@@ -606,8 +606,8 @@ html[data-fright="gentle"] .mkt-door-ember { animation: none; opacity: 0.2; }
    CSS, so it adds no script to the first load. The eyes blink only while the hero lamp is live (never in Calm, Gentle or Reduced Motion),
    and every plate is back to near full brightness for a visitor who asked for stillness. Tests: tests/e2e/home-dark-sections.spec.ts. */
 .mkt[data-head="own"] {
-  --mkt-dim: brightness(0.55) contrast(1.1) saturate(0.85);
-  --mkt-warm: brightness(1) contrast(1.05) saturate(1);
+  --mkt-dim: brightness(0.95) contrast(1.05) saturate(0.96);
+  --mkt-warm: brightness(1.18) contrast(1.06) saturate(1.02);
   --mkt-still: brightness(0.9);
   --mkt-thread: linear-gradient(to right, transparent, var(--blood) 30%, var(--lamp-hot) 50%, var(--blood) 70%, transparent);
   --mkt-thread-h: 1px;

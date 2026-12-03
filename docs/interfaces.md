@@ -108,7 +108,8 @@ Scene {
   clips?: Clip[]                                // (D4d) short video, at most config.clipsPerTaleMax per tale
   alt: string
 }
-Layer { role: "bg" | "mid" | "mid-threat" | "fg", src?: string, id?: string, depth: number, revealInDark?: boolean }
+Layer { role: "bg" | "mid" | "mid-threat" | "fg", src?: string, id?: string, depth: number, revealInDark?: boolean, transform?: { dx: number, dy: number, scale: number, ox: number, oy: number } }
+                                                // transform (3 Dec 2026): plate pixels in the 1376x768 canvas; scale about (ox, oy), then move by (dx, dy)
 Atlas { src: string, frames: integer, cols: integer, frameW: integer, frameH: integer, fps: number, stillFrame: integer, revealInLampOnly: true }
                                                 // frames in 8..24; stillFrame is the one shown under Reduced Motion
 Effect { kind: "fog" | "flicker" | "embers" | "soot", ref: string, params?: { [k: string]: number } }   // ref names a known lazy module

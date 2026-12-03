@@ -38,9 +38,12 @@ const FILES = [
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-192.png", "/icons/icon-maskable-512.png",
   // The home hero's plate and creature (marketing 4.3): the home page is in the shell, so its art is too.
   "/art/auta-dodo/lair.avif", "/art/auta-dodo/lair.webp", "/art/auta-dodo/lair-creature.avif", "/art/auta-dodo/lair-creature.webp",
-  // The trailer's other shots (review B-1): two more plates and the printed page, so offline without the tale's pack they still draw.
-  "/art/auta-dodo/compound.avif", "/art/auta-dodo/compound.webp", "/art/auta-dodo/town.avif", "/art/auta-dodo/town.webp",
-  "/scans/auta-dodo/tremearne-p408.webp",
+  // The trailer's other shots (review B-1; the 20 s cut of 3 Dec): one plate from each of five tales, so offline without the tale's pack they still draw.
+  "/art/auta-dodo/compound.avif", "/art/auta-dodo/compound.webp",
+  "/art/dodo-magic-door/door-horror.avif", "/art/dodo-magic-door/door-horror.webp",
+  "/art/baby-witch-town/s5.avif", "/art/baby-witch-town/s5.webp",
+  "/art/cheated-death/s4.avif", "/art/cheated-death/s4.webp",
+  "/art/water-of-ladi/s4.avif", "/art/water-of-ladi/s4.webp",
 ];
 const SHELL_URLS = ROUTES.concat([READER_SHELL], FONTS, FILES, BUILD_ASSETS);
 const SHELL_SET = new Set(SHELL_URLS);

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-// D41: the marketing hero sound uses the same Northern night voices (Harmattan wind, crickets, kalangu throb, algaita groan),
+// The marketing hero sound uses the same calm night voices (Harmattan wind, room drone, cello swell, sparse thumps; the owner's
+// review of 3 Dec 2026 replaced the crickets, kalangu throb and algaita),
 // stays under the Night cap, builds nothing before a press, and is off under Reduced Motion (media query and data-reduced-motion).
 import fs from "node:fs";
 import path from "node:path";
@@ -35,13 +36,14 @@ beforeEach(() => { vi.useFakeTimers(); setReduced(false); document.documentEleme
 afterEach(() => { vi.useRealTimers(); document.documentElement.removeAttribute("data-reduced-motion"); });
 
 describe("hero sound, Northern night voices", () => {
-  it("the source drops the 62 bpm sine heartbeat and names the four voices", () => {
+  it("the source drops the cricket beeps, the 62 bpm heartbeat and the bloop drum, and names the four calm voices", () => {
     const src = fs.readFileSync(path.resolve(__dirname, "../../src/lib/marketing/hero-sound.ts"), "utf8");
     expect(src).not.toMatch(/thump\(ctx, 62, 40/);
-    for (const w of [/harmattan/i, /cricket/i, /kalangu/i, /algaita/i]) expect(src).toMatch(w);
+    expect(src).not.toMatch(/4300|4780/);
+    for (const w of [/harmattan/i, /drone/i, /cello/i, /thump/i]) expect(src).toMatch(w);
   });
 
-  it("over 60 s it makes pitch-bent drum hits, a reed pair a minor second apart, and cricket pulses", () => {
+  it("over 60 s it makes sinking thumps, a cello pair a minor second apart, and nothing above 1 kHz", () => {
     const f = fakeCtx();
     const s = createHeroSound({ AudioContextCtor: f.Ctx });
     expect(f.constructed()).toBe(0);
@@ -56,7 +58,7 @@ describe("hero sound, Northern night voices", () => {
     const reeds = [...types].filter(([, t]) => t === "sawtooth" || t === "square").map(([id]) => hz.get(id) ?? 0).filter((v) => v > 0 && v < 200).sort((a, b) => a - b);
     expect(reeds.length).toBeGreaterThanOrEqual(2);
     expect(reeds.slice(1).some((v, i) => Math.abs(v / (reeds[i] as number) - 16 / 15) < 0.01)).toBe(true);
-    expect(f.rec.some((r) => r.kind === "osc.freq" && r.fn === "setValueAtTime" && (r.args[0] as number) >= 3000)).toBe(true);
+    expect(f.rec.some((r) => r.kind === "osc.freq" && r.fn === "setValueAtTime" && (r.args[0] as number) > 1000)).toBe(false);
     s.destroy();
   });
 
@@ -71,16 +73,21 @@ describe("hero sound, Northern night voices", () => {
     s.destroy();
   });
 
-  it("setProximity(1) cuts the crickets dead silent and nothing chirps until it is released", () => {
+  it("setProximity(1) makes the wind stop within 30 ms (the room holds its breath) and setProximity(0) brings it back slowly", () => {
     const f = fakeCtx();
     const s = createHeroSound({ AudioContextCtor: f.Ctx });
     s.start();
     vi.advanceTimersByTime(5000);
-    s.setProximity(1);
     const mark = f.rec.length;
-    vi.advanceTimersByTime(20_000);
-    const cricketStarts = f.rec.slice(mark).filter((r) => r.kind === "osc" && r.fn === "start" && (hzOf(f.rec, r.id) >= 3000));
-    expect(cricketStarts).toEqual([]);
+    s.setProximity(1);
+    const cut = f.rec.slice(mark).filter((r) => r.kind === "gain" && r.fn === "setTargetAtTime" && r.args[0] === 0);
+    expect(cut.length).toBe(1);
+    expect(cut[0]!.args[2] as number).toBeLessThanOrEqual(0.03);
+    const m2 = f.rec.length;
+    s.setProximity(0);
+    const back = f.rec.slice(m2).filter((r) => r.kind === "gain" && r.fn === "setTargetAtTime" && (r.args[0] as number) > 0);
+    expect(back.length).toBe(1);
+    expect(back[0]!.args[2] as number).toBeGreaterThanOrEqual(1);
     s.destroy();
   });
 
@@ -114,7 +121,3 @@ describe("hero sound, Northern night voices", () => {
     expect(f.rec.length).toBe(n);
   });
 });
-function hzOf(rec: Rec[], id: number): number {
-  const r = rec.find((x) => x.id === id && x.kind === "osc.freq" && x.fn === "setValueAtTime");
-  return r ? (r.args[0] as number) : 0;
-}

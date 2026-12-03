@@ -40,6 +40,7 @@ export function createSoundFirst({ AudioContextCtor, store, cfg = {}, voiceEleme
   let holdTimer = 0;
   const pending = []; // peak cues waiting for a held silence to end
   let voiceMuted = false;
+  let voiceActive = false;
   let bedMuted = false;
   let level = 0.18;
   const read = (k) => store?.get(k) === "1";
@@ -110,9 +111,9 @@ export function createSoundFirst({ AudioContextCtor, store, cfg = {}, voiceEleme
     setDread(d) {
       level = 0.12 + 0.28 * clamp(Number.isFinite(d) ? d : 0, 0, 1);
       if (!bedMuted) bed.setLevel(level);
-      bed.setDread(d); // D41: the drum quickens and the algaita rises with it
+      bed.setDread(d); // D41: the thumps quicken and the cello rises with it
     },
-    /** D41: how near the threat is in [0, 1]; the bush crickets cut dead silent when it is close. */
+    /** D41: how near the threat is in [0, 1]; the Harmattan wind stops when it is close. */
     setProximity(p) { bed.setProximity(p); },
     /** D41: Gentle and Reduced Motion switch the Northern voices off (the bed also reads the media query and data-reduced-motion itself). */
     setCalm(v) { bed.setCalm(v); },
@@ -164,6 +165,12 @@ export function createSoundFirst({ AudioContextCtor, store, cfg = {}, voiceEleme
       voiceMuted = Boolean(v);
       const el = voiceElement?.();
       if (el) el.muted = voiceMuted;
+      bed.setDuck(voiceActive && !voiceMuted);
+    },
+    /** The narration voice is playing (true) or not (false): the bed ducks to about 35 percent while it is heard, then returns. */
+    setVoiceActive(v) {
+      voiceActive = Boolean(v);
+      bed.setDuck(voiceActive && !voiceMuted);
     },
     setBedMuted(v) {
       bedMuted = Boolean(v);

@@ -43,9 +43,9 @@ test("the voice label comes from config/voices.json (providers[0]), not a hard-c
 
 test("the voice-over lines are the spoken lines of config/trailer.json, Hausa line included with lang ha", () => {
   const lines = voiceOverLines(cfg);
-  assert.deepEqual(lines.map((l) => l.text), ["Hausa folk-tales, as they were first written down.", "Ga ta nan.", "You choose how dark.", "Every word traced to the page it came from.", "Tatsuniya."]);
+  assert.deepEqual(lines.map((l) => l.text), ["Hausa folk-tales, as they were first written down.", "Ga ta nan.", "You choose how dark.", "Tatsuniya."]);
   assert.equal(lines.find((l) => l.text === "Ga ta nan.").lang, "ha");
-  assert.deepEqual(lines.map((l) => l.id), ["s2", "ga-ta-nan", "s4", "s6", "s9"]);
+  assert.deepEqual(lines.map((l) => l.id), ["s2", "ga-ta-nan", "s5", "s9"]);
 });
 
 test("the plan uses the narrator-male voice of the chosen provider's config and says it is a plan", () => {
@@ -53,7 +53,7 @@ test("the plan uses the narrator-male voice of the chosen provider's config and 
   assert.equal(g.provider, "gemini");
   assert.equal(g.voice, voices.gemini.voices.male);
   assert.equal(g.label, "synthetic voice (AI)");
-  assert.equal(g.lines.length, 5);
+  assert.equal(g.lines.length, 4);
   const s = planVoiceOver(cfg, voices, "spitch");
   assert.equal(s.voice, voices.spitch.voices.male);
   assert.equal(s.label, "synthetic voice (Spitch)");
@@ -66,14 +66,14 @@ test("generating with the fake provider writes labelled placeholder bytes, never
   const base = createFakeProvider();
   const provider = { name: "fake", speak: (r) => { calls += 1; return base.speak(r); } };
   const m1 = await generateVoiceOver({ cfg, voices, provider, outDir: out });
-  assert.equal(calls, 5);
+  assert.equal(calls, 4);
   assert.equal(m1.provider, "fake");
   assert.equal(m1.label, "synthetic");
   assert.match(m1.warning, /not audio/);
   assert.ok(m1.lines.every((l) => l.status === "generated" && l.fake === true));
   for (const l of m1.lines) assert.match(fs.readFileSync(path.join(out, l.file), "utf8"), /^FAKE-NOT-AUDIO/);
   const m2 = await generateVoiceOver({ cfg, voices, provider, outDir: out });
-  assert.equal(calls, 5, "a repeat run calls the provider zero times");
+  assert.equal(calls, 4, "a repeat run calls the provider zero times");
   assert.ok(m2.lines.every((l) => l.status === "cached"));
   assert.ok(!path.resolve(out).startsWith(path.join(root, "public")));
   fs.rmSync(out, { recursive: true, force: true });
@@ -92,7 +92,7 @@ test("the script makes no live call: a live provider is refused with exit 2, and
   assert.equal(dry.status, 0, dry.stderr);
   assert.match(dry.stdout, /DRY RUN/);
   assert.match(dry.stdout, /synthetic voice \(AI\)/);
-  assert.match(dry.stdout, /5 lines/);
+  assert.match(dry.stdout, /4 lines/);
 });
 
 test("no voice-over audio is claimed or shipped while none exists", () => {

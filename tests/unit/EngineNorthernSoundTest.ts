@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
-// D41 wiring: the reader hands Gentle and Reduced Motion to the bed, so no drum throb or cricket chirp is scheduled there.
+// D41 wiring: the reader hands Gentle and Reduced Motion to the bed, so no thump is scheduled there.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mountStage } from "../../src/stage/stage.js";
 import { demoTale, host, installBrowserStubs } from "./stage-harness";
 
-let signature = 0; // the bed's own pitches: the 66 Hz kalangu membrane and the 4300 Hz cricket cluster
+let signature = 0; // the bed's own pitch: the 72 Hz start of a deep thump
 function node(): any {
-  const param = () => new Proxy({ value: 0 }, { get: (t: any, k: string) => (k === "value" ? t.value : (...a: number[]) => { if (k === "setValueAtTime" && (a[0] === 66 || a[0] === 4300)) signature++; }), set: (t: any, k, v) => { t[k] = v; return true; } });
+  const param = () => new Proxy({ value: 0 }, { get: (t: any, k: string) => (k === "value" ? t.value : (...a: number[]) => { if (k === "setValueAtTime" && a[0] === 72) signature++; }), set: (t: any, k, v) => { t[k] = v; return true; } });
   const target: any = { gain: param(), frequency: param(), pan: param(), Q: param(), connect() {}, disconnect() {}, start() {}, stop() {} };
   return new Proxy(target, { get: (t, p) => (p in t ? t[p] : p === "then" ? undefined : () => node()), set: (t, p, v) => { t[p] = v; return true; } });
 }
@@ -48,7 +48,7 @@ describe("the reader and the Northern night voices", () => {
     a.destroy();
   });
 
-  it("Full Dark: after the first tap the cricket chirps and the drum are scheduled", async () => {
+  it("Full Dark: after the first tap a deep thump is scheduled", async () => {
     const r = await run("fulldark");
     expect(r).toBeGreaterThan(0);
   });

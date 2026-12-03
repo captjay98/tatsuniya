@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-// D41 (25 Nov 2026): the Northern Nigerian night soundscape. Harmattan dry wind, bush crickets that cut dead silent when the
-// threat is near, a distant pitch-bending kalangu/ganga low throb and a low minor-second algaita reed groan, all synthesised.
-// Nothing before the first tap; every new voice is off in Gentle and under Reduced Motion (media query and data-reduced-motion);
-// the voices stay inside the dread budget (no peak, a slow attack, a ceiling).
+// The reader's night bed (D41, rewritten on the owner's review of 3 Dec 2026): a sub-bass room drone, a soft breathing Harmattan wind
+// that stops when the threat is near, sparse irregular muffled thumps and a dark bowed-cello minor-second swell. All synthesised.
+// Nothing before the first tap; the moving voices are off in Gentle and under Reduced Motion (media query and data-reduced-motion);
+// the voices stay inside the dread budget (no peak, a slow attack, a ceiling). The filter and frequency facts are in CalmSoundBedTest.
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -62,94 +62,85 @@ describe("nothing before the first tap", () => {
     expect(f.constructed()).toBe(0);
     expect(f.rec).toEqual([]);
     expect(vi.getTimerCount()).toBe(0);
-    bed.setDread(0.9); bed.setProximity(1); bed.setCalm(false);
+    bed.setDread(0.9); bed.setProximity(1); bed.setCalm(false); bed.setDuck(true);
     expect(f.constructed()).toBe(0);
     expect(vi.getTimerCount()).toBe(0);
   });
 });
 
 describe("the four voices", () => {
-  it("wind, crickets and the drum sound at modest dread; the algaita waits for Full Dark dread (0.5)", () => {
+  it("the drone and the wind sound at modest dread, the thumps follow, the cello waits for Full Dark dread (0.5)", () => {
     const { bed } = started(0.3);
     vi.advanceTimersByTime(3000);
     const l = bed.layers();
+    expect(l.drone).toBeGreaterThan(0);
     expect(l.wind).toBeGreaterThan(0);
-    expect(l.crickets).toBeGreaterThan(0);
-    expect(l.drum).toBeGreaterThan(0);
-    expect(l.algaita).toBe(0);
+    expect(l.thump).toBeGreaterThan(0);
+    expect(l.cello).toBe(0);
     bed.setDread(0.8);
-    expect(bed.layers().algaita).toBeGreaterThan(0);
+    expect(bed.layers().cello).toBeGreaterThan(0);
   });
 
-  it("no sine drone and no plain heartbeat: the source holds no 52 Hz drone", () => {
+  it("the source holds none of the old harsh voices: no cricket, no 4.3-4.8 kHz pitch, no 66 Hz bloop", () => {
     const src = fs.readFileSync(path.resolve(__dirname, "../../src/stage/audio-bed.js"), "utf8");
-    expect(src).not.toMatch(/setValueAtTime\(52\b/);
-    expect(src).not.toMatch(/drone/i);
-    expect(src).toMatch(/kalangu/i);
-    expect(src).toMatch(/algaita/i);
-    expect(src).toMatch(/harmattan/i);
+    expect(src).not.toMatch(/4300|4780/);
+    expect(src).not.toMatch(/setValueAtTime\(66\b/);
+    expect(src).not.toMatch(/crickets?\s*:/);
+    for (const w of [/drone/i, /harmattan/i, /cello/i, /thump/i]) expect(src).toMatch(w);
   });
 
-  it("the drum bends its pitch: a membrane hit ramps the oscillator frequency", () => {
+  it("a thump sinks in pitch: it ramps the oscillator frequency, sparsely", () => {
     const { f, bed } = started(0.6);
-    vi.advanceTimersByTime(4000);
-    const bends = f.rec.filter((r) => r.kind === "osc.freq" && (r.fn === "exponentialRampToValueAtTime" || r.fn === "linearRampToValueAtTime"));
+    vi.advanceTimersByTime(30_000);
+    const bends = f.rec.filter((r) => r.kind === "osc.freq" && r.fn === "exponentialRampToValueAtTime");
     expect(bends.length).toBeGreaterThan(2);
     expect(bed.layers().hits).toBeGreaterThan(2);
+    expect(bed.layers().hits).toBeLessThanOrEqual(12); // sparse: gaps of at least 2 s over 30 s
   });
 
-  it("the drum throb is low (every hit starts below 140 Hz) and slower than the old heartbeat at low dread", () => {
-    const { f, bed } = started(0.3);
-    vi.advanceTimersByTime(10_000);
-    const starts = f.rec.filter((r) => r.kind === "osc.freq" && r.fn === "setValueAtTime" && (r.args[0] as number) > 40 && (r.args[0] as number) < 400);
-    for (const s of starts) expect(s.args[0] as number).toBeLessThanOrEqual(140);
-    expect(bed.layers().hits).toBeLessThanOrEqual(14); // at most about 84 hits a minute counting the pair
+  it("every thump starts low (at most 100 Hz)", () => {
+    const { f } = started(0.3);
+    vi.advanceTimersByTime(30_000);
+    const starts = f.rec.filter((r) => r.kind === "osc.freq" && r.fn === "setValueAtTime" && (r.args[0] as number) > 49 && (r.args[0] as number) < 400);
+    for (const s of starts) expect(s.args[0] as number).toBeLessThanOrEqual(100);
   });
 
-  it("the algaita is two reeds a minor second apart (ratio 16/15), a low note, and rises slowly", () => {
-    const { f, bed } = started(0.2);
-    const before = f.rec.length;
-    bed.setDread(0.9);
+  it("the cello is two voices a minor second apart (ratio 16/15), a low note", () => {
+    const { f } = started(0.9);
     const reeds = new Map<number, { type?: string; hz?: number }>();
     for (const r of f.rec) {
       if (r.kind === "osc" && r.fn === "type") reeds.set(r.id, { ...(reeds.get(r.id) ?? {}), type: r.args[0] as string });
       if (r.kind === "osc.freq" && r.fn === "setValueAtTime") reeds.set(r.id, { ...(reeds.get(r.id) ?? {}), hz: r.args[0] as number });
     }
-    const reed = [...reeds.values()].filter((o) => (o.type === "sawtooth" || o.type === "square") && o.hz && o.hz < 200);
-    expect(reed.length).toBeGreaterThanOrEqual(2);
-    const hz = reed.map((o) => o.hz as number).sort((a, b) => a - b);
-    const ratios = hz.slice(1).map((v, i) => v / (hz[i] as number));
-    expect(ratios.some((r) => Math.abs(r - 16 / 15) < 0.01)).toBe(true);
-    expect(f.rec.length).toBeGreaterThan(before);
+    const cello = [...reeds.values()].filter((o) => o.type === "sawtooth" && o.hz && o.hz < 200);
+    expect(cello.length).toBeGreaterThanOrEqual(2);
+    const hz = cello.map((o) => o.hz as number).sort((a, b) => a - b);
+    expect(hz.slice(1).some((v, i) => Math.abs(v / (hz[i] as number) - 16 / 15) < 0.01)).toBe(true);
   });
 });
 
-describe("crickets cut dead silent on proximity", () => {
-  it("setProximity(1) ramps the cricket gain to 0 within 30 ms, stops chirping, and a slow return follows", () => {
+describe("the wind stops when the threat is near", () => {
+  it("setProximity(1) ramps the wind gain to 0 within 30 ms, and a slow return follows", () => {
     const { f, bed } = started(0.3);
     vi.advanceTimersByTime(2000);
-    expect(bed.layers().crickets).toBeGreaterThan(0);
+    expect(bed.layers().wind).toBeGreaterThan(0);
     const mark = f.rec.length;
     bed.setProximity(1);
     const cut = f.rec.slice(mark).filter((r) => r.kind === "gain.gain" && r.fn === "setTargetAtTime" && r.args[0] === 0);
     expect(cut.length).toBeGreaterThan(0);
     expect(Math.min(...cut.map((r) => r.args[2] as number))).toBeLessThanOrEqual(0.03);
-    expect(bed.layers().crickets).toBe(0);
+    expect(bed.layers().wind).toBe(0);
     expect(bed.layers().cut).toBe(true);
-    const chirps = bed.layers().chirps;
-    vi.advanceTimersByTime(5000);
-    expect(bed.layers().chirps).toBe(chirps); // dead silent: no chirp is scheduled while cut
     const m2 = f.rec.length;
     bed.setProximity(0);
     expect(bed.layers().cut).toBe(false);
     const back = f.rec.slice(m2).filter((r) => r.kind === "gain.gain" && r.fn === "setTargetAtTime" && (r.args[0] as number) > 0);
     expect(back.length).toBeGreaterThan(0);
     expect(Math.min(...back.map((r) => r.args[2] as number))).toBeGreaterThanOrEqual(0.8);
-    vi.advanceTimersByTime(3000);
-    expect(bed.layers().chirps).toBeGreaterThan(chirps);
+    expect(bed.layers().wind).toBeGreaterThan(0);
   });
 
-  it("a threat that is only somewhat near does not cut them (hysteresis: cut at 0.6, return under 0.4)", () => {
+  it("a threat that is only somewhat near does not cut it (hysteresis: cut at 0.6, return under 0.4)", () => {
     const { bed } = started(0.3);
     bed.setProximity(0.5);
     expect(bed.layers().cut).toBe(false);
@@ -162,61 +153,59 @@ describe("crickets cut dead silent on proximity", () => {
   });
 });
 
-describe("Gentle and Reduced Motion switch the whole soundscape off", () => {
+describe("Gentle and Reduced Motion switch the moving voices off", () => {
   const silentLayers = (bed: ReturnType<typeof started>["bed"]) => {
-    const l = bed.layers();
-    expect(l).toMatchObject({ crickets: 0, drum: 0, algaita: 0, gusts: 0 });
+    expect(bed.layers()).toMatchObject({ wind: 0, thump: 0, cello: 0 });
   };
-  it("setCalm(true) zeroes the voices and schedules no further hit or chirp", () => {
+  it("setCalm(true) zeroes the voices and schedules no further thump", () => {
     const { bed } = started(0.9);
     vi.advanceTimersByTime(2000);
     bed.setCalm(true);
     silentLayers(bed);
-    const { hits, chirps } = bed.layers();
-    vi.advanceTimersByTime(6000);
+    expect(bed.layers().drone).toBeGreaterThan(0); // the plain low drone stays
+    const { hits } = bed.layers();
+    vi.advanceTimersByTime(20_000);
     expect(bed.layers().hits).toBe(hits);
-    expect(bed.layers().chirps).toBe(chirps);
     silentLayers(bed);
     bed.setCalm(false);
     vi.advanceTimersByTime(3000);
-    expect(bed.layers().drum).toBeGreaterThan(0);
+    expect(bed.layers().thump).toBeGreaterThan(0);
   });
   it("the prefers-reduced-motion media query keeps it calm from the start", () => {
     setReduced(true);
     const { bed } = started(0.9);
-    vi.advanceTimersByTime(4000);
+    vi.advanceTimersByTime(20_000);
     silentLayers(bed);
     expect(bed.layers().hits).toBe(0);
-    expect(bed.layers().chirps).toBe(0);
   });
   it('html[data-reduced-motion="true"] keeps it calm, and a live switch is heard within a quarter second', () => {
     const { bed } = started(0.9);
     vi.advanceTimersByTime(2000);
-    expect(bed.layers().drum).toBeGreaterThan(0);
+    expect(bed.layers().thump).toBeGreaterThan(0);
     document.documentElement.setAttribute("data-reduced-motion", "true");
     vi.advanceTimersByTime(300);
     silentLayers(bed);
     const h = bed.layers().hits;
-    vi.advanceTimersByTime(4000);
+    vi.advanceTimersByTime(20_000);
     expect(bed.layers().hits).toBe(h);
     document.documentElement.setAttribute("data-reduced-motion", "false");
     vi.advanceTimersByTime(1500);
-    expect(bed.layers().drum).toBeGreaterThan(0);
+    expect(bed.layers().thump).toBeGreaterThan(0);
   });
-  it("a bed started under data-reduced-motion builds the graph but starts no voice", () => {
+  it("a bed started under data-reduced-motion builds the graph but starts no moving voice", () => {
     document.documentElement.setAttribute("data-reduced-motion", "true");
     const { bed } = started(0.9);
-    vi.advanceTimersByTime(4000);
+    vi.advanceTimersByTime(20_000);
     silentLayers(bed);
   });
 });
 
 describe("inside the dread budget", () => {
-  it("the algaita is capped (0.2 of the bed) and arrives with a slow attack (no peak)", () => {
+  it("the cello is capped (0.2 of the bed) and arrives with a slow attack (no peak)", () => {
     const { f, bed } = started(0.1);
     const mark = f.rec.length;
     bed.setDread(1);
-    expect(bed.layers().algaita).toBeLessThanOrEqual(0.2);
+    expect(bed.layers().cello).toBeLessThanOrEqual(0.2);
     const ramps = f.rec.slice(mark).filter((r) => r.kind === "gain.gain" && r.fn === "setTargetAtTime" && (r.args[0] as number) > 0);
     expect(ramps.length).toBeGreaterThan(0);
     for (const r of ramps) expect(r.args[2] as number).toBeGreaterThanOrEqual(0.8);
@@ -226,18 +215,17 @@ describe("inside the dread budget", () => {
     for (const d of [0, 0.2, 0.5, 0.7, 1]) {
       bed.setDread(d);
       const l = bed.layers();
-      expect(l.wind + l.crickets + l.drum + l.algaita).toBeLessThanOrEqual(1);
+      expect(l.drone + l.wind + l.thump + l.cello).toBeLessThanOrEqual(1);
     }
   });
-  it("a held silence stops hits and chirps, then they come back", () => {
+  it("a held silence stops thumps, then they come back", () => {
     const { bed } = started(0.6);
-    vi.advanceTimersByTime(1500);
-    bed.silence(3000);
-    const { hits, chirps } = bed.layers();
-    vi.advanceTimersByTime(2500);
+    vi.advanceTimersByTime(8000);
+    bed.silence(12_000);
+    const { hits } = bed.layers();
+    vi.advanceTimersByTime(11_000);
     expect(bed.layers().hits).toBe(hits);
-    expect(bed.layers().chirps).toBe(chirps);
-    vi.advanceTimersByTime(3000);
+    vi.advanceTimersByTime(12_000);
     expect(bed.layers().hits).toBeGreaterThan(hits);
   });
   it("stop() and destroy() end every timer", () => {
@@ -248,9 +236,10 @@ describe("inside the dread budget", () => {
   });
   it("no gain is ever set to a non-zero value directly (always a ramp), and no ramp has a zero time constant", () => {
     const { f, bed } = started(0.9);
-    vi.advanceTimersByTime(8000);
+    vi.advanceTimersByTime(20_000);
     bed.setProximity(1);
     bed.setCalm(true);
+    bed.setDuck(true);
     for (const r of f.rec.filter((r) => r.kind === "gain.gain")) {
       if (r.fn === "set value") expect(r.args[0]).toBe(0);
       if (r.fn === "setTargetAtTime") expect(r.args[2] as number).toBeGreaterThan(0);
@@ -258,18 +247,25 @@ describe("inside the dread budget", () => {
   });
 });
 
-describe("sound-first passes dread, calm and proximity to the bed", () => {
-  it("setDread feeds the voices; setCalm and setProximity reach the bed", () => {
+describe("sound-first passes dread, calm, proximity and the voice duck to the bed", () => {
+  it("setDread feeds the voices; setCalm, setProximity and setVoiceActive reach the bed", () => {
     const f = fakeCtx();
     const sf = createSoundFirst({ AudioContextCtor: f.Ctx as never });
     sf.start();
     sf.setDread(0.9);
     vi.advanceTimersByTime(2000);
-    expect(sf.bed.layers().algaita).toBeGreaterThan(0);
+    expect(sf.bed.layers().cello).toBeGreaterThan(0);
     sf.setProximity(1);
     expect(sf.bed.layers().cut).toBe(true);
+    sf.setVoiceActive(true);
+    expect(sf.bed.isDucked()).toBe(true);
+    sf.setVoiceActive(false);
+    expect(sf.bed.isDucked()).toBe(false);
+    sf.setVoiceMuted(true);
+    sf.setVoiceActive(true); // a muted voice is not heard, so the bed does not duck for it
+    expect(sf.bed.isDucked()).toBe(false);
     sf.setCalm(true);
-    expect(sf.bed.layers().drum).toBe(0);
+    expect(sf.bed.layers().thump).toBe(0);
     sf.destroy();
   });
 });

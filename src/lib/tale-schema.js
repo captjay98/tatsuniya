@@ -61,12 +61,17 @@ const beat = z.strictObject({
   hotspots: z.array(hotspot),
 });
 
+// Placement of a full-canvas cutout, in plate pixels (1376x768): scale about (ox, oy), then move by (dx, dy).
+const layerTransform = z.strictObject({
+  dx: z.number(), dy: z.number(), scale: z.number().positive(), ox: z.number(), oy: z.number(),
+});
 const layer = z.strictObject({
   role: z.enum(["bg", "mid", "mid-threat", "fg"]),
   src: str.optional(),
   id: str.optional(),
   depth: z.number(),
   revealInDark: z.boolean().optional(),
+  transform: layerTransform.optional(),
 });
 const atlas = z.strictObject({
   src: str, frames: int.min(8).max(24), cols: int.min(1), frameW: int.min(1), frameH: int.min(1),

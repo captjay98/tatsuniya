@@ -9,16 +9,30 @@ const clone = <T,>(x: T): T => structuredClone(x);
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 describe("MKT-P9 trailerTimeline on config/trailer.json", () => {
-  it("the default is 40 s, nine contiguous shots, the silence before the end card, one peak", () => {
+  it("the default is 20 s (owner ruling, about 20 s suspense teaser), nine contiguous shots, the silence before the end card, one peak", () => {
     const t = trailerTimeline(real);
-    expect(t.seconds).toBe(40);
+    expect(t.seconds).toBe(20);
     expect(t.shots).toHaveLength(9);
     t.shots.reduce((at, s) => { expect(s.at).toBeCloseTo(at, 9); return s.at + s.dur; }, 0);
     expect(t.silence.dur).toBeGreaterThanOrEqual(SILENCE_MIN_SECONDS);
     expect(t.silence.at + t.silence.dur).toBeCloseTo(t.endCard.at, 9);
     expect(t.cues.filter((c) => c.name === "peak-sting")).toHaveLength(1);
-    expect(t.peak!.at).toBeCloseTo(33, 9); // design.md: the one sting at 33.0 s
+    expect(t.peak!.at).toBeCloseTo(13.5, 9); // the one sting, 1.5 s before the end of the lamp-death shot (12.0 to 15.0)
     expect(t.cues.filter((c) => c.shot === t.shots[7]!.id).every((c) => c.name === "silence")).toBe(true);
+  });
+
+  it("opens on black for at most 1.5 s, then cuts every 1.5 to 2.5 s over the plates, with no scan and no capture", () => {
+    const t = trailerTimeline(real);
+    expect(t.shots[0]!.plate).toBeNull();
+    expect(t.shots[0]!.dur).toBeLessThanOrEqual(1.5);
+    for (const s of t.shots.slice(1, 6)) { expect(s.plate).not.toBeNull(); expect(s.dur).toBeGreaterThanOrEqual(1.5); expect(s.dur).toBeLessThanOrEqual(2.5); }
+    expect(t.shots.slice(1, 6).map((s) => s.plate)).toEqual(["auta-dodo/compound", "dodo-magic-door/door-horror", "baby-witch-town/s5", "cheated-death/s4", "water-of-ladi/s4"]);
+    expect(t.shots[6]!.plate).toBe("auta-dodo/lair");
+    expect(t.shots[6]!.feature).toBe("lamp-death");
+    const durs = t.shots.slice(1, 6).map((s) => s.dur);
+    expect(durs[durs.length - 1]!).toBeLessThan(durs[0]!); // the cuts speed up
+    for (const s of t.shots) expect(s.capture ?? null).toBeNull();
+    expect(JSON.stringify(real)).not.toMatch(/scans\//);
   });
 
   it("keeps `Ga ta nan` in shot 3 with an earCheck recorded (D18)", () => {
@@ -34,11 +48,11 @@ describe("MKT-P9 trailerTimeline on config/trailer.json", () => {
   });
 
   it("any length in min and max sums exactly and never stretches the silence or the end card", () => {
-    fc.assert(fc.property(fc.double({ min: 30, max: 45, noNaN: true }), (len) => {
+    fc.assert(fc.property(fc.double({ min: 16, max: 26, noNaN: true }), (len) => {
       const t = trailerTimeline(real, len);
       expect(t.seconds).toBeCloseTo(len, 9);
       expect(sum(t.shots.map((s) => s.dur))).toBeCloseTo(len, 6);
-      expect(t.silence.dur).toBe(2);
+      expect(t.silence.dur).toBe(1.5);
       expect(t.endCard.dur).toBe(3.5);
       t.shots.reduce((at, s) => { expect(s.at).toBeCloseTo(at, 6); return s.at + s.dur; }, 0);
       expect(t.cues.filter((c) => c.name === "peak-sting")).toHaveLength(1);
@@ -48,17 +62,17 @@ describe("MKT-P9 trailerTimeline on config/trailer.json", () => {
   });
 
   it("a length outside min and max is refused", () => {
-    fc.assert(fc.property(fc.oneof(fc.double({ min: -100, max: 29.99, noNaN: true }), fc.double({ min: 45.01, max: 500, noNaN: true }), fc.constantFrom(NaN, Infinity)), (len) => {
+    fc.assert(fc.property(fc.oneof(fc.double({ min: -100, max: 15.99, noNaN: true }), fc.double({ min: 26.01, max: 500, noNaN: true }), fc.constantFrom(NaN, Infinity)), (len) => {
       expect(() => trailerTimeline(real, len)).toThrow(RangeError);
       expect(() => scaleTo(real, len)).toThrow(RangeError);
     }));
   });
 
   it("scaleTo returns a config whose target is the length and which validates", () => {
-    const c = scaleTo(real, 36);
-    expect(c.targetSeconds).toBe(36);
+    const c = scaleTo(real, 18);
+    expect(c.targetSeconds).toBe(18);
     expect(trailerProblems(c)).toEqual([]);
-    expect(real.targetSeconds).toBe(40); // the input is not mutated
+    expect(real.targetSeconds).toBe(20); // the input is not mutated
   });
 });
 

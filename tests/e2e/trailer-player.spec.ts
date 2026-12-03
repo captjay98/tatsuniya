@@ -58,7 +58,7 @@ test("the transcript lists every spoken line, the Hausa opener marked lang=ha, b
   const d = page.locator("#trailer details.mkt-trailer-transcript");
   await d.locator("summary").click();
   const items = d.locator("li");
-  await expect(items).toHaveCount(5);
+  await expect(items).toHaveCount(4);
   await expect(items.nth(1)).toContainText("Ga ta nan.");
   await expect(items.nth(1).locator('[lang="ha"]')).toHaveText("Ga ta nan.");
   await expect(items.nth(0).locator('[lang="ha"]')).toHaveCount(0);
@@ -102,7 +102,7 @@ test("it runs to the end card with the name, the plain line and the honest label
   await page.goto("/");
   await page.getByRole("button", { name: "Play without sound" }).click();
   await expect(frame(page)).toHaveAttribute("data-state", "playing");
-  await page.clock.runFor(41_000);
+  await page.clock.runFor(21_000);
   await expect(frame(page)).toHaveAttribute("data-state", "ended");
   const card = page.locator("#trailer .mkt-trailer-endcard");
   await expect(card).toContainText("Tatsuniya");
@@ -113,9 +113,9 @@ test("it runs to the end card with the name, the plain line and the honest label
   await expect(page.getByRole("button", { name: "Play again" })).toBeVisible();
 });
 
-/** Step a fake clock across the peak window (the peak is near 33 s) and report whether the frame ever carried data-peak. */
+/** Step a fake clock across the peak window (the peak is near 13.5 s) and report whether the frame ever carried data-peak. */
 async function peakSeen(page: Page): Promise<boolean> {
-  await page.clock.runFor(32_000);
+  await page.clock.runFor(12_000);
   let seen = false;
   for (let i = 0; i < 40; i++) {
     await page.clock.runFor(100);
@@ -157,26 +157,31 @@ test("the caption live region stays rendered between lines and is visible while 
   const cap = page.locator("#trailer-caption");
   await expect(cap).toHaveAttribute("aria-live", "polite");
   expect(await cap.evaluate((e) => e.hasAttribute("hidden")), "never hidden: a hidden live region announces nothing").toBe(false);
-  await page.clock.runFor(5_000);
+  await page.clock.runFor(2_500); // t = 2.5 s, inside s2 (1.5 to 4.0 s)
   await expect(cap).toBeVisible();
   await expect(cap).toHaveText("Hausa folk-tales, as they were first written down.");
   await page.clock.runFor(2_000);
   expect(await cap.evaluate((e) => e.hasAttribute("hidden"))).toBe(false);
 });
 
-test("'AI-assisted art' shows on plate shots only; the scan shot gives a source line instead (S-4)", async ({ page }) => {
+test("'AI-assisted art' shows on plate shots only, and no static scan or source line ever appears (owner ruling: no scan)", async ({ page }) => {
   await page.clock.install();
   await page.goto("/");
   await page.getByRole("button", { name: "Play without sound" }).click();
   const label = page.locator("#trailer .mkt-trailer-label");
   await page.clock.runFor(1_000); // s1: black, no plate
   await expect(label).toHaveCount(0);
-  await page.clock.runFor(4_000); // s2: plate
+  await page.clock.runFor(1_500); // t = 2.5 s, s2: plate
   await expect(label).toHaveText("AI-assisted art");
-  await page.clock.runFor(22_000); // s6: scan, about 27 s
-  await expect(frame(page)).toHaveAttribute("data-shot", "s6");
+  for (const [ms, shot] of [[4_500, "s4"], [2_000, "s5"], [2_000, "s6"]] as const) {
+    await page.clock.runFor(ms);
+    await expect(frame(page)).toHaveAttribute("data-shot", shot);
+    await expect(label).toHaveText("AI-assisted art");
+    await expect(page.locator("#trailer .mkt-trailer-capture, #trailer .mkt-trailer-source")).toHaveCount(0);
+  }
+  await page.clock.runFor(4_500); // t = 15.5 s: s8 is held black
+  await expect(frame(page)).toHaveAttribute("data-shot", "s8");
   await expect(label).toHaveCount(0);
-  await expect(page.locator("#trailer .mkt-trailer-source")).toContainText("printed");
 });
 
 test("the Calm control turns the Calm cut on and off and is kept in local storage only", async ({ page }) => {

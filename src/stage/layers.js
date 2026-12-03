@@ -51,6 +51,25 @@ export function parallaxOffset(nx, ny, frozen) {
   return { px: (0.5 - nx) * 18, py: (0.5 - ny) * 12 };
 }
 
+const PLATE_W = 1376;
+const PLATE_H = 768;
+
+/**
+ * CSS for a layer's `transform` (plate pixels: scale about (ox, oy), then move by (dx, dy)), as fractions of the plate.
+ * @param {{dx: number, dy: number, scale: number, ox: number, oy: number} | undefined} t
+ * @returns {{transformOrigin: string, transform: string} | null} null when absent or not finite numbers
+ */
+export function layerTransformStyle(t) {
+  if (!t || typeof t !== "object") return null;
+  const { dx, dy, scale, ox, oy } = t;
+  if (![dx, dy, scale, ox, oy].every((n) => typeof n === "number" && Number.isFinite(n)) || scale <= 0) return null;
+  const pct = (v, total) => `${Math.round((v / total) * 10000) / 100}%`;
+  return {
+    transformOrigin: `${pct(ox, PLATE_W)} ${pct(oy, PLATE_H)}`,
+    transform: `translate(${pct(dx, PLATE_W)}, ${pct(dy, PLATE_H)}) scale(${scale})`,
+  };
+}
+
 /**
  * Put a scene's extra image layers (layers with a `src` that is not the plate itself) into their planes.
  * A layer that fails to load is removed and reported; the still plate and the text stay (READ-R18.7).
@@ -76,6 +95,8 @@ export function mountLayerImages(scene, { asset, onError, doc = document }) {
       img.remove();
       onError(`layer ${l.role} failed to load: ${l.src}`);
     }, { once: true });
+    const placed = layerTransformStyle(l.transform);
+    if (placed) { img.style.transformOrigin = placed.transformOrigin; img.style.transform = placed.transform; }
     img.src = asset(l.src);
     plane.appendChild(img);
     made.push(img);

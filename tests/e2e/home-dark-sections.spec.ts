@@ -91,7 +91,7 @@ test("How it works plates sit dim and warm up under the lamp (hover), never belo
   await img.scrollIntoViewIfNeeded();
   const filter = () => img.evaluate((e) => getComputedStyle(e.closest("picture")!).filter);
   const resting = await filter();
-  expect(resting).toMatch(/brightness\(0\.[4-7]/);
+  expect(resting).toMatch(/brightness\(0\.9/);
   await page.locator("#how-it-works .mkt-step").first().hover();
   await page.waitForTimeout(900);
   expect(await filter()).not.toBe(resting);

@@ -23,13 +23,13 @@ export const HOME = {
         n: "Two",
         title: "Read Hausa beside English",
         text: "Modern Hausa draft paired line by line with the English.",
-        media: { kind: "plate", avif: "art/auta-dodo/compound.avif", webp: "art/auta-dodo/compound.webp", alt: "A cracked mud-walled yard at night. At the left a wide doorway is black inside, and deep in it a tall gaunt shape with two ember-lit eyes and long fingers stands motionless. At the right a small lit doorway shows a grown woman and a child sitting close by a lamp, with two clay pots outside.", label: "AI-assisted art", caption: "A compound, from Auta and the Dodo." },
+        media: { kind: "plate", avif: "art/auta-dodo/compound.avif", webp: "art/auta-dodo/compound.webp", alt: "A cracked mud-walled yard at night. At the left a wide doorway is black inside, and deep in it a tall hunched beast with heavy curved horns and two ember-lit eyes stands motionless, its face in shadow. At the right a small lit doorway shows a grown woman and a child sitting close by a lamp, with two clay pots outside.", label: "AI-assisted art", caption: "A compound, from Auta and the Dodo." },
       },
       {
         n: "Three",
         title: "Drag the lamp into the dark",
         text: "Search the room by lamplight. Sound waits until you press play.",
-        media: { kind: "plate", avif: "art/auta-dodo/lair.avif", webp: "art/auta-dodo/lair.webp", alt: "Inside a cracked mud porch, a low fire burns with seven round stones set in its embers. At the left a tall, gaunt night-ogre with sunken glowing eyes stoops in the dark, its long fingers touching the floor at the edge of the firelight. At the right a tall arch opens onto black thorn bushes.", label: "AI-assisted art", caption: "The porch, from Auta and the Dodo." },
+        media: { kind: "plate", avif: "art/auta-dodo/lair.avif", webp: "art/auta-dodo/lair.webp", alt: "Inside a cracked mud porch, a low fire burns with seven round stones set in its embers. At the right a tall arch opens onto black thorn bushes; the lair is empty until the lamp finds it.", label: "AI-assisted art", caption: "The porch, from Auta and the Dodo." },
       },
       {
         n: "Four",

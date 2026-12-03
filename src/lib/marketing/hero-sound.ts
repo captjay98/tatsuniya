@@ -1,9 +1,11 @@
-// MKT 4.4 (MKT-R2.4, MKT-R17.1, MKT-R17.3; MKT-P6, MKT-P38) and D41 (25 Nov 2026). The opt-in hero sound bed, in the Northern Nigerian
-// night: Harmattan dry wind, bush crickets, a distant pitch-bending kalangu/ganga talking-drum throb, a low minor-second algaita reed
-// groan and footsteps outside the lamp. WebAudio only, no file, no fetch. Nothing is built until start() is called from a press.
-// The master gain is the Night level of config/fright.json and nothing is ever louder, so there is no peak. No vibration.
-// Off under Reduced Motion (the media query and html[data-reduced-motion="true"]): start() builds nothing and returns false, and a
-// bed that is playing goes quiet within a quarter second when the switch turns on. Erasable TypeScript only.
+// MKT 4.4 (MKT-R2.4, MKT-R17.1, MKT-R17.3; MKT-P6) and the owner's live review of commit 0588994 (3 Dec 2026). The opt-in hero sound bed,
+// calm and low: a sub-bass room drone (46 Hz and 48.2 Hz, beating, lowpass under 150 Hz), a soft breathing Harmattan wind (noise in a
+// 320-500 Hz band, slow swells), a dark bowed-cello minor-second swell (lowpass under 240 Hz) and sparse, irregular, muffled deep
+// thumps (lowpass about 100 Hz, random gaps). No oscillator above 1 kHz, no sawtooth without a lowpass. WebAudio only, no file, no
+// fetch. Nothing is built until start() is called from a press. The master gain is the Night level of config/fright.json and
+// nothing is ever louder, so there is no peak. No vibration. Off under Reduced Motion (the media query and
+// html[data-reduced-motion="true"]): start() builds nothing and returns false, and a bed that is playing goes quiet within a quarter
+// second when the switch turns on. Erasable TypeScript only.
 
 /** The Night threshold of config/fright.json (levelThresholds.night). tests/unit/HeroSoundCapTest.ts checks it against the file. */
 export const HERO_SOUND_CAP = 0.2;
@@ -26,16 +28,17 @@ function calmNow(): boolean {
   return false;
 }
 
-/** The voices' own peaks: drum 0.9 and tap 0.5, wind 0.35, cricket 0.25, reed 0.4, footstep 0.5. Each is scaled by its share so that
- *  all voices sounding at once still sum to at most 1 before the master, and the master cap then holds for the combined output (review S-2). */
-const PEAKS = [0.9, 0.5, 0.35, 0.25, 0.4, 0.5];
-const SHARE = 1 / PEAKS.reduce((a, b) => a + b, 0);
+/** Each voice's share of the master (they add up to 0.9, so all of them sounding at once stay under the cap). */
+const SHARE = { drone: 0.35, wind: 0.2, cello: 0.15, thump: 0.2 };
 const MINOR_SECOND = 16 / 15;
 
 export function createHeroSound({ AudioContextCtor = typeof window === "undefined" ? undefined : ((window as any).AudioContext || (window as any).webkitAudioContext) as Ctor | undefined, cap = HERO_SOUND_CAP }: { AudioContextCtor?: Ctor | undefined; cap?: number } = {}) {
   let ctx: AnyCtx | null = null;
   let master: any = null;
   let noiseBuf: any = null;
+  let thumpBus: any = null;
+  let windGain: any = null;
+  let steady: any[] = [];
   let on = false;
   let dead = false;
   let cut = false;
@@ -47,62 +50,30 @@ export function createHeroSound({ AudioContextCtor = typeof window === "undefine
     timers.add(id);
   };
 
-  /** A short enveloped tone through its own gain (peak at most 1; the master carries the cap). */
-  const tone = (c: AnyCtx, type: string, f0: number, bends: Array<[number, number]>, peak: number, dur: number, at = 0) => {
-    const o = c.createOscillator();
-    const g = c.createGain();
-    const t = c.currentTime + at;
-    o.type = type;
-    o.frequency.setValueAtTime(f0, t);
-    for (const [hz, when] of bends) o.frequency.exponentialRampToValueAtTime(hz, t + when);
+  /** One muffled deep thump: a low sine sinking in pitch, through the thump lowpass bus. */
+  const thump = () => {
+    if (!ctx || !thumpBus) return;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    const t = ctx.currentTime;
+    o.type = "sine";
+    o.frequency.setValueAtTime(72, t);
+    o.frequency.exponentialRampToValueAtTime(40, t + 0.6);
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(Math.min(1, peak) * SHARE, t + 0.03);
-    g.gain.setTargetAtTime(0, t + 0.03, dur / 3);
-    o.connect(g); g.connect(master);
-    o.start(t); o.stop(t + dur + 0.3);
+    g.gain.linearRampToValueAtTime(SHARE.thump, t + 0.05);
+    g.gain.linearRampToValueAtTime(0, t + 0.8);
+    o.connect(g); g.connect(thumpBus);
+    o.start(t); o.stop(t + 0.9);
   };
-
-  const noise = (c: AnyCtx, type: string, freq: number, peak: number, attack: number, hold: number) => {
-    const s = c.createBufferSource();
-    const f = c.createBiquadFilter();
-    const g = c.createGain();
-    const t = c.currentTime;
-    s.buffer = noiseBuf; f.type = type;
-    f.frequency.setValueAtTime(freq, t);
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(Math.min(1, peak) * SHARE, t + attack);
-    g.gain.setTargetAtTime(0, t + attack, hold / 3);
-    s.connect(f); f.connect(g); g.connect(master);
-    s.start(t); s.stop(t + attack + hold + 0.5);
-  };
-
-  // Kalangu: a slow, far throb (about 54 a minute): the membrane is squeezed up, then let fall, with a damped tap after it.
-  const drum = () => {
-    if (!ctx) return;
-    tone(ctx, "sine", 66, [[104, 0.07], [54, 0.5]], 0.9, 0.3);
-    tone(ctx, "sine", 88, [[60, 0.18]], 0.5, 0.2, 0.2);
-    later(drum, 1110);
-  };
-  // Harmattan: a dry, thin gust through the eaves, swelling and falling.
-  const wind = () => { if (!ctx) return; noise(ctx, "bandpass", 1500, 0.35, 1.8, 2.2); later(wind, 5200); };
-  // Bush crickets: three short pulses of a high chirp; cut dead silent while the threat is near.
-  const crickets = () => {
-    if (!ctx) return;
-    if (!cut) for (let k = 0; k < 3; k++) tone(ctx, "sine", k % 2 ? 4780 : 4300, [], 0.25, 0.04, k * 0.07);
-    later(crickets, 450 + Math.round(Math.random() * 500));
-  };
-  // Algaita: two low reeds a minor second apart, slow in and slow out.
-  const groan = () => {
-    if (!ctx) return;
-    tone(ctx, "sawtooth", 92, [], 0.4, 3.2);
-    tone(ctx, "sawtooth", 92 * MINOR_SECOND, [], 0.4, 3.2);
-    later(groan, 23000);
-  };
-  const step = () => { if (!ctx) return; noise(ctx, "lowpass", 240, 0.5, 0.02, 0.18); later(step, 2100); };
+  /** Random gaps of 3.5 to 8 seconds: sparse and never a fixed beat. */
+  const thumpLoop = () => { thump(); later(thumpLoop, 3500 + Math.round(Math.random() * 4500)); };
 
   const silenceForCalm = () => {
     if (on && calmNow()) api.stop();
   };
+
+  /** A voice: a gain at its share, fed through its own filter. Returns the gain. */
+  const voiceGain = (c: AnyCtx, share: number) => { const g = c.createGain(); g.gain.value = share; g.connect(master); return g; };
 
   const api = {
     available: () => typeof AudioContextCtor === "function",
@@ -112,23 +83,66 @@ export function createHeroSound({ AudioContextCtor = typeof window === "undefine
       if (dead || typeof AudioContextCtor !== "function" || calmNow()) return false;
       try {
         if (!ctx) {
-          ctx = new AudioContextCtor();
-          master = ctx.createGain();
+          const c = new AudioContextCtor();
+          ctx = c;
+          master = c.createGain();
           master.gain.value = 0;
-          master.connect(ctx.destination);
-          const n = Math.max(1, Math.floor(ctx.sampleRate * 2));
-          noiseBuf = ctx.createBuffer(1, n, ctx.sampleRate);
+          master.connect(c.destination);
+          const t0 = c.currentTime;
+          const n = Math.max(1, Math.floor(c.sampleRate * 2));
+          noiseBuf = c.createBuffer(1, n, c.sampleRate);
           const d = noiseBuf.getChannelData(0);
           for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+
+          // Room drone: 46 Hz and 48.2 Hz sines beating, lowpass under 150 Hz.
+          const droneF = c.createBiquadFilter();
+          droneF.type = "lowpass"; droneF.frequency.setValueAtTime(140, t0);
+          for (const hz of [46, 48.2]) {
+            const o = c.createOscillator();
+            o.type = "sine"; o.frequency.setValueAtTime(hz, t0);
+            o.connect(droneF); o.start(); steady.push(o);
+          }
+          droneF.connect(voiceGain(c, SHARE.drone));
+
+          // Harmattan: soft breathing wind, noise in a 320-500 Hz band, swelling on a very slow LFO.
+          const s = c.createBufferSource();
+          s.buffer = noiseBuf; s.loop = true;
+          const windF = c.createBiquadFilter();
+          windF.type = "bandpass"; windF.frequency.setValueAtTime(400, t0);
+          windGain = voiceGain(c, SHARE.wind);
+          s.connect(windF); windF.connect(windGain); s.start(); steady.push(s);
+          const lfo = c.createOscillator();
+          const depth = c.createGain();
+          lfo.type = "sine"; lfo.frequency.setValueAtTime(0.08, t0);
+          depth.gain.value = SHARE.wind * 0.6;
+          lfo.connect(depth); depth.connect(windGain.gain); lfo.start(); steady.push(lfo);
+
+          // Bowed cello: two low voices a minor second apart, the saw tamed by a lowpass under 240 Hz, swelling very slowly.
+          const celloF = c.createBiquadFilter();
+          celloF.type = "lowpass"; celloF.frequency.setValueAtTime(220, t0);
+          for (const hz of [73.4, 73.4 * MINOR_SECOND]) {
+            const o = c.createOscillator();
+            o.type = "sawtooth"; o.frequency.setValueAtTime(hz, t0);
+            o.connect(celloF); o.start(); steady.push(o);
+          }
+          const celloG = voiceGain(c, 0);
+          celloF.connect(celloG);
+          const swell = c.createOscillator();
+          const swellDepth = c.createGain();
+          swell.type = "sine"; swell.frequency.setValueAtTime(0.045, t0);
+          swellDepth.gain.value = SHARE.cello * 0.5;
+          celloG.gain.value = SHARE.cello * 0.5;
+          swell.connect(swellDepth); swellDepth.connect(celloG.gain); swell.start(); steady.push(swell);
+
+          // Thumps: each sine goes to this bus, lowpass about 100 Hz.
+          thumpBus = c.createBiquadFilter();
+          thumpBus.type = "lowpass"; thumpBus.frequency.setValueAtTime(100, t0);
+          thumpBus.connect(master); // each thump's own envelope peaks at its share, so no extra stage is needed
         }
         ctx.resume?.();
         on = true;
         master.gain.setTargetAtTime(clampCap(cap), ctx.currentTime, 0.6);
-        later(drum, 400);
-        later(wind, 600);
-        later(crickets, 900);
-        later(groan, 6000);
-        later(step, 2600);
+        later(thumpLoop, 3000);
         if (poll) clearInterval(poll);
         poll = setInterval(silenceForCalm, 200);
         return true;
@@ -137,11 +151,12 @@ export function createHeroSound({ AudioContextCtor = typeof window === "undefine
         return false;
       }
     },
-    /** The threat is near (p >= 0.6): the crickets cut dead silent; under 0.4 they return. */
+    /** The threat is near (p >= 0.6): the wind stops, the room holds its breath; under 0.4 it returns. */
     setProximity(p: number) {
       const v = Number.isFinite(p) ? Math.min(1, Math.max(0, p)) : 0;
       if (!cut && v >= 0.6) cut = true;
       else if (cut && v < 0.4) cut = false;
+      if (ctx && windGain) windGain.gain.setTargetAtTime(cut ? 0 : SHARE.wind, ctx.currentTime, cut ? 0.02 : 1.5);
     },
     /** Fade to silence and end the timers. The context stays for a later start(). */
     stop() {
@@ -154,8 +169,10 @@ export function createHeroSound({ AudioContextCtor = typeof window === "undefine
     destroy() {
       dead = true;
       this.stop();
+      for (const s of steady) { try { s.stop?.(); } catch { /* already stopped */ } }
+      steady = [];
       try { ctx?.close?.(); } catch { /* closing twice is harmless */ }
-      ctx = null; master = null; noiseBuf = null;
+      ctx = null; master = null; noiseBuf = null; thumpBus = null; windGain = null;
     },
   };
   return api;

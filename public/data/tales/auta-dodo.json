@@ -159,7 +159,7 @@
       "brief": "art/briefs/auta-dodo.md",
       "aiAssisted": true,
       "layers": [],
-      "alt": "A cracked mud-walled yard at night. At the left a wide doorway is black inside, and deep in it a tall gaunt shape with two ember-lit eyes and long fingers stands motionless. At the right a small lit doorway shows a grown woman and a child sitting close by a lamp, with two clay pots outside."
+      "alt": "A cracked mud-walled yard at night. At the left a wide doorway is black inside, and deep in it a tall hunched beast with heavy curved horns and two ember-lit eyes stands motionless, its face in shadow. At the right a small lit doorway shows a grown woman and a child sitting close by a lamp, with two clay pots outside."
     },
     "lair": {
       "id": "lair",
@@ -178,10 +178,11 @@
           "src": "art/auta-dodo/lair-creature.avif",
           "id": "dodo-lair",
           "depth": 0.75,
-          "revealInDark": true
+          "revealInDark": true,
+          "transform": { "dx": -113, "dy": 40, "scale": 0.7, "ox": 988, "oy": 478 }
         }
       ],
-      "alt": "Inside a cracked mud porch, a low fire burns with seven round stones set in its embers. At the left a tall, gaunt night-ogre with sunken glowing eyes stoops in the dark, its long fingers touching the floor at the edge of the firelight. At the right a tall arch opens onto black thorn bushes. When the lamp finds it, a gaunt horned shape stoops by the arch with its head bowed and its face unseen."
+      "alt": "Inside a cracked mud porch, a low fire burns with seven round stones set in its embers. At the right a tall arch opens onto black thorn bushes; the lair is empty until the lamp finds it. When it does, a hunched, horned beast with a bowed head and an unseen face stoops inside the arch, one long hand lifted."
     },
     "dawn": {
       "id": "dawn",

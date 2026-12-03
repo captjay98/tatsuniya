@@ -61,7 +61,7 @@ describe("validateTale", () => {
     "prompts", "source.editorialNotes", "source.hausaYear", "source.volume",
     "fright.interactiveSkipLabel", "fright.events", "fright.budget", "fright.shock",
     "scenes.*.reason", "scenes.*.brief", "scenes.*.aiAssisted", "scenes.*.atlas", "scenes.*.effects", "scenes.*.clips",
-    "scenes.*.layers.*.src", "scenes.*.layers.*.id", "scenes.*.layers.*.revealInDark",
+    "scenes.*.layers.*.src", "scenes.*.layers.*.id", "scenes.*.layers.*.revealInDark", "scenes.*.layers.*.transform",
     "beats.*.speaker", "beats.*.interactive",
   ]);
   const generic = (p: string) => p.replace(/^scenes\.[^.]+/, "scenes.*").replace(/^(beats)\.\d+/, "$1.*").replace(/\.layers\.\d+/, ".layers.*");

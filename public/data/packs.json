@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "packs": {
     "auta-dodo": {
-      "bytes": 1672769,
+      "bytes": 1667778,
       "files": [
         {
           "url": "/art/auta-dodo/compound.avif",
-          "bytes": 43780,
+          "bytes": 48971,
           "kind": "plate",
           "lazy": false
         },
@@ -36,7 +36,7 @@
         },
         {
           "url": "/art/auta-dodo/lair.avif",
-          "bytes": 48111,
+          "bytes": 37905,
           "kind": "plate",
           "lazy": false
         },
@@ -144,7 +144,7 @@
         },
         {
           "url": "/data/tales/auta-dodo.json",
-          "bytes": 76011,
+          "bytes": 76035,
           "kind": "json",
           "lazy": false
         },

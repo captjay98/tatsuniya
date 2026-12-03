@@ -17,10 +17,10 @@ describe("MKT-P10 captions", () => {
   });
   it("the transcript lists every spoken line in time order, English and Hausa, with its time", () => {
     const t = transcript(cfg);
-    expect(t.map((e) => e.text)).toEqual(["Hausa folk-tales, as they were first written down.", "Ga ta nan.", "You choose how dark.", "Every word traced to the page it came from.", "Tatsuniya."]);
+    expect(t.map((e) => e.text)).toEqual(["Hausa folk-tales, as they were first written down.", "Ga ta nan.", "You choose how dark.", "Tatsuniya."]);
     expect(t.map((e) => e.at)).toEqual([...t.map((e) => e.at)].sort((a, b) => a - b));
     expect(t.find((e) => e.text === "Ga ta nan.")).toMatchObject({ lang: "ha", shot: "s3" });
-    expect(t.filter((e) => e.lang === "en").length).toBe(4);
+    expect(t.filter((e) => e.lang === "en").length).toBe(3);
   });
   it("the Hausa line is the one in config, with lang ha and the pending ear check", () => {
     const ha = TRAILER.lines.filter((l) => l.lang === "ha");

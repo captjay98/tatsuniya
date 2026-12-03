@@ -19,13 +19,20 @@ test("every plate a shot names exists as AVIF and WebP in public/art", () => {
   for (const s of named) for (const ext of ["avif", "webp"]) assert.ok(exists(`public/art/${s.plate}.${ext}`), `${s.id}: public/art/${s.plate}.${ext}`);
 });
 
-test("every creature and capture a shot names exists", () => {
+test("every creature a shot names exists, and no shot shows a static scan or capture (owner ruling 3 Dec 2026: suspense teaser, no scan)", () => {
   const creatures = cfg.shots.filter((s) => s.creature);
   assert.ok(creatures.length >= 1);
   for (const s of creatures) for (const ext of ["avif", "webp"]) assert.ok(exists(`public/art/${s.creature}.${ext}`), `${s.id}: creature ${s.creature}.${ext}`);
-  const captures = cfg.shots.filter((s) => s.capture);
-  assert.ok(captures.length >= 1);
-  for (const s of captures) assert.ok(exists(`public/${s.capture}`), `${s.id}: capture ${s.capture}`);
+  assert.deepEqual(cfg.shots.filter((s) => s.capture), []);
+  assert.ok(!/scans\//.test(JSON.stringify(cfg)), "no scan path in the shot list");
+});
+
+test("the trailer runs about 20 s (18 to 22) and every cut over the plates is 1.5 to 2.5 s", () => {
+  assert.ok(cfg.targetSeconds >= 18 && cfg.targetSeconds <= 22, `target ${cfg.targetSeconds}`);
+  const end = cfg.shots.at(-1);
+  assert.ok(Math.abs(end.at + end.dur - cfg.targetSeconds) <= 0.5);
+  assert.ok(cfg.shots[0].plate === null && cfg.shots[0].dur <= 1.5, "opens on black for at most 1.5 s");
+  for (const s of cfg.shots.slice(1, 6)) assert.ok(s.dur >= 1.5 && s.dur <= 2.5, `${s.id} ${s.dur}`);
 });
 
 test("a shot never names a creature or a capture without a picture to hold it, and black shots name nothing", () => {
@@ -36,7 +43,7 @@ test("a shot names only features that the built app has (MKT-P11)", () => {
   for (const [name, file] of Object.entries(FEATURES)) assert.ok(exists(file), `feature ${name} needs ${file}`);
   const used = new Set();
   for (const s of cfg.shots) if (s.feature) { assert.ok(s.feature in FEATURES, `${s.id}: unknown feature ${s.feature}`); used.add(s.feature); }
-  assert.ok(used.has("lamp") && used.has("fright-levels") && used.has("source-sheet"));
+  assert.ok(used.has("lamp") && used.has("fright-levels") && used.has("lamp-death"));
 });
 
 test("clips come from a tale's pack within budget, and none is named while no clip file exists", () => {

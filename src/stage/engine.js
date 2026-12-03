@@ -349,6 +349,11 @@ function ensureVoiceGraph(audioUrl) {
     beatAudio.preload = "auto";
     beatAudio.crossOrigin = "anonymous";
     beatAudio.muted = !soundFirst.voiceAudible();
+    // The ambient bed ducks to about 35 percent while the narration voice is actually playing, and comes back after.
+    const voiceOn = () => soundFirst.setVoiceActive(true);
+    const voiceOff = () => soundFirst.setVoiceActive(false);
+    beatAudio.addEventListener?.("playing", voiceOn);
+    for (const ev of ["pause", "ended", "error", "emptied"]) beatAudio.addEventListener?.(ev, voiceOff);
   }
   if (!analyser) {
     try {
@@ -741,7 +746,7 @@ function updateCameraForBeat(beat) {
   });
   ambient.setTension(cam.dread);
   soundFirst.setDread(cam.dread);
-  if (!beat.monster) soundFirst.setProximity(0); // D41: a beat with no threat lets the crickets back
+  if (!beat.monster) soundFirst.setProximity(0); // D41: a beat with no threat lets the wind back
 }
 
 /* FRIGHT 2.1: one rAF loop writes --creep (0..1); --threat-creep (px) follows it for the existing silhouette rule. */
@@ -983,7 +988,7 @@ function evaluateLampProximity() {
 
   state.dodoLit = threatWasLit;
   lingerEyes.update({ lit: threatWasLit, monster: Boolean(beat.monster), x: threatAt?.x ?? state.lampX, y: threatAt?.y ?? state.lampY, fright: state.fright, reducedMotion: state.reducedMotion });
-  soundFirst.setProximity(beat.monster && threatWasLit ? 1 : 0); // D41: the crickets cut when the lamp finds the threat
+  soundFirst.setProximity(beat.monster && threatWasLit ? 1 : 0); // D41: the wind stops when the lamp finds the threat
   stonesBar?.setLamp(threatWasLit);
   els.dodoThreatPlane.dataset.lit = String(threatWasLit);
 

@@ -57,7 +57,6 @@ export const TRAILER = {
     { text: "Hausa folk-tales, as they were first written down.", lang: "en" },
     { text: "Ga ta nan.", lang: "ha" },
     { text: "You choose how dark.", lang: "en" },
-    { text: "Every word traced to the page it came from.", lang: "en" },
     { text: "Tatsuniya.", lang: "en" },
   ],
   endCard: { title: "Tatsuniya", line: "Seven tales, with more to come. Free to start." },

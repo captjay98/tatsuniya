@@ -11,7 +11,7 @@ export const TRAILER_PEAK_CAP = 0.5;
 /** Every cue the shot list may name. Anything else is refused (MKT-P10). */
 export const SOUND_CUES = [
   "room-tone", "heartbeat", "breath", "low-note", "footsteps", "heartbeat-rise",
-  "drone-deepen", "drone-thin", "peak-sting", "cut", "silence", "soft-tone",
+  "drone-deepen", "peak-sting", "cut", "silence", "soft-tone",
 ] as const;
 export type SoundCue = (typeof SOUND_CUES)[number];
 const KNOWN = new Set<string>(SOUND_CUES);
@@ -94,10 +94,10 @@ export function createTrailerSound({ AudioContextCtor = typeof window === "undef
     const o1 = c.createOscillator(); const o2 = c.createOscillator();
     o1.type = "sawtooth"; o2.type = "sine";
     o1.frequency.setValueAtTime(73, t); o2.frequency.setValueAtTime(77, t);
-    const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(420, t);
+    const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(230, t);
     o1.connect(f); o2.connect(f); f.connect(g);
     const s = c.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
-    const f2 = c.createBiquadFilter(); f2.type = "lowpass"; f2.frequency.setValueAtTime(900, t);
+    const f2 = c.createBiquadFilter(); f2.type = "lowpass"; f2.frequency.setValueAtTime(500, t);
     s.connect(f2); f2.connect(g);
     for (const n of [o1, o2, s]) { n.start(t); n.stop(t + 1.4); live.push(n); }
   };
@@ -111,7 +111,6 @@ export function createTrailerSound({ AudioContextCtor = typeof window === "undef
       case "low-note": tone(c, 55, 55, 0.7, t, e.dur, 0.8); break;
       case "footsteps": noise(c, 240, 0.8, t, 0.02, 0.18); break;
       case "drone-deepen": tone(c, 82, 41, 0.8, t, e.dur, e.dur * 0.6); break;
-      case "drone-thin": tone(c, 110, 110, 0.5, t, e.dur, 1.5); break;
       case "soft-tone": tone(c, 220, 220, 0.6, t, e.dur, 0.3); break;
       case "peak-sting": sting(c, t); break;
       case "cut": master.gain.setValueAtTime(0, t); break;
