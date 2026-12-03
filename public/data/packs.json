@@ -576,7 +576,7 @@
       ]
     },
     "cheated-death": {
-      "bytes": 3690925,
+      "bytes": 3664570,
       "files": [
         {
           "url": "/art/cheated-death/s1-creature.avif",
@@ -640,7 +640,7 @@
         },
         {
           "url": "/art/cheated-death/s7.avif",
-          "bytes": 51619,
+          "bytes": 25264,
           "kind": "plate",
           "lazy": false
         },

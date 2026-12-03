@@ -112,6 +112,14 @@ describe("baby-witch-town second owner ruling (3 Dec, five more spellings)", () 
     expect(w).toContain("budurwa");
     expect(w).not.toContain("budrua");
   });
+  it("beat 6: gidan buduri -> gidan budurwa (third ruling, 3 Dec)", () => {
+    const b = ha("baby-witch-town", 6);
+    expect(b).toContain("gidan budurwa");
+    expect(words(b)).not.toContain("buduri");
+  });
+  it("beat 6 print keeps gidan budūri", () => {
+    expect(load("baby-witch-town").beats[5]!.colonial1913).toContain("gidan budūri");
+  });
   it("beat 13: zamne -> zaune", () => {
     const w = words(ha("baby-witch-town", 13));
     expect(w).toContain("zaune");

@@ -31,7 +31,7 @@ index 19c4d21..e8f56eb 100644
 +16: Sariki -> Sarki; yarshi -> 'yarsa; kare -> ƙare
  # Owner ruling 26 Nov 2026 notes. Beat 3 daki -> ɗaki; beat 15 wuciar -> wuciyar (the print reads wuchiar; matches beat 9).
 diff --git a/corpus/clean/baby-witch-town.boko.md b/corpus/clean/baby-witch-town.boko.md
-index 3d4c305..ca82ec6 100644
+index 3d4c305..319cdbb 100644
 --- a/corpus/clean/baby-witch-town.boko.md
 +++ b/corpus/clean/baby-witch-town.boko.md
 @@ -10,19 +10,19 @@
@@ -48,7 +48,7 @@ index 3d4c305..ca82ec6 100644
 +4: kōwa -> kowa; budūransa -> budurwansa; tūō -> tuwo; Su-ka-chi -> Suka ci; budūri -> budurwa; kāwō -> kawo; samāri -> samari; chi -> ci
  5: che -> ce; Kāka -> Kaka; zō -> zo; kōwa -> kowa; chi -> ci; abinchi -> abinci; daia -> ɗaya; @tidy
 -6: 4 -> ∅; samāri -> samari; zō -> zo; budūri -> buduri; su-na-chin -> suna cin; abinchi -> abinci; samārin -> samarin; che -> ce; Gaskīa -> Gaskia; kwāna -> kwana; kōwa -> kowa; su-na-kwāna -> suna kwana; su-ka -> suka; su-ka-kwanta -> suka kwanta
-+6: 4 -> ∅; samāri -> samari; zō -> zo; budūri -> buduri; budrua -> budurwa; su-na-chin -> suna cin; abinchi -> abinci; samārin -> samarin; che -> ce; Gaskīa -> Gaskia; kwāna -> kwana; kōwa -> kowa; su-na-kwāna -> suna kwana; su-ka -> suka; su-ka-kwanta -> suka kwanta
++6: 4 -> ∅; samāri -> samari; zō -> zo; budūri -> budurwa; budrua -> budurwa; su-na-chin -> suna cin; abinchi -> abinci; samārin -> samarin; che -> ce; Gaskīa -> Gaskia; kwāna -> kwana; kōwa -> kowa; su-na-kwāna -> suna kwana; su-ka -> suka; su-ka-kwanta -> suka kwanta
  7: 5 -> ∅; 6 -> ∅; 7 -> ∅; 8 -> ∅; samāri -> samari; tāshi -> tashi; kunche -> kunce; budūri -> buduri; fatalōli -> fataloli; mātan -> matan
  8: ana-kwāna -> ana-kwana; tsōfūa -> tsohuwa; zō -> zo; lālaba -> lalaba; mai-rīga -> mai-riga
  9: dīanta -> dianta; kōma -> koma

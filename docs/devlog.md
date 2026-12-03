@@ -874,3 +874,9 @@ Moved `tests/unit/OwnerRuledHausaEditsTest.ts` to `docs/drafts/owner-ruled-3dec/
 - Art: void-style MAI-Image-2.7 plate set, 35 of 37 wired; town r2 with local bottom-left dim
 - fix: brighter home plates, calm low-register sound bed with voice ducking, 20 s suspense trailer without scan, horned-Dodo compound and empty lair plates (ran: npm run build && npm run verify, 20 passed 0 failed)
 
+**[auto] 03 Dec 15:38 UTC.** 1 commit, tasks ticked 237 of 281.
+- fix: water-of-ladi s6 re-rendered as a single void scene (was a contact sheet); five more baby-witch-town spellings staged in the owner patch (ran: npm run build && npm run verify, 20 passed 0 failed)
+
+
+### [live] 2026-12-03: cheated-death s7 replaced, manifests regenerated (agent-checked, uncommitted)
+Ran make-packs, make-tale-previews and sources-facts after the new s7 files landed. packs.json lists only the AVIF: s7.avif 51619 -> 25264 B, pack total 3690925 -> 3664570 B; no webp entry exists. The s7 alt in cheated-death.json was left as is: it still matches the painted scene (empty square, carved double door right, amber band). The lamp on the plinth is not named in it, which is an omission, not an error. Ran npm run build && npm run verify: 20 passed, 0 failed, 0 skipped. No Hausa reader has reviewed the plate; commercial-use terms not confirmed.
