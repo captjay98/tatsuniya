@@ -195,3 +195,37 @@ Green fringe: 0 by construction (the shipped cutouts are flat black, no green pi
 | s5 plate (new render) | `s5.avif` 51757, ddc594bebac44b11 | `s5.webp` 49168, 0127f67a6428ca39 |
 
 All 1376x768; cutouts alpha `Blend`, s5 plate `Undefined`. Supersedes the earlier hashes for these files. Still owed by others: carry layers, alt text and re-derived hotspots into the tale JSON (PL-9); run `node scripts/make-tale-previews.mjs`. Not run: reader screenshot, build, verify.
+
+## Update 3 Dec 2026: MAI-Image-2.7 void set (all plates of this tale replaced)
+
+Owner ruling 3 Dec 2026: every scene plate re-rendered in the `void` direction (pitch black, one dying clay lamp ember, no moon, no blue). Tool for every plate below: **MAI-Image-2.7** (Azure AI Foundry), text-to-image, 1344x768, one attempt each unless a line says otherwise, then scaled to 1376 wide and centre-cropped to 768 high (`magick`) and encoded to WebP + AVIF. Prompts are the verbatim strings sent, copied from `prompts.json` in the scratch folder named per plate. The `*-creature` cutouts were not touched.
+
+- Commercial-use terms: NOT confirmed by the owner; no image is cleared for the paid edition (PL-10). Model is in preview.
+- Review: no Hausa reader has seen any of these plates (PL-7: mud architecture, dress and the zaure need that check). Not yet looked at by the visual-reviewer.
+- Labelled "AI-assisted art" in the reader (UI-3).
+
+### `s1`
+- Date: 2026-12-03T02:20:33.928Z (HTTP 200). Source: `build/art-scratch/mai-a24-pass/full-set/lion-leopard__s1.png`.
+- Shipped: `public/art/lion-leopard/s1.webp` 36310 B, `public/art/lion-leopard/s1.avif` 32188 B, 1376x768.
+- Prompt (verbatim): "Open savanna at the last dusk, nearly black, under one dull ember line on the horizon, with flat-topped thorn trees and a bare patch of ground. The whole grass strip across the middle of the frame is left as empty dark ground with nothing on it: no animal, person or figure anywhere in the frame. Pure pitch-black soot darkness, about ninety percent of the frame crushed black, lit only by the faint orange ember of one dying clay oil-lamp (fitila) or one dull ember line. Cracked Hausa tubali mud and blackened thatch textures. Zero moonlight, zero blue tint, no fog glow. Archival nightmare uncanny horror in the spirit of Francis Bacon and A24 cinema, heavy film grain, deeply unsettling photographic realism. No cartoon, no fantasy gloss, no neon glow, no illustration, no woodcut, no text, no watermarks, no gore, no blood, no wounds, no moon, no blue light, no mosque or minaret, no European or Southwest adobe architecture."
+
+### `s2`
+- Date: 2026-12-03T02:21:09.921Z (HTTP 200). Source: `build/art-scratch/mai-a24-pass/full-set/lion-leopard__s2.png`.
+- Shipped: `public/art/lion-leopard/s2.webp` 120504 B, `public/art/lion-leopard/s2.avif` 79118 B, 1376x768.
+- Prompt (verbatim): "A patch of bare dusty ground in the savanna at night, with dry grass around it, a low haze of dust lit by one dying ember glow, and a tangled thorn bush at the left edge. Across the dust are deep scuffed scratch marks. No figure is visible. Pure pitch-black soot darkness, about ninety percent of the frame crushed black, lit only by the faint orange ember of one dying clay oil-lamp (fitila) or one dull ember line. Cracked Hausa tubali mud and blackened thatch textures. Zero moonlight, zero blue tint, no fog glow. Archival nightmare uncanny horror in the spirit of Francis Bacon and A24 cinema, heavy film grain, deeply unsettling photographic realism. No cartoon, no fantasy gloss, no neon glow, no illustration, no woodcut, no text, no watermarks, no gore, no blood, no wounds, no moon, no blue light, no mosque or minaret, no European or Southwest adobe architecture."
+
+### `s3`
+- Date: 2026-12-03T02:21:47.731Z (HTTP 200). Source: `build/art-scratch/mai-a24-pass/full-set/lion-leopard__s3.png`.
+- Shipped: `public/art/lion-leopard/s3.webp` 47300 B, `public/art/lion-leopard/s3.avif` 38734 B, 1376x768.
+- Prompt (verbatim): "A tall acacia against a black sky with one dull ember line, above a savanna track with a faint cloud of dust far off. The treetop and the track below it is left as empty dark ground with nothing on it: no animal, person or figure anywhere in the frame. Pure pitch-black soot darkness, about ninety percent of the frame crushed black, lit only by the faint orange ember of one dying clay oil-lamp (fitila) or one dull ember line. Cracked Hausa tubali mud and blackened thatch textures. Zero moonlight, zero blue tint, no fog glow. Archival nightmare uncanny horror in the spirit of Francis Bacon and A24 cinema, heavy film grain, deeply unsettling photographic realism. No cartoon, no fantasy gloss, no neon glow, no illustration, no woodcut, no text, no watermarks, no gore, no blood, no wounds, no moon, no blue light, no mosque or minaret, no European or Southwest adobe architecture."
+
+### `s4`
+- Date: 2026-12-03T02:22:23.164Z (HTTP 200). Source: `build/art-scratch/mai-a24-pass/full-set/lion-leopard__s4.png`.
+- Shipped: `public/art/lion-leopard/s4.webp` 43148 B, `public/art/lion-leopard/s4.avif` 38291 B, 1376x768.
+- Prompt (verbatim): "A wide clearing of trampled earth at dusk turning to black night, with a bare thorn tree at the right edge and one dull ember line at the horizon. The whole clearing floor across the frame is left as empty dark ground with nothing on it: no animal, person or figure anywhere in the frame. Pure pitch-black soot darkness, about ninety percent of the frame crushed black, lit only by the faint orange ember of one dying clay oil-lamp (fitila) or one dull ember line. Cracked Hausa tubali mud and blackened thatch textures. Zero moonlight, zero blue tint, no fog glow. Archival nightmare uncanny horror in the spirit of Francis Bacon and A24 cinema, heavy film grain, deeply unsettling photographic realism. No cartoon, no fantasy gloss, no neon glow, no illustration, no woodcut, no text, no watermarks, no gore, no blood, no wounds, no moon, no blue light, no mosque or minaret, no European or Southwest adobe architecture."
+
+### `s5`
+- Date: 2026-12-03T02:22:59.903Z (HTTP 200). Source: `build/art-scratch/mai-a24-pass/full-set/lion-leopard__s5.png`.
+- Shipped: `public/art/lion-leopard/s5.webp` 42244 B, `public/art/lion-leopard/s5.avif` 35480 B, 1376x768.
+- Prompt (verbatim): "A long stretch of savanna at last light, almost black, with a winding track and a line of small trees along the horizon under a black sky with one thin ember line. The horizon track across the middle of the frame is left as empty dark ground with nothing on it: no animal, person or figure anywhere in the frame. Pure pitch-black soot darkness, about ninety percent of the frame crushed black, lit only by the faint orange ember of one dying clay oil-lamp (fitila) or one dull ember line. Cracked Hausa tubali mud and blackened thatch textures. Zero moonlight, zero blue tint, no fog glow. Archival nightmare uncanny horror in the spirit of Francis Bacon and A24 cinema, heavy film grain, deeply unsettling photographic realism. No cartoon, no fantasy gloss, no neon glow, no illustration, no woodcut, no text, no watermarks, no gore, no blood, no wounds, no moon, no blue light, no mosque or minaret, no European or Southwest adobe architecture."
+

@@ -3,7 +3,7 @@
     "plate": {
       "avif": "art/auta-dodo/town.avif",
       "webp": "art/auta-dodo/town.webp",
-      "alt": "A lane through a walled Hausa town at night. Wooden gates are shut, thatched round mud grain bins stand behind the walls, bare thorn trees rise over them, and one wall torch burns at the left. The lane bends away into empty dark on the right.",
+      "alt": "A narrow lane between low flat-roofed mud walls in a Hausa town at night, almost black. At the left a small arched doorway glows faintly, one clay lamp on its step. The rest of the lane is empty dark. No one is in sight.",
       "scene": "town",
       "brief": "art/briefs/auta-dodo.md"
     },
@@ -57,7 +57,7 @@
     "plate": {
       "avif": "art/dodo-magic-door/s1.avif",
       "webp": "art/dodo-magic-door/s1.webp",
-      "alt": "A heavy plank door set in a thick mud-brick wall at the edge of a dark forest; a gourd vine creeps along the ground and a tiny lamp-glow shows at the foot of the door.",
+      "alt": "A heavy plank door set in a thick mud-brick wall at the edge of a black forest; a gourd vine creeps along the ground and a tiny lamp ember shows at the foot of the door. In the narrow gap between the planks two sunken eyes glint.",
       "scene": "s1",
       "brief": "art/briefs/dodo-magic-door.md"
     },

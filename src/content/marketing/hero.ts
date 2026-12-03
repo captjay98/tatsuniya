@@ -27,7 +27,7 @@ export const HERO = {
   plate: {
     avif: "art/auta-dodo/lair.avif",
     webp: "art/auta-dodo/lair.webp",
-    alt: "Inside a cracked mud porch, a low fire burns with seven round stones set in its embers. At the right a tall arch opens onto black thorn bushes. When the lamp finds it, a gaunt horned shape stoops by the arch with its head bowed and its face unseen.",
+    alt: "Inside a cracked mud porch, a low fire burns with seven round stones set in its embers. At the left a tall, gaunt night-ogre with sunken glowing eyes stoops in the dark, its long fingers touching the floor at the edge of the firelight. At the right a tall arch opens onto black thorn bushes. When the lamp finds it, a gaunt horned shape stoops by the arch with its head bowed and its face unseen.",
   },
   // The cutout is the same scene's own layer, drawn in the aperture only (PL-2: same 1376x768 canvas as the plate).
   creature: {

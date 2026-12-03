@@ -203,9 +203,43 @@ All under `plateTargetBytes` 250000 (`config/pack.json`); 1376x768, alpha `Blend
 Rejected twice (PL-1). Moved, not deleted, to `build/art-scratch/water-of-ladi/s2/rejected/`: `s2-creature.webp` 33194 B sha256 4614b6e172f94013, `s2-creature.avif` 35184 B sha256 ccd4f1acf4bcf154. s2 ships its plate only; the s6 hyena is still not rendered. NOT rendered: boy, bush-cow, s6 hyena, s6 young pair.
 
 ## Update 27 Nov 2026: `s3` plate replaced (owner ruling 6)
-- Tool: MAI-Image-2.7 (Azure AI Foundry). Prompt: NOT recorded (not logged in the repo or scratch). Source `build/art-scratch/mai-marketing/mkt-water-of-ladi-s3-cinema.png` (27 Nov 2026 about 02:45 WAT, from file times).
+- Tool: MAI-Image-2.7 (Azure AI Foundry). Prompt: lost for this replaced 27 Nov `s3` plate; superseded by the 3 Dec 2026 update below, which records the new prompt (not logged in the repo or scratch). Source `build/art-scratch/mai-marketing/mkt-water-of-ladi-s3-cinema.png` (27 Nov 2026 about 02:45 WAT, from file times).
 - Output: `public/art/water-of-ladi/s3.avif` 128236 B (sha256 9c5c12e37d5f...) and `.webp` 123556 B (23667cafe633...), 1376x768. This fixes the old `s3.webp` of 156714 B, which was over the 150,000 B limit.
 - Alt text carried into `public/data/tales/water-of-ladi.json` (PL-9): "A round thatched mud hut at night under a pale moon, thorn branches heaped against both its sides and a small lamp burning on the step of its doorway. A young man, seen from behind with his head bowed, stands in the doorway." The old alt (grey sky before dawn, thorn heap pulled aside, empty arch) no longer described the plate.
 - Cutout check (PL-3): the `s3-creature` figure composites in the doorway, back to the viewer, inside the aperture. Not re-derived: hotspots (none in the tale file for s3).
 - Style flag for the owner: this plate is photographic, not etched. It is a fourth look beside the etched plates (reviewer 27 Nov: three styles that do not sit together).
 - Terms: AI-assisted art (MAI-Image-2.7); commercial-use terms NOT confirmed by the owner; no image is cleared for the paid edition (PL-10). Needs the Hausa reader's check of the hut (PL-7).
+
+## Update 3 Dec 2026: MAI-Image-2.7 void set (all plates of this tale replaced)
+
+Owner ruling 3 Dec 2026: every scene plate re-rendered in the `void` direction (pitch black, one dying clay lamp ember, no moon, no blue). Tool for every plate below: **MAI-Image-2.7** (Azure AI Foundry), text-to-image, 1344x768, one attempt each unless a line says otherwise, then scaled to 1376 wide and centre-cropped to 768 high (`magick`) and encoded to WebP + AVIF. Prompts are the verbatim strings sent, copied from `prompts.json` in the scratch folder named per plate. The `*-creature` cutouts were not touched.
+
+- Commercial-use terms: NOT confirmed by the owner; no image is cleared for the paid edition (PL-10). Model is in preview.
+- Review: no Hausa reader has seen any of these plates (PL-7: mud architecture, dress and the zaure need that check). Not yet looked at by the visual-reviewer.
+- Labelled "AI-assisted art" in the reader (UI-3).
+
+### `s1`
+- Date: 2026-12-03T02:23:38.049Z (HTTP 200). Source: `build/art-scratch/mai-a24-pass/full-set/water-of-ladi__s1.png`.
+- Shipped: `public/art/water-of-ladi/s1.webp` 100224 B, `public/art/water-of-ladi/s1.avif` 68663 B, 1376x768.
+- Prompt (verbatim): "A round cracked-clay Hausa hut with a thatched roof stands among bare pale trees at night, almost black. Its low doorway is stopped with a heap of thorn branches, a small flame burns on the ground beside it, and a pale path runs off to the right. No one is in sight. Pure pitch-black soot darkness, about ninety percent of the frame crushed black, lit only by the faint orange ember of one dying clay oil-lamp (fitila) or one dull ember line. Cracked Hausa tubali mud and blackened thatch textures. Zero moonlight, zero blue tint, no fog glow. Archival nightmare uncanny horror in the spirit of Francis Bacon and A24 cinema, heavy film grain, deeply unsettling photographic realism. No cartoon, no fantasy gloss, no neon glow, no illustration, no woodcut, no text, no watermarks, no gore, no blood, no wounds, no moon, no blue light, no mosque or minaret, no European or Southwest adobe architecture."
+
+### `s3`
+- Date: 2026-12-03T02:24:21.211Z (HTTP 200). Source: `build/art-scratch/mai-a24-pass/full-set/water-of-ladi__s3.png`.
+- Shipped: `public/art/water-of-ladi/s3.webp` 54750 B, `public/art/water-of-ladi/s3.avif` 43031 B, 1376x768.
+- Prompt (verbatim): "A round thatched mud hut at night under a black sky with no moon, thorn branches heaped against both its sides and a small lamp ember burning on the step of its doorway. The doorway is left as empty dark ground with nothing on it: no animal, person or figure anywhere in the frame. Pure pitch-black soot darkness, about ninety percent of the frame crushed black, lit only by the faint orange ember of one dying clay oil-lamp (fitila) or one dull ember line. Cracked Hausa tubali mud and blackened thatch textures. Zero moonlight, zero blue tint, no fog glow. Archival nightmare uncanny horror in the spirit of Francis Bacon and A24 cinema, heavy film grain, deeply unsettling photographic realism. No cartoon, no fantasy gloss, no neon glow, no illustration, no woodcut, no text, no watermarks, no gore, no blood, no wounds, no moon, no blue light, no mosque or minaret, no European or Southwest adobe architecture."
+
+### `s4`
+- Date: 2026-12-02T19:37:46.421Z (HTTP 200). Source: `build/art-scratch/mai-a24-pass/creatures/water-of-ladi-horror.png`.
+- Shipped: `public/art/water-of-ladi/s4.webp` 110216 B, `public/art/water-of-ladi/s4.avif` 73263 B, 1376x768.
+- Prompt (verbatim): "Looking straight down into a pitch-black stone-lined well in a Hausa compound; one wavering oil-lamp reflection on the black water is broken by pale, elongated drowned fingers and faint staring eyes rising from the water; nothing else is visible. Pure pitch-black soot darkness, about ninety-five percent of the frame crushed black, lit only by the faint orange ember of one dying clay oil-lamp (fitila). Cracked Hausa tubali mud and blackened thatch textures. Zero moonlight, zero blue tint, no fog glow. Archival nightmare uncanny horror in the spirit of Francis Bacon and A24 cinema, distorted anatomy half-swallowed by the dark, heavy film grain, deeply unsettling photographic realism. No cartoon, no fantasy gloss, no neon glow, no illustration, no woodcut, no text, no watermarks, no gore, no blood, no wounds, no moon, no blue light."
+
+### `s5`
+- Date: 2026-12-03T02:24:55.199Z (HTTP 200). Source: `build/art-scratch/mai-a24-pass/full-set/water-of-ladi__s5.png`.
+- Shipped: `public/art/water-of-ladi/s5.webp` 50390 B, `public/art/water-of-ladi/s5.avif` 40335 B, 1376x768.
+- Prompt (verbatim): "A wide dry waterhole of cracked pale clay under a black sky with a dull ember band on the horizon, and a tall twisted tree at the right. The edge of the waterhole at the left-centre is left as empty dark ground with nothing on it: no animal, person or figure anywhere in the frame. Pure pitch-black soot darkness, about ninety percent of the frame crushed black, lit only by the faint orange ember of one dying clay oil-lamp (fitila) or one dull ember line. Cracked Hausa tubali mud and blackened thatch textures. Zero moonlight, zero blue tint, no fog glow. Archival nightmare uncanny horror in the spirit of Francis Bacon and A24 cinema, heavy film grain, deeply unsettling photographic realism. No cartoon, no fantasy gloss, no neon glow, no illustration, no woodcut, no text, no watermarks, no gore, no blood, no wounds, no moon, no blue light, no mosque or minaret, no European or Southwest adobe architecture."
+
+### `s6`
+- Date: 2026-12-03T02:25:29.808Z (HTTP 200). Source: `build/art-scratch/mai-a24-pass/full-set/water-of-ladi__s6.png`.
+- Shipped: `public/art/water-of-ladi/s6.webp` 71064 B, `public/art/water-of-ladi/s6.avif` 46432 B, 1376x768.
+- Prompt (verbatim): "The same dry waterhole of cracked clay in the last dark before dawn, a thin trickle of water running into the cracks at its far side, a low cloud of dust at the left, the twisted tree at the right. The left edge and left-centre is left as empty dark ground with nothing on it: no animal, person or figure anywhere in the frame. Pure pitch-black soot darkness, about ninety percent of the frame crushed black, lit only by the faint orange ember of one dying clay oil-lamp (fitila) or one dull ember line. Cracked Hausa tubali mud and blackened thatch textures. Zero moonlight, zero blue tint, no fog glow. Archival nightmare uncanny horror in the spirit of Francis Bacon and A24 cinema, heavy film grain, deeply unsettling photographic realism. No cartoon, no fantasy gloss, no neon glow, no illustration, no woodcut, no text, no watermarks, no gore, no blood, no wounds, no moon, no blue light, no mosque or minaret, no European or Southwest adobe architecture."
+

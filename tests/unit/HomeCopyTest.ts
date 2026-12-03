@@ -8,9 +8,10 @@ const tale = JSON.parse(readFileSync("public/data/tales/auta-dodo.json", "utf8")
 const step = (n: string) => HOME.how.steps.find((s) => s.n === n)!;
 
 describe("home step copy", () => {
-  it("S-3: step three's alt text describes no figure (lair.webp is the base plate with none)", () => {
+  it("S-3 (3 Dec 2026): step three's alt text names the night-ogre that the new lair.webp base plate shows, not the lamp-revealed cutout", () => {
     expect(step("Three").media.webp).toContain("lair");
-    expect(step("Three").media.alt).not.toMatch(/stoop|ember points|eyes|shape/i);
+    expect(step("Three").media.alt).toMatch(/night-ogre/i);
+    expect(step("Three").media.alt).not.toMatch(/horned shape|when the lamp finds it/i);
   });
   it("S-7: step one does not say the tale's own level is the start (a first open starts at Night)", () => {
     expect(step("One").text).not.toMatch(/own level is the start/i);

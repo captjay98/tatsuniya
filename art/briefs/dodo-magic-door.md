@@ -71,9 +71,28 @@ Probe HTTP 200; Orca ready but no owner terminals existed, rendered one image at
 Not reviewed by a Hausa reader.
 
 ## Update 27 Nov 2026: shelf and home plate `door-horror` replaced (owner ruling 6)
-- Tool: MAI-Image-2.7 (Azure AI Foundry). Source file `build/art-scratch/mai-variants/var1-strict-etched-scratchboard.png` (made 27 Nov 2026 about 02:24 WAT, from file times). Prompt: NOT recorded (the generation was not logged in the repo or the scratch folders), so it is not reproduced here.
+- Tool: MAI-Image-2.7 (Azure AI Foundry). Source file `build/art-scratch/mai-variants/var1-strict-etched-scratchboard.png` (made 27 Nov 2026 about 02:24 WAT, from file times). Prompt: lost for this replaced 27 Nov plate; superseded by the 3 Dec 2026 update below, which records the new prompt (the generation was not logged in the repo or the scratch folders), so it is not reproduced here.
 - Why: the first `door-horror` was glossy dark fantasy and clashed with the etched plates (reviewer, 27 Nov). This one is etched scratchboard. Rejected plate kept out of the repo.
 - Output: `public/art/dodo-magic-door/door-horror.avif` 134562 B (sha256 5b2ea0d6c698...) and `.webp` 149190 B (072cbad5b322...), 1376x768, each under 150,000 B. It is a shelf and home card plate, not a scene plate (the tale file has scene `s1` only).
 - Alt text: "A cracked mud passage at night. A carved arch holds a small lit lamp on the floor and a woven hanging on the wall. At the right a heavy plank door stands ajar, and a tall horned shape stands behind it in the dark with long fingers on the door edge; its face is unseen."
 - Terms: AI-assisted art (MAI-Image-2.7); commercial-use terms NOT confirmed by the owner; no image is cleared for the paid edition (PL-10). Not reviewed by a Hausa reader (PL-7: check the architecture).
 - Checks run: viewed on a contact sheet at 688 px wide. Not run: a 360 px card crop, the visual-reviewer pass.
+
+## Update 3 Dec 2026: MAI-Image-2.7 void set (all plates of this tale replaced)
+
+Owner ruling 3 Dec 2026: every scene plate re-rendered in the `void` direction (pitch black, one dying clay lamp ember, no moon, no blue). Tool for every plate below: **MAI-Image-2.7** (Azure AI Foundry), text-to-image, 1344x768, one attempt each unless a line says otherwise, then scaled to 1376 wide and centre-cropped to 768 high (`magick`) and encoded to WebP + AVIF. Prompts are the verbatim strings sent, copied from `prompts.json` in the scratch folder named per plate. The `*-creature` cutouts were not touched.
+
+- Commercial-use terms: NOT confirmed by the owner; no image is cleared for the paid edition (PL-10). Model is in preview.
+- Review: no Hausa reader has seen any of these plates (PL-7: mud architecture, dress and the zaure need that check). Not yet looked at by the visual-reviewer.
+- Labelled "AI-assisted art" in the reader (UI-3).
+
+### `door-horror`
+- Date: 2026-12-02T17:04:53.494Z (HTTP 200). Source: `build/art-scratch/mai-a24-pass/variants/door-horror-void.png`.
+- Shipped: `public/art/dodo-magic-door/door-horror.webp` 80104 B, `public/art/dodo-magic-door/door-horror.avif` 54471 B, 1376x768.
+- Prompt (verbatim): "Inside a silent, weathered Northern Nigerian Hausa mud-plaster zaure hall (domestic compound, not a mosque) at 2 AM; a rough plank door open only a hand's width onto a solid black gap; one unnaturally long, gaunt, soot-dark hand and thin forearm gripping the edge of the door; nothing else is visible in the gap, no head, no body, no face, only blackness; a tiny clay fitila on the dirt floor. Extreme low-key darkness in the spirit of Francisco Goya's Black Paintings: ninety percent of the frame is pure black, only the weak amber light of one clay oil-lamp (fitila) reveals a sliver of the scene, the threat is felt at the edge of the light and never fully seen. Heavy archival film grain, crushed blacks, raw cracked-mud texture, suffocating realism. No woodcut, no crosshatching, no illustration, no cartoon outlines, no glowing neon eyes, no text, no watermarks, no gore, no blood, no faces on any threat."
+
+### `s1`
+- Date: 2026-12-03T02:16:08.556Z (HTTP 200). Source: `build/art-scratch/mai-a24-pass/full-set/dodo-magic-door__s1.png`.
+- Shipped: `public/art/dodo-magic-door/s1.webp` 76570 B, `public/art/dodo-magic-door/s1.avif` 57363 B, 1376x768.
+- Prompt (verbatim): "A heavy plank door set in a thick cracked mud-brick wall at the edge of a black forest at night; a gourd vine creeps along the ground and a tiny lamp ember shows at the foot of the door. The door is shut. Behind the planks, through one narrow gap, two sunken eyes of a towering gaunt nocturnal humanoid night-ogre with a long sunken face, hollow deep-set eyes catching the ember, thin stretched limbs and very long fingers; it is not a bird: no beak, no feathers, no wings, no avian shapes catch the ember. Pure pitch-black soot darkness, about ninety percent of the frame crushed black, lit only by the faint orange ember of one dying clay oil-lamp (fitila) or one dull ember line. Cracked Hausa tubali mud and blackened thatch textures. Zero moonlight, zero blue tint, no fog glow. Archival nightmare uncanny horror in the spirit of Francis Bacon and A24 cinema, heavy film grain, deeply unsettling photographic realism. No cartoon, no fantasy gloss, no neon glow, no illustration, no woodcut, no text, no watermarks, no gore, no blood, no wounds, no moon, no blue light, no mosque or minaret, no European or Southwest adobe architecture."
+

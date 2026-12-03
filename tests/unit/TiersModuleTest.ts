@@ -81,8 +81,8 @@ describe("MKT-P15: the sections", () => {
     // each plate alt is the tale's own alt text, word for word (PL-9)
     for (const s of HOME.how.steps.filter((x) => x.media.kind === "plate")) {
       const id = s.media.webp.match(/auta-dodo\/([a-z]+)\.webp$/)![1]!;
-      // Review S-3 (PL-6, PL-9): lair.webp is the base plate and has no figure (the stooping shape is a cutout the reader adds), so
-      // the home alt is the scene alt without the figure sentence. Every other plate keeps the scene alt word for word.
+      // Review S-3 (PL-6, PL-9): lair.webp is the base plate (since 3 Dec 2026 it shows a night-ogre; the lamp-revealed shape is a separate
+      // cutout the reader adds), so the home alt is the scene alt without the cutout sentence. Every other plate keeps the scene alt word for word.
       if (id === "lair") expect(tale.scenes[id].alt.startsWith(s.media.alt)).toBe(true);
       else expect(s.media.alt).toBe(tale.scenes[id].alt);
     }

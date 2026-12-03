@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "packs": {
     "auta-dodo": {
-      "bytes": 1796666,
+      "bytes": 1672769,
       "files": [
         {
           "url": "/art/auta-dodo/compound.avif",
-          "bytes": 112899,
+          "bytes": 43780,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/auta-dodo/court.avif",
-          "bytes": 49582,
+          "bytes": 52823,
           "kind": "plate",
           "lazy": false
         },
@@ -24,7 +24,7 @@
         },
         {
           "url": "/art/auta-dodo/dawn.avif",
-          "bytes": 73659,
+          "bytes": 36626,
           "kind": "plate",
           "lazy": false
         },
@@ -36,13 +36,13 @@
         },
         {
           "url": "/art/auta-dodo/lair.avif",
-          "bytes": 39332,
+          "bytes": 48111,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/auta-dodo/town.avif",
-          "bytes": 52967,
+          "bytes": 23001,
           "kind": "plate",
           "lazy": false
         },
@@ -144,7 +144,7 @@
         },
         {
           "url": "/data/tales/auta-dodo.json",
-          "bytes": 75810,
+          "bytes": 76011,
           "kind": "json",
           "lazy": false
         },
@@ -181,47 +181,47 @@
       ]
     },
     "baby-witch-town": {
-      "bytes": 4801113,
+      "bytes": 4670162,
       "files": [
         {
           "url": "/art/baby-witch-town/s1.avif",
-          "bytes": 56513,
+          "bytes": 42896,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/baby-witch-town/s2.avif",
-          "bytes": 68908,
+          "bytes": 44061,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/baby-witch-town/s3.avif",
-          "bytes": 72757,
+          "bytes": 41709,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/baby-witch-town/s4.avif",
-          "bytes": 100032,
+          "bytes": 40578,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/baby-witch-town/s5.avif",
-          "bytes": 40404,
+          "bytes": 37302,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/baby-witch-town/s6.avif",
-          "bytes": 60295,
+          "bytes": 60506,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/baby-witch-town/s7.avif",
-          "bytes": 44231,
+          "bytes": 45156,
           "kind": "plate",
           "lazy": false
         },
@@ -497,7 +497,7 @@
         },
         {
           "url": "/data/tales/baby-witch-town.json",
-          "bytes": 213886,
+          "bytes": 213867,
           "kind": "json",
           "lazy": false
         },
@@ -576,7 +576,7 @@
       ]
     },
     "cheated-death": {
-      "bytes": 3689562,
+      "bytes": 3690925,
       "files": [
         {
           "url": "/art/cheated-death/s1-creature.avif",
@@ -586,7 +586,7 @@
         },
         {
           "url": "/art/cheated-death/s1.avif",
-          "bytes": 44737,
+          "bytes": 51155,
           "kind": "plate",
           "lazy": false
         },
@@ -598,13 +598,13 @@
         },
         {
           "url": "/art/cheated-death/s2.avif",
-          "bytes": 42159,
+          "bytes": 46213,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/cheated-death/s3.avif",
-          "bytes": 67336,
+          "bytes": 48005,
           "kind": "plate",
           "lazy": false
         },
@@ -616,7 +616,7 @@
         },
         {
           "url": "/art/cheated-death/s4.avif",
-          "bytes": 43330,
+          "bytes": 55322,
           "kind": "plate",
           "lazy": false
         },
@@ -628,19 +628,19 @@
         },
         {
           "url": "/art/cheated-death/s5.avif",
-          "bytes": 61848,
+          "bytes": 37218,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/cheated-death/s6.avif",
-          "bytes": 43412,
+          "bytes": 51696,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/cheated-death/s7.avif",
-          "bytes": 37287,
+          "bytes": 51619,
           "kind": "plate",
           "lazy": false
         },
@@ -946,7 +946,7 @@
         },
         {
           "url": "/data/tales/cheated-death.json",
-          "bytes": 200086,
+          "bytes": 200330,
           "kind": "json",
           "lazy": false
         },
@@ -1007,11 +1007,11 @@
       ]
     },
     "dodo-magic-door": {
-      "bytes": 1497859,
+      "bytes": 1500773,
       "files": [
         {
           "url": "/art/dodo-magic-door/s1.avif",
-          "bytes": 54511,
+          "bytes": 57363,
           "kind": "plate",
           "lazy": false
         },
@@ -1113,7 +1113,7 @@
         },
         {
           "url": "/data/tales/dodo-magic-door.json",
-          "bytes": 63761,
+          "bytes": 63823,
           "kind": "json",
           "lazy": false
         },
@@ -1156,7 +1156,7 @@
       ]
     },
     "gizo-greedy-birds": {
-      "bytes": 1296235,
+      "bytes": 1212553,
       "files": [
         {
           "url": "/art/gizo-greedy-birds/s1-creature.avif",
@@ -1166,7 +1166,7 @@
         },
         {
           "url": "/art/gizo-greedy-birds/s1.avif",
-          "bytes": 57040,
+          "bytes": 36078,
           "kind": "plate",
           "lazy": false
         },
@@ -1178,7 +1178,7 @@
         },
         {
           "url": "/art/gizo-greedy-birds/s2.avif",
-          "bytes": 64196,
+          "bytes": 37906,
           "kind": "plate",
           "lazy": false
         },
@@ -1190,7 +1190,7 @@
         },
         {
           "url": "/art/gizo-greedy-birds/s3.avif",
-          "bytes": 57288,
+          "bytes": 42704,
           "kind": "plate",
           "lazy": false
         },
@@ -1202,7 +1202,7 @@
         },
         {
           "url": "/art/gizo-greedy-birds/s4.avif",
-          "bytes": 73160,
+          "bytes": 51314,
           "kind": "plate",
           "lazy": false
         },
@@ -1317,7 +1317,7 @@
       ]
     },
     "lion-leopard": {
-      "bytes": 1080175,
+      "bytes": 973698,
       "files": [
         {
           "url": "/art/lion-leopard/s1-creature.avif",
@@ -1327,13 +1327,13 @@
         },
         {
           "url": "/art/lion-leopard/s1.avif",
-          "bytes": 56475,
+          "bytes": 32188,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/lion-leopard/s2.avif",
-          "bytes": 76765,
+          "bytes": 79118,
           "kind": "plate",
           "lazy": false
         },
@@ -1345,7 +1345,7 @@
         },
         {
           "url": "/art/lion-leopard/s3.avif",
-          "bytes": 66716,
+          "bytes": 38734,
           "kind": "plate",
           "lazy": false
         },
@@ -1357,7 +1357,7 @@
         },
         {
           "url": "/art/lion-leopard/s4.avif",
-          "bytes": 78575,
+          "bytes": 38291,
           "kind": "plate",
           "lazy": false
         },
@@ -1369,7 +1369,7 @@
         },
         {
           "url": "/art/lion-leopard/s5.avif",
-          "bytes": 51757,
+          "bytes": 35480,
           "kind": "plate",
           "lazy": false
         },
@@ -1454,11 +1454,11 @@
       ]
     },
     "water-of-ladi": {
-      "bytes": 2562606,
+      "bytes": 2275301,
       "files": [
         {
           "url": "/art/water-of-ladi/s1.avif",
-          "bytes": 94901,
+          "bytes": 68663,
           "kind": "plate",
           "lazy": false
         },
@@ -1470,13 +1470,13 @@
         },
         {
           "url": "/art/water-of-ladi/s3.avif",
-          "bytes": 128236,
+          "bytes": 43031,
           "kind": "plate",
           "lazy": false
         },
         {
           "url": "/art/water-of-ladi/s4.avif",
-          "bytes": 158031,
+          "bytes": 73263,
           "kind": "plate",
           "lazy": false
         },
@@ -1488,7 +1488,7 @@
         },
         {
           "url": "/art/water-of-ladi/s5.avif",
-          "bytes": 106447,
+          "bytes": 40335,
           "kind": "plate",
           "lazy": false
         },
@@ -1500,7 +1500,7 @@
         },
         {
           "url": "/art/water-of-ladi/s6.avif",
-          "bytes": 71401,
+          "bytes": 46432,
           "kind": "plate",
           "lazy": false
         },
@@ -1620,7 +1620,7 @@
         },
         {
           "url": "/data/tales/water-of-ladi.json",
-          "bytes": 95640,
+          "bytes": 95627,
           "kind": "json",
           "lazy": false
         },

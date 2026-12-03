@@ -35,9 +35,25 @@ test("every file under public/art/auta-dodo is listed, and every image stays und
   for (const f of files) assert.ok(f.bytes <= manifest.sizeLimits.maxBytes, f.file);
 });
 
-test("a replaced image names its real tool, date and that its prompt was not recorded", () => {
+test("every auta-dodo plate names its tool and date and records its verbatim prompt (none 'NOT recorded')", () => {
+  for (const s of manifest.scenes) {
+    for (const img of s.images.filter((i) => i.kind === "plate")) {
+      if (!/MAI-Image-2\.7/.test(img.tool)) continue; // older Gemini cutouts keep their own record
+      assert.doesNotMatch(img.prompt, /NOT recorded/, `${s.id} prompt`);
+      assert.match(img.date, /^2026-12-0[23]/, `${s.id} date`);
+      assert.ok(img.prompt.length > 200, `${s.id} prompt is verbatim`);
+    }
+  }
   const compound = manifest.scenes.find((s) => s.id === "compound").images[0];
   assert.match(compound.tool, /MAI-Image-2\.7/);
-  assert.match(compound.date, /2026-11-27/);
-  assert.match(compound.prompt, /NOT recorded/);
+});
+
+test("the town plate records its r2 prompt (lamp at far left) and the local bottom-left dim, in the manifest and the brief", () => {
+  const town = manifest.scenes.find((s) => s.id === "town").images[0];
+  assert.match(town.prompt, /far LEFT/, "town manifest prompt is the r2 prompt");
+  assert.match(town.date, /^2026-12-03/);
+  assert.match(town.postProcess ?? "", /bottom-left/i, "town manifest names the local dim");
+  const brief = fs.readFileSync(path.join(root, "art/briefs/auta-dodo.md"), "utf8");
+  assert.match(brief, /far LEFT of the frame/, "brief holds the r2 prompt");
+  assert.match(brief, /bottom-left vignette/i, "brief notes the local dim");
 });
