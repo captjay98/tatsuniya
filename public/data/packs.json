@@ -1454,7 +1454,7 @@
       ]
     },
     "water-of-ladi": {
-      "bytes": 2275301,
+      "bytes": 2279054,
       "files": [
         {
           "url": "/art/water-of-ladi/s1.avif",
@@ -1500,7 +1500,7 @@
         },
         {
           "url": "/art/water-of-ladi/s6.avif",
-          "bytes": 46432,
+          "bytes": 50132,
           "kind": "plate",
           "lazy": false
         },
@@ -1620,7 +1620,7 @@
         },
         {
           "url": "/data/tales/water-of-ladi.json",
-          "bytes": 95627,
+          "bytes": 95680,
           "kind": "json",
           "lazy": false
         },

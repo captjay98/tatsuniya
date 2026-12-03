@@ -7,7 +7,7 @@ Method (no live call): `node scripts/narrate.mjs --tale <slug> --dry-run --inclu
 | Tale | Beats whose `ha` changed by this ruling | Audio file exists for them | Beats stale against the manifest after the edit (includes beats already stale before it) |
 |---|---|---|---|
 | auta-dodo | 3, 4, 6, 7, 8, 9, 10, 13, 16 | yes, all | 2, 3, 4, 6, 7, 8, 9, 10, 13, 15, 16 (2 and 15 were already stale before this ruling) |
-| baby-witch-town | 1, 2, 3, 4, 24, 25 | yes, all | 1-8, 10-18, 21-27, 30-45 (40 beats; 40 were already stale before this ruling, the ruling adds no new stale beat) |
+| baby-witch-town | 1, 2, 3, 4, 6, 13, 24, 25, 32 | yes, all | 1-8, 10-18, 21-27, 30-45 (40 beats; all 40 were already stale before this ruling and are still the same 40 after the second ruling of 3 Dec: re-checked by dry-run keys against the manifest, no new stale beat) |
 | dodo-magic-door | 7 | yes | 6, 7, 12 (6 and 12 were already stale before this ruling) |
 | gizo-greedy-birds, lion-leopard, cheated-death, water-of-ladi | none | yes | not changed by this ruling; dry-run against the current manifest already differs for 2, 10, 23 and 16 beats respectively (earlier edits, not part of this task) |
 

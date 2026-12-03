@@ -98,6 +98,38 @@ describe("baby-witch-town named beats", () => {
   });
 });
 
+describe("baby-witch-town second owner ruling (3 Dec, five more spellings)", () => {
+  it("beat 2: maya -> mayya", () => {
+    expect(words(ha("baby-witch-town", 2))).toContain("mayya");
+    expect(words(ha("baby-witch-town", 2))).not.toContain("maya");
+  });
+  it("beat 4: buduransa -> budurwansa", () => {
+    expect(words(ha("baby-witch-town", 4))).toContain("budurwansa");
+    expect(words(ha("baby-witch-town", 4))).not.toContain("buduransa");
+  });
+  it("beat 6: budrua -> budurwa", () => {
+    const w = words(ha("baby-witch-town", 6));
+    expect(w).toContain("budurwa");
+    expect(w).not.toContain("budrua");
+  });
+  it("beat 13: zamne -> zaune", () => {
+    const w = words(ha("baby-witch-town", 13));
+    expect(w).toContain("zaune");
+    expect(w).not.toContain("zamne");
+  });
+  it("beat 32: ruan zafi -> ruwan zafi", () => {
+    const b = ha("baby-witch-town", 32);
+    expect(b).toContain("ruwan zafi");
+    expect(b).not.toContain("ruan");
+  });
+  it("print text fields keep the print spellings", () => {
+    const beats = load("baby-witch-town").beats;
+    expect(beats[5]!.colonial1913).toContain("budrua");
+    expect(beats[31]!.colonial1913).toContain("ruan");
+    expect(beats[12]!.colonial1913).toContain("su-na-zamne");
+  });
+});
+
 describe("global edits", () => {
   it("safi -> safe (whole word)", () => {
     expect(ha("auta-dodo", 9)).toContain("da safe");
