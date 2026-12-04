@@ -1,6 +1,6 @@
 # A lamp, a page scan and a draft: building Tatsuniya with Kiro
 
-Draft, updated 2 Dec 2026. Links to fill: [live URL], [repo URL], [video URL]. Numbers were re-read on 2 Dec (`docs/kiro-writeup.md`).
+Draft, updated 4 Dec 2026. Links to fill: [repo URL], [video URL]. Live: https://tatsuniya.jamalibrahim.dev. Numbers were re-read on 2 Dec (`docs/kiro-writeup.md`).
 
 In 1913 R. S. Rattray published Hausa tales told by Malam Shaihu, with the Hausa text and an English translation. In 1913 and 1914 A. J. N. Tremearne published more, collected in the field. All of it is in the public domain on the Internet Archive.
 
@@ -32,6 +32,6 @@ What went wrong is in the devlog. Two lane reports claimed files that did not ex
 - No human narration.
 - The visual reviews are not approved. The reader's failed two rounds, and its reading screen was redesigned on 1 Dec and not reviewed since. The marketing pages' latest round found 2 blockers, the wording they quoted is gone from the source, but no reviewer has looked again. All are agent-checked.
 - All seven tales passed a `tale-auditor` agent check; one needed a second round after the auditor caught a changed word, which we restored. That is an agent check, not a human review, and every tale stays a "Modern Boko draft" until Jamal Ibrahim Umar signs it.
-- Not deployed. A Cloudflare dry run is ready. There is no live checkout, only a pricing page and a waitlist.
+- Live at https://tatsuniya.jamalibrahim.dev on Cloudflare Workers + D1 (owner-run deploy, reported by the owner, 4 Dec 2026). There is no live checkout, only a pricing page and a waitlist.
 
-Repository: [repo URL]. Try it: [live URL]. Video: [video URL].
+Repository: [repo URL]. Try it: https://tatsuniya.jamalibrahim.dev. Video: [video URL].

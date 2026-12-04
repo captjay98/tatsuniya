@@ -1,10 +1,10 @@
 # Social post (draft, 26 Nov 2026)
 
-Fill [live URL], [repo URL], [video URL] before posting. Attach a screenshot of the reader with the "AI-assisted art" label visible.
+Fill [repo URL], [video URL] before posting. The live URL is https://tatsuniya.jamalibrahim.dev. Attach a screenshot of the reader with the "AI-assisted art" label visible.
 
 ## Short (about 280 characters)
 
-Tatsuniya: seven Hausa night tales from 1913 and 1914, read beside their page scans, with a lamp you move by hand. Modern Boko draft, unsigned by a Hausa reader. Synthetic voice (AI). Built with Kiro. [video URL] [live URL] #KiroweenHackathon26
+Tatsuniya: seven Hausa night tales from 1913 and 1914, read beside their page scans, with a lamp you move by hand. Modern Boko draft, unsigned by a Hausa reader. Synthetic voice (AI). Built with Kiro. [video URL] https://tatsuniya.jamalibrahim.dev #KiroweenHackathon26
 
 ## Longer
 

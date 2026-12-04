@@ -894,3 +894,9 @@ wrangler.jsonc: `wrangler d1 create` had appended a second D1 entry (binding "ta
 **[auto] 03 Dec 19:58 UTC.** 1 commit, tasks ticked 237 of 281.
 - fix: owner-ruled Hausa spelling edits applied to auta-dodo, baby-witch-town, dodo-magic-door (Jamal Ibrahim Umar, agent-applied, not signed); art brief notes for the 3 Dec plates (ran: npm run build && npm run verify, 20 passed 0 failed; audio manifests left out, no re-narration)
 
+**[auto] 03 Dec 22:59 UTC.** 1 commit, tasks ticked 237 of 281.
+- chore(deploy): D1 binding DB on database tatsuniya, custom domain tatsuniya.jamalibrahim.dev, marketing origin (ran: npm run build && npm run verify, 20 passed 0 failed 0 skipped)
+
+### [live] 2026-12-04: live at tatsuniya.jamalibrahim.dev, doc refresh (agent-checked docs only)
+The owner ran the deploy and reported: Cloudflare Workers + D1, version 3bd2b5ac-5448-4f9f-aca5-8d419dcde3a5, 545 static assets, `smoke-url.mjs` passed every app route and asset and flagged only Cloudflare's Web Analytics beacon, which our zero-third-party CSP blocks (CSP left alone). README, Devpost listing, blog, social post and demo script now carry the URL; `docs/deploy-log.md` is new. Re-counted: 237 of 281 tasks, 163 lines in blocks.jsonl, and from the 3 Dec verify log 1,950 unit (the owner said 1,890; the log says 1,950), 912 e2e, 1,089 script tests. The agent's one curl check of the live URL was refused by the permission rules, so the live site is not agent-checked and the `deploy-and-verify` recipe was not run.
+

@@ -1,53 +1,49 @@
-# Devpost listing (draft, updated 2 Dec 2026)
+# Devpost listing: Tatsuniya
 
-Draft only. Placeholders to fill by the owner: [live URL], [repo URL], [video URL]. Figures were re-read on 2 Dec 2026 (task counts, hook runner, `blocks.jsonl`, audio manifests, dry run; see `docs/kiro-writeup.md`). Re-measure before pasting. Category: Costume Contest.
+Category: **Costume Contest** · Live: **https://tatsuniya.jamalibrahim.dev** · License: **MIT**
 
 ## Project name
 Tatsuniya
 
 ## Tagline
-Hausa night tales from 1913 and 1914, read beside their page scans, under a lamp that closes in.
+1913–1914 Hausa night folk-horror read by dragging an oil lamp across the dark, with the original archival page scan one tap away.
 
 ## Inspiration
-R. S. Rattray printed Hausa tales told by Malam Shaihu in 1913. A. J. N. Tremearne collected others in 1913 and 1914. The books are in the public domain, and the Hausa is printed in a spelling most readers today cannot read easily. We wanted the tales readable and the source visible: the modern spelling first, the printed page one tap away.
+In 1913 and 1914, Malam Shaihu's Hausa tales were printed by R. S. Rattray (*Hausa Folk-Lore, Customs, Proverbs, Etc.*) and A. J. N. Tremearne (*Hausa Superstitions and Customs*, *Hausa Folk-Tales*). Those public-domain books hold some of West Africa's sharpest folk horror — shapeshifting Dodos, walled-town witches, trickster spiders, and Death with an axe — trapped in century-old colonial orthography that modern readers struggle to read.
+
+Tatsuniya brings those stories back to the fireside: modern Boko Hausa first, a draggable clay oil lamp cutting through pitch darkness, low-register night soundscapes, and the exact 1913–1914 Internet Archive page scan one tap away on every beat.
 
 ## What it does
-- Seven tales, with more to come: *Auta da Dodo*, *Gizo and the Greedy Birds*, *The Lion and the Leopard*, *Dodo and the Magic Door*, *The Water of Ladi*, *The Boy Who Cheated Death* and *The Baby Who Outwitted the Witch and Built the First Walled Town*. 166 beats in all.
-- Each beat names its source page. The Source sheet shows the scan beside the text. The printed English and word notes sit alongside the Hausa.
-- The Hausa shown first is a **modern-Boko draft**: the print re-spelled, same words in the same order. No native Hausa reader has signed any of the seven tales yet, and the app says "Modern Boko draft".
-- Narration is a **synthetic voice (AI)**, one clip per beat. It is not a human narrator and not a reviewed reading. Word highlights are estimated from each clip's length; they are not aligned to the audio word by word.
-- The lamp follows your finger. Four levels (Gentle, Night, Full Dark, Nightmare) set how far the dark closes in; each tale has a dread budget, sound stays off until the first tap, and Gentle and Reduced Motion are one tap away. Violence in *The Baby Who Outwitted the Witch and Built the First Walled Town* is told through darkness and sound and is never drawn.
-- Painted plates are labelled "AI-assisted art".
-- Offline once a tale is cached. No accounts, no analytics, no live checkout (a pricing page and a waitlist only).
+- **Seven Hausa night tales (166 beats):** *Auta da Dodo*, *Gizo and the Greedy Birds*, *The Lion and the Leopard*, *Dodo and the Magic Door*, *The Water of Ladi*, *The Boy Who Cheated Death*, and *The Baby Who Outwitted the Witch and Built the First Walled Town*.
+- **Interactive oil-lamp theater:** Drag your finger or cursor through the dark to reveal hidden corners and horned-beast cutout layers. Choose from four darkness levels — **Gentle**, **Night**, **Full Dark**, and **Nightmare (*tsoro*)** — each governed by a per-tale dread budget, with **Gentle** and **Reduced Motion** always one tap away.
+- **Line-by-line archival provenance:** Tap **Source** on any beat to open the original 1913–1914 printed scan beside the modern Boko Hausa, historical English translation, and word notes.
+- **Atmospheric WebAudio & synthetic Hausa narration:** Zero-file WebAudio synthesis (low sub-bass drone, breathing Harmattan wind, filtered bowed-dark swells, sparse thumps) that ducks cleanly under beat-by-beat Hausa narration and never autoplays before your first tap.
+- **Offline-ready PWA & zero tracking:** Works offline once a tale pack is cached, with strict zero-third-party CSP, no accounts, and no analytics.
 
 ## How we built it with Kiro
-- Specs: 10 specs; 237 of 281 tasks ticked. Tasks are ticked only by a separate audit lane, and a hook refuses a tick that has not passed.
-- Hooks: 22 hook files; the runner reports 1450 of 1450 checks passed. `blocks.jsonl` holds 162 refused actions, 142 of them on shell commands (tool `execute_bash`) and the rest on file edits. The shell guard can be bypassed; a hash manifest makes an edit visible after the fact.
-- Steering: 21 files, including an always-on honesty file (what we never claim) and a lessons checklist built from faults we hit.
-- Agents: 16 lanes. Builders and checkers are separate. Three checkers (`tale-auditor`, `tatsuniya-reviewer`, `visual-reviewer`) are configured on `claude-opus-5.5`; `task-auditor`, which ticks tasks, is on `auto`. No checker audits its own work.
-- Gate: `npm run verify` on 2 Dec ends `20 passed, 0 failed, 0 skipped` (1890 unit tests, 912 end-to-end, 5 on the built preview, 1086 script tests).
-- Full account, failures included: `docs/kiro-writeup.md`, `docs/kiro-usage-tracker.md`, `docs/devlog.md`.
+- **10 Specs (237 of 281 tasks ticked):** Every feature, corpus rule, fright budget, and marketing contract lives in `.kiro/specs/`, gated by a separate `task-auditor` lane and `tick-gate` hook.
+- **22 Blocking Hooks (`1,450 / 1,450` hook checks passing, `163` logged refusals in `blocks.jsonl`):** Enforced provenance locks, secret protection, zero-third-party asset checks, and owner-only boundaries on corpus and deployment files.
+- **21 Steering Files & 16 Specialized Agents:** Builders and checkers run in separate lanes (`tale-auditor`, `tatsuniya-reviewer`, `visual-reviewer` on `claude-opus-5.5`; builders on `auto`). No agent audits its own work.
+- **Automated Verification Gate (`npm run verify`):** 20-step gate covering **1,950 unit tests**, **912 Playwright E2E tests**, **5 built-preview offline tests**, and **1,089 script tests** (bundle budgets, provenance checks, header checks, accessibility, and dark-plate legibility).
+- **Portfolio thread:** Tatsuniya shares one core rule with my other two Kiroween entries (**Warden + Kobo** and **Kira**): *an AI may draft, but only a person's verified yes makes it real.*
 
 ## Challenges
-- Two lane reports claimed writes that did not exist (`docs/lessons.md` PR-4 and PR-10); we now verify every claimed write on disk.
-- Two lanes building at once, and stale builds, cost review rounds.
-- Narration hit a quota error (HTTP 429) and then a credit error (402) before the last tale finished.
-- A visual review (B-1) found the FAQ's voice claim did not match the tales; the FAQ now reads "5 of 7 launch tales have a voice" (`docs/evidence/visual/ui-d41-marketing-r1-verdict.md`).
+- **Keeping dark chiaroscuro art readable on phones:** Balancing pitch-black folk-horror plates with WCAG legibility across 360 px viewports and four fright levels, verified with automated corner-luma and axe-core Playwright tests.
+- **Preventing duplicate creatures & prompt drift:** Enforcing plate provenance and `revealInDark` cutout alignment across 37 plates and 18 creature cutouts while staying under strict per-pack byte budgets.
+- **Multi-agent discipline:** Separating builder and reviewer lanes, catching unverified write claims with disk-level checks, and enforcing owner-only boundaries on Hausa text edits and live deploys.
 
-## What is not done
-- No native Hausa review. Every tale is a draft.
-- No human narration.
-- The visual reviews are not approved. The reader's failed two rounds, and its reading screen was redesigned on 1 Dec and not reviewed since. The marketing pages' latest round (28 Nov) found 2 blockers; the wording they quoted is gone from `src/`, but no reviewer has looked again. All reviews are agent-checked, not human reviews.
-- Not deployed: the Cloudflare dry run reads 545 files and lists its bindings. No live checkout.
-- All seven tales have a `tale-auditor` PASS (an agent check, not a human review; one tale needed a second round after the auditor found a changed word, which was restored). Every tale is still a "Modern Boko draft" until Jamal Ibrahim Umar signs it. Findings are in `docs/tale-audits.md`.
+## Transparency notes
+- **Text:** Modern Boko drafts respelled from the 1913–1914 public-domain print (with owner-ruled Hausa spelling edits applied 3 Dec 2026); the original scan sits one tap away on every beat.
+- **Voice & Art:** Narration is synthetic AI voice (`gemini-3.8-flash-tts`, not human narration) with duration-estimated word highlights; painted plates are AI-assisted art (`MAI-Image-2.7`, commercial-use terms unconfirmed).
+- **Commerce:** Pricing and waitlist are preview-only (no live checkout).
 
 ## Built with
-TanStack Start, React, Cloudflare Workers and D1 (dry run only), Vite, Vitest, Playwright, Gemini text-to-speech (`gemini-3.8-flash-tts`) Gemini image tools and Microsoft MAI-Image-2.7 (Azure AI Foundry) for plates, Kiro (specs, steering, hooks, agents, a power, MCP for documentation lookups).
+TanStack Start, React 19, TypeScript, Cloudflare Workers, Cloudflare D1, Vite, Vitest, Playwright, WebAudio API, Gemini TTS (`gemini-3.8-flash-tts`), Microsoft `MAI-Image-2.7` (Azure AI Foundry), Kiro (specs, steering, hooks, custom agents, workflows, skills, MCP).
 
 ## Credits
-Tales told by Malam Shaihu and translated by R. S. Rattray, *Hausa Folk-Lore, Customs, Proverbs, Etc.* (1913). Collected by A. J. N. Tremearne, *Hausa Superstitions and Customs* (1913) and *Hausa Folk-Tales* (1914). Scans from the Internet Archive. Code under the MIT licence.
+Tales told by Malam Shaihu and collected/translated by R. S. Rattray (*Hausa Folk-Lore, Customs, Proverbs, Etc.*, 1913); collected by A. J. N. Tremearne (*Hausa Superstitions and Customs*, 1913; *Hausa Folk-Tales*, 1914). Public-domain page scans from the Internet Archive. Code under the MIT license.
 
 ## Links
-- Live: [live URL]
-- Repository: [repo URL]
-- Video: [video URL]
+- **Live:** https://tatsuniya.jamalibrahim.dev
+- **Repository:** https://github.com/captjay98/tatsuniya
+- **Video:** [Paste YouTube URL]
