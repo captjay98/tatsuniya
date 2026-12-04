@@ -22,7 +22,7 @@ Tatsuniya brings those stories back to the fireside: modern Boko Hausa first, a 
 
 ## How we built it with Kiro
 - **10 Specs (237 of 281 tasks ticked):** Every feature, corpus rule, fright budget, and marketing contract lives in `.kiro/specs/`, gated by a separate `task-auditor` lane and `tick-gate` hook.
-- **22 Blocking Hooks (`1,450 / 1,450` hook checks passing, `163` logged refusals in `blocks.jsonl`):** Enforced provenance locks, secret protection, zero-third-party asset checks, and owner-only boundaries on corpus and deployment files.
+- **22 Hooks (`1,450 / 1,450` hook checks passing, `163` logged refusals in `blocks.jsonl`):** Enforced provenance locks, secret protection, zero-third-party asset checks, and owner-only boundaries on corpus and deployment files.
 - **21 Steering Files & 16 Specialized Agents:** Builders and checkers run in separate lanes (`tale-auditor`, `tatsuniya-reviewer`, `visual-reviewer` on `claude-opus-5.5`; builders on `auto`). No agent audits its own work.
 - **Automated Verification Gate (`npm run verify`):** 20-step gate covering **1,950 unit tests**, **912 Playwright E2E tests**, **5 built-preview offline tests**, and **1,089 script tests** (bundle budgets, provenance checks, header checks, accessibility, and dark-plate legibility).
 - **Portfolio thread:** Tatsuniya shares one core rule with my other two Kiroween entries (**Warden + Kobo** and **Kira**): *an AI may draft, but only a person's verified yes makes it real.*

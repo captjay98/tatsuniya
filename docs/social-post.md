@@ -4,7 +4,7 @@ Fill [repo URL], [video URL] before posting. The live URL is https://tatsuniya.j
 
 ## Short (about 280 characters)
 
-Tatsuniya: seven Hausa night tales from 1913 and 1914, read beside their page scans, with a lamp you move by hand. Modern Boko draft, unsigned by a Hausa reader. Synthetic voice (AI). Built with Kiro. [video URL] https://tatsuniya.jamalibrahim.dev #KiroweenHackathon26
+#KiroweenHackathon26 My favourite thing about Kiro: hooks that refuse a write. They changed how I built Tatsuniya: rules became checks, not hopes. Seven Hausa night tales from 1913-14, read by lamplight beside their page scans. Modern Boko draft, synthetic voice (AI). [video URL] https://tatsuniya.jamalibrahim.dev #KiroweenHackathon26
 
 ## Longer
 

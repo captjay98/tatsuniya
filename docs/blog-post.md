@@ -2,6 +2,8 @@
 
 Draft, updated 4 Dec 2026. Links to fill: [repo URL], [video URL]. Live: https://tatsuniya.jamalibrahim.dev. Numbers were re-read on 2 Dec (`docs/kiro-writeup.md`).
 
+I wrote this post as part of the Kiroween 2026 hackathon, where Tatsuniya is my Costume Contest entry.
+
 In 1913 R. S. Rattray published Hausa tales told by Malam Shaihu, with the Hausa text and an English translation. In 1913 and 1914 A. J. N. Tremearne published more, collected in the field. All of it is in the public domain on the Internet Archive.
 
 Tatsuniya is a reader for seven of those tales, with more to come. The idea is small. Show the Hausa in a spelling a reader today can follow. Keep the printed page within one tap. Tell the tale in the dark, with a lamp you move by hand and a sound bed that stays off until you tap.
