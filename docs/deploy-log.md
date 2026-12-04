@@ -1,5 +1,14 @@
 # Deploy log
 
+## 4 Dec 2026, evening: gizo-greedy-birds plates
+
+Source: agent-run, at the owner's request. `DEPLOY_URL=https://tatsuniya.jamalibrahim.dev bin/deploy --yes-owner-approved` from commit `dd2951d`.
+
+- Its own `npm run verify`: 20 passed, 0 failed, 0 skipped. `npx wrangler deploy`: version ID `1787e802-f8fc-488f-a636-3504c48be53b`.
+- What changed: `gizo-greedy-birds` `s5` and `s6` (the MAI-Image-2.7 void plate, `art/briefs/gizo-greedy-birds.md`) and `packs.json` sizes.
+- Checked by the agent: `/art/gizo-greedy-birds/s5.webp` returns 200 with sha256 `85b2ae22...20f8d8af`, the committed file.
+- `smoke-url.mjs`: 6 checks, 6 failed, every one the Cloudflare Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`) blocked by our CSP at 360x800 and 1440x900 on `/` and `/tales/auta-dodo/read`. This is the same flag as the first deploy below, not a regression, so there was no rollback. Turning off Web Analytics for the zone in the Cloudflare dashboard clears it.
+
 ## 4 Dec 2026: live at https://tatsuniya.jamalibrahim.dev
 
 Source: owner-run deploy, reported by the owner. An agent did not run the deploy.
