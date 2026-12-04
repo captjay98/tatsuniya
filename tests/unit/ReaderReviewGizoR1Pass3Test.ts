@@ -43,14 +43,17 @@ function inView(b: Box, n: number, v: { w: number; h: number }) {
 const SPIDER_S2: Box = [420, 338, 150, 93];
 const SPIDER_S3: Box = [562, 241, 252, 163];
 const SPIDER_S4: Box = [1100, 310, 144, 104];
-const TWIG_S5: Box = [579, 429, 219, 31];
+// Measured on the 4 Dec 2026 MAI-Image-2.7 void plate, shifted up 66 px so the twig sits where the earlier one did. The box
+// is the lit twig (`magick -threshold 35% -trim`: 83x32 at +650+417) and its inner ring (6%: from x 604); the outer rings
+// are at about 4% brightness, black on screen, so they are not in the box.
+const TWIG_S5: Box = [600, 413, 180, 45];
 // Measured on public/art/gizo-greedy-birds/s5-creature.webp with `magick -alpha extract -trim` (d41-reader-r1 F6): 138x100 at +344+102.
 const SPIDER_S5: Box = [344, 102, 138, 100];
 const MEASURED: Record<string, string> = {
   "s2-creature.webp": "c6d869cf061a690e4f8a763c4c9b99bf47ece559eaf93765da845dd6ec18727e",
   "s3-creature.webp": "8749960e1706869406962b1cf1cc906758cff5a120ad0e88f82287fe3272013e",
   "s4-creature.webp": "3e73b34dab531de4527d9090782ded03ff6c8d91995e29cc22797377e439011f",
-  "s5.webp": "937e0a1f49047edf416ef8e1cc6da36838821b27c5006853a0d2b5aa0d59bd94",
+  "s5.webp": "85b2ae225906a84706f7ee6070d95cc3d3ffc94ce28bb1f8612a66a920f8d8af",
 };
 
 describe("gizo-greedy-birds r1 pass 3: the figures the beats name are in frame and clear of the text", () => {
